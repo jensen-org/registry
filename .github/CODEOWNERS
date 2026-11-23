@@ -10,5 +10,7 @@
 /clients/ @pallandir
 /grammars/ @pallandir
 /checksums.txt @pallandir
+/tuf/ @pallandir
+/tuf.mjs @pallandir
 /package.json @pallandir
 /package-lock.json @pallandir

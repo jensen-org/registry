@@ -1,0 +1,71 @@
+{
+  "signed": {
+    "_type": "root",
+    "spec_version": "1.0.0",
+    "consistent_snapshot": true,
+    "version": 1,
+    "expires": "2027-11-23T14:12:11Z",
+    "keys": {
+      "b89993d55f48c5999dca80f7b9b8fe00590baedfb4ad75d4815a453a49391201": {
+        "keytype": "rsa",
+        "keyval": {
+          "public": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAnjTwV/seQ2LA4dFII+XX\nngSThxy+3WoUciRW4lyzrWJBeBQrxOQ3DkQLlRxf2sj4sUn89fsQF7Ci8Uskr+Iy\npv+gXuEF8TZi8tMgyge+wpZFYA9+QIWaQdVwfIgIlrmIb27YWee7rPIjLPla1sE0\nsizYQhc9INKR/LuX8jMgeuadwU95k7noVY7GSsxbEla2nDM9fvaHU/CHTCJmAMkY\nTrd0Y6gip5HvBGhiMBkPZ2Wa1Juh16IZuy2gbbGNi3NHYA72ECJKGmCLEHpcSX7N\nyVYaYP4u0dx2y2g2dUD5YyHQSJX917v/Ml+SgOYIJLuXkhs1EeXej3siyUbiT+Xo\nfyLJYPLna+9oWi91NXxV5RpIp4LPbKC2AKpSBqWVbBIMTUaXRT2x9oDSdon5E2Sp\nHNRuOOvMQ4xXXEGnXG5Sl0NIaIrWaJEUzb9BvmayR66ltWFRbNqdlO5sy8+MqyMc\n37KO2NuX1eR01gHqdrnehutCujbGqFI6fnLAvinFh0/bAgMBAAE=\n-----END PUBLIC KEY-----"
+        },
+        "scheme": "rsassa-pss-sha256"
+      },
+      "f2a6d22ca7ad5acd148471ac996bf2183b6cbfa8b97245627103bc345cdced57": {
+        "keytype": "rsa",
+        "keyval": {
+          "public": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAw97/g7qTosqovYp0fmX9\ncKuDrf6GuIyd73h1Ucczpc4n7QX1KGA1m8rmb4fJ96Nd/N1OXBiVpmugLsFlWWFi\nVBCFmixVRxMCQ10VFs2S5HwLkmjdQEBMLfs6w3IfS/IjMqr/nXizsCxt5VSroE7g\ndK7Y2NUO4nF7y+frIbqIvJVtQ5KKpq026DfqoLccpGXIvYfFCa1gvLVD1G6TPokR\nYaBd5UiRqBfWwiIQziQwT2j9/c7c2YBOqu8tsnxTXZGzZo4bjhznZYmfUiJzYlfB\nWmQD7vPPqMTvCFawnwFteVM9UCJ8SM8sYl2fQGnTfYZZlT6wSnss28Mrjzx8X277\nKgUg/5YWqU9l6PTho7pMEL2k6n+nQ/wUaiVadKTw/wSBRdqmK5Lufvrpa8P75Nw8\nh4Fd4j4SWLhSzYIe7djSmeVljZQQDBEJhxJWcyCiqgSBDw96PXHtpBdSqU0iYLvb\n9ifl3XO2Jifeu3w/1ah0V15WtcfWxj1tGMzK2YwKQRchAgMBAAE=\n-----END PUBLIC KEY-----"
+        },
+        "scheme": "rsassa-pss-sha256"
+      },
+      "b1b0976fb2a8b2772d32d8f69a6359a1f0739b01cf3b8f9774a2d49997ba4f02": {
+        "keytype": "rsa",
+        "keyval": {
+          "public": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAxgd/NHwwM7MPZEtKKvVv\nHq/6Kk2LIT4eohjpO6KfZpSoZGuPuSRaMGVuYqtlWwIBjR0IPH8yaJ4PC37d6LFI\no4ex6mhdOmrFpi/dKt4d71Aq5pR8SRf5Mnyqr8iux9Ii6Q2UmzXy+j6Q9FYRD2uy\na/daRmOTlstU9FH+So5/CMd3mZVMSk0SpwCzwlQIWtREnsNpOKqNijy5hHKI2jtm\nVB9cocRfDqjX/vtykxZK+YJtQ7/JlHGIqmiy6JN8kJtTcsnMo6d6J95De0rbBlkq\nW5heg469nM0X2CddEr7XJJGsp0J6ydaVLythN0sjZCZl4gMxe/wa/zVTujWAQ+wC\nehw/irDZB09o7khPM1kXvAZvBnUjOxVziNkqJB4kp35l5Gjdtlk76lNS1V//7wbn\nsbqezAoewmR+DTjC1PZGUEmhknsY45YWnNl9zTbo3jZMsrvsrUjxt4rlOBbwznoN\n+fkof7HpUOmKSjqMKONWvglWJYIWp3TY8DErTsKlGX99AgMBAAE=\n-----END PUBLIC KEY-----"
+        },
+        "scheme": "rsassa-pss-sha256"
+      },
+      "550a5f573419e4ac3d19b5a8260890403bac8e0d0839accdd64c6b00a55ff6d6": {
+        "keytype": "rsa",
+        "keyval": {
+          "public": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA0YlqynTPdOnV+nPeqmQ+\nw6p5jqcOfbdo6piVvWG2R2yifWh6c1X+ZPo/RO/U9tqZ+YfSNju50zCwt9r0sww5\nzxMQbZ4oXtBDr4IqJQbP3BdU5qzlT41D7EYX+VsV2kv1zzju6/7DlzraTsrZV39A\nMFTzDb5axtWd9h/FoxvfQOoyWbLm7nHaq/RAp6EHwTWnH/dGd4MMsUSvOyAKifTO\nu45tjCw2y2l2sgmw7W1az5CAGQiaPAY43RPI9Wi0FHw7IMZjMssZuWNJ87gjka0r\n0s7EjwCo8tvZvdswCt/EyvSzoZHF500CITBdFKASJ5nCfSIgJfVxU+tFSunArpnO\nQHATkjkqDb/zZS5jQXR0Y6Q8BXyD7apWlXMQuAB+fuOqnjzSZslLkWc8B/C4UbvF\nolg6FlcGTdVemlCuTngIABQ6QAEW9MAiMOnL935+A9JdZdk6m31CS3htzgo+JGpp\nnubHLxv6tV/S+3BOLohyhye/JV7d/jAHrPcmD7Ph/fx7AgMBAAE=\n-----END PUBLIC KEY-----"
+        },
+        "scheme": "rsassa-pss-sha256"
+      }
+    },
+    "roles": {
+      "timestamp": {
+        "keyids": [
+          "b1b0976fb2a8b2772d32d8f69a6359a1f0739b01cf3b8f9774a2d49997ba4f02"
+        ],
+        "threshold": 1
+      },
+      "targets": {
+        "keyids": [
+          "b89993d55f48c5999dca80f7b9b8fe00590baedfb4ad75d4815a453a49391201"
+        ],
+        "threshold": 1
+      },
+      "root": {
+        "keyids": [
+          "f2a6d22ca7ad5acd148471ac996bf2183b6cbfa8b97245627103bc345cdced57"
+        ],
+        "threshold": 1
+      },
+      "snapshot": {
+        "keyids": [
+          "550a5f573419e4ac3d19b5a8260890403bac8e0d0839accdd64c6b00a55ff6d6"
+        ],
+        "threshold": 1
+      }
+    }
+  },
+  "signatures": [
+    {
+      "keyid": "f2a6d22ca7ad5acd148471ac996bf2183b6cbfa8b97245627103bc345cdced57",
+      "sig": "211795d18c0998e75990896438e050da6e2615fe5c8e042350948544853dc03155cb14a11eed71578b4007dac80262eea5c4bd4e5be9b241e61c06a4fb64f5a50a5c06adfc68294018c50e8c75666bc0f78d91d58efd4c792514ec532d45bf7090f7c204a64fc65560bdc5c8d8ed35c2ed92af9562e0225f867baba85829e8ec1b73e5fe9fc47ccffa576b9f25df22ceb986a5e5d716691da30a9ea272dd3295fe3199be97849565b4edd88bc413fa67e411d3f85046f1ab100c3eacf7b6f0195a9b53a7ca1e10ddccd61b6693c43f13d7cb7de7ff685a98c2a5121b54b6d00817158d70497972e3473c9e5ed9a64bcef847e1b948e1a2d0034094acc71ad08da8ea891096c27c89ecd63ee3a956980634adac2e71b47b7fb12e5500d49f43f80d573451a64978147911599560fbd2026491bcb2268d6714c5ed65f5cbff6fe054e86e2f3fe7dbb8b4b55bb461f30aeceadcbbd3e12d8872fbaa70a42f44b4d1dcf796879ba3f039fa026fbe77a024cff18e75a3d85df5c49652c2dc18487ec6"
+    }
+  ]
+}
