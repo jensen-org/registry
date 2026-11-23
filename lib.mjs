@@ -147,6 +147,7 @@ export const checksummed = () => [
   "index.yaml",
   "grammars/grammars.yaml",
   "sparse/manifest.json",
+  "plugins/index.json",
   ...TOOL_FILES,
   ...entryFiles("clients"),
 ];
