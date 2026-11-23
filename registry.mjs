@@ -19,7 +19,7 @@ import { trackSkills } from "./skills/track.mjs";
 import { validateSkills } from "./skills/validate.mjs";
 import { trackTools } from "./tools/track.mjs";
 import { validateTools } from "./tools/validate.mjs";
-import { stageTargets, tufProblems } from "./tuf.mjs";
+import { fetchPluginIndex, stageTargets, tufProblems } from "./tuf.mjs";
 
 async function track() {
   const check = validator();
@@ -96,7 +96,7 @@ const commands = {
   validate: () => validate(flag === "--online"),
   tuf: async () => {
     if (flag !== "stage" || !process.argv[4]) throw new Error("usage: node registry.mjs tuf stage <empty folder>");
-    console.log(`staged ${stageTargets(process.argv[4])} signed targets`);
+    console.log(`staged ${stageTargets(process.argv[4], await fetchPluginIndex())} signed targets`);
   },
 };
 if (!commands[command]) {

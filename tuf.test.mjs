@@ -4,7 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { ROOT, checksummed } from "./lib.mjs";
-import { ROOTS_DIR, SEPARATOR, stageTargets, targetName, targetPaths, tufProblems } from "./tuf.mjs";
+import { PLUGIN_INDEX_PATH, ROOTS_DIR, SEPARATOR, pluginIndexProblems, stageTargets, targetName, targetPaths, tufProblems } from "./tuf.mjs";
+
+const PLUGINS = Buffer.from('{"plugins":[]}');
 
 test("a signed target name is the registry path with its separators replaced", () => {
   assert.equal(targetName("sparse/pages/servers/0.json"), `sparse${SEPARATOR}pages${SEPARATOR}servers${SEPARATOR}0.json`);
@@ -38,12 +40,20 @@ test("the committed roots are signed root metadata that list the four roles", ()
 test("staging writes one flat file per target and refuses a folder that is not empty", () => {
   const folder = mkdtempSync(join(tmpdir(), "stage-"));
   try {
-    const count = stageTargets(join(folder, "out"));
-    assert.equal(count, targetPaths().length);
+    const count = stageTargets(join(folder, "out"), PLUGINS);
+    assert.equal(count, targetPaths().length + 1);
     assert.equal(readdirSync(join(folder, "out")).length, count);
+    assert.ok(existsSync(join(folder, "out", targetName(PLUGIN_INDEX_PATH))));
     assert.ok(existsSync(join(folder, "out", "tools~packages.yaml")));
-    assert.throws(() => stageTargets(join(folder, "out")), /is not empty/);
+    assert.throws(() => stageTargets(join(folder, "out"), PLUGINS), /is not empty/);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
+});
+
+test("the plugin index is signed only when it is a JSON plugin list", () => {
+  assert.deepEqual(pluginIndexProblems(PLUGINS), []);
+  assert.equal(pluginIndexProblems(Buffer.from("{}")).length, 1);
+  assert.equal(pluginIndexProblems(Buffer.from("<html>")).length, 1);
+  assert.throws(() => stageTargets("/nonexistent-stage", Buffer.from("{}")), /no plugins list/);
 });

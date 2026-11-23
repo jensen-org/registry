@@ -33,7 +33,7 @@ cannot verify. The `sign` workflow turns the files clients read into a TUF repos
 (awslabs/bottlerocket), on every push to `main` and every six hours, and publishes it to the `tuf` branch with
 `metadata/` and `targets/`. Clients fetch `https://raw.githubusercontent.com/jensen-org/jensen-registry/tuf`.
 
-- Targets: every file `checksums.txt` lists plus everything under `sparse/`. A target is named like its path with `/`
+- Targets: every file `checksums.txt` lists, everything under `sparse/`, and `plugins/index.json`, the plugin index that `tuf stage` copies from `jensen-org/plugins-store` at signing time (so Jensen reads one signed source for the plugin catalog too). A target is named like its path with `/`
   written as `~` (`sparse~pages~servers~0.json`), because `tuftool` names a target by its file name. `node registry.mjs
   tuf stage <folder>` writes that flat folder and `validate` checks the names do not collide. Grammar wasm files and
   queries are not targets: `grammars/grammars.yaml` is, and it carries each file's sha256.

@@ -1,10 +1,12 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { ROOT, checksummed } from "./lib.mjs";
+import { ROOT, checksummed, getBytes } from "./lib.mjs";
 import { SPARSE_DIR } from "./sparse.mjs";
 
 export const SEPARATOR = "~";
 export const ROOTS_DIR = "tuf/roots";
+export const PLUGIN_INDEX_URL = "https://raw.githubusercontent.com/jensen-org/plugins-store/main/index.json";
+export const PLUGIN_INDEX_PATH = "plugins/index.json";
 
 const walk = (folder) =>
   readdirSync(join(ROOT, folder), { withFileTypes: true }).flatMap((entry) =>
@@ -36,8 +38,17 @@ export function tufProblems() {
   return problems;
 }
 
-export function stageTargets(outdir) {
-  const problems = tufProblems();
+export function pluginIndexProblems(bytes) {
+  try {
+    const index = JSON.parse(Buffer.from(bytes).toString("utf8"));
+    return Array.isArray(index?.plugins) ? [] : [`${PLUGIN_INDEX_PATH} has no plugins list`];
+  } catch (error) {
+    return [`${PLUGIN_INDEX_PATH} is not JSON: ${error.message}`];
+  }
+}
+
+export function stageTargets(outdir, pluginIndex) {
+  const problems = [...tufProblems(), ...pluginIndexProblems(pluginIndex)];
   if (problems.length) throw new Error(problems.join("\n"));
   if (existsSync(outdir) && readdirSync(outdir).length) throw new Error(`${outdir} is not empty`);
   mkdirSync(outdir, { recursive: true });
@@ -47,5 +58,8 @@ export function stageTargets(outdir) {
     mkdirSync(dirname(destination), { recursive: true });
     copyFileSync(join(ROOT, path), destination);
   }
-  return paths.length;
+  writeFileSync(join(outdir, targetName(PLUGIN_INDEX_PATH)), pluginIndex);
+  return paths.length + 1;
 }
+
+export const fetchPluginIndex = () => getBytes(PLUGIN_INDEX_URL);
