@@ -24,7 +24,31 @@ At the root: `index.yaml` (generated, never hand edited), `checksums.txt`, `regi
 folders), `lib.mjs` (shared helpers) and `package.json`.
 
 - `index.yaml`: every entry resolved and pinned. Skills carry the commit, each file's url and sha256 and a content hash. Stdio servers carry an exact version and a hashed lockfile. Every server lists the env it needs. Tools are not captured: a server lists them itself once it is connected. Every integration lists the servers that serve it and its pinned icon.
-- `checksums.txt`: `<sha256>  <file>` for `index.yaml`, `grammars/grammars.yaml`, every file under `tools/` that clients read, and every file in `clients/`. A client checks it before trusting a fetched file.
+- `checksums.txt`: `<sha256>  <file>` (kept for clients that have not moved to the signed metadata) for `index.yaml`, `grammars/grammars.yaml`, every file under `tools/` that clients read, and every file in `clients/`. A client checks it before trusting a fetched file.
+
+## Signed metadata
+
+Jensen reads this registry through [The Update Framework](https://theupdateframework.io), never from a branch it
+cannot verify. The `sign` workflow turns the files clients read into a TUF repository with `tuftool` 0.17.0
+(awslabs/bottlerocket), on every push to `main` and every six hours, and publishes it to the `tuf` branch with
+`metadata/` and `targets/`. Clients fetch `https://raw.githubusercontent.com/jensen-org/jensen-registry/tuf`.
+
+- Targets: every file `checksums.txt` lists, everything under `sparse/`, which includes `plugins/index.json`, the plugin index. It is a reviewed file in this repository (code owners, `plugins/schema.json` checked by `validate`), copied from `jensen-org/plugins-store` by a pull request, never fetched at signing time. A target is named like its path with `/`
+  written as `~` (`sparse~pages~servers~0.json`), because `tuftool` names a target by its file name. `node registry.mjs
+  tuf stage <folder>` writes that flat folder and `validate` checks the names do not collide. Grammar wasm files and
+  queries are not targets: `grammars/grammars.yaml` is, and it carries each file's sha256.
+- Roles: `root` is offline, its keys are never in CI, and it signs only `tuf/roots/<n>.root.json`, the trust anchor
+  Jensen embeds. `targets`, `snapshot` and `timestamp` have one key each, held as the secrets `TUF_TARGETS_KEY`,
+  `TUF_SNAPSHOT_KEY` and `TUF_TIMESTAMP_KEY` (an unencrypted PEM RSA private key). Metadata expires after 14 days
+  (targets), 7 days (snapshot) and 3 days (timestamp), and consistent snapshots are on. Versions are the signing
+  time in seconds, so every re-sign is newer than the last.
+- A client that cannot verify the metadata fails, there is no unsigned path. If the schedule stops for three days every
+  client stops reading the registry until it runs again.
+- Rotating the root: edit a copy of the newest root with `tuftool root`, raise its version, sign it with the old and
+  the new root key (`tuftool root sign --cross-sign`), and commit it as the next `tuf/roots/<n>.root.json`. Every
+  version stays in that folder so a client on an older root can walk the chain. Rotating `targets`, `snapshot` or
+  `timestamp` keys is a root rotation.
+- `tuf/rehearse.sh` signs the registry with a throwaway root and checks that a download verifies. Pull requests run it.
 
 ## Tools
 

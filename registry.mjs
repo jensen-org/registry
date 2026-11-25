@@ -19,6 +19,8 @@ import { trackSkills } from "./skills/track.mjs";
 import { validateSkills } from "./skills/validate.mjs";
 import { trackTools } from "./tools/track.mjs";
 import { validateTools } from "./tools/validate.mjs";
+import { pluginProblems } from "./plugins/validate.mjs";
+import { stageTargets, tufProblems } from "./tuf.mjs";
 
 async function track() {
   const check = validator();
@@ -60,6 +62,7 @@ async function validate(online) {
   validateRuntimes(context);
   validateIntegrations({ ...context, mcpEntries: loadEntries("mcp") });
   if (readFileSync(join(ROOT, "checksums.txt"), "utf8") !== checksumsText(checksummed())) problems.push("checksums.txt does not match the published files");
+  problems.push(...pluginProblems(), ...tufProblems());
   if (problems.length) {
     console.error(problems.join("\n"));
     process.exit(1);
@@ -92,9 +95,13 @@ const commands = {
     if (flag === "--update") writeBaseline(result);
   },
   validate: () => validate(flag === "--online"),
+  tuf: async () => {
+    if (flag !== "stage" || !process.argv[4]) throw new Error("usage: node registry.mjs tuf stage <empty folder>");
+    console.log(`staged ${stageTargets(process.argv[4])} signed targets`);
+  },
 };
 if (!commands[command]) {
-  console.error("usage: node registry.mjs track | seed [id | resolve | index/total | merge] | queries | report [--update] | validate [--online]");
+  console.error("usage: node registry.mjs track | seed [id | resolve | index/total | merge] | queries | report [--update] | validate [--online] | tuf stage <folder>");
   process.exit(2);
 }
 commands[command]().catch((error) => {
