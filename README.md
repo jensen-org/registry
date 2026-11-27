@@ -47,7 +47,8 @@ downloads `checksums.txt`, and only the bundles whose hash changed.
 `checksums.txt` of the release is the one signed target. The `sign` workflow turns it into a TUF repository with
 `tuftool` 0.17.0 (awslabs/bottlerocket), on every push to `develop` and every six hours, and publishes it to the `tuf`
 branch with `metadata/` and `targets/`. Because that file names every bundle by sha256, a client that verifies it and then
-each bundle against it trusts exactly what the registry built. `node registry.mjs tuf stage <folder>` writes the target and
+each bundle against it trusts exactly what the registry built. The Jensen client does not verify the TUF metadata yet: it
+checks each bundle against the `checksums.txt` it downloaded over TLS from the release. `node registry.mjs tuf stage <folder>` writes the target and
 `validate` checks it lists every bundle.
 
 - Roles: `root` is offline, its keys are never in CI, and it signs only `tuf/roots/<n>.root.json`, the trust anchor
