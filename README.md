@@ -277,3 +277,7 @@ and runs `npm ci --ignore-scripts` against the lockfile. For pypi it runs
 in `tools/upstreams.yaml` to the newest Mason release and the head of each Lua project, regenerates the
 tool catalogs, re-pins, and opens a bump pull request against `develop`. Nothing merges without review: the code owner approves every change to a
 trusted path.
+
+## Suggesting an entry
+
+This registry takes no pull requests from outside the organisation: a workflow closes them with a pointer to the suggestion form. To suggest a tool, grammar, skill, agent, MCP server or integration, open an issue with the "Suggest an entry" form. Maintainers and the scheduled track job are the only ones who change the files.

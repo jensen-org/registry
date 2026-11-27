@@ -1,0 +1,30 @@
+name: Suggest an entry
+description: Suggest a tool, grammar, skill, agent, MCP server or integration for the registry
+title: "Suggest: "
+labels: [suggestion]
+body:
+  - type: dropdown
+    id: resource
+    attributes:
+      label: Resource
+      options: [tool, grammar, skill, agent, mcp server, integration, runtime]
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source repository or release page
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it is for and which languages or filetypes it covers
+    validations:
+      required: true

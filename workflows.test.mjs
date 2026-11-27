@@ -74,3 +74,15 @@ test("the sign workflow and the validate rehearsal install the same pinned tufto
   assert.match(pinned("sign.yml", "sign"), /--locked --version \d+\.\d+\.\d+/);
   assert.equal(pinned("sign.yml", "sign"), pinned("validate.yml", "tuf"));
 });
+
+test("pull requests from outside the organisation are closed and suggestions go through an issue form", () => {
+  const workflow = load("close-outside-prs.yml");
+  assert.deepEqual(Object.keys(workflow.on), ["pull_request_target"]);
+  const job = workflow.jobs.close;
+  assert.equal(job.steps.some((step) => step.uses?.startsWith("actions/checkout@")), false, "never check out the pull request code");
+  for (const role of ["OWNER", "MEMBER", "COLLABORATOR"]) assert.match(job.if, new RegExp(role));
+  assert.match(job.if, /user\.type != 'Bot'/);
+  const issues = fileURLToPath(new URL("./.github/ISSUE_TEMPLATE/", import.meta.url));
+  assert.equal(parse(readFileSync(`${issues}config.yml`, "utf8")).blank_issues_enabled, false);
+  assert.ok(parse(readFileSync(`${issues}suggest-an-entry.yml`, "utf8")).body.length > 0);
+});
