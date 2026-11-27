@@ -174,9 +174,10 @@ Package level strings that Mason makes depend on the platform are resolved for n
 ## Grammars
 
 Jensen reads imports through tree-sitter grammars and holds none itself. When a project holds a
-language, Jensen installs that language's grammar from here: it downloads
-`grammars/wasm/<id>-<version>.wasm`, checks it against the sha256 in `grammars/grammars.yaml`, and
-loads it into a sandboxed wasm runtime. Nothing native is loaded.
+language, Jensen installs that language's grammar from here: it downloads the wasm the entry in
+`grammars/grammars.yaml` names, checks it against the sha256 there, and loads it into a sandboxed wasm
+runtime. Nothing native is loaded. The wasm is the upstream project's own release asset when it publishes
+one, and a file under `grammars/wasm/<id>-<version>.wasm` that this registry built only when it does not.
 
 `grammars/sources.yaml` pins each grammar to a crates.io release, whose checksum `track` verifies
 against what crates.io publishes, and pins the `tree-sitter` CLI version that builds it. To add or
@@ -186,6 +187,39 @@ refreshes `checksums.txt`. A file under `grammars/wasm/` is never rewritten, bec
 pin it by hash. `validate` checks that every source has a wasm file, that the file is a wasm module,
 and that the recorded entries match the files. The build is not byte reproducible, so `validate` never
 rebuilds.
+
+A grammar whose crate version is also a release of its repository with a `.wasm` asset (the same tag, so the
+wasm and the queries come from one release) is not built or stored here: `track` records an `upstream_wasm`
+block in `sources.yaml` (tag, asset url, sha256 and `provenance`), deletes any file it had built, and the
+entry in `grammars.yaml` points at the asset. `provenance` is `github-digest` when the sha256 is the digest
+GitHub publishes for the asset, which `validate --online` checks again, and `computed` when GitHub publishes
+none and the registry hashed the download. `validate --online` downloads every such wasm, checks its sha256,
+loads it and compiles its queries against it. A wasm that does not load in `web-tree-sitter` is not adopted
+and `track` says so. nvim-treesitter points a few parsers at a fork with no release, such as haskell and
+julia, and `discover.mjs` resolves those through their canonical repository.
+
+## Checking a download against its source
+
+Two checks protect a download. The registry's own files are checked against `checksums.txt` and the signed
+metadata. The download itself is checked against its source: an entry that points at a file records the
+`sha256` the registry saw and its provenance, and Jensen also asks the source for its current value, so a
+difference can be named instead of only refused. A grammar's `provenance` is `github-digest` (the digest
+GitHub publishes for the asset) or `computed` (GitHub publishes none and the registry hashed the download).
+A package's provenance is derived by `verify.mjs`: `upstream-checksum` when the package manager publishes a
+checksum (npm, PyPI, crates.io, RubyGems, the Go checksum database, NuGet), `github-digest` when every file of
+a GitHub release carries GitHub's digest, otherwise `none`.
+
+| Download | Recorded | Source now | Result |
+|---|---|---|---|
+| equals | equals | equals | `ok` |
+| equals | equals | differs | `source-altered`: the source changed after the registry recorded it |
+| equals the source | differs | equals | `wrong-version`: the registry is stale |
+| differs from both | | | `altered-download` |
+| differs | differs, provenance `computed` | none | `unverifiable-change` |
+
+`classifyDownload` in `verify.mjs` is that table, and Jensen implements the same one. Each result is shown
+with the item, the source url and the three values, and the install stops: it is never retried against
+another source.
 
 ## Binding an MCP server to an integration
 

@@ -2,6 +2,8 @@ import { execFileSync, spawn } from "node:child_process";
 import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, sep } from "node:path";
+import { adoptUpstreamWasm } from "./upstream.mjs";
+import { loadParsers } from "./discover.mjs";
 import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, getJson, readYaml, sha256, writeText } from "../lib.mjs";
 
 export const GRAMMARS_FILE = "grammars/grammars.yaml";
@@ -35,18 +37,11 @@ export function expectedEntries() {
   const sources = readYaml("grammars/sources.yaml");
   return sources.grammars.map((grammar) => {
     const file = join(ROOT, WASM_DIR, wasmFile(grammar));
-    return {
-      grammar,
-      file,
-      entry: {
-        id: grammar.id,
-        version: grammar.version,
-        url: wasmUrl(grammar),
-        path: wasmPath(grammar),
-        sha256: existsSync(file) ? sha256(readFileSync(file)) : null,
-        queries: queryEntries(grammar),
-      },
-    };
+    const up = grammar.upstream_wasm;
+    const wasm = up
+      ? { url: up.url, sha256: up.sha256, provenance: up.provenance }
+      : { url: wasmUrl(grammar), path: wasmPath(grammar), sha256: existsSync(file) ? sha256(readFileSync(file)) : null };
+    return { grammar, file, entry: { id: grammar.id, version: grammar.version, ...wasm, queries: queryEntries(grammar) } };
   });
 }
 
@@ -173,10 +168,13 @@ async function build(grammar, wanted) {
 }
 
 export async function trackGrammars() {
+  const adopted = await adoptUpstreamWasm({ sources: readYaml("grammars/sources.yaml"), parsers: await loadParsers(readYaml("grammars/sources.yaml")) });
+  if (adopted.adopted.length) writeText("grammars/sources.yaml", dump(adopted.sources));
   const sources = readYaml("grammars/sources.yaml");
   const ordered = expectedEntries().sort((a, b) => (a.grammar.inherit_queries ? 1 : 0) - (b.grammar.inherit_queries ? 1 : 0));
   for (const { grammar, file } of ordered) {
-    if (!existsSync(file)) await build(grammar, sources.tree_sitter_cli);
+    if (grammar.upstream_wasm) rmSync(file, { force: true });
+    else if (!existsSync(file)) await build(grammar, sources.tree_sitter_cli);
     const fromCrate = QUERY_NAMES.filter((name) => !(grammar.own_queries ?? []).includes(name));
     if (fromCrate.some((name) => existsSync(join(ROOT, queryPath(grammar, name))))) copyOwnQueries(grammar);
     else await extractQueries(grammar);
