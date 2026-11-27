@@ -146,6 +146,7 @@ const TOOL_FILES = ["packages", "servers", "formatters", "linters", "debuggers",
 export const checksummed = () => [
   "index.yaml",
   "grammars/grammars.yaml",
+  "grammars/buildable.yaml",
   "sparse/manifest.json",
   "plugins/index.json",
   ...TOOL_FILES,

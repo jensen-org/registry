@@ -198,6 +198,14 @@ loads it and compiles its queries against it. A wasm that does not load in `web-
 and `track` says so. nvim-treesitter points a few parsers at a fork with no release, such as haskell and
 julia, and `discover.mjs` resolves those through their canonical repository.
 
+A parser that no crate builds (143 at the time of writing) is not lost: `grammars/buildable.yaml` lists it as
+an entry of the `grammar-sources` kind, pinned to a commit of its repository (`source.repo`, `source.revision`,
+`source.location` for a subfolder, `source.generate` when its parser must be generated first) with its queries
+as raw urls at that commit and their sha256. It holds no wasm and no sha256 of one, because a build is not
+reproducible: the commit is what is verified. Jensen builds it on the user's machine with the tree-sitter CLI,
+and refuses a `generate` entry because generating a parser runs code from the repository. A parser that is
+also installable is never listed twice, and `validate` rejects a source that is not a pinned github.com commit.
+
 ## Checking a download against its source
 
 Two checks protect a download. The registry's own files are checked against `checksums.txt` and the signed

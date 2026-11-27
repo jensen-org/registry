@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, readYaml } from "../lib.mjs";
 import { Language, Parser, Query } from "web-tree-sitter";
 import { upstreamBytes, upstreamProblems } from "./upstream.mjs";
+import { BUILDABLE_FILE, buildableOnlineProblems, buildableProblems } from "./buildable.mjs";
 import { GRAMMARS_FILE, expectedEntries, queryPath, wasmFile } from "./track.mjs";
 
 const METRIC_CAPTURES = new Set(["function", "parameter", "branch", "loop", "boolean", "nesting"]);
@@ -86,4 +87,7 @@ export async function validateGrammars({ problems, online }) {
   if (published.schema_version !== SCHEMA_VERSION) problems.push(`${GRAMMARS_FILE}: wrong schema_version`);
   const expected = JSON.stringify(expectedEntries().map(({ entry }) => entry));
   if (JSON.stringify(published.grammars ?? []) !== expected) problems.push(`${GRAMMARS_FILE}: differs from grammars/sources.yaml, grammars/wasm and the upstream wasm, run npm run track`);
+  const buildable = readYaml(BUILDABLE_FILE);
+  problems.push(...buildableProblems({ published: buildable, installedIds: ids }));
+  if (online) problems.push(...(await buildableOnlineProblems({ published: buildable })));
 }
