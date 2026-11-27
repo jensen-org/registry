@@ -5,7 +5,7 @@ import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, github, readYaml, 
 import { canonical, loadParsers, repoPath } from "./discover.mjs";
 
 export const BUILDABLE_FILE = "grammars/buildable.yaml";
-export const BUILDABLE_REASON = /^no crates\.io release|has no grammar at|above the \d+ MB/;
+export const BUILDABLE_REASON = /^no wasm published upstream|^no crates\.io release|has no grammar at|above the \d+ MB/;
 const UPSTREAM_QUERIES = ["tags", "locals", "injections", "imports"];
 const FULL_SHA = /^[0-9a-f]{40}$/;
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);

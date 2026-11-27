@@ -4,12 +4,6 @@ upstream:
   repo: nvim-treesitter/nvim-treesitter
   sha: 29212d826054bb2948fa9d3a99eca9bf6a050eb2
 grammars:
-  - id: ada
-    crate: tree-sitter-ada
-    version: 0.9.2
-    own_queries:
-      - metrics
-      - tags
   - id: agda
     crate: tree-sitter-agda
     version: 1.3.3
@@ -20,10 +14,6 @@ grammars:
       url: https://github.com/tree-sitter/tree-sitter-agda/releases/download/v1.3.3/tree-sitter-agda.wasm
       sha256: 8d88926c064b19b756814b6633090e0a63674675e6663ff81b6cf16ec7c60d6e
       provenance: computed
-  - id: apex
-    crate: tree-sitter-sfapex
-    version: 3.0.2
-    path: apex
   - id: arduino
     crate: tree-sitter-arduino
     version: 0.24.0
@@ -34,11 +24,6 @@ grammars:
       url: https://github.com/tree-sitter-grammars/tree-sitter-arduino/releases/download/v0.24.0/tree-sitter-arduino.wasm
       sha256: 905a6e00a8c6baa9a2159a6a92f844a9baba8eebad5601ab7da8a2ee9713725c
       provenance: github-digest
-  - id: asm
-    crate: tree-sitter-asm
-    version: 0.24.0
-    own_queries:
-      - metrics
   - id: bash
     crate: tree-sitter-bash
     version: 0.25.1
@@ -103,11 +88,6 @@ grammars:
       url: https://github.com/tree-sitter/tree-sitter-c-sharp/releases/download/v0.23.5/tree-sitter-c_sharp.wasm
       sha256: 6f69e1cae44e1c32c1eccc170dc5a9778fb94ff716f71113fe1f8c4299aa2f40
       provenance: github-digest
-  - id: cmake
-    crate: tree-sitter-cmake
-    version: 0.7.5
-    own_queries:
-      - metrics
   - id: cpp
     crate: tree-sitter-cpp
     version: 0.23.4
@@ -141,23 +121,6 @@ grammars:
       url: https://github.com/tree-sitter-grammars/tree-sitter-cuda/releases/download/v0.21.2/tree-sitter-cuda.wasm
       sha256: 3af5699d2ced8cd23b25da09193179b47e31e36bc7f7c7ff72427803ce9ed4b6
       provenance: github-digest
-  - id: cue
-    crate: tree-sitter-cue
-    version: 0.0.1
-    own_queries:
-      - metrics
-      - imports
-  - id: d
-    crate: tree-sitter-d
-    version: 0.8.2
-    own_queries:
-      - metrics
-  - id: dockerfile
-    crate: tree-sitter-dockerfile
-    version: 0.2.0
-  - id: dot
-    crate: tree-sitter-dot
-    version: 0.1.6
   - id: dtd
     crate: tree-sitter-xml
     version: 0.7.0
@@ -167,9 +130,6 @@ grammars:
       url: https://github.com/tree-sitter-grammars/tree-sitter-xml/releases/download/v0.7.0/tree-sitter-dtd.wasm
       sha256: f39eb96806823775859ba55c777e38c5d94cbf8d4e07631f60d77d8bda920501
       provenance: computed
-  - id: earthfile
-    crate: tree-sitter-earthfile
-    version: 0.6.0
   - id: elixir
     crate: tree-sitter-elixir
     version: 0.3.5
@@ -180,31 +140,6 @@ grammars:
       url: https://github.com/elixir-lang/tree-sitter-elixir/releases/download/v0.3.5/tree-sitter-elixir.wasm
       sha256: 1818ae0d7343f880abb0b7932c9a815f09896ca67b3e126096a2dd7677d1477b
       provenance: github-digest
-  - id: elm
-    crate: tree-sitter-elm
-    version: 5.9.4
-  - id: erlang
-    crate: tree-sitter-erlang
-    version: 0.21.0
-  - id: fish
-    crate: tree-sitter-fish
-    version: 3.6.0
-    own_queries:
-      - tags
-  - id: foam
-    crate: tree-sitter-foam
-    version: 0.4.0
-  - id: gdscript
-    crate: tree-sitter-gdscript
-    version: 6.1.0
-    own_queries:
-      - tags
-  - id: gdshader
-    crate: tree-sitter-gdshader
-    version: 0.4.0
-  - id: gitattributes
-    crate: tree-sitter-gitattributes
-    version: 0.1.6
   - id: go
     crate: tree-sitter-go
     version: 0.25.0
@@ -224,11 +159,6 @@ grammars:
       url: https://github.com/tree-sitter/tree-sitter-haskell/releases/download/v0.24.1/tree-sitter-haskell.wasm
       sha256: ea89cb1199b1ca2102e273b27239e795baff17248128a9bcd3c3825ac17d8cc0
       provenance: github-digest
-  - id: hcl
-    crate: tree-sitter-hcl
-    version: 1.1.0
-    own_queries:
-      - metrics
   - id: html
     crate: tree-sitter-html
     version: 0.23.2
@@ -286,13 +216,6 @@ grammars:
       url: https://github.com/tree-sitter-grammars/tree-sitter-kconfig/releases/download/v1.3.0/tree-sitter-kconfig.wasm
       sha256: c2ed002da2cc07247773fec5aea0e8fc1cd662d5e6f557eef2044d9f9d9ed1f8
       provenance: computed
-  - id: kotlin
-    crate: tree-sitter-kotlin-ng
-    version: 1.1.0
-    own_queries:
-      - metrics
-      - imports
-      - tags
   - id: lua
     crate: tree-sitter-lua
     version: 0.5.0
@@ -328,23 +251,6 @@ grammars:
       url: https://github.com/tree-sitter-grammars/tree-sitter-markdown/releases/download/v0.5.4/tree-sitter-markdown.wasm
       sha256: 16180dbb66f40dcb540fc76075f35f528b6686b7c8db0aaacb3b55d1a1098f26
       provenance: github-digest
-  - id: matlab
-    crate: tree-sitter-matlab
-    version: 1.3.1
-    own_queries:
-      - tags
-  - id: menhir
-    crate: tree-sitter-menhir
-    version: 0.6.1
-  - id: nginx
-    crate: tree-sitter-nginx
-    version: 1.0.1
-  - id: nickel
-    crate: tree-sitter-nickel
-    version: 0.5.0
-  - id: nix
-    crate: tree-sitter-nix
-    version: 0.3.0
   - id: objc
     crate: tree-sitter-objc
     version: 3.0.2
@@ -373,9 +279,6 @@ grammars:
       url: https://github.com/tree-sitter-grammars/tree-sitter-odin/releases/download/v1.3.0/tree-sitter-odin.wasm
       sha256: 4a3c9f50ac2356d2284d26e92322c554b276ad6bf6bce87a8594cff95d2ed6f1
       provenance: computed
-  - id: pascal
-    crate: tree-sitter-pascal
-    version: 0.10.2
   - id: php
     crate: tree-sitter-php
     version: 0.24.2
@@ -388,11 +291,6 @@ grammars:
       url: https://github.com/tree-sitter/tree-sitter-php/releases/download/v0.24.2/tree-sitter-php.wasm
       sha256: d4df6a6ff08c87c3ec4f9cbb785fe09998a0cb570e03f57d7b19b3acfb146aa7
       provenance: github-digest
-  - id: proto
-    crate: tree-sitter-proto
-    version: 0.6.0
-    own_queries:
-      - imports
   - id: puppet
     crate: tree-sitter-puppet
     version: 1.3.0
@@ -420,12 +318,6 @@ grammars:
       url: https://github.com/tree-sitter/tree-sitter-ql/releases/download/v0.23.1/tree-sitter-ql.wasm
       sha256: f7f01c27f942a76ffceb30cb194fe669f81a21971126a57d9bf876bdaffa85dc
       provenance: computed
-  - id: qmljs
-    crate: tree-sitter-qmljs
-    version: 0.3.1
-    own_queries:
-      - tags
-      - imports
   - id: r
     crate: tree-sitter-r
     version: 1.3.0
@@ -434,12 +326,6 @@ grammars:
       url: https://github.com/r-lib/tree-sitter-r/releases/download/v1.3.0/tree-sitter-r.wasm
       sha256: 3e406e27cec05a60ba3281e2da021187200b83d152d9eb0dcf0a731cbfbcc28d
       provenance: github-digest
-  - id: racket
-    crate: tree-sitter-racket
-    version: 0.25.0
-  - id: rbs
-    crate: tree-sitter-rbs
-    version: 0.2.3
   - id: requirements
     crate: tree-sitter-requirements
     version: 0.6.1
@@ -448,9 +334,6 @@ grammars:
       url: https://github.com/tree-sitter-grammars/tree-sitter-requirements/releases/download/v0.6.1/tree-sitter-requirements.wasm
       sha256: 35af73ba57bb324b588dc48ce7b788a5081e415cdd92062fda830eb3d14f3eb9
       provenance: github-digest
-  - id: rst
-    crate: tree-sitter-rst
-    version: 0.2.0
   - id: ruby
     crate: tree-sitter-ruby
     version: 0.23.1
@@ -484,14 +367,6 @@ grammars:
       url: https://github.com/tree-sitter/tree-sitter-scala/releases/download/v0.26.2/tree-sitter-scala.wasm
       sha256: 37d7fe5a91ca98941dc05493b0c05a0df0f36df5035890fa00b02497c68aaac3
       provenance: github-digest
-  - id: scheme
-    crate: tree-sitter-scheme
-    version: 0.25.0
-  - id: solidity
-    crate: tree-sitter-solidity
-    version: 1.2.13
-    own_queries:
-      - imports
   - id: starlark
     crate: tree-sitter-starlark
     version: 1.3.0
@@ -513,17 +388,6 @@ grammars:
       url: https://github.com/alex-pinkus/tree-sitter-swift/releases/download/0.7.3/tree-sitter-swift.wasm
       sha256: 0258a7ef17303a8079ffe0748b3583d59656b5c3e8653fca7b6451b3e6689eb2
       provenance: github-digest
-  - id: templ
-    crate: tree-sitter-templ
-    version: 2.2.0
-    own_queries:
-      - tags
-      - imports
-  - id: tera
-    crate: tree-sitter-tera
-    version: 0.1.3
-    own_queries:
-      - tags
   - id: tsx
     crate: tree-sitter-typescript
     version: 0.23.2
@@ -607,8 +471,14 @@ grammars:
       sha256: 9af20cee40a90c24b9f92af74f4101afb98a0431d26eefdd6d8dfb4496ae9e6b
       provenance: github-digest
 skip:
+  - id: ada
+    reason: no wasm published upstream, so the client builds it from source
   - id: angular
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: apex
+    reason: no wasm published upstream, so the client builds it from source
+  - id: asm
+    reason: no wasm published upstream, so the client builds it from source
   - id: astro
     reason: no crates.io release published from https://github.com/virchau13/tree-sitter-astro
   - id: authzed
@@ -641,6 +511,8 @@ skip:
     reason: no crates.io release published from https://github.com/Decurity/tree-sitter-circom
   - id: clojure
     reason: no crates.io release published from https://github.com/sogaiu/tree-sitter-clojure
+  - id: cmake
+    reason: no wasm published upstream, so the client builds it from source
   - id: comment
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: commonlisp
@@ -653,8 +525,12 @@ skip:
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-cpon
   - id: csv
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-csv
+  - id: cue
+    reason: no wasm published upstream, so the client builds it from source
   - id: cylc
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: d
+    reason: no wasm published upstream, so the client builds it from source
   - id: dart
     reason: no crates.io release published from https://github.com/UserNobody14/tree-sitter-dart
   - id: desktop
@@ -669,8 +545,14 @@ skip:
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: djot
     reason: no crates.io release published from https://github.com/treeman/tree-sitter-djot
+  - id: dockerfile
+    reason: no wasm published upstream, so the client builds it from source
+  - id: dot
+    reason: no wasm published upstream, so the client builds it from source
   - id: doxygen
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: earthfile
+    reason: no wasm published upstream, so the client builds it from source
   - id: ebnf
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: editorconfig
@@ -679,6 +561,8 @@ skip:
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: eex
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: elm
+    reason: no wasm published upstream, so the client builds it from source
   - id: elsa
     reason: no crates.io release published from https://github.com/glapa-grossklag/tree-sitter-elsa
   - id: elvish
@@ -687,6 +571,8 @@ skip:
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: enforce
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: erlang
+    reason: no wasm published upstream, so the client builds it from source
   - id: facility
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: faust
@@ -697,6 +583,10 @@ skip:
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: firrtl
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-firrtl
+  - id: fish
+    reason: no wasm published upstream, so the client builds it from source
+  - id: foam
+    reason: no wasm published upstream, so the client builds it from source
   - id: forth
     reason: no crates.io release published from https://github.com/AlexanderBrevig/tree-sitter-forth
   - id: fortran
@@ -711,10 +601,16 @@ skip:
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: gaptst
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: gdscript
+    reason: no wasm published upstream, so the client builds it from source
+  - id: gdshader
+    reason: no wasm published upstream, so the client builds it from source
   - id: git_config
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: git_rebase
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: gitattributes
+    reason: no wasm published upstream, so the client builds it from source
   - id: gitcommit
     reason: its generated parser needs about 12 GB of memory and 11 minutes of CPU to compile, which kills a 7 GB runner
   - id: gitignore
@@ -763,6 +659,8 @@ skip:
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-hare
   - id: haskell_persistent
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: hcl
+    reason: no wasm published upstream, so the client builds it from source
   - id: heex
     reason: no crates.io release published from https://github.com/connorlay/tree-sitter-heex
   - id: helm
@@ -821,6 +719,8 @@ skip:
     reason: no crates.io release published from https://github.com/OXY2DEV/tree-sitter-kitty
   - id: kos
     reason: no crates.io release published from https://github.com/kos-lang/tree-sitter-kos
+  - id: kotlin
+    reason: no wasm published upstream, so the client builds it from source
   - id: koto
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: kusto
@@ -849,6 +749,10 @@ skip:
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: markdown_inline
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: matlab
+    reason: no wasm published upstream, so the client builds it from source
+  - id: menhir
+    reason: no wasm published upstream, so the client builds it from source
   - id: mermaid
     reason: no crates.io release published from https://github.com/monaqa/tree-sitter-mermaid
   - id: meson
@@ -857,12 +761,18 @@ skip:
     reason: no crates.io release published from https://github.com/artagnon/tree-sitter-mlir
   - id: nasm
     reason: no crates.io release published from https://github.com/naclsn/tree-sitter-nasm
+  - id: nginx
+    reason: no wasm published upstream, so the client builds it from source
+  - id: nickel
+    reason: no wasm published upstream, so the client builds it from source
   - id: nim
     reason: no crates.io release published from https://github.com/alaviss/tree-sitter-nim
   - id: nim_format_string
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: ninja
     reason: no crates.io release published from https://github.com/alemuller/tree-sitter-ninja
+  - id: nix
+    reason: no wasm published upstream, so the client builds it from source
   - id: nqc
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-nqc
   - id: nu
@@ -873,6 +783,8 @@ skip:
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: ocamllex
     reason: no crates.io release published from https://github.com/atom-ocaml/tree-sitter-ocamllex
+  - id: pascal
+    reason: no wasm published upstream, so the client builds it from source
   - id: passwd
     reason: no crates.io release published from https://github.com/ath3/tree-sitter-passwd
   - id: pem
@@ -905,6 +817,8 @@ skip:
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: properties
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: proto
+    reason: no wasm published upstream, so the client builds it from source
   - id: prql
     reason: no crates.io release published from https://github.com/PRQL/tree-sitter-prql
   - id: psv
@@ -917,14 +831,20 @@ skip:
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-pymanifest
   - id: qmldir
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-qmldir
+  - id: qmljs
+    reason: no wasm published upstream, so the client builds it from source
   - id: query
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-query
+  - id: racket
+    reason: no wasm published upstream, so the client builds it from source
   - id: ralph
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: rasi
     reason: no crates.io release published from https://github.com/Fymyte/tree-sitter-rasi
   - id: razor
     reason: no crates.io release published from https://github.com/tris203/tree-sitter-razor
+  - id: rbs
+    reason: no wasm published upstream, so the client builds it from source
   - id: re2c
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: readline
@@ -947,10 +867,14 @@ skip:
     reason: no crates.io release published from https://github.com/faldor20/tree-sitter-roc
   - id: ron
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-ron
+  - id: rst
+    reason: no wasm published upstream, so the client builds it from source
   - id: runescript
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: scfg
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: scheme
+    reason: no wasm published upstream, so the client builds it from source
   - id: scss
     reason: no crates.io release published from https://github.com/serenadeai/tree-sitter-scss
   - id: sflog
@@ -969,6 +893,8 @@ skip:
     reason: no crates.io release published from https://github.com/osthomas/tree-sitter-snakemake
   - id: snl
     reason: no filetype of the catalog names this language, so nothing would select its grammar
+  - id: solidity
+    reason: no wasm published upstream, so the client builds it from source
   - id: soql
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: sosl
@@ -1015,6 +941,10 @@ skip:
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-tcl
   - id: teal
     reason: no crates.io release published from https://github.com/euclidianAce/tree-sitter-teal
+  - id: templ
+    reason: no wasm published upstream, so the client builds it from source
+  - id: tera
+    reason: no wasm published upstream, so the client builds it from source
   - id: terraform
     reason: no crates.io release published from https://github.com/MichaHoffmann/tree-sitter-hcl
   - id: textproto

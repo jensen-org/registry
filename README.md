@@ -176,17 +176,16 @@ Package level strings that Mason makes depend on the platform are resolved for n
 Jensen reads imports through tree-sitter grammars and holds none itself. When a project holds a
 language, Jensen installs that language's grammar from here: it downloads the wasm the entry in
 `grammars/grammars.yaml` names, checks it against the sha256 there, and loads it into a sandboxed wasm
-runtime. Nothing native is loaded. The wasm is the upstream project's own release asset when it publishes
-one, and a file under `grammars/wasm/<id>-<version>.wasm` that this registry built only when it does not.
+runtime. Nothing native is loaded. The wasm is always the upstream project's own release asset: this
+registry stores no wasm. A grammar whose upstream publishes none is listed in `grammars/buildable.yaml`
+(the `grammar-sources` kind), pinned to a repository commit, and the client builds it on the machine
+with git and the `tree-sitter` command.
 
-`grammars/sources.yaml` pins each grammar to a crates.io release, whose checksum `track` verifies
-against what crates.io publishes, and pins the `tree-sitter` CLI version that builds it. To add or
-update a grammar, change `sources.yaml` and run `npm run track` with that CLI version installed. It
-builds only the files that are missing, records every file's sha256 in `grammars/grammars.yaml`, and
-refreshes `checksums.txt`. A file under `grammars/wasm/` is never rewritten, because released clients
-pin it by hash. `validate` checks that every source has a wasm file, that the file is a wasm module,
-and that the recorded entries match the files. The build is not byte reproducible, so `validate` never
-rebuilds.
+`grammars/sources.yaml` pins each upstream wasm grammar to a crates.io release, whose checksum `track`
+verifies against what crates.io publishes. To add or update a grammar, change `sources.yaml` and run
+`npm run track`. It adopts the upstream release asset, records its sha256 in `grammars/grammars.yaml`,
+lists the rest in `grammars/buildable.yaml`, and refreshes `checksums.txt`. `validate` checks that each
+entry matches its release asset, that the wasm loads, and that the recorded entries match the sources.
 
 A grammar whose crate version is also a release of its repository with a `.wasm` asset (the same tag, so the
 wasm and the queries come from one release) is not built or stored here: `track` records an `upstream_wasm`
