@@ -16,3 +16,4 @@
 /tuf.mjs @pallandir
 /package.json @pallandir
 /package-lock.json @pallandir
+/checksums.txt @pallandir

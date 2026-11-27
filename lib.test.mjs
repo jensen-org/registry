@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import { getBytes, getJson } from "./lib.mjs";
+import { checksummed, getBytes, getJson } from "./lib.mjs";
 import { requiresOf } from "./tools/generate.mjs";
 import { filetypeEntries } from "./tools/sources/filetype.mjs";
 import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageRequirementProblems, serverPriorityProblems, workspaceServerProblems } from "./tools/validate.mjs";
@@ -127,3 +127,7 @@ test("a package requires the programs its client and its launchers need", () => 
   assert.equal(requiresOf({ source: "github", bin: { a: { client: "path" } } }, clients), undefined);
 });
 
+
+test("checksums.txt vouches for index.yaml, the contract every registry client reads", () => {
+  assert.deepEqual(checksummed(), ["index.yaml"]);
+});

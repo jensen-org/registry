@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, SCHEMA_VERSION, dump, loadEntries, readYaml, validator, writeText } from "./lib.mjs";
+import { ROOT, SCHEMA_VERSION, checksumsText, dump, loadEntries, readYaml, validator, writeText } from "./lib.mjs";
 import { generateQueries } from "./grammars/generate.mjs";
 import { baselineProblems, formatReport, loadCoverage, writeBaseline } from "./report.mjs";
 import { buildShard, mergeShards, parseShard, resolveGrammars, seedGrammars } from "./grammars/seed.mjs";
@@ -38,6 +38,7 @@ async function track() {
   const grammars = await trackGrammars();
   await trackTools();
   writeText("index.yaml", dump({ schema_version: SCHEMA_VERSION, skills, mcp, integrations, agents, runtimes }));
+  writeText("checksums.txt", checksumsText());
   console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers, ${integrations.length} integrations and ${grammars.length} grammars`);
 }
 
@@ -59,6 +60,7 @@ async function validate(online) {
   validateAgents(context);
   validateRuntimes(context);
   validateIntegrations({ ...context, mcpEntries: loadEntries("mcp") });
+  if (readFileSync(join(ROOT, "checksums.txt"), "utf8") !== checksumsText()) problems.push("checksums.txt does not match index.yaml, run npm run track");
   problems.push(...pluginProblems(), ...tufProblems());
   if (problems.length) {
     console.error(problems.join("\n"));

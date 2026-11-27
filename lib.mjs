@@ -20,6 +20,12 @@ export const dump = (value) => stringify(value, { lineWidth: 0, sortMapEntries: 
 
 export const schemaHeader = (resource, def) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/${resource}/schema.json#/$defs/${def}\n`;
 
+export const checksummed = () => ["index.yaml"];
+
+export function checksumsText(files = checksummed()) {
+  return files.map((name) => `${sha256(readFileSync(join(ROOT, name)))}  ${name}\n`).join("");
+}
+
 export const writeText = (path, text) => writeFileSync(join(ROOT, path), text);
 
 export function entryFiles(dir) {
