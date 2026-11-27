@@ -8,7 +8,7 @@ let python;
 
 before(async () => {
   await Parser.init();
-  python = await Language.load(readFileSync(new URL("./wasm/python-0.25.0.wasm", import.meta.url)));
+  python = await Language.load(readFileSync(new URL("../node_modules/tree-sitter-python/tree-sitter-python.wasm", import.meta.url)));
 });
 
 test("a metrics query with known captures and node types has no problems", () => {
