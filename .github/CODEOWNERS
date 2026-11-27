@@ -9,7 +9,8 @@
 /index.yaml @pallandir
 /clients/ @pallandir
 /grammars/ @pallandir
-/checksums.txt @pallandir
+/bundle.mjs @pallandir
+/schemas.test.mjs @pallandir
 /plugins/ @pallandir
 /tuf/ @pallandir
 /tuf.mjs @pallandir

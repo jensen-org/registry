@@ -143,18 +143,3 @@ export async function github(path) {
   }
 }
 
-const TOOL_FILES = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints"].map((name) => `tools/${name}.yaml`);
-
-export const checksummed = () => [
-  "index.yaml",
-  "grammars/grammars.yaml",
-  "grammars/buildable.yaml",
-  "sparse/manifest.json",
-  "plugins/index.json",
-  ...TOOL_FILES,
-  ...entryFiles("clients"),
-];
-
-export function checksumsText(files = checksummed()) {
-  return files.map((name) => `${sha256(readFileSync(join(ROOT, name)))}  ${name}\n`).join("");
-}

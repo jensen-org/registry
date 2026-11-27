@@ -7,7 +7,7 @@ import { ROOT } from "./lib.mjs";
 import { ROOTS_DIR, SEPARATOR, stageTargets, targetName, targetPaths, tufProblems } from "./tuf.mjs";
 
 test("a signed target name is the registry path with its separators replaced", () => {
-  assert.equal(targetName("sparse/pages/servers/0.json"), `sparse${SEPARATOR}pages${SEPARATOR}servers${SEPARATOR}0.json`);
+  assert.equal(targetName("dist/tools.json.zip"), `dist${SEPARATOR}tools.json.zip`);
   assert.equal(targetName("index.yaml"), "index.yaml");
 });
 

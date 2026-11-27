@@ -1,8 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, SCHEMA_VERSION, checksumsText, checksummed, dump, loadEntries, readYaml, validator, writeText } from "./lib.mjs";
+import { ROOT, SCHEMA_VERSION, dump, loadEntries, readYaml, validator, writeText } from "./lib.mjs";
 import { generateQueries } from "./grammars/generate.mjs";
-import { buildSparse, loadCatalogs, sparseProblems, writeSparse } from "./sparse.mjs";
 import { baselineProblems, formatReport, loadCoverage, writeBaseline } from "./report.mjs";
 import { buildShard, mergeShards, parseShard, resolveGrammars, seedGrammars } from "./grammars/seed.mjs";
 import { trackRuntimes } from "./runtimes/track.mjs";
@@ -39,8 +38,6 @@ async function track() {
   const grammars = await trackGrammars();
   await trackTools();
   writeText("index.yaml", dump({ schema_version: SCHEMA_VERSION, skills, mcp, integrations, agents, runtimes }));
-  writeSparse(buildSparse(loadCatalogs()));
-  writeText("checksums.txt", checksumsText(checksummed()));
   console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers, ${integrations.length} integrations and ${grammars.length} grammars`);
 }
 
@@ -56,13 +53,12 @@ async function validate(online) {
   await validateTools(context);
   await validateGrammars(context);
   problems.push(...baselineProblems(loadCoverage()));
-  problems.push(...sparseProblems(buildSparse(loadCatalogs())), ...bundleProblems());
+  problems.push(...bundleProblems());
   await validateSkills(context);
   validateMcp(context);
   validateAgents(context);
   validateRuntimes(context);
   validateIntegrations({ ...context, mcpEntries: loadEntries("mcp") });
-  if (readFileSync(join(ROOT, "checksums.txt"), "utf8") !== checksumsText(checksummed())) problems.push("checksums.txt does not match the published files");
   problems.push(...pluginProblems(), ...tufProblems());
   if (problems.length) {
     console.error(problems.join("\n"));
