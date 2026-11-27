@@ -2,6 +2,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, sep } from "node:path";
+import { trackBuildable } from "./buildable.mjs";
 import { adoptUpstreamWasm } from "./upstream.mjs";
 import { loadParsers } from "./discover.mjs";
 import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, getJson, readYaml, sha256, writeText } from "../lib.mjs";
@@ -181,5 +182,6 @@ export async function trackGrammars() {
   }
   const entries = expectedEntries().map(({ entry }) => entry);
   writeText(GRAMMARS_FILE, dump({ schema_version: SCHEMA_VERSION, grammars: entries }));
+  await trackBuildable({ sources, installed: entries });
   return entries;
 }

@@ -14,6 +14,7 @@ const KINDS = [
   ["debuggers", "tools/debuggers.yaml", "debuggers"],
   ["packages", "tools/packages.yaml", "packages"],
   ["grammars", "grammars/grammars.yaml", "grammars"],
+  ["grammar-sources", "grammars/buildable.yaml", "grammars"],
 ];
 
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);

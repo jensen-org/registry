@@ -17,7 +17,13 @@ export function parseParsers(lua) {
   for (let index = 0; index < parts.length; index += 2) {
     const url = /url = '([^']+)'/.exec(parts[index + 1])?.[1];
     if (!url) continue;
-    parsers.set(parts[index], { url, location: /location = '([^']+)'/.exec(parts[index + 1])?.[1] });
+    const block = parts[index + 1];
+    parsers.set(parts[index], {
+      url,
+      location: /location = '([^']+)'/.exec(block)?.[1],
+      revision: /revision = '([^']+)'/.exec(block)?.[1],
+      generate: /generate = true/.test(block),
+    });
   }
   return parsers;
 }
