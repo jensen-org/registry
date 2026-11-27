@@ -1,7 +1,7 @@
 schema_version: 2
 upstream:
   repo: neovim/neovim
-  sha: f2f87f5fc55fbb4c0307bd775d625515b2de8dea
+  sha: db2baa8f03cf17fb3b79eac2131a6934ed53c8c5
 filetypes:
   - id: 8th
     extensions:
@@ -758,6 +758,7 @@ filetypes:
       - .notmuch-config
       - .npmrc
       - .oelint.cfg
+      - .perlcriticrc
       - .pylintrc
       - .pypirc
       - .replyrc

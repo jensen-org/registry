@@ -1,12 +1,12 @@
 schema_version: 2
 mason:
   repo: mason-org/mason-registry
-  tag: 2026-11-20-mighty-betta
-  sha256: 78b81a1ae57270e9cf600f89f37aeb6b863ab2f198975eb532452c31175c56fc
+  tag: 2026-11-27-apt-meter
+  sha256: 3826faa5dabcd652257b04e2fc7c8f936847785e6af7f46bdb210fc64d8a5e5b
 sources:
   lspconfig:
     repo: neovim/nvim-lspconfig
-    sha: 4648fd8ba5c678d7e2db75ae44ffac269bb589d8
+    sha: 76f4cafc49677a34dc8ad8142b773d78ab4a041e
   conform:
     repo: stevearc/conform.nvim
     sha: 016802de402556da54c36bd7359b441266b01cdd
@@ -18,10 +18,10 @@ sources:
     sha: 9a10e096703966335bd5c46c8c875d5b0690dade
   neovim:
     repo: neovim/neovim
-    sha: f2f87f5fc55fbb4c0307bd775d625515b2de8dea
+    sha: db2baa8f03cf17fb3b79eac2131a6934ed53c8c5
   linguist:
     repo: github-linguist/linguist
-    sha: cfd7a0113aa1efab99faeff38756f0ed4d48add8
+    sha: f6e9adfc7240b5b1f098bc9d4722cb6b3b210049
   nonels:
     repo: nvimtools/none-ls.nvim
-    sha: 0b281893e36fe147077b49f022bf9cd78af3ad12
+    sha: df7be04d6de5781cc5546168aedbae854987f495
