@@ -1,7 +1,9 @@
 # jensen-registry
 
-The one catalog Jensen reads for developer tools, skills, preset agents, MCP servers and integrations. Everything is
-a static file on `main`, with a checksum, so a client verifies what it fetched and caches it on disk.
+The one catalog Jensen reads for developer tools, grammars, skills, preset agents, MCP servers and integrations.
+It works the way the Mason registry does: entries are yaml files in git, each checked against a JSON Schema, and
+every change to `develop` publishes a release with one compiled bundle per resource and a `checksums.txt`. A client
+downloads the bundle it needs, checks it against `checksums.txt`, caches it on disk and queries it locally.
 There is no hosted service and no seed copy anywhere else. Jensen's code holds no catalog: what you
 publish here is what Jensen offers.
 
@@ -14,7 +16,7 @@ checks them.
 |---|---|---|---|
 | `tools/` | `upstreams.yaml` (the pins), `overrides/<kind>/<id>.yaml` (policy upstream cannot say) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
 | `clients/` | `<id>.yaml`: how to install a package of one type, or launch a binary through one runtime | | `schema.json`, `validate.mjs` |
-| `grammars/` | `sources.yaml`: the crates.io release each tree-sitter grammar is built from, and the CLI version that builds it | `grammars.yaml` (generated), `wasm/<id>-<version>.wasm`: the built grammars | `track.mjs`, `validate.mjs` |
+| `grammars/` | `sources.yaml`: the crates.io release each tree-sitter grammar is pinned to, and the nvim-treesitter commit that lists the rest | `grammars.yaml` and `buildable.yaml` (generated), `queries/`, `own/` | `schema.json`, `track.mjs`, `validate.mjs` |
 | `skills/` | `<id>.yaml`: the repo, path and ref a skill tracks | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `agents/` | `<id>.yaml`: a preset agent, its prompt, its wake rule (`ask` or `diff`) and the skills it relies on | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `mcp/` | `<id>.yaml`: a server's package or url, its env, its auth, and the integrations it `serves` | `locks/<id>/`: the lockfile a stdio server installs from | `schema.json`, `track.mjs`, `checks.mjs`, `validate.mjs` |
@@ -24,19 +26,30 @@ At the root: `index.yaml` (generated, never hand edited), `checksums.txt`, `regi
 folders), `lib.mjs` (shared helpers) and `package.json`.
 
 - `index.yaml`: every entry resolved and pinned. Skills carry the commit, each file's url and sha256 and a content hash. Stdio servers carry an exact version and a hashed lockfile. Every server lists the env it needs. Tools are not captured: a server lists them itself once it is connected. Every integration lists the servers that serve it and its pinned icon.
-- `checksums.txt`: `<sha256>  <file>` (kept for clients that have not moved to the signed metadata) for `index.yaml`, `grammars/grammars.yaml`, every file under `tools/` that clients read, and every file in `clients/`. A client checks it before trusting a fetched file.
+- `checksums.txt`: `<sha256>  index.yaml`. The other readers of this registry (skills, MCP servers, integrations, agents and any registry a user adds) check `index.yaml` against it. The release carries a different `checksums.txt`, described below.
+
+## Release bundles
+
+One schema per top level resource, at `<resource>/schema.json`: `agents`, `clients`, `grammars`, `integrations`, `mcp`,
+`plugins`, `runtimes`, `skills` and `tools`. `tools` is one resource: packages, servers, formatters, linters, debuggers,
+filetypes, entrypoints and test runners are kinds inside it, each described under `tools/schema/`. `validate` checks every
+entry against its schema.
+
+`node registry.mjs bundle` compiles each resource into `dist/<resource>.json.zip`, one member `<resource>.json` shaped
+`{ schema_version, resource, data }`, and writes `dist/checksums.txt` with the sha256 of every bundle. The output is
+deterministic (sorted, fixed zip timestamps), so building twice gives the same bytes and `validate` rebuilds it to
+check ids. The `release` workflow does this on every push to `develop` and publishes the ten files as a dated release,
+`releases/latest/download/<file>` being the stable address and a tag the way to pin one. Nothing is paged: a client
+downloads `checksums.txt`, and only the bundles whose hash changed.
 
 ## Signed metadata
 
-Jensen reads this registry through [The Update Framework](https://theupdateframework.io), never from a branch it
-cannot verify. The `sign` workflow turns the files clients read into a TUF repository with `tuftool` 0.17.0
-(awslabs/bottlerocket), on every push to `main` and every six hours, and publishes it to the `tuf` branch with
-`metadata/` and `targets/`. Clients fetch `https://raw.githubusercontent.com/jensen-org/jensen-registry/tuf`.
+`checksums.txt` of the release is the one signed target. The `sign` workflow turns it into a TUF repository with
+`tuftool` 0.17.0 (awslabs/bottlerocket), on every push to `develop` and every six hours, and publishes it to the `tuf`
+branch with `metadata/` and `targets/`. Because that file names every bundle by sha256, a client that verifies it and then
+each bundle against it trusts exactly what the registry built. `node registry.mjs tuf stage <folder>` writes the target and
+`validate` checks it lists every bundle.
 
-- Targets: every file `checksums.txt` lists, everything under `sparse/`, which includes `plugins/index.json`, the plugin index. It is a reviewed file in this repository (code owners, `plugins/schema.json` checked by `validate`), copied from `jensen-org/plugins-store` by a pull request, never fetched at signing time. A target is named like its path with `/`
-  written as `~` (`sparse~pages~servers~0.json`), because `tuftool` names a target by its file name. `node registry.mjs
-  tuf stage <folder>` writes that flat folder and `validate` checks the names do not collide. Grammar wasm files and
-  queries are not targets: `grammars/grammars.yaml` is, and it carries each file's sha256.
 - Roles: `root` is offline, its keys are never in CI, and it signs only `tuf/roots/<n>.root.json`, the trust anchor
   Jensen embeds. `targets`, `snapshot` and `timestamp` have one key each, held as the secrets `TUF_TARGETS_KEY`,
   `TUF_SNAPSHOT_KEY` and `TUF_TIMESTAMP_KEY` (an unencrypted PEM RSA private key). Metadata expires after 14 days
@@ -207,7 +220,7 @@ also installable is never listed twice, and `validate` rejects a source that is 
 
 ## Checking a download against its source
 
-Two checks protect a download. The registry's own files are checked against `checksums.txt` and the signed
+Two checks protect a download. The registry's own files are checked against the release `checksums.txt` and the signed
 metadata. The download itself is checked against its source: an entry that points at a file records the
 `sha256` the registry saw and its provenance, and Jensen also asks the source for its current value, so a
 difference can be named instead of only refused. A grammar's `provenance` is `github-digest` (the digest
