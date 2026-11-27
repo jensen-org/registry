@@ -198,6 +198,29 @@ loads it and compiles its queries against it. A wasm that does not load in `web-
 and `track` says so. nvim-treesitter points a few parsers at a fork with no release, such as haskell and
 julia, and `discover.mjs` resolves those through their canonical repository.
 
+## Checking a download against its source
+
+Two checks protect a download. The registry's own files are checked against `checksums.txt` and the signed
+metadata. The download itself is checked against its source: an entry that points at a file records the
+`sha256` the registry saw and its provenance, and Jensen also asks the source for its current value, so a
+difference can be named instead of only refused. A grammar's `provenance` is `github-digest` (the digest
+GitHub publishes for the asset) or `computed` (GitHub publishes none and the registry hashed the download).
+A package's provenance is derived by `verify.mjs`: `upstream-checksum` when the package manager publishes a
+checksum (npm, PyPI, crates.io, RubyGems, the Go checksum database, NuGet), `github-digest` when every file of
+a GitHub release carries GitHub's digest, otherwise `none`.
+
+| Download | Recorded | Source now | Result |
+|---|---|---|---|
+| equals | equals | equals | `ok` |
+| equals | equals | differs | `source-altered`: the source changed after the registry recorded it |
+| equals the source | differs | equals | `wrong-version`: the registry is stale |
+| differs from both | | | `altered-download` |
+| differs | differs, provenance `computed` | none | `unverifiable-change` |
+
+`classifyDownload` in `verify.mjs` is that table, and Jensen implements the same one. Each result is shown
+with the item, the source url and the three values, and the install stops: it is never retried against
+another source.
+
 ## Binding an MCP server to an integration
 
 An MCP server is a candidate for an integration when it lists that integration in `serves`. Adding a
