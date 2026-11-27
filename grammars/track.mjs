@@ -5,7 +5,7 @@ import { dirname, join, sep } from "node:path";
 import { trackBuildable } from "./buildable.mjs";
 import { adoptUpstreamWasm } from "./upstream.mjs";
 import { loadParsers } from "./discover.mjs";
-import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, getJson, readYaml, sha256, writeText } from "../lib.mjs";
+import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, getJson, readYaml, sha256, schemaHeader, writeText } from "../lib.mjs";
 
 export const GRAMMARS_FILE = "grammars/grammars.yaml";
 export const WASM_DIR = "grammars/wasm";
@@ -181,7 +181,7 @@ export async function trackGrammars() {
     else await extractQueries(grammar);
   }
   const entries = expectedEntries().map(({ entry }) => entry);
-  writeText(GRAMMARS_FILE, dump({ schema_version: SCHEMA_VERSION, grammars: entries }));
+  writeText(GRAMMARS_FILE, schemaHeader("grammars", "installableFile") + dump({ schema_version: SCHEMA_VERSION, grammars: entries }));
   await trackBuildable({ sources, installed: entries });
   return entries;
 }

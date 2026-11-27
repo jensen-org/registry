@@ -48,7 +48,8 @@ export function importsProblems(text, language, label) {
   return problems;
 }
 
-export async function validateGrammars({ problems, online }) {
+export async function validateGrammars({ check, problems, online }) {
+  problems.push(...check("grammars", "installableFile")(readYaml(GRAMMARS_FILE), GRAMMARS_FILE), ...check("grammars", "buildableFile")(readYaml(BUILDABLE_FILE), BUILDABLE_FILE));
   await Parser.init();
   const uncovered = [];
   const sources = readYaml("grammars/sources.yaml");

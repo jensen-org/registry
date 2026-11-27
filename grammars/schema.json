@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jensen-org/jensen-registry/grammars/schema.json",
+  "title": "Jensen registry grammars",
+  "description": "grammars/grammars.yaml, whose wasm is an upstream release asset, and grammars/buildable.yaml, whose grammars a client builds from a pinned commit.",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "maxLength": 80 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "https": { "type": "string", "pattern": "^https://" },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "sha256"],
+      "properties": {
+        "name": { "enum": ["tags", "locals", "injections", "metrics", "imports"] },
+        "url": { "$ref": "#/$defs/https" },
+        "path": { "type": "string" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "installable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "url", "sha256", "provenance", "queries"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "type": "string", "minLength": 1 },
+        "url": { "$ref": "#/$defs/https" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "provenance": { "enum": ["github-digest", "computed"] },
+        "queries": { "type": "array", "items": { "$ref": "#/$defs/query" } }
+      }
+    },
+    "buildable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "source", "queries"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/commit" },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repo", "revision"],
+          "properties": {
+            "repo": { "type": "string", "pattern": "^https://github\\.com/[^/]+/[^/]+$" },
+            "revision": { "$ref": "#/$defs/commit" },
+            "location": { "type": "string" },
+            "generate": { "const": true }
+          }
+        },
+        "queries": { "type": "array", "items": { "$ref": "#/$defs/query" } }
+      }
+    },
+    "installableFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "grammars"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "grammars": { "type": "array", "items": { "$ref": "#/$defs/installable" } }
+      }
+    },
+    "buildableFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "grammars"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "grammars": { "type": "array", "items": { "$ref": "#/$defs/buildable" } }
+      }
+    }
+  }
+}

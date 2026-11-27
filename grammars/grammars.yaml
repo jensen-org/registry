@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/schema.json#/$defs/installableFile
 schema_version: 1
 grammars:
   - id: agda

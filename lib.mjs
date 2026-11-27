@@ -18,6 +18,8 @@ export const readYaml = (path) => parse(readFileSync(join(ROOT, path), "utf8"));
 
 export const dump = (value) => stringify(value, { lineWidth: 0, sortMapEntries: false });
 
+export const schemaHeader = (resource, def) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/${resource}/schema.json#/$defs/${def}\n`;
+
 export const writeText = (path, text) => writeFileSync(join(ROOT, path), text);
 
 export function entryFiles(dir) {
@@ -45,7 +47,7 @@ export function purl(ecosystem, name, version) {
   return `pkg:${ecosystem}/${encoded}@${version}`;
 }
 
-const SCHEMAS = ["skills", "mcp", "integrations", "agents", "runtimes"];
+const SCHEMAS = ["skills", "mcp", "integrations", "agents", "runtimes", "grammars"];
 
 export function validator() {
   const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });

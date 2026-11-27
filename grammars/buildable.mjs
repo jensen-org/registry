@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import pMap from "p-map";
-import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, github, readYaml, sha256, writeText } from "../lib.mjs";
+import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, github, readYaml, sha256, writeText, schemaHeader } from "../lib.mjs";
 import { canonical, loadParsers, repoPath } from "./discover.mjs";
 
 export const BUILDABLE_FILE = "grammars/buildable.yaml";
@@ -87,7 +87,7 @@ export async function trackBuildable({ sources, installed, io = defaultIo, log =
   const skipped = (sources.skip ?? []).filter((entry) => !taken.has(entry.id));
   const previous = new Map((existsSync(join(ROOT, BUILDABLE_FILE)) ? (readYaml(BUILDABLE_FILE).grammars ?? []) : []).map((entry) => [entry.id, entry]));
   const grammars = await buildableEntries({ skipped, parsers, previous, io, log });
-  writeText(BUILDABLE_FILE, dump({ schema_version: SCHEMA_VERSION, grammars }));
+  writeText(BUILDABLE_FILE, schemaHeader("grammars", "buildableFile") + dump({ schema_version: SCHEMA_VERSION, grammars }));
   return grammars;
 }
 
