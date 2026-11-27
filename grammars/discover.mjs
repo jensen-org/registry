@@ -1,3 +1,4 @@
+import { basename } from "node:path";
 import { gunzipSync } from "fflate";
 import { dump, getBytes, getJson, readYaml, writeText } from "../lib.mjs";
 import { rawText, untar } from "../tools/sources/fetch.mjs";
@@ -42,6 +43,28 @@ export function undetectableParsers(parsers, filetypes, known = new Set(), skip 
 
 export const UNDETECTABLE = "no filetype of the catalog names this language, so nothing would select its grammar";
 
+const REPOSITORY_ALIASES = {
+  haskell: "https://github.com/tree-sitter/tree-sitter-haskell",
+  julia: "https://github.com/tree-sitter/tree-sitter-julia",
+};
+
+export const canonical = (name, parser) => (REPOSITORY_ALIASES[name] ? { ...parser, url: REPOSITORY_ALIASES[name] } : parser);
+
+export function repoPath(url) {
+  const { hostname, pathname } = new URL(url);
+  const parts = pathname.replace(/\.git$/, "").split("/").filter(Boolean);
+  if (hostname !== "github.com" || parts.length !== 2) throw new Error(`${url} is not a github.com repository, the only host the registry resolves`);
+  return parts.join("/");
+}
+
+const stem = (name) => name.replace(/\.wasm$/, "").replace(/^tree-sitter-/, "").replace(/_/g, "-").toLowerCase();
+
+export function assetFor(id, grammar, parser, assets) {
+  const wasm = assets.filter((asset) => asset.name.endsWith(".wasm"));
+  const wanted = [grammar.path ? basename(grammar.path) : repoPath(parser.url).split("/")[1], id].map(stem);
+  return wasm.find((asset) => wanted.includes(stem(asset.name))) ?? (wasm.length === 1 && !grammar.path ? wasm[0] : undefined);
+}
+
 const CRATE_ALIASES = { markdown: ["tree-sitter-md"], markdown_inline: ["tree-sitter-md"] };
 
 export function crateNames(name, parser) {
@@ -74,8 +97,9 @@ async function buildsFromTheRoot(crate, version, location) {
 export async function resolveCrates(wanted, { known, log, lookup = release, builds = buildsFromTheRoot, pauseMs = CRATES_PAUSE_MS }) {
   const added = [];
   const skipped = [];
-  for (const [name, parser] of wanted) {
+  for (const [name, nvim] of wanted) {
     if (known.has(name)) continue;
+    const parser = canonical(name, nvim);
     let chosen = null;
     for (const crate of crateNames(name, parser)) {
       await pause(pauseMs);
@@ -97,6 +121,10 @@ export async function resolveCrates(wanted, { known, log, lookup = release, buil
   }
   log(`resolved ${added.length} grammars and left ${skipped.length} out`);
   return { added, skipped };
+}
+
+export async function loadParsers(sources) {
+  return parseParsers(await rawText(sources.upstream.repo, sources.upstream.sha, PARSERS_FILE));
 }
 
 export const skippedIds = (sources) => new Set((sources.skip ?? []).map((entry) => entry.id));

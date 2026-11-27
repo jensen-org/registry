@@ -15,6 +15,11 @@ grammars:
     version: 1.3.3
     own_queries:
       - metrics
+    upstream_wasm:
+      tag: v1.3.3
+      url: https://github.com/tree-sitter/tree-sitter-agda/releases/download/v1.3.3/tree-sitter-agda.wasm
+      sha256: 8d88926c064b19b756814b6633090e0a63674675e6663ff81b6cf16ec7c60d6e
+      provenance: computed
   - id: apex
     crate: tree-sitter-sfapex
     version: 3.0.2
@@ -24,6 +29,11 @@ grammars:
     version: 0.24.0
     own_queries:
       - metrics
+    upstream_wasm:
+      tag: v0.24.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-arduino/releases/download/v0.24.0/tree-sitter-arduino.wasm
+      sha256: 905a6e00a8c6baa9a2159a6a92f844a9baba8eebad5601ab7da8a2ee9713725c
+      provenance: github-digest
   - id: asm
     crate: tree-sitter-asm
     version: 0.24.0
@@ -35,34 +45,64 @@ grammars:
     own_queries:
       - metrics
       - tags
+    upstream_wasm:
+      tag: v0.25.1
+      url: https://github.com/tree-sitter/tree-sitter-bash/releases/download/v0.25.1/tree-sitter-bash.wasm
+      sha256: 8292919c88a0f7d3fb31d0cd0253ca5a9531bc1ede82b0537f2c63dd8abe6a7a
+      provenance: github-digest
   - id: beancount
     crate: tree-sitter-beancount
     version: 2.5.1
     own_queries:
       - metrics
+    upstream_wasm:
+      tag: v2.5.1
+      url: https://github.com/polarmutex/tree-sitter-beancount/releases/download/v2.5.1/tree-sitter-beancount.wasm
+      sha256: a7f59363fda7d2663374561217b58612bf7efcbde2dc9bdeeb0e8cff3d9b65cd
+      provenance: github-digest
   - id: bicep
     crate: tree-sitter-bicep
     version: 1.1.0
     own_queries:
       - metrics
+    upstream_wasm:
+      tag: v1.1.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-bicep/releases/download/v1.1.0/tree-sitter-bicep.wasm
+      sha256: 96ccf664c9253400fffff0f4aae9b510e5b8b2f5d1f6f96ef5f7c235da2ca4e7
+      provenance: computed
   - id: bpftrace
     crate: tree-sitter-bpftrace
     version: 0.5.0
     own_queries:
       - metrics
       - tags
+    upstream_wasm:
+      tag: v0.5.0
+      url: https://github.com/sgruszka/tree-sitter-bpftrace/releases/download/v0.5.0/tree-sitter-bpftrace.wasm
+      sha256: 8a1909a82112affb1779c9854b0517565253899a429509561c39e2e2b95647cd
+      provenance: github-digest
   - id: c
     crate: tree-sitter-c
     version: 0.24.2
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.24.2
+      url: https://github.com/tree-sitter/tree-sitter-c/releases/download/v0.24.2/tree-sitter-c.wasm
+      sha256: 83e8d7902b9d7f8c7c5cd4bd9acb5c7eb5faf42c09f85546b183964d3b5f48f9
+      provenance: github-digest
   - id: c_sharp
     crate: tree-sitter-c-sharp
     version: 0.23.5
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.23.5
+      url: https://github.com/tree-sitter/tree-sitter-c-sharp/releases/download/v0.23.5/tree-sitter-c_sharp.wasm
+      sha256: 6f69e1cae44e1c32c1eccc170dc5a9778fb94ff716f71113fe1f8c4299aa2f40
+      provenance: github-digest
   - id: cmake
     crate: tree-sitter-cmake
     version: 0.7.5
@@ -74,11 +114,21 @@ grammars:
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.23.4
+      url: https://github.com/tree-sitter/tree-sitter-cpp/releases/download/v0.23.4/tree-sitter-cpp.wasm
+      sha256: 174eb0deb75b2ec7881bcacda9f995648d8e683956e5c2267e69ab6dc503fcbf
+      provenance: computed
   - id: css
     crate: tree-sitter-css
     version: 0.25.0
     own_queries:
       - metrics
+    upstream_wasm:
+      tag: v0.25.0
+      url: https://github.com/tree-sitter/tree-sitter-css/releases/download/v0.25.0/tree-sitter-css.wasm
+      sha256: 8a23977fe271357cce6f254ef88c9bebf3854602d8046605aef6a45c02135c59
+      provenance: github-digest
   - id: cuda
     crate: tree-sitter-cuda
     version: 0.21.2
@@ -86,6 +136,11 @@ grammars:
       - metrics
       - tags
       - imports
+    upstream_wasm:
+      tag: v0.21.2
+      url: https://github.com/tree-sitter-grammars/tree-sitter-cuda/releases/download/v0.21.2/tree-sitter-cuda.wasm
+      sha256: 3af5699d2ced8cd23b25da09193179b47e31e36bc7f7c7ff72427803ce9ed4b6
+      provenance: github-digest
   - id: cue
     crate: tree-sitter-cue
     version: 0.0.1
@@ -107,6 +162,11 @@ grammars:
     crate: tree-sitter-xml
     version: 0.7.0
     path: dtd
+    upstream_wasm:
+      tag: v0.7.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-xml/releases/download/v0.7.0/tree-sitter-dtd.wasm
+      sha256: f39eb96806823775859ba55c777e38c5d94cbf8d4e07631f60d77d8bda920501
+      provenance: computed
   - id: earthfile
     crate: tree-sitter-earthfile
     version: 0.6.0
@@ -115,6 +175,11 @@ grammars:
     version: 0.3.5
     own_queries:
       - metrics
+    upstream_wasm:
+      tag: v0.3.5
+      url: https://github.com/elixir-lang/tree-sitter-elixir/releases/download/v0.3.5/tree-sitter-elixir.wasm
+      sha256: 1818ae0d7343f880abb0b7932c9a815f09896ca67b3e126096a2dd7677d1477b
+      provenance: github-digest
   - id: elm
     crate: tree-sitter-elm
     version: 5.9.4
@@ -146,6 +211,19 @@ grammars:
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.25.0
+      url: https://github.com/tree-sitter/tree-sitter-go/releases/download/v0.25.0/tree-sitter-go.wasm
+      sha256: 9504573f352b20be7f2f1911754d710622aedc15afff16d5ed8fb5645681aee7
+      provenance: github-digest
+  - id: haskell
+    crate: tree-sitter-haskell
+    version: 0.24.1
+    upstream_wasm:
+      tag: v0.24.1
+      url: https://github.com/tree-sitter/tree-sitter-haskell/releases/download/v0.24.1/tree-sitter-haskell.wasm
+      sha256: ea89cb1199b1ca2102e273b27239e795baff17248128a9bcd3c3825ac17d8cc0
+      provenance: github-digest
   - id: hcl
     crate: tree-sitter-hcl
     version: 1.1.0
@@ -157,24 +235,57 @@ grammars:
     own_queries:
       - injections
       - metrics
+    upstream_wasm:
+      tag: v0.23.2
+      url: https://github.com/tree-sitter/tree-sitter-html/releases/download/v0.23.2/tree-sitter-html.wasm
+      sha256: c48fcd82c7ea8bf943180088ba7f28c48b2bb5287874179168bf9d31e394cf85
+      provenance: computed
   - id: java
     crate: tree-sitter-java
     version: 0.23.5
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.23.5
+      url: https://github.com/tree-sitter/tree-sitter-java/releases/download/v0.23.5/tree-sitter-java.wasm
+      sha256: 4fdeac4ca6ca089f06c6f7e562abcac1733cd465728cc7031ebb73c2019122c4
+      provenance: computed
   - id: javascript
     crate: tree-sitter-javascript
     version: 0.25.0
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.25.0
+      url: https://github.com/tree-sitter/tree-sitter-javascript/releases/download/v0.25.0/tree-sitter-javascript.wasm
+      sha256: 5fb488d0cabb4775a594bab85682de5ad6ce83c0d6ac997a9f82dd084d571240
+      provenance: github-digest
   - id: json
     crate: tree-sitter-json
     version: 0.24.8
+    upstream_wasm:
+      tag: v0.24.8
+      url: https://github.com/tree-sitter/tree-sitter-json/releases/download/v0.24.8/tree-sitter-json.wasm
+      sha256: d2119fb98d5912719b13f9458574f8608d2d29dfbe45f6be1f860ea1fe2a2405
+      provenance: computed
+  - id: julia
+    crate: tree-sitter-julia
+    version: 0.23.1
+    upstream_wasm:
+      tag: v0.23.1
+      url: https://github.com/tree-sitter/tree-sitter-julia/releases/download/v0.23.1/tree-sitter-julia.wasm
+      sha256: e0f52c36eadf0299e46fccd6715c760d35eaa3f09721bec38633da551ac9e781
+      provenance: computed
   - id: kconfig
     crate: tree-sitter-kconfig
     version: 1.3.0
+    upstream_wasm:
+      tag: v1.3.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-kconfig/releases/download/v1.3.0/tree-sitter-kconfig.wasm
+      sha256: c2ed002da2cc07247773fec5aea0e8fc1cd662d5e6f557eef2044d9f9d9ed1f8
+      provenance: computed
   - id: kotlin
     crate: tree-sitter-kotlin-ng
     version: 1.1.0
@@ -185,18 +296,38 @@ grammars:
   - id: lua
     crate: tree-sitter-lua
     version: 0.5.0
+    upstream_wasm:
+      tag: v0.5.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-lua/releases/download/v0.5.0/tree-sitter-lua.wasm
+      sha256: df08a1704e504c70b8dba4a3e6f8e0c99a4fb94e1b1693d2969f53141d09f0d4
+      provenance: github-digest
   - id: luau
     crate: tree-sitter-luau
     version: 1.2.0
     own_queries:
       - tags
+    upstream_wasm:
+      tag: v1.2.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-luau/releases/download/v1.2.0/tree-sitter-luau.wasm
+      sha256: f1647052518f2bdfae8e8c0b033ffdeca1193d69d11c78ba20f84c8374fd0fe3
+      provenance: computed
   - id: make
     crate: tree-sitter-make
     version: 1.1.1
+    upstream_wasm:
+      tag: v1.1.1
+      url: https://github.com/tree-sitter-grammars/tree-sitter-make/releases/download/v1.1.1/tree-sitter-make.wasm
+      sha256: 1254d1e5787be8bb944d55d1f6552b6b2b7908272ed498013bfdc07bd7d042dd
+      provenance: computed
   - id: markdown
     crate: tree-sitter-md
     version: 0.5.4
     path: tree-sitter-markdown
+    upstream_wasm:
+      tag: v0.5.4
+      url: https://github.com/tree-sitter-grammars/tree-sitter-markdown/releases/download/v0.5.4/tree-sitter-markdown.wasm
+      sha256: 16180dbb66f40dcb540fc76075f35f528b6686b7c8db0aaacb3b55d1a1098f26
+      provenance: github-digest
   - id: matlab
     crate: tree-sitter-matlab
     version: 1.3.1
@@ -220,13 +351,28 @@ grammars:
     own_queries:
       - metrics
       - tags
+    upstream_wasm:
+      tag: v3.0.2
+      url: https://github.com/tree-sitter-grammars/tree-sitter-objc/releases/download/v3.0.2/tree-sitter-objc.wasm
+      sha256: 155bf61fc94941fa9d07c86cd46895f14dfb2549fb7f646faeb83765af05c970
+      provenance: computed
   - id: ocaml
     crate: tree-sitter-ocaml
     version: 0.26.0
     path: grammars/ocaml
+    upstream_wasm:
+      tag: v0.26.0
+      url: https://github.com/tree-sitter/tree-sitter-ocaml/releases/download/v0.26.0/tree-sitter-ocaml.wasm
+      sha256: bfa3eef92b9d3cc1117aa486d46ecb06c98a3a28c1747660aaa5851df5e4530c
+      provenance: github-digest
   - id: odin
     crate: tree-sitter-odin
     version: 1.3.0
+    upstream_wasm:
+      tag: v1.3.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-odin/releases/download/v1.3.0/tree-sitter-odin.wasm
+      sha256: 4a3c9f50ac2356d2284d26e92322c554b276ad6bf6bce87a8594cff95d2ed6f1
+      provenance: computed
   - id: pascal
     crate: tree-sitter-pascal
     version: 0.10.2
@@ -237,6 +383,11 @@ grammars:
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.24.2
+      url: https://github.com/tree-sitter/tree-sitter-php/releases/download/v0.24.2/tree-sitter-php.wasm
+      sha256: d4df6a6ff08c87c3ec4f9cbb785fe09998a0cb570e03f57d7b19b3acfb146aa7
+      provenance: github-digest
   - id: proto
     crate: tree-sitter-proto
     version: 0.6.0
@@ -245,15 +396,30 @@ grammars:
   - id: puppet
     crate: tree-sitter-puppet
     version: 1.3.0
+    upstream_wasm:
+      tag: v1.3.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-puppet/releases/download/v1.3.0/tree-sitter-puppet.wasm
+      sha256: 6698ac3087d0a35208f30cf9340e0c78aab54036f604224dd5590fb6ca7a89a0
+      provenance: computed
   - id: python
     crate: tree-sitter-python
     version: 0.25.0
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.25.0
+      url: https://github.com/tree-sitter/tree-sitter-python/releases/download/v0.25.0/tree-sitter-python.wasm
+      sha256: 16108b50df4ee9a30168794252ab55e7c93bfc5765d7fa0aa3e335752c515f47
+      provenance: github-digest
   - id: ql
     crate: tree-sitter-ql
     version: 0.23.1
+    upstream_wasm:
+      tag: v0.23.1
+      url: https://github.com/tree-sitter/tree-sitter-ql/releases/download/v0.23.1/tree-sitter-ql.wasm
+      sha256: f7f01c27f942a76ffceb30cb194fe669f81a21971126a57d9bf876bdaffa85dc
+      provenance: computed
   - id: qmljs
     crate: tree-sitter-qmljs
     version: 0.3.1
@@ -263,6 +429,11 @@ grammars:
   - id: r
     crate: tree-sitter-r
     version: 1.3.0
+    upstream_wasm:
+      tag: v1.3.0
+      url: https://github.com/r-lib/tree-sitter-r/releases/download/v1.3.0/tree-sitter-r.wasm
+      sha256: 3e406e27cec05a60ba3281e2da021187200b83d152d9eb0dcf0a731cbfbcc28d
+      provenance: github-digest
   - id: racket
     crate: tree-sitter-racket
     version: 0.25.0
@@ -272,6 +443,11 @@ grammars:
   - id: requirements
     crate: tree-sitter-requirements
     version: 0.6.1
+    upstream_wasm:
+      tag: v0.6.1
+      url: https://github.com/tree-sitter-grammars/tree-sitter-requirements/releases/download/v0.6.1/tree-sitter-requirements.wasm
+      sha256: 35af73ba57bb324b588dc48ce7b788a5081e415cdd92062fda830eb3d14f3eb9
+      provenance: github-digest
   - id: rst
     crate: tree-sitter-rst
     version: 0.2.0
@@ -281,18 +457,33 @@ grammars:
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.23.1
+      url: https://github.com/tree-sitter/tree-sitter-ruby/releases/download/v0.23.1/tree-sitter-ruby.wasm
+      sha256: 09a96427d7c72f0613ed470cd9812223fc4a91d6a9c025c0235cc6bd59ff96f4
+      provenance: computed
   - id: rust
     crate: tree-sitter-rust
     version: 0.24.2
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.24.2
+      url: https://github.com/tree-sitter/tree-sitter-rust/releases/download/v0.24.2/tree-sitter-rust.wasm
+      sha256: 24c89bd9252255e4aebbcbd7d2d308bd92c86dd95a130fdc80efa49577b8d738
+      provenance: github-digest
   - id: scala
     crate: tree-sitter-scala
     version: 0.26.2
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: v0.26.2
+      url: https://github.com/tree-sitter/tree-sitter-scala/releases/download/v0.26.2/tree-sitter-scala.wasm
+      sha256: 37d7fe5a91ca98941dc05493b0c05a0df0f36df5035890fa00b02497c68aaac3
+      provenance: github-digest
   - id: scheme
     crate: tree-sitter-scheme
     version: 0.25.0
@@ -306,12 +497,22 @@ grammars:
     version: 1.3.0
     own_queries:
       - tags
+    upstream_wasm:
+      tag: v1.3.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-starlark/releases/download/v1.3.0/tree-sitter-starlark.wasm
+      sha256: fbc8daea386fbd963b198e7942d9a020b8c74d4d875d1c075af540f2b6b3278d
+      provenance: computed
   - id: swift
     crate: tree-sitter-swift
     version: 0.7.3
     own_queries:
       - metrics
       - imports
+    upstream_wasm:
+      tag: 0.7.3
+      url: https://github.com/alex-pinkus/tree-sitter-swift/releases/download/0.7.3/tree-sitter-swift.wasm
+      sha256: 0258a7ef17303a8079ffe0748b3583d59656b5c3e8653fca7b6451b3e6689eb2
+      provenance: github-digest
   - id: templ
     crate: tree-sitter-templ
     version: 2.2.0
@@ -332,6 +533,11 @@ grammars:
       - imports
     inherit_queries:
       - javascript
+    upstream_wasm:
+      tag: v0.23.2
+      url: https://github.com/tree-sitter/tree-sitter-typescript/releases/download/v0.23.2/tree-sitter-tsx.wasm
+      sha256: 79e5da75ea62855a0cd67177685f0164eac87d5f630b3cbe1e0a099751ad30f8
+      provenance: computed
   - id: typescript
     crate: tree-sitter-typescript
     version: 0.23.2
@@ -341,30 +547,65 @@ grammars:
       - imports
     inherit_queries:
       - javascript
+    upstream_wasm:
+      tag: v0.23.2
+      url: https://github.com/tree-sitter/tree-sitter-typescript/releases/download/v0.23.2/tree-sitter-typescript.wasm
+      sha256: 778025db5a8be0e70f8ccc3671e486dfeddd048c25d9e8a70c26de2e1bf6f97d
+      provenance: computed
   - id: vhdl
     crate: tree-sitter-vhdl
     version: 1.4.0
+    upstream_wasm:
+      tag: v1.4.0
+      url: https://github.com/jpt13653903/tree-sitter-vhdl/releases/download/v1.4.0/tree-sitter-vhdl.wasm
+      sha256: ef44941ba6e7da1f777addee7f48a90a7de1ef57e4b53e9e110de4f61c632a82
+      provenance: github-digest
   - id: xcompose
     crate: tree-sitter-xcompose
     version: 0.4.0
+    upstream_wasm:
+      tag: v0.4.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-xcompose/releases/download/v0.4.0/tree-sitter-xcompose.wasm
+      sha256: 3b3dde8d1363083c455200f4329f2ae54ed8030389c657613ef891587e0b06bd
+      provenance: github-digest
   - id: xml
     crate: tree-sitter-xml
     version: 0.7.0
     path: xml
+    upstream_wasm:
+      tag: v0.7.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-xml/releases/download/v0.7.0/tree-sitter-xml.wasm
+      sha256: 9950327f8542a3d563fe4192aa05986a53e6fd6adca518cbb1a1699cbc8970ad
+      provenance: computed
   - id: yaml
     crate: tree-sitter-yaml
     version: 0.7.2
+    upstream_wasm:
+      tag: v0.7.2
+      url: https://github.com/tree-sitter-grammars/tree-sitter-yaml/releases/download/v0.7.2/tree-sitter-yaml.wasm
+      sha256: 0a0e5ebcfeb0b2bf272d071396eeed107b2c4b2617b69d5959b13f78b357a4d6
+      provenance: github-digest
   - id: zig
     crate: tree-sitter-zig
     version: 1.1.2
     own_queries:
       - metrics
       - tags
+    upstream_wasm:
+      tag: v1.1.2
+      url: https://github.com/tree-sitter-grammars/tree-sitter-zig/releases/download/v1.1.2/tree-sitter-zig.wasm
+      sha256: 54b3b83dd9c62da5815f06132bc3fc914d9dcc780370b32416446a0b7969e8c6
+      provenance: computed
   - id: zsh
     crate: tree-sitter-zsh
     version: 0.63.4
     own_queries:
       - tags
+    upstream_wasm:
+      tag: v0.63.4
+      url: https://github.com/georgeharker/tree-sitter-zsh/releases/download/v0.63.4/tree-sitter-zsh.wasm
+      sha256: 9af20cee40a90c24b9f92af74f4101afb98a0431d26eefdd6d8dfb4496ae9e6b
+      provenance: github-digest
 skip:
   - id: angular
     reason: no filetype of the catalog names this language, so nothing would select its grammar
@@ -520,8 +761,6 @@ skip:
     reason: no crates.io release published from https://github.com/slackhq/tree-sitter-hack
   - id: hare
     reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-hare
-  - id: haskell
-    reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-haskell
   - id: haskell_persistent
     reason: no filetype of the catalog names this language, so nothing would select its grammar
   - id: heex
@@ -572,8 +811,6 @@ skip:
     reason: no crates.io release published from https://github.com/Joakker/tree-sitter-json5
   - id: jsonnet
     reason: no crates.io release published from https://github.com/sourcegraph/tree-sitter-jsonnet
-  - id: julia
-    reason: no crates.io release published from https://github.com/tree-sitter-grammars/tree-sitter-julia
   - id: just
     reason: no crates.io release published from https://github.com/IndianBoy42/tree-sitter-just
   - id: kcl

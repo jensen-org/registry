@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { UNDETECTABLE, crateNames, parseParsers, resolveCrates, undetectableParsers, wantedParsers, withDiscovered } from "./discover.mjs";
+import { UNDETECTABLE, canonical, crateNames, parseParsers, repoPath, resolveCrates, undetectableParsers, wantedParsers, withDiscovered } from "./discover.mjs";
 
 const LUA = `---@type nvim-ts.parsers
 return {
@@ -75,4 +75,16 @@ test("one run resolves every candidate, however many there are, and records why 
   assert.match(skipped.find((entry) => entry.id === "lang7").reason, /no crates.io release/);
   assert.match(skipped.find((entry) => entry.id === "lang20").reason, /no grammar at sub/);
   assert.ok(!added.some((entry) => entry.id === "lang1"));
+});
+
+test("a fork nvim-treesitter points at resolves to its canonical repository", () => {
+  const fork = { url: "https://github.com/tree-sitter-grammars/tree-sitter-haskell" };
+  assert.equal(canonical("haskell", fork).url, "https://github.com/tree-sitter/tree-sitter-haskell");
+  assert.equal(canonical("ada", fork), fork);
+});
+
+test("only github.com repositories with an owner and a name are resolved", () => {
+  assert.equal(repoPath("https://github.com/tree-sitter/tree-sitter-c-sharp.git"), "tree-sitter/tree-sitter-c-sharp");
+  assert.throws(() => repoPath("https://gitlab.com/owner/tree-sitter-x"), /not a github.com repository/);
+  assert.throws(() => repoPath("https://github.com.evil.test/owner/tree-sitter-x"), /not a github.com repository/);
 });
