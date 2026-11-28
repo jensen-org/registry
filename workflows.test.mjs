@@ -61,3 +61,32 @@ test("the release publishes the bundles from develop only, and nothing but the t
   assert.deepEqual(Object.keys(publish.env), ["GH_TOKEN"]);
   assert.ok(!/secrets\./.test(JSON.stringify(workflow)), "the release uses only the workflow token");
 });
+
+test("every action is pinned to a commit with its tag in a comment and no node version is typed", () => {
+  for (const name of readdirSync(folder).filter((file) => /\.ya?ml$/.test(file))) {
+    const text = readFileSync(`${folder}${name}`, "utf8");
+    for (const line of text.split("\n").filter((entry) => /^\s*-?\s*uses:/.test(entry))) {
+      assert.match(line, /uses: [^@\s]+@[0-9a-f]{40} # v?\d/, `${name}: ${line.trim()}`);
+    }
+    assert.doesNotMatch(text, /node-version: \d/, `${name} types a node version`);
+  }
+});
+
+test("the track job moves dependencies and actions behind the same cooldown before it tracks", () => {
+  const steps = load("track.yml").jobs.track.steps;
+  const ncu = steps.findIndex((step) => /ncu --upgrade --cooldown 7/.test(step.run ?? ""));
+  const pinact = steps.findIndex((step) => step.uses?.startsWith("suzuki-shunsuke/pinact-action@"));
+  const track = steps.findIndex((step) => step.run === "node registry.mjs track");
+  assert.ok(ncu >= 0 && ncu < track, "ncu must run before track");
+  assert.ok(pinact >= 0 && pinact < track, "pinact must run before track");
+  assert.equal(steps[pinact].with.min_age, 7);
+  assert.equal(steps[pinact].with.update, true);
+  assert.match(readFileSync(fileURLToPath(new URL("./.npmrc", import.meta.url)), "utf8"), /^min-release-age=7$/m);
+});
+
+test("validate fails when an action is not pinned", () => {
+  const steps = load("validate.yml").jobs.validate.steps;
+  const pinact = steps.findIndex((step) => step.uses?.startsWith("suzuki-shunsuke/pinact-action@"));
+  assert.ok(pinact >= 0);
+  assert.equal(steps[pinact + 1].run, "git diff --exit-code .github");
+});
