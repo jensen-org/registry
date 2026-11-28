@@ -11,7 +11,7 @@ Nothing in this repository is a hand typed version, tag, commit or sha256. An en
 
 ## Layout
 
-There are ten folders. Each holds its entries, the assets generated from them, and the code that checks them.
+There are eleven folders. Each holds its entries, the assets generated from them, and the code that checks them.
 
 | Folder | Entries | Assets | Code |
 |---|---|---|---|
@@ -25,6 +25,7 @@ There are ten folders. Each holds its entries, the assets generated from them, a
 | `integrations/` | `<id>.yaml`: a service Jensen connects to | `icons/<name>.svg` | `schema.json`, `track.mjs`, `checks.mjs`, `validate.mjs`, `icons.mjs` |
 | `plugins/` | `sources.yaml`: the repositories whose releases are plugins | `index.json` (generated) | `schema.json`, `track.mjs`, `validate.mjs` |
 | `sandbox/` | `policies.yaml`: what each agent harness and each toolchain may write and reach inside Jensen's sandbox | | `schema/`, `validate.mjs` |
+| `architecture/` | `<provider>.yaml`: per Terraform resource type, its service name, purpose, role, key attributes and what it nests in | | `schema.json`, `validate.mjs` |
 
 At the root: `index.yaml` (generated, never hand edited), `checksums.txt`, `registry.mjs` (runs the folders), `bundle.mjs` (builds the release bundles), `latest.mjs` (the one place that picks the newest release), `verify.mjs`, `report.mjs`, `lib.mjs` (shared helpers) and `package.json`.
 
@@ -260,6 +261,13 @@ a vendor documentation link, and install commands name a package without a versi
 paths it may write and the network domains it needs, with the vendor page that says so. Each toolchain (bun, cargo and so on) is
 chosen by marker files in the project and lists the cache folders and registry domains its builds need. A path is under `~/`, a domain is a
 host name, and every entry carries its source.
+
+## Architecture
+
+`architecture/<provider>.yaml` tells Jensen's Infra map how to draw a resource type: the service name, a plain purpose, a role,
+the attributes worth showing (`show`), the types it nests in (`group_parent`) with the attributes that point at the parent
+(`parent_ref`), and whether it is drawn compact. The `tools` bundle merges every file into its `architecture` key as
+`{ schema_version, types }`.
 
 ## Plugins
 

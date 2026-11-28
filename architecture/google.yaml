@@ -1,0 +1,77 @@
+schema_version: 1
+provider: google
+types:
+  - type: google_compute_network
+    service: VPC network
+    purpose: Private network the cluster nodes and other resources live in
+    role: network
+    group_level: 1
+    show: [auto_create_subnetworks, routing_mode]
+  - type: google_compute_subnetwork
+    service: Subnetwork
+    purpose: Address range inside the VPC network where the cluster nodes get their IPs
+    role: network
+    group_level: 2
+    group_parent: [google_compute_network]
+    parent_ref: [network]
+    show: [ip_cidr_range, region]
+  - type: google_container_cluster
+    service: GKE cluster
+    purpose: Managed Kubernetes control plane that runs the workloads
+    role: compute
+    group_level: 3
+    group_parent: [google_compute_subnetwork, google_compute_network]
+    parent_ref: [subnetwork, network]
+    show: [location]
+  - type: google_container_node_pool
+    service: Node pool
+    purpose: Group of virtual machines that run the cluster pods
+    role: compute
+    group_parent: [google_container_cluster]
+    parent_ref: [cluster]
+    show: [node_config.machine_type, node_count]
+  - type: google_compute_router
+    service: Cloud Router
+    purpose: Routes traffic between the VPC network and the outside, and hosts the NAT
+    role: network
+    group_level: 2
+    group_parent: [google_compute_network]
+    parent_ref: [network]
+    show: [region]
+  - type: google_compute_router_nat
+    service: Cloud NAT
+    purpose: Lets private nodes reach the internet without public addresses
+    role: network
+    group_parent: [google_compute_router]
+    parent_ref: [router]
+    show: [region, nat_ip_allocate_option]
+  - type: google_compute_firewall
+    service: Firewall rule
+    purpose: Allows or denies traffic to and from machines in the VPC network
+    role: network
+    group_parent: [google_compute_network]
+    parent_ref: [network]
+    show: [direction, allow.protocol, allow.ports]
+  - type: google_service_account
+    service: Service account
+    purpose: Identity a workload or pipeline uses to call Google APIs
+    role: identity
+    compact: true
+    show: [account_id]
+  - type: google_project_iam_member
+    service: IAM member
+    purpose: Grants one identity one role on the project
+    role: identity
+    compact: true
+    show: [role, member]
+  - type: google_project_service
+    service: Project service
+    purpose: Turns on a Google API for the project
+    role: platform
+    compact: true
+    show: [service]
+  - type: google_artifact_registry_repository
+    service: Artifact Registry
+    purpose: Stores the container images the cluster pulls
+    role: storage
+    show: [format, location]
