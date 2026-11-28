@@ -13,7 +13,7 @@ test("each top level resource has one schema of its own that names itself", () =
     assert.ok(existsSync(join(ROOT, resource, "schema.json")), `${resource}/schema.json is missing`);
     const schema = schemaOf(resource);
     assert.equal(schema.$schema, "https://json-schema.org/draft/2020-12/schema", resource);
-    assert.equal(schema.$id, `https://github.com/jensen-org/jensen-registry/${resource}/schema.json`, resource);
+    assert.equal(schema.$id, `https://github.com/jensen-org/registry/${resource}/schema.json`, resource);
   }
 });
 

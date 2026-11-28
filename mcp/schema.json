@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jensen-org/jensen-registry/mcp/schema.json",
+  "$id": "https://github.com/jensen-org/registry/mcp/schema.json",
   "title": "Jensen registry MCP servers",
   "description": "Entry files under mcp/ and the MCP items of index.yaml. Also holds the env and header shapes that integrations reuse.",
   "$defs": {

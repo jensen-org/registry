@@ -1,5 +1,5 @@
 {
-  "name": "jensen-registry",
+  "name": "registry",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,7 +9,6 @@
     "validate": "node registry.mjs validate",
     "track": "node registry.mjs track",
     "queries": "node registry.mjs queries",
-    "discover": "node registry.mjs discover",
     "test": "node --test"
   },
   "dependencies": {

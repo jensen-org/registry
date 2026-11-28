@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jensen-org/jensen-registry/runtimes/schema.json",
+  "$id": "https://github.com/jensen-org/registry/runtimes/schema.json",
   "title": "Jensen registry runtimes",
   "description": "Entry files under runtimes/ and the runtime items of index.yaml. Every field a runtime declares is backed by a vendor documentation url in docs.",
   "$defs": {
