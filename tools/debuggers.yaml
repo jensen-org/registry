@@ -1,4 +1,4 @@
-schema_version: 2
+schema_version: 3
 upstream:
   repo: jay-babu/mason-nvim-dap.nvim
   sha: 9a10e096703966335bd5c46c8c875d5b0690dade
@@ -6,7 +6,7 @@ debuggers:
   - id: bash
     package: bash-debug-adapter
     filetypes:
-      - sh
+      - bash
     adapter:
       type: executable
       bin: bash-debug-adapter
@@ -27,10 +27,10 @@ debuggers:
         terminalKind: integrated
   - id: chrome
     filetypes:
-      - javascriptreact
-      - typescriptreact
-      - typescript
       - javascript
+      - jsx
+      - tsx
+      - typescript
     adapter:
       type: executable
       bin: chrome-debug-adapter
@@ -77,7 +77,7 @@ debuggers:
   - id: coreclr
     package: netcoredbg
     filetypes:
-      - cs
+      - c-sharp
       - fsharp
     adapter:
       type: executable
@@ -94,8 +94,8 @@ debuggers:
     filetypes:
       - c
       - cpp
+      - nasm
       - rust
-      - asm
       - swift
     adapter:
       id: cppdbg
@@ -177,6 +177,8 @@ debuggers:
         program: ./${relativeFileDirname}
   - id: elixir
     package: elixir-ls
+    filetypes:
+      - elixir
     configurations:
       - type: mix_task
         name: mix test
@@ -200,10 +202,10 @@ debuggers:
   - id: firefox
     package: firefox-debug-adapter
     filetypes:
-      - javascriptreact
-      - typescriptreact
-      - typescript
       - javascript
+      - jsx
+      - tsx
+      - typescript
     adapter:
       type: executable
       bin: firefox-debug-adapter
@@ -235,12 +237,19 @@ debuggers:
         ghciInitialPrompt: ">"
   - id: javadbg
     package: java-debug-adapter
+    filetypes:
+      - java
     runnable: false
   - id: javatest
     package: java-test
+    filetypes:
+      - java
     runnable: false
   - id: js
     package: js-debug-adapter
+    filetypes:
+      - javascript
+      - typescript
     runnable: false
   - id: kotlin
     package: kotlin-debug-adapter
@@ -255,15 +264,12 @@ debuggers:
       - type: kotlin
         name: launch - kotlin
         request: launch
-  - id: mock
-    package: mockdebug
-    runnable: false
   - id: node2
     filetypes:
-      - javascriptreact
-      - typescriptreact
-      - typescript
       - javascript
+      - jsx
+      - tsx
+      - typescript
     adapter:
       type: executable
       bin: node-debug2-adapter
@@ -292,6 +298,8 @@ debuggers:
         port: 9003
   - id: puppet
     package: puppet-editor-services
+    filetypes:
+      - puppet
     runnable: false
   - id: python
     package: debugpy

@@ -1,13 +1,13 @@
 {
-  "grammars": 72,
-  "withGrammar": 87,
-  "withServer": 378,
-  "withFormatter": 146,
-  "withLinter": 102,
+  "grammars": 228,
+  "withGrammar": 188,
+  "withServer": 184,
+  "withFormatter": 69,
+  "withLinter": 57,
   "queries": {
-    "tags": 41,
-    "locals": 26,
-    "injections": 20,
+    "tags": 52,
+    "locals": 75,
+    "injections": 94,
     "imports": 21,
     "metrics": 33
   }

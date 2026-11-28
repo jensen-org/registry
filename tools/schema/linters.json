@@ -5,7 +5,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "upstream", "linters"],
   "properties": {
-    "schema_version": { "const": 2 },
+    "schema_version": { "const": 3 },
     "upstream": { "type": "object" },
     "linters": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
   },

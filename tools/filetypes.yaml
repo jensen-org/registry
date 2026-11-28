@@ -1,1753 +1,1241 @@
-schema_version: 2
+schema_version: 3
 upstream:
-  repo: neovim/neovim
-  sha: db2baa8f03cf17fb3b79eac2131a6934ed53c8c5
+  repo: helix-editor/helix
+  sha: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+  license: MPL-2.0
 filetypes:
-  - id: 8th
-    extensions:
-      - 8th
-  - id: BUILD.bazel
-  - id: OpenFOAM
-  - id: a2ps
-    filenames:
-      - .a2psrc
-      - /etc/a2ps.cfg
-      - a2psrc
-  - id: a65
-    extensions:
-      - a65
-  - id: aap
-    extensions:
-      - aap
-  - id: abap
-    extensions:
-      - abap
-  - id: abc
-    extensions:
-      - abc
-  - id: abel
-    extensions:
-      - abl
-  - id: abnf
-    extensions:
-      - abnf
-  - id: acedb
-    extensions:
-      - wrm
   - id: ada
-    extensions:
-      - ada
+    language_id: ada
+    file_types:
       - adb
       - ads
-      - gpr
+    servers:
+      - ada-language-server
     grammar: ada
+  - id: adl
+    language_id: adl
+    file_types:
+      - adl
   - id: agda
-    extensions:
+    language_id: agda
+    file_types:
       - agda
     grammar: agda
-  - id: agentscript
-    extensions:
-      - agentscript
-  - id: ahdl
-    extensions:
-      - tdf
-  - id: aidl
-    extensions:
-      - aidl
-  - id: aiken
-    extensions:
-      - ak
-  - id: algol68
-    extensions:
-      - a68
   - id: alloy
-    extensions:
-      - als
-  - id: alsaconf
-    filenames:
-      - .asoundrc
-      - /etc/asound.conf
-      - /usr/share/alsa/alsa.conf
-  - id: aml
-    extensions:
-      - aml
-  - id: ampl
-    extensions:
-      - ampl
-      - mod
-      - run
-  - id: ant
-    filenames:
-      - build.xml
-  - id: antlers
-    extensions:
-      - antlers.html
-      - antlers.php
-      - antlers.xml
-  - id: antlr4
-    extensions:
-      - g4
-  - id: apache
-    extensions:
-      - apacheconf
-    filenames:
-      - .htaccess
-      - apache2.conf
-      - httpd.conf
-  - id: apex
-    extensions:
-      - apex
-      - cls
-  - id: apexcode
-    extensions:
-      - apexcode
-  - id: apkbuild
-    filenames:
-      - APKBUILD
-  - id: applescript
-    extensions:
-      - applescript
-      - scpt
-  - id: aptconf
-    filenames:
-      - /.aptitude/config
-      - apt.conf
-  - id: arch
-    filenames:
-      - .arch-inventory
-      - =tagging-method
-  - id: arduino
-    extensions:
-      - ino
-      - pde
-    grammar: arduino
-  - id: art
-    extensions:
-      - art
-  - id: ascendc
-    extensions:
-      - asc
-  - id: asciidoc
-    extensions:
-      - adoc
-      - asciidoc
-  - id: asm
-    related:
-      - nasm
-    grammar: asm
-  - id: asm68k
-    extensions:
-      - asm68k
-  - id: asn
-    extensions:
-      - asn
-      - asn1
-  - id: aspnetcorerazor
+    language_id: alloy
+    file_types:
+      - alloy
+  - id: amber
+    language_id: amber
+    file_types:
+      - ab
+    servers:
+      - amber-lsp
   - id: astro
-    extensions:
+    language_id: astro
+    file_types:
       - astro
+    servers:
+      - astro-ls
+    grammar: astro
     markers:
       - package.json
-  - id: astro-markdown
-  - id: asy
-    extensions:
-      - asy
-  - id: atlas
-    extensions:
-      - atl
-  - id: atlas-*
-  - id: ato
-    extensions:
-      - ato
-  - id: authzed
-    extensions:
-      - zed
-  - id: autohotkey
-    extensions:
-      - ah1
-      - ah2
-      - ahk
-      - ahkl
-  - id: autoit
-    extensions:
-      - au3
-  - id: automake
-    filenames:
-      - GNUmakefile.am
-      - Makefile.am
-      - makefile.am
-  - id: autopkgtest
-    extensions:
-      - autopkgtest
-  - id: ave
-    extensions:
-      - ave
   - id: awk
-    extensions:
-      - auk
+    language_id: awk
+    file_types:
       - awk
       - gawk
       - mawk
       - nawk
-  - id: b
-    extensions:
-      - b
-      - imp
-      - mch
-      - ref
-  - id: ballerina
-    extensions:
-      - bal
+    servers:
+      - awk-language-server
+    grammar: awk
   - id: bash
-    related:
+    language_id: bash
+    file_types:
+      - Renviron
+      - ash
+      - bash
+      - bashrc_Apple_Terminal
+      - bazelrc
+      - cshrc
+      - dash
+      - ebuild
+      - eclass
+      - ksh
+      - mksh
+      - sh
+      - tcshrc
+      - zlogin
+      - zlogout
+      - zprofile
+      - zsh
+      - zsh-theme
+      - zshenv
+      - zshrc
+      - zshrc_Apple_Terminal
+    globs:
+      - .Renviron
+      - .bash_aliases
+      - .bash_history
+      - .bash_login
+      - .bash_logout
+      - .bash_profile
+      - .bashrc
+      - .hushlogin
+      - .profile
+      - .sh_history
+      - .tmux.conf
+      - .xinitrc
+      - .xprofile
+      - .xserverrc
+      - .xsession
+      - .xsessionrc
+      - .yash_profile
+      - .yashrc
+      - .zimrc
+      - .zlogin
+      - .zlogout
+      - .zprofile
+      - .zshenv
+      - .zshrc
+      - APKBUILD
+      - bash-completion/completions/*
+      - bash_completion
+      - bash_completion.d/*
+      - bin/activate
+      - direnvrc
+      - i3/config
+      - sway/config
+      - tmux.conf
+      - xinitrc
+      - xserverrc
+    shebangs:
+      - bash
+      - dash
       - sh
       - zsh
+    servers:
+      - bash-language-server
     grammar: bash
+  - id: basic
+    language_id: basic
+    file_types:
+      - bas
   - id: bass
-    extensions:
+    language_id: bass
+    file_types:
       - bass
-  - id: bats
-    extensions:
-      - bats
-  - id: bazelrc
-    extensions:
-      - bazelrc
-  - id: bc
-    extensions:
-      - bc
-  - id: bdf
-    extensions:
-      - bdf
-  - id: bean
+    servers:
+      - bass
+    grammar: bass
+  - id: batch
+    language_id: batch
+    file_types:
+      - bat
+      - btm
+      - cmd
   - id: beancount
-    extensions:
+    language_id: beancount
+    file_types:
       - bean
       - beancount
+    servers:
+      - beancount-language-server
     grammar: beancount
-  - id: bib
-    extensions:
+  - id: bibtex
+    language_id: bibtex
+    file_types:
       - bib
+    servers:
+      - texlab
   - id: bicep
-    extensions:
+    language_id: bicep
+    file_types:
       - bicep
-    grammar: bicep
-  - id: bicep-params
-    extensions:
       - bicepparam
-  - id: bindzone
-    extensions:
-      - zone
-    filenames:
-      - named.root
+    servers:
+      - bicep-langserver
+    grammar: bicep
   - id: bitbake
-    extensions:
+    language_id: bitbake
+    file_types:
       - bb
       - bbappend
       - bbclass
+    globs:
+      - conf/*.conf
+      - conf/*/*.{inc,conf}
+      - recipe-*/*/*.inc
+    servers:
+      - bitbake-language-server
+    grammar: bitbake
   - id: blade
-    extensions:
+    language_id: blade
+    file_types:
       - blade
-      - blade.php
-  - id: blank
-    extensions:
-      - bl
+    globs:
+      - "*.blade.php"
+    grammar: blade
   - id: blueprint
-    extensions:
+    language_id: blueprint
+    file_types:
       - blp
-  - id: bp
-    extensions:
-      - bp
-  - id: bpftrace
-    extensions:
-      - bt
-    grammar: bpftrace
-  - id: brighterscript
-    extensions:
-      - bs
-  - id: brightscript
-    extensions:
-      - brs
-  - id: brioche
-    extensions:
-      - brioche
-  - id: brs
-  - id: bsdl
-    extensions:
-      - bsd
-      - bsdl
-  - id: bsl
-    extensions:
-      - bsl
-  - id: bst
-    extensions:
-      - bst
-  - id: buf-config
-  - id: bzl
-    extensions:
-      - BUILD
-      - bazel
-      - bxl
-      - bzl
-    filenames:
-      - BUCK
-      - BUILD
-      - WORKSPACE
-      - WORKSPACE.bzlmod
-    related:
-      - starlark
+    servers:
+      - blueprint-compiler
+  - id: bovex
+    language_id: bovex
+    file_types:
+      - bibvex
+      - bovex
   - id: c
-    extensions:
+    language_id: c
+    file_types:
       - c
-      - cats
-      - epro
-      - h
-      - h.in
-      - idc
-      - mdh
-      - qc
+    servers:
+      - clangd
     grammar: c
-  - id: c.doxygen
+  - id: c-sharp
+    language_id: c-sharp
+    file_types:
+      - cake
+      - cs
+      - csx
+    servers:
+      - roslyn-language-server
+      - omnisharp
+      - csharp-ls
+    grammar: c_sharp
   - id: c3
-    extensions:
+    language_id: c3
+    file_types:
       - c3
       - c3i
       - c3t
-  - id: c3i
+    servers:
+      - c3-lsp
+    grammar: c3
   - id: cabal
-    extensions:
+    language_id: cabal
+    file_types:
       - cabal
-    related:
-      - cabalconfig
-  - id: cabalconfig
-    filenames:
-      - cabal.config
-    related:
-      - cabal
-  - id: cabalproject
-    filenames:
-      - cabal.project
+    servers:
+      - haskell-language-server
+  - id: caddyfile
+    language_id: caddyfile
+    file_types:
+      - Caddyfile
+      - caddyfile
+    globs:
+      - Caddyfile
+      - Caddyfile.*
+      - caddyfile
+      - caddyfile.*
   - id: cairo
-    extensions:
+    language_id: cairo
+    file_types:
       - cairo
-  - id: calendar
-    filenames:
-      - calendar
-  - id: cangjie
-    extensions:
-      - cj
+    servers:
+      - cairo-language-server
+    grammar: cairo
   - id: capnp
-    extensions:
+    language_id: capnp
+    file_types:
       - capnp
-  - id: caramel
-  - id: catalog
-    filenames:
-      - catalog
-  - id: cdc
-    extensions:
-      - cdc
-  - id: cdl
-    extensions:
-      - cdl
-  - id: cdrdaoconf
-    filenames:
-      - .cdrdao
-      - /etc/cdrdao.conf
-      - /etc/default/cdrdao
-      - /etc/defaults/cdrdao
-  - id: cds
-    extensions:
-      - cds
-  - id: cedar
-    extensions:
-      - cedar
+    grammar: capnp
   - id: cel
-    extensions:
+    language_id: cel
+    file_types:
       - cel
-  - id: cf
-    extensions:
-      - cfc
-      - cfi
-      - cfm
-  - id: cfengine
-    filenames:
-      - cfengine.conf
-  - id: cfg
-    extensions:
-      - hgrc
-  - id: cgdbrc
-    filenames:
-      - cgdbrc
-  - id: ch
-    extensions:
-      - chf
-  - id: chaiscript
-    extensions:
-      - chai
-  - id: chaskell
-    extensions:
-      - chs
-  - id: chatito
-    extensions:
-      - chatito
-  - id: chordpro
-    extensions:
-      - cho
-      - chopro
-      - chordpro
-      - crd
-      - crdpro
   - id: chuck
-    extensions:
-      - ck
-  - id: cir
-    extensions:
-      - cir
+    language_id: chuck
+    globs:
+      - "*.ck"
   - id: circom
-    extensions:
+    language_id: circom
+    file_types:
       - circom
-  - id: cl
-    extensions:
-      - eni
-  - id: clar
+    servers:
+      - circom-lsp
+    grammar: circom
   - id: clarity
-    extensions:
+    language_id: clarity
+    file_types:
       - clar
-  - id: clean
-    extensions:
-      - dcl
-      - icl
+    servers:
+      - clarinet
   - id: clojure
-    extensions:
+    language_id: clojure
+    file_types:
       - boot
-      - cl2
       - clj
       - cljc
+      - clje
+      - cljr
       - cljs
-      - cljs.hl
-      - cljscm
       - cljx
-      - hic
-    filenames:
-      - .trans
-      - init.trans
-      - riemann.config
+      - edn
+    servers:
+      - clojure-lsp
+    grammar: clojure
     markers:
       - deps.edn
       - project.clj
   - id: cmake
-    extensions:
+    language_id: cmake
+    file_types:
       - cmake
-      - cmake.in
-    filenames:
+    globs:
       - CMakeLists.txt
+    servers:
+      - neocmakelsp
+      - cmake-language-server
     grammar: cmake
-  - id: cmakecache
-    filenames:
-      - CMakeCache.txt
-  - id: cmod
-    extensions:
-      - cmod
-  - id: cnf
-  - id: cobol
-    extensions:
-      - cbl
-      - ccp
-      - cob
-      - cobol
-      - cpy
-  - id: coco
-    extensions:
-      - atg
-  - id: codeowners
-    filenames:
-      - CODEOWNERS
-  - id: coffee
-    extensions:
-      - _coffee
-      - cjsx
-      - coffee
-      - coffee.erb
-      - iced
-    filenames:
-      - Cakefile
-  - id: comp
-  - id: conaryrecipe
-    extensions:
-      - recipe
+  - id: codeql
+    language_id: codeql
+    file_types:
+      - ql
+      - qll
+    servers:
+      - codeql
+    grammar: ql
+  - id: common-lisp
+    language_id: common-lisp
+    file_types:
+      - asd
+      - cl
+      - l
+      - lisp
+      - lsp
+      - ny
+      - podsl
+      - ros
+      - sexp
+    shebangs:
+      - ccl
+      - clisp
+      - ecl
+      - lisp
+      - sbcl
+    servers:
+      - cl-lsp
   - id: concerto
-    extensions:
+    language_id: concerto
+    file_types:
       - cto
-  - id: conf
-    extensions:
-      - ctags
-    filenames:
-      - .chktexrc
-      - .ripgreprc
-      - .x11vncrc
-      - auto.master
-      - ripgreprc
-      - texdoc.cnf
-    related:
-      - dosini
-  - id: config
-    extensions:
-      - at
-    filenames:
-      - configure.ac
-      - configure.in
-  - id: confini
-    extensions:
-      - nmconnection
-    filenames:
-      - mpv.conf
-      - pacman.conf
-      - paru.conf
-  - id: context
-    extensions:
-      - mkii
-      - mkiv
-      - mklx
-      - mkvi
-      - mkxl
-  - id: cook
-    extensions:
-      - cook
-  - id: coq
-    extensions:
-      - coq
-  - id: corn
-    extensions:
-      - corn
   - id: cpon
-    extensions:
+    language_id: cpon
+    file_types:
+      - cp
       - cpon
+    grammar: cpon
   - id: cpp
-    extensions:
+    language_id: cpp
+    file_types:
       - C
       - H
       - c++
-      - c++m
       - cc
-      - ccm
-      - cp
       - cpp
       - cppm
+      - cu
+      - cuh
       - cxx
-      - cxxm
+      - h
       - h++
       - hh
       - hpp
       - hxx
+      - ii
       - inl
+      - ino
       - ipp
       - ixx
-      - moc
-      - mpp
-      - re
-      - tcc
-      - tlh
+      - tpp
       - txx
-    filenames:
-      - .cling_history
-    grammar: cpp
-  - id: cpp.doxygen
-  - id: cql
-  - id: cqlang
-    extensions:
-      - cql
-  - id: crm
-    extensions:
-      - crm
-  - id: crontab
-    filenames:
-      - crontab
+    globs:
+      - .h.in
+      - .hpp.in
+    servers:
+      - clangd
+    grammar: cuda
+  - id: cross-config
+    language_id: cross-config
+    globs:
+      - Cross.toml
+    servers:
+      - taplo
+      - tombi
+    grammar: toml
   - id: crystal
-    extensions:
+    language_id: crystal
+    file_types:
       - cr
+    servers:
+      - crystalline
+      - ameba-ls
     markers:
       - shard.yml
-  - id: cs
-    extensions:
-      - cake
-      - cs
-      - csx
-    grammar: c_sharp
-  - id: csc
-    extensions:
-      - csc
-  - id: csdl
-    extensions:
-      - csdl
-  - id: csp
-    extensions:
-      - csp
-      - fdr
   - id: css
-    extensions:
+    language_id: css
+    file_types:
       - css
+    servers:
+      - vscode-css-language-server
     grammar: css
   - id: csv
-    extensions:
+    language_id: csv
+    file_types:
       - csv
-  - id: cterm
-    extensions:
-      - con
-  - id: cucumber
-    extensions:
-      - feature
-      - story
-  - id: cuda
-    extensions:
-      - cu
-      - cuh
-    grammar: cuda
+    grammar: csv
   - id: cue
-    extensions:
+    language_id: cue
+    file_types:
       - cue
+    servers:
+      - cuelsp
     grammar: cue
-  - id: cupl
-    extensions:
-      - pld
-  - id: cuplsim
-    extensions:
-      - si
-  - id: cvsrc
-    filenames:
-      - .cvsrc
-  - id: cynpp
-    extensions:
-      - cyn
-  - id: cypher
-    extensions:
-      - cyp
-      - cypher
+  - id: cylc
+    language_id: cylc
+    file_types:
+      - cylc
+    globs:
+      - suite.rc
+  - id: cython
+    language_id: cython
+    file_types:
+      - pxd
+      - pxi
+      - pyx
   - id: d
-    extensions:
+    language_id: d
+    file_types:
       - d
-      - di
+      - dd
+    servers:
+      - serve-d
     grammar: d
-  - id: d2
-  - id: dafny
-    extensions:
-      - dfy
   - id: dart
-    extensions:
+    language_id: dart
+    file_types:
       - dart
-      - drt
+    servers:
+      - dart
+    grammar: dart
     markers:
       - pubspec.yaml
-  - id: datascript
-    extensions:
-      - ds
-  - id: dax
-    extensions:
-      - dax
-  - id: dbt
-    extensions:
-      - dbt
-  - id: dcd
-    extensions:
-      - dcd
-  - id: debchangelog
-    filenames:
-      - /debian/changelog
-      - NEWS.Debian
-      - NEWS.dch
-      - changelog.Debian
-      - changelog.dch
-  - id: debcontrol
-    filenames:
-      - /DEBIAN/control
-      - /debian/control
-  - id: debcopyright
-    filenames:
-      - /debian/copyright
-  - id: debsources
-    filenames:
-      - /etc/apt/sources.list
-  - id: denyhosts
-    filenames:
-      - denyhosts.conf
-  - id: desc
-    extensions:
-      - desc
-  - id: desktop
-    extensions:
-      - desktop
-      - desktop.in
-      - directory
-  - id: dfy
+  - id: dbml
+    language_id: dbml
+    file_types:
+      - dbml
+  - id: debian
+    language_id: debian
+    file_types:
+      - changes
+      - dsc
+    globs:
+      - debian/changelog
+      - debian/control
+      - debian/copyright
+      - debian/rules
+      - debian/source/format
+      - debian/source/local-options
+      - debian/source/options
+      - debian/tests/control
+      - debian/upstream/metadata
+      - debian/watch
+      - etc/apt/sources.list.d/*.sources
+    servers:
+      - debian-lsp
+  - id: devicetree
+    language_id: devicetree
+    file_types:
+      - dts
+      - dtsi
+    servers:
+      - dts-lsp
   - id: dhall
-    extensions:
+    language_id: dhall
+    file_types:
       - dhall
-  - id: dictconf
-    filenames:
-      - .dictrc
-      - dict.conf
+    servers:
+      - dhall-lsp-server
+    grammar: dhall
   - id: diff
-    extensions:
+    language_id: diff
+    file_types:
       - diff
       - patch
       - rej
-  - id: dircolors
-    extensions:
-      - dircolors
-    filenames:
-      - .dir_colors
-      - .dircolors
-      - /etc/DIR_COLORS
-      - DIR_COLORS
-      - _dir_colors
-      - _dircolors
-      - dir_colors
-  - id: django-html
+    grammar: diff
   - id: djot
-    extensions:
+    language_id: djot
+    file_types:
       - dj
       - djot
-  - id: dnsmasq
-    filenames:
-      - /etc/dnsmasq.conf
+    grammar: djot
+  - id: docker-bake
+    language_id: dockerbake
+    globs:
+      - docker-bake.hcl
+      - docker-bake.override.hcl
+    servers:
+      - docker-language-server
+    grammar: hcl
+  - id: docker-compose
+    language_id: dockercompose
+    globs:
+      - compose.yaml
+      - compose.yml
+      - docker-compose.yaml
+      - docker-compose.yml
+    servers:
+      - docker-compose-langserver
+      - yaml-language-server
+      - docker-language-server
+    grammar: yaml
   - id: dockerfile
-    extensions:
+    language_id: dockerfile
+    file_types:
       - Containerfile
       - Dockerfile
       - containerfile
       - dockerfile
-    filenames:
+    globs:
       - Containerfile
+      - Containerfile.*
       - Dockerfile
+      - Dockerfile.*
+      - containerfile
+      - containerfile.*
       - dockerfile
+      - dockerfile.*
+    servers:
+      - docker-langserver
+      - docker-language-server
     grammar: dockerfile
-  - id: dosbatch
-    extensions:
-      - bat
-      - cmd
-    filenames:
-      - gradlew.bat
-      - mvnw.cmd
-    related:
-      - winbatch
-  - id: dosini
-    extensions:
-      - INI
-      - cfg
-      - cnf
-      - container
-      - dof
-      - frm
-      - ini
-      - lektorproject
-      - mount
-      - network
-      - prefs
-      - service
-      - socket
-      - target
-      - timer
-      - vbp
-      - wrap
-    filenames:
-      - .alsoftrc
-      - .buckconfig
-      - .codespellrc
-      - .coveragerc
-      - .flake8
-      - .gitlint
-      - .gitreview
-      - .notmuch-config
-      - .npmrc
-      - .oelint.cfg
-      - .perlcriticrc
-      - .pylintrc
-      - .pypirc
-      - .replyrc
-      - .wakatime.cfg
-      - /etc/yum.conf
-      - HOSTS
-      - alsoft.conf
-      - alsoft.ini
-      - alsoftrc.sample
-      - buildozer.spec
-      - hosts
-      - mimeapps.list
-      - nfs.conf
-      - nfsmount.conf
-      - npmrc
-      - pip.conf
-      - psprint.conf
-      - pudb.cfg
-      - pylintrc
-      - setup.cfg
-      - sofficerc
-      - vlcrc
-    related:
-      - conf
   - id: dot
-    extensions:
+    language_id: dot
+    file_types:
       - dot
-      - gv
+    servers:
+      - dot-language-server
     grammar: dot
-  - id: dracula
-    extensions:
-      - drac
-      - drc
-      - lpe
-      - lvs
+  - id: doxyfile
+    language_id: doxyfile
+    globs:
+      - Doxyfile
+  - id: drools
+    language_id: drools
+    file_types:
+      - drl
+    servers:
+      - drools-lsp
   - id: dtd
-    extensions:
+    language_id: dtd
+    file_types:
       - dtd
-  - id: dts
-    extensions:
-      - dts
-      - dtsi
-      - dtso
-      - its
-      - keymap
-      - overlay
-  - id: dtsi
+      - ent
+    grammar: dtd
   - id: dune
-    filenames:
+    language_id: dune
+    globs:
       - dune
-      - dune-file
       - dune-project
-      - dune-workspace
-      - jbuild
-  - id: dylan
-    extensions:
-      - dyl
-      - dylan
-  - id: dylanintr
-    extensions:
-      - intr
-  - id: dylanlid
-    extensions:
-      - lid
+    grammar: scheme
+  - id: dunstrc
+    language_id: dunstrc
+    globs:
+      - dunst/dunstrc
   - id: earthfile
-    filenames:
+    language_id: earthfile
+    globs:
       - Earthfile
+    servers:
+      - earthlyls
     grammar: earthfile
-  - id: ecd
-    extensions:
-      - ecd
-  - id: ecsact
-    extensions:
-      - ecsact
-  - id: ed
-    extensions:
-      - ed
-  - id: edge
-    extensions:
-      - edge
-  - id: edif
-    extensions:
-      - edf
-      - edif
-      - edo
-  - id: editorconfig
-    extensions:
-      - editorconfig
-    filenames:
-      - .editorconfig
-  - id: edn
-    extensions:
-      - edn
-  - id: eelixir
-    extensions:
+  - id: ebnf
+    language_id: ebnf
+    file_types:
+      - ebnf
+    servers:
+      - ebnfer
+  - id: edoc
+    language_id: edoc
+    file_types:
+      - edoc
+      - edoc.in
+  - id: eex
+    language_id: eex
+    file_types:
       - eex
-      - leex
+  - id: eiffel
+    language_id: eiffel
+    file_types:
+      - e
+    servers:
+      - eiffel-language-server
   - id: ejs
-    extensions:
-      - ect
+    language_id: ejs
+    file_types:
       - ejs
-      - ejs.t
-      - jst
-  - id: elf
-    extensions:
-      - am
-  - id: elinks
-    filenames:
-      - elinks.conf
+  - id: elisp
+    language_id: elisp
+    file_types:
+      - el
   - id: elixir
-    extensions:
+    language_id: elixir
+    file_types:
       - ex
       - exs
-    filenames:
+    globs:
       - mix.lock
+    shebangs:
+      - elixir
+    servers:
+      - elixir-ls
+      - expert
+    grammar: elixir
     markers:
       - mix.exs
-    grammar: elixir
   - id: elm
-    extensions:
+    language_id: elm
+    file_types:
       - elm
+    servers:
+      - elm-language-server
+    grammar: elm
     markers:
       - elm.json
-    grammar: elm
-  - id: elmfilt
-    filenames:
-      - filter-rules
-  - id: elsa
-    extensions:
-      - lc
   - id: elvish
-    extensions:
+    language_id: elvish
+    file_types:
       - elv
+    shebangs:
+      - elvish
+    servers:
+      - elvish
+    grammar: elvish
+  - id: embedded-perl
+    language_id: embedded-perl
+    file_types:
+      - ep
+    globs:
+      - "*.html.ep"
   - id: env
-    extensions:
-      - env
-    filenames:
+    language_id: env
+    globs:
+      - .bazeliskrc
       - .env
-  - id: epuppet
-    extensions:
-      - epp
+      - .env.*
+      - .envrc
+      - .envrc.*
+      - .gitlab-ci-local-env
+      - _environment
+      - _environment-*
+      - _environment.local
+      - _environment.required
+    grammar: bash
   - id: erb
-    extensions:
-      - erb.deface
-  - id: erg
-    extensions:
-      - erg
+    language_id: erb
+    file_types:
+      - erb
   - id: erlang
-    extensions:
+    language_id: erlang
+    file_types:
       - app
-      - app.src
       - erl
-      - escript
       - hrl
-      - yaws
-      - yrl
-    filenames:
-      - Emakefile
+    globs:
+      - "*.app.src"
       - rebar.config
-      - rebar.config.lock
       - rebar.lock
+    shebangs:
+      - escript
+    servers:
+      - erlang-ls
+      - elp
+    grammar: erlang
     markers:
       - rebar.config
-    grammar: erlang
-  - id: eruby
-    extensions:
-      - erb
-      - rhtml
   - id: esdl
-    extensions:
-      - edgeql
+    language_id: esdl
+    file_types:
       - esdl
-  - id: esqlc
-    extensions:
-      - EC
-      - ec
-  - id: esterel
-    extensions:
-      - strl
-  - id: exim
-    filenames:
-      - exim.conf
-  - id: expect
-    extensions:
-      - exp
-  - id: exports
-    filenames:
-      - exports
-  - id: factor
-    extensions:
-      - factor
-    filenames:
-      - .factor-boot-rc
-      - .factor-rc
-  - id: falcon
-    extensions:
-      - fal
-  - id: fan
-    extensions:
-      - fan
-      - fwt
-  - id: faust
-    extensions:
-      - dsp
-      - lib
+      - gel
   - id: fennel
-    extensions:
+    language_id: fennel
+    file_types:
       - fnl
       - fnlm
-    filenames:
-      - .fennelrc
-      - fennelrc
-  - id: fetchmail
-    filenames:
-      - .fetchmailrc
+    shebangs:
+      - fennel
+    servers:
+      - fennel-ls
+    grammar: fennel
   - id: fga
-    extensions:
+    language_id: fga
+    file_types:
       - fga
-  - id: fgl
-    extensions:
-      - 4gh
-      - 4gl
-      - m4gl
-  - id: firrtl
-    extensions:
-      - fir
+    globs:
+      - fga.mod
+  - id: fidl
+    language_id: fidl
+    file_types:
+      - fidl
   - id: fish
-    extensions:
+    language_id: fish
+    file_types:
       - fish
+    shebangs:
+      - fish
+    servers:
+      - fish-lsp
     grammar: fish
-  - id: flix
-    extensions:
-      - flix
-  - id: fluent
-    extensions:
-      - ftl
-  - id: flux
-    extensions:
-      - flux
-  - id: fnl
-  - id: foam
-    extensions:
-      - foam
-    grammar: foam
-  - id: focexec
-    extensions:
-      - fex
-      - focexec
+  - id: flatbuffers
+    language_id: flatbuffers
+    file_types:
+      - fbs
   - id: forth
-    extensions:
+    language_id: forth
+    file_types:
       - 4th
       - forth
-      - ft
+      - fs
       - fth
+    servers:
+      - forth-lsp
+    grammar: forth
   - id: fortran
-    extensions:
+    language_id: fortran
+    file_types:
       - F
       - F03
-      - F08
-      - F77
       - F90
       - F95
-      - FOR
-      - FPP
-      - FTN
+      - f
       - f03
-      - f08
-      - f77
       - f90
       - f95
       - for
-      - fortran
-      - fpp
-      - ftn
-  - id: fpcmake
-    extensions:
-      - fpc
-  - id: frag
-  - id: framescript
-    extensions:
-      - fsl
+    servers:
+      - fortls
+    grammar: fortran
   - id: freebasic
-    extensions:
+    language_id: freebasic
+    file_types:
       - bas
       - bi
-      - fb
-  - id: fsd
-    extensions:
-      - fsd
-  - id: fsh
-    extensions:
-      - fsh
   - id: fsharp
-    extensions:
+    language_id: fsharp
+    file_types:
+      - fs
       - fsi
+      - fsscript
       - fsx
-  - id: fstab
-    filenames:
-      - fstab
-      - mtab
-  - id: fstar
-    extensions:
-      - fst
-      - fsti
-  - id: func
-    extensions:
-      - fc
-  - id: fusion
-    extensions:
-      - fusion
-  - id: fut
-  - id: futhark
-    extensions:
-      - fut
-  - id: gdb
-    extensions:
-      - gdb
-      - gdbinit
-    filenames:
-      - .cuda-gdbinit
-      - .gdbearlyinit
-      - .gdbinit
-      - cuda-gdbinit
-      - gdbearlyinit
-      - gdbinit
-  - id: gdmo
-    extensions:
-      - gdmo
-      - mo
-  - id: gdresource
-    extensions:
-      - tres
-      - tscn
+    servers:
+      - fsharp-ls
+    grammar: fsharp
+  - id: gas
+    language_id: gas
+    file_types:
+      - s
+    servers:
+      - asm-lsp
   - id: gdscript
-    extensions:
+    language_id: gdscript
+    file_types:
       - gd
+    servers:
+      - godot
     grammar: gdscript
-  - id: gdshader
-    extensions:
-      - gdshader
-      - gdshaderinc
-      - shader
-    grammar: gdshader
-  - id: gdshaderinc
-  - id: gedcom
-    extensions:
-      - ged
-    filenames:
-      - lltxxxxx.txt
-  - id: gel
-    extensions:
-      - gel
-  - id: gemtext
-    extensions:
-      - gemini
+  - id: gemini
+    language_id: gemini
+    file_types:
       - gmi
-  - id: genie
-    extensions:
-      - genie
-  - id: geom
+  - id: gherkin
+    language_id: gherkin
+    file_types:
+      - feature
   - id: ghostty
-    extensions:
+    language_id: ghostty
+    file_types:
       - ghostty
-  - id: gift
-    extensions:
-      - gift
-  - id: gitattributes
-    filenames:
+    globs:
+      - ghostty/config
+    servers:
+      - ghostty-ls
+  - id: git-attributes
+    language_id: git-attributes
+    globs:
+      - .config/git/attributes
       - .gitattributes
     grammar: gitattributes
-  - id: gitcommit
-    filenames:
-      - .gitmessage
+  - id: git-cliff-config
+    language_id: git-cliff-config
+    globs:
+      - cliff.toml
+    servers:
+      - taplo
+      - tombi
+    grammar: toml
+  - id: git-commit
+    language_id: git-commit
+    globs:
       - COMMIT_EDITMSG
-      - EDIT_DESCRIPTION
       - MERGE_MSG
-      - NOTES_EDITMSG
       - TAG_EDITMSG
-  - id: gitconfig
-    extensions:
+    servers:
+      - commit-lsp
+  - id: git-config
+    language_id: git-config
+    file_types:
       - gitconfig
-    filenames:
+    globs:
+      - .config/git/config
+      - .git/config
+      - .git/modules/*/config
       - .gitconfig
       - .gitmodules
-      - .tgitconfig
+      - .lfsconfig
       - config.worktree
-  - id: gitignore
-    extensions:
-      - gitignore
-      - prettierignore
-    filenames:
-      - .agignore
-      - .aiexclude
-      - .aiignore
-      - .atomignore
-      - .babelignore
-      - .bzrignore
-      - .ckignore
-      - .clang-format-ignore
-      - .coffeelintignore
-      - .containerignore
-      - .cursorignore
-      - .cvsignore
-      - .dockerignore
-      - .easignore
-      - .eleventyignore
-      - .elpaignore
-      - .eslint-ignore
-      - .eslintignore
-      - .fdignore
-      - .gitignore
-      - .ignore
-      - .markdownlintignore
-      - .nodemonignore
-      - .npmignore
-      - .nxignore
-      - .prettierignore
-      - .rgignore
-      - .stow-local-ignore
-      - .stylelintignore
-      - .vercelignore
-      - .vscodeignore
-      - gitignore-global
-      - gitignore_global
-  - id: gitolite
-    filenames:
-      - gitolite.conf
-  - id: gitrebase
-    filenames:
-      - git-rebase-todo
-  - id: gitrevlist
-    filenames:
+      - gitconfig
+  - id: git-ignore
+    language_id: git-ignore
+    globs:
+      - .*ignore
+      - .config/helix/ignore
       - .git-blame-ignore-revs
-  - id: gkrellmrc
-    filenames:
-      - gkrellmrc
+      - .git/info/exclude
+      - .gitignore_global
+      - .helix/ignore
+      - .ignore
+      - CODEOWNERS
+      - git/ignore
+    grammar: gitignore
+  - id: git-notes
+    language_id: git-notes
+    globs:
+      - EDIT_DESCRIPTION
+      - NOTES_EDITMSG
+  - id: git-rebase
+    language_id: git-rebase
+    globs:
+      - git-rebase-todo
+  - id: github-action
+    language_id: github-action
+    globs:
+      - .github/workflows/*.yaml
+      - .github/workflows/*.yml
+    servers:
+      - actions-language-server
+      - yaml-language-server
+      - zizmor
+    grammar: yaml
+  - id: gitlab-ci
+    language_id: gitlab-ci
+    globs:
+      - .gitlab-ci.yml
+    servers:
+      - yaml-language-server
+      - gitlab-ci-ls
+    grammar: yaml
+  - id: gjs
+    language_id: gjs
+    file_types:
+      - gjs
+    servers:
+      - typescript-language-server
+      - vscode-eslint-language-server
+      - ember-language-server
   - id: gleam
-    extensions:
+    language_id: gleam
+    file_types:
       - gleam
+    servers:
+      - gleam
+    grammar: gleam
     markers:
       - gleam.toml
+  - id: glimmer
+    language_id: glimmer
+    globs:
+      - "{app,addon}/{components,templates}/*.hbs"
+    servers:
+      - ember-language-server
   - id: glsl
-    extensions:
+    language_id: glsl
+    file_types:
       - comp
-      - fp
       - frag
-      - frg
-      - fshader
-      - geo
       - geom
       - glsl
-      - glslf
-      - glslv
-      - gshader
-      - rahit
-      - rcall
-      - rchit
-      - rgen
-      - rint
-      - rmiss
       - tesc
       - tese
       - vert
-      - vrx
-      - vs
-      - vshader
-  - id: gluon
+    servers:
+      - glsl_analyzer
+      - glsld
+    grammar: glsl
   - id: gn
-    extensions:
+    language_id: gn
+    file_types:
       - gn
       - gni
-    filenames:
-      - .gn
-  - id: gnash
-    filenames:
-      - .gnashpluginrc
-      - .gnashrc
-      - gnashpluginrc
-      - gnashrc
+    grammar: gn
   - id: gnuplot
-    extensions:
-      - gnu
+    language_id: gnuplot
+    file_types:
       - gnuplot
-      - gpi
-      - p
       - plot
-    filenames:
-      - .gnuplot_history
+      - plt
+    grammar: gnuplot
   - id: go
-    extensions:
+    language_id: go
+    file_types:
       - go
+    servers:
+      - gopls
+      - golangci-lint-lsp
+    grammar: go
     markers:
       - go.mod
       - go.work
-    grammar: go
-  - id: goaccess
-    filenames:
-      - goaccess.conf
-  - id: gohtml
-  - id: gohtmltmpl
-    extensions:
-      - gohtmltmpl
+  - id: godot-resource
+    language_id: godot-resource
+    file_types:
+      - gdextension
+      - godot
+      - tres
+      - tscn
   - id: gomod
-    filenames:
+    language_id: gomod
+    globs:
       - go.mod
-  - id: gosum
-    filenames:
-      - go.sum
-      - go.work.sum
+    servers:
+      - gopls
+    grammar: gomod
   - id: gotmpl
-    extensions:
-      - gohtml
+    language_id: gotmpl
+    file_types:
       - gotmpl
-      - html.tmpl
-    filenames:
-      - _helpers.tpl
+    servers:
+      - gopls
+    grammar: gotmpl
   - id: gowork
-    filenames:
+    language_id: gowork
+    globs:
       - go.work
-  - id: gp
-    extensions:
-      - gp
-    filenames:
-      - .gprc
-  - id: gpg
-    filenames:
-      - /.gnupg/gpg.conf
-      - /.gnupg/options
-  - id: grads
-    extensions:
-      - gs
-  - id: grain
+    servers:
+      - gopls
+    grammar: gowork
+  - id: gpr
+    language_id: gpr
+    file_types:
+      - gpr
+    servers:
+      - ada-gpr-language-server
   - id: graphql
-    extensions:
+    language_id: graphql
+    file_types:
       - gql
       - graphql
       - graphqls
-  - id: gretl
-    extensions:
-      - gretl
-  - id: groff
-    extensions:
-      - groff
-      - mom
-    related:
-      - nroff
+    servers:
+      - graphql-language-service
+    grammar: graphql
+  - id: gren
+    language_id: gren
+    file_types:
+      - gren
   - id: groovy
-    extensions:
+    language_id: groovy
+    file_types:
       - gradle
       - groovy
-      - grt
-      - gtpl
-      - gvy
-    filenames:
+      - jenkinsfile
+    globs:
       - Jenkinsfile
-  - id: group
-    filenames:
-      - /etc/group
-      - /etc/group-
-      - /etc/group.edit
-      - /etc/gshadow
-      - /etc/gshadow-
-      - /etc/gshadow.edit
-      - /var/backups/group.bak
-      - /var/backups/gshadow.bak
-  - id: grub
-    filenames:
-      - /boot/grub/grub.conf
-      - /boot/grub/menu.lst
-      - /etc/grub.conf
-  - id: gsp
-    extensions:
-      - gsp
-  - id: gtkrc
-    extensions:
-      - gtkrc
-    filenames:
-      - .gtkrc
-      - gtkrc
-      - gtkrc-2.0
-  - id: gyp
-    extensions:
-      - gyp
-      - gypi
-  - id: hack
-    extensions:
-      - hack
-      - hackpartial
-      - hhi
-  - id: haml
-    extensions:
-      - haml
-      - haml.deface
-  - id: hamster
-    extensions:
-      - hsm
-  - id: handlebars
-    extensions:
-      - handlebars
-      - hbs
-    related:
-      - hbs
+      - Jenkinsfile.*
+    shebangs:
+      - groovy
+    grammar: groovy
+  - id: gts
+    language_id: gts
+    file_types:
+      - gts
+    servers:
+      - typescript-language-server
+      - vscode-eslint-language-server
+      - ember-language-server
   - id: hare
-    extensions:
+    language_id: hare
+    file_types:
       - ha
+    servers:
+      - hare-lsp
+    grammar: hare
   - id: haskell
-    extensions:
+    language_id: haskell
+    file_types:
       - hs
       - hs-boot
       - hsc
-      - hsig
+    shebangs:
+      - runhaskell
+      - stack
+    servers:
+      - haskell-language-server
+    grammar: haskell
     markers:
-      - stack.yaml
       - cabal.project
-      - package.yaml
       - hie.yaml
-  - id: haskellpersistent
-    extensions:
+      - package.yaml
+      - stack.yaml
+  - id: haskell-literate
+    language_id: haskell-literate
+    file_types:
+      - lhs
+    shebangs:
+      - runhaskell
+      - stack
+    servers:
+      - haskell-language-server
+  - id: haskell-persistent
+    language_id: haskell-persistent
+    file_types:
       - persistentmodels
-  - id: haste
-    extensions:
-      - ht
-  - id: hastepreproc
-    extensions:
-      - htpp
   - id: haxe
-    extensions:
+    language_id: haxe
+    file_types:
       - hx
-      - hxsl
-  - id: hb
-    extensions:
-      - hb
-  - id: hbs
-    related:
-      - handlebars
   - id: hcl
-    extensions:
+    language_id: terraform
+    file_types:
       - hcl
       - nomad
       - tf
-      - tofu
-      - workflow
-    related:
-      - opentofu
-      - terraform
+    servers:
+      - terraform-ls
     grammar: hcl
-  - id: hcl.docker-bake
-  - id: hcl.nomad
+  - id: hdl
+    language_id: hdl
+    file_types:
+      - hdl
+    servers:
+      - hdls
   - id: heex
-    extensions:
+    language_id: heex
+    file_types:
       - heex
-      - html.eex
-    related:
-      - leex
+    servers:
+      - elixir-ls
+      - expert
+    grammar: heex
   - id: helm
-    extensions:
-      - helm
-  - id: help
-    extensions:
-      - help
-  - id: hercules
-    extensions:
-      - errsum
-      - ev
-      - sum
-      - vc
-  - id: hex
-    extensions:
-      - a43
-      - a90
-      - h32
-      - h80
-      - h86
-      - hex
-      - ihe
-      - ihex
-      - ihx
-      - mcs
-  - id: hip
-    extensions:
-      - hip
-  - id: hjson
-    extensions:
-      - hjson
-  - id: hlasm
-    extensions:
-      - hlasm
-  - id: hlsl
-    extensions:
-      - cginc
-      - fxh
-      - hlsl
-      - hlsli
-  - id: hlsplaylist
-    extensions:
-      - m3u
-      - m3u8
-  - id: hog
-    extensions:
-      - hog
-    filenames:
-      - snort.conf
-      - vision.conf
-  - id: hollywood
-    extensions:
-      - hws
+    language_id: helm
+    globs:
+      - templates/*.yaml
+      - templates/*.yml
+      - templates/NOTES.txt
+      - templates/_*.tpl
+    servers:
+      - helm_ls
+    grammar: gotmpl
+  - id: hocon
+    language_id: hocon
+    globs:
+      - "**/src/*/resources/**/*.conf"
+      - "*scalafix*.conf"
+      - "*scalafmt*.conf"
   - id: hoon
-    extensions:
+    language_id: hoon
+    file_types:
       - hoon
-  - id: hostconf
-    filenames:
-      - /etc/host.conf
-  - id: hostsaccess
-    filenames:
-      - /etc/hosts.allow
-      - /etc/hosts.deny
+    grammar: hoon
+  - id: hosts
+    language_id: hosts
+    globs:
+      - hosts
   - id: html
-    extensions:
-      - hta
+    language_id: html
+    file_types:
+      - asp
+      - aspx
+      - cshtml
       - htm
       - html
-      - html.hl
-    related:
+      - jshtm
+      - jsp
+      - rhtml
+      - shtml
+      - volt
+      - xht
       - xhtml
+    servers:
+      - vscode-html-language-server
+      - superhtml
     grammar: html
-  - id: html-eex
-  - id: html.handlebars
-  - id: htmlangular
-    extensions:
-      - htmlangular
-  - id: htmldjango
-    extensions:
-      - htmldjango
-    related:
-      - jinja
-  - id: httest
-    extensions:
-      - htb
-      - htt
-  - id: http
-    extensions:
-      - http
   - id: hurl
-    extensions:
+    language_id: hurl
+    file_types:
       - hurl
+    grammar: hurl
   - id: hy
-    extensions:
+    language_id: hy
+    file_types:
       - hy
-    filenames:
-      - .hy-history
-  - id: hylo
-    extensions:
-      - hylo
+    servers:
+      - hyuga
+    grammar: scheme
   - id: hyprlang
-    filenames:
-      - hypridle.conf
-      - hyprland.conf
-      - hyprlock.conf
-      - hyprpaper.conf
-  - id: ibasic
-    extensions:
-      - iba
-      - ibi
-  - id: icalendar
-    extensions:
-      - ical
-      - ics
-  - id: icemenu
-    filenames:
-      - /.icewm/menu
-  - id: icnf
-    extensions:
-      - icnf
-  - id: icon
-    extensions:
-      - icn
-  - id: idris2
-    extensions:
+    language_id: hyprlang
+    globs:
+      - hypr/*.conf
+    servers:
+      - hyprls
+    grammar: hyprlang
+  - id: idris
+    language_id: idris
+    file_types:
       - idr
-  - id: imba
-  - id: indent
-    filenames:
-      - .indent.pro
-      - indentrc
-  - id: inform
-    extensions:
-      - INF
-      - inf
-  - id: initng
-    extensions:
-      - ii
-  - id: inittab
-    filenames:
-      - inittab
+    servers:
+      - idris2-lsp
+  - id: iex
+    language_id: iex
+    file_types:
+      - iex
+  - id: ini
+    language_id: ini
+    file_types:
+      - cfg
+      - desktop
+      - directory
+      - ini
+      - properties
+    globs:
+      - .aws/config
+      - .buckconfig
+      - .buckconfig.d/*
+      - .buckconfig.local
+      - .editorconfig
+      - .npmrc
+      - .wslconfig
+      - /etc/buckconfig
+      - /etc/buckconfig.d/*
+      - aerc/*.conf
+      - hgrc
+      - mimeapps.list
+      - npmrc
+      - rclone.conf
+  - id: ink
+    language_id: ink
+    file_types:
+      - ink
   - id: inko
-    extensions:
+    language_id: inko
+    file_types:
       - inko
-  - id: ipfilter
-    filenames:
-      - ipf.conf
-      - ipf.rules
-      - ipf6.conf
-  - id: ipkg
-    extensions:
-      - ipkg
-  - id: ispc
-    extensions:
-      - ispc
-      - isph
-  - id: iss
-    extensions:
-      - iss
-  - id: ist
-    extensions:
-      - ist
-      - mst
-  - id: j
-    extensions:
-      - ijs
-  - id: jade
-  - id: jal
-    extensions:
-      - JAL
-      - jal
-  - id: jam
-    extensions:
-      - jpl
-      - jpr
+    grammar: inko
   - id: janet
-    extensions:
+    language_id: janet
+    file_types:
+      - cgen
+      - janet
+      - jdn
+    shebangs:
       - janet
   - id: java
-    extensions:
+    language_id: java
+    file_types:
       - jav
       - java
-      - jsh
+      - pde
+    servers:
+      - jdtls
+    grammar: java
     markers:
-      - pom.xml
       - build.gradle
       - build.gradle.kts
-    grammar: java
-  - id: javacc
-    extensions:
-      - jj
-      - jjt
+      - pom.xml
   - id: javascript
-    extensions:
-      - _js
-      - bones
+    language_id: javascript
+    file_types:
       - cjs
-      - es
       - es6
-      - jake
-      - javascript
+      - gs
       - js
-      - jsb
-      - jscad
-      - jsfl
-      - jslib
-      - jsm
-      - jspre
-      - jss
       - mjs
-      - njs
-      - sjs
-      - ssjs
-      - xsjs
-      - xsjslib
-    filenames:
-      - .bun_repl_history
+      - pac
+      - rules
+    globs:
       - .node_repl_history
-      - Jakefile
-      - deno_history.txt
+      - jakefile
+    shebangs:
+      - node
+    servers:
+      - typescript-language-server
+    grammar: javascript
     markers:
-      - package.json
-      - jsconfig.json
       - deno.json
       - deno.jsonc
-    grammar: javascript
-  - id: javascript.glimmer
-    extensions:
-      - gjs
-  - id: javascriptreact
-    extensions:
-      - jsx
-    markers:
-      - package.json
       - jsconfig.json
-    grammar: javascript
-  - id: jess
-    extensions:
-      - clp
-  - id: jgraph
-    extensions:
-      - jgr
+      - package.json
   - id: jinja
-    extensions:
+    language_id: jinja
+    file_types:
       - j2
       - jinja
       - jinja2
-    related:
-      - htmldjango
-  - id: jinja.html
+  - id: jjconfig
+    language_id: jjconfig
+    globs:
+      - .jj/repo/*.toml
+      - jj/**/*.toml
+      - jj/config.toml
+    servers:
+      - taplo
+      - tombi
+    grammar: toml
   - id: jjdescription
-    extensions:
-      - jjdescription
-  - id: jovial
-    extensions:
-      - j73
-      - jov
-      - jovial
-  - id: jproperties
-    extensions:
-      - properties
+    language_id: jjdescription
+    globs:
+      - "*.jjdescription"
+    grammar: jjdescription
+  - id: jjrevset
+    language_id: jjrevset
+    file_types:
+      - jjrevset
+  - id: jjtemplate
+    language_id: jjtemplate
+    file_types:
+      - jjtemplate
   - id: jq
-    extensions:
+    language_id: jq
+    file_types:
       - jq
+    servers:
+      - jq-lsp
+    grammar: jq
+  - id: jsdoc
+    language_id: jsdoc
+    file_types:
+      - jsdoc
   - id: json
-    extensions:
-      - 4DForm
-      - 4DProject
-      - JSON-tmLanguage
+    language_id: json
+    file_types:
+      - arb
       - avsc
-      - bd
-      - bda
-      - cps
+      - code-workspace
+      - css.map
       - geojson
       - gltf
-      - har
       - ipynb
+      - js.map
       - json
-      - json-patch
-      - json.example
-      - jsonp
-      - jupyterlab-settings
-      - mcmeta
-      - sarif
-      - slnf
-      - slnlaunch
-      - sublime-project
-      - sublime-settings
-      - sublime-workspace
-      - tact
-      - tfstate
-      - tfstate.backup
-      - topojson
-      - webapp
-      - webmanifest
-      - xci
-      - yyp
-    filenames:
-      - .all-contributorsrc
-      - .arcconfig
-      - .auto-changelog
-      - .autorc
-      - .c8rc
-      - .firebaserc
-      - .htmlhintrc
-      - .imgbotconfig
-      - .lintstagedrc
-      - .nycrc
-      - .prettierrc
-      - .secrets.baseline
-      - .stylelintrc
-      - .swcrc
-      - .tern-config
-      - .tern-project
-      - .watchmanconfig
-      - MODULE.bazel.lock
-      - Package.resolved
-      - Pipfile.lock
-      - composer.lock
-      - deno.lock
-      - flake.lock
-      - mcmod.info
-      - symfony.lock
-    related:
       - jsonl
-    grammar: json
-  - id: json.openapi
-  - id: json5
-    extensions:
-      - json5
-  - id: jsonc
-    extensions:
-      - code-snippets
-      - code-workspace
-      - hujson
-      - jsonc
+      - ldtk
+      - ldtkl
       - sublime-build
       - sublime-color-scheme
       - sublime-commands
@@ -1756,2708 +1244,1572 @@ filetypes:
       - sublime-macro
       - sublime-menu
       - sublime-mousemap
+      - sublime-project
+      - sublime-settings
       - sublime-theme
-      - sublime_metrics
-      - sublime_session
-      - tsconfig.json
-    filenames:
+      - sublime-workspace
+      - tfstate
+      - ts.map
+      - webmanifest
+    globs:
+      - "*.tfstate.backup"
       - .babelrc
-      - .devcontainer.json
-      - .eslintrc
-      - .eslintrc.json
-      - .hintrc
-      - .jscsrc
-      - .jsfmtrc
-      - .jshintrc
+      - .bowerrc
+      - .jscrc
       - .jslintrc
-      - .luaurc
-      - .oxlintrc.json
-      - .swrc
-      - .vsconfig
-      - api-extractor.json
+      - .pytest_cache/v/cache/*
+      - .swift-format
+      - .vuerc
+      - .watchmanconfig
+      - composer.lock
+      - deno.lock
+      - devbox.lock
+      - devenv.lock
+      - flake.lock
+      - manifest.lock
+    servers:
+      - vscode-json-language-server
+    grammar: json
+  - id: json-ld
+    language_id: json-ld
+    file_types:
+      - jsonld
+    servers:
+      - vscode-json-language-server
+    grammar: json
+  - id: json5
+    language_id: json5
+    file_types:
+      - json5
+    grammar: json5
+  - id: jsonc
+    language_id: jsonc
+    file_types:
+      - jsonc
+    globs:
+      - .devcontainer.json
+      - .vscode/*.json
       - bun.lock
       - devcontainer.json
-      - jsconfig.json
-      - language-configuration.json
-      - osquery.conf
-      - tsconfig.json
-      - tslint.json
-  - id: jsonl
-    extensions:
-      - jsonl
-    related:
-      - json
-  - id: jsonld
-    extensions:
-      - jsonld
+      - "{t,j}sconfig.json"
+    servers:
+      - vscode-json-language-server
+    grammar: json
   - id: jsonnet
-    extensions:
+    language_id: jsonnet
+    file_types:
       - jsonnet
       - libsonnet
-  - id: jsp
-    extensions:
-      - jsp
-      - tag
+    servers:
+      - jsonnet-language-server
+    grammar: jsonnet
+  - id: jsx
+    language_id: javascriptreact
+    file_types:
+      - jsx
+    servers:
+      - typescript-language-server
+    grammar: javascript
+    markers:
+      - jsconfig.json
+      - package.json
   - id: julia
-    extensions:
+    language_id: julia
+    file_types:
       - jl
+    shebangs:
+      - julia
+    servers:
+      - julia
+    grammar: julia
     markers:
       - Project.toml
   - id: just
-    extensions:
-      - JUST
-      - Just
+    language_id: just
+    file_types:
       - just
-    filenames:
-      - .JUSTFILE
+    globs:
       - .Justfile
       - .justfile
-      - JUSTFILE
       - Justfile
       - justfile
-  - id: karel
-    extensions:
-      - KL
-      - kl
-  - id: kawasaki_as
-    extensions:
-      - pg
+    servers:
+      - just-lsp
+    grammar: just
   - id: kcl
-    filenames:
-      - kcl.mod
-      - kcl.mod.lock
+    language_id: kcl
+    file_types:
+      - kcl
+    servers:
+      - kcl-lsp
+    grammar: kcl
   - id: kconfig
-    filenames:
-      - Config.in
+    language_id: kconfig
+    file_types:
       - Kconfig
-      - Kconfig.debug
+    globs:
+      - Kconfig.*
     grammar: kconfig
   - id: kdl
-    extensions:
+    language_id: kdl
+    file_types:
       - kdl
-  - id: kerml
-    extensions:
-      - kerml
-  - id: kitty
-    filenames:
-      - kitty.conf
-  - id: kivy
-    extensions:
-      - kv
-  - id: kix
-    extensions:
-      - kix
+    grammar: kdl
+  - id: klog
+    language_id: klog
+    file_types:
+      - klg
   - id: koka
-    extensions:
+    language_id: koka
+    file_types:
       - kk
-  - id: kos
-    extensions:
-      - kos
+    servers:
+      - koka
   - id: kotlin
-    extensions:
+    language_id: kotlin
+    file_types:
       - kt
-      - ktm
       - kts
+    servers:
+      - kotlin-language-server
     grammar: kotlin
-  - id: krl
-    extensions:
-      - SUB
-      - Sub
-      - krl
-      - sub
-  - id: kscript
-    extensions:
-      - ks
-  - id: kwt
-    extensions:
-      - k
-  - id: lace
-    extensions:
-      - ACE
-      - ace
-  - id: lalrpop
-    extensions:
-      - lalrpop
-  - id: latte
-    extensions:
-      - latte
-      - lte
+  - id: koto
+    language_id: koto
+    file_types:
+      - koto
+    servers:
+      - koto-ls
+  - id: latex
+    language_id: latex
+    file_types:
+      - Rd
+      - bbx
+      - cbx
+      - cls
+      - dtx
+      - ins
+      - sty
+      - tex
+    servers:
+      - texlab
   - id: ld
-    extensions:
+    language_id: ld
+    file_types:
       - ld
-  - id: ldapconf
-    filenames:
-      - .ldaprc
-      - ldap.conf
-      - ldaprc
   - id: ldif
-    extensions:
+    language_id: ldif
+    file_types:
       - ldif
-  - id: leaf
-    extensions:
-      - leaf
   - id: lean
-    extensions:
-      - hlean
+    language_id: lean
+    file_types:
       - lean
-  - id: lean3
-    extensions:
-      - lean3
+    servers:
+      - lean
   - id: ledger
-    extensions:
+    language_id: ledger
+    file_types:
       - journal
       - ldg
       - ledger
-  - id: leex
-    extensions:
-      - xrl
-    related:
-      - heex
-  - id: leo
-    extensions:
-      - leo
+    grammar: ledger
   - id: less
-    extensions:
+    language_id: less
+    file_types:
       - less
-  - id: lex
-    extensions:
-      - l
-      - l++
-      - lex
-      - lxx
-    filenames:
-      - Lexer.x
-      - lexer.x
-  - id: lf
-    filenames:
-      - lfrc
-  - id: lftp
-    filenames:
-      - .lftprc
-      - lftp.conf
-  - id: lhaskell
-    extensions:
-      - lhs
-  - id: libao
-    filenames:
-      - /.libao
-      - /etc/libao.conf
-  - id: libsonnet
-  - id: lidris2
-    extensions:
-      - lidr
-  - id: lilo
-    filenames:
-      - lilo.conf
-  - id: lilypond
-    extensions:
-      - ily
-      - ly
-  - id: limits
-    filenames:
-      - /etc/limits
-  - id: liquid
-    extensions:
-      - liquid
-  - id: liquidsoap
-    extensions:
-      - liq
-  - id: lisp
-    extensions:
-      - L
-      - asd
-      - el
-      - lisp
-      - lsp
-      - ny
-      - podsl
-    filenames:
-      - .emacs
-      - .sawfishrc
-      - .sbclrc
-      - sbclrc
-  - id: lite
-    extensions:
-      - lite
-      - lt
-  - id: livebook
-    extensions:
-      - livemd
-  - id: llw
-    extensions:
-      - llw
-  - id: loginaccess
-    filenames:
-      - /etc/login.access
-  - id: logindefs
-    filenames:
-      - /etc/login.defs
-  - id: logtalk
-    extensions:
-      - lgt
-      - logtalk
-  - id: lotos
-    extensions:
-      - lotos
-  - id: lout
-    extensions:
-      - lou
-      - lout
-  - id: lpc
-    extensions:
-      - lpc
-      - ulpc
-  - id: lss
-    extensions:
-      - lss
+    servers:
+      - vscode-css-language-server
+  - id: llvm
+    language_id: llvm
+    file_types:
+      - ll
+  - id: llvm-mir-yaml
+    language_id: llvm-mir-yaml
+    file_types:
+      - mir
+  - id: log
+    language_id: log
+    file_types:
+      - log
+  - id: lpf
+    language_id: lpf
+    file_types:
+      - lpf
   - id: lua
-    extensions:
+    language_id: lua
+    file_types:
       - lua
-      - nse
-      - p8
-      - pd_lua
-      - rbxs
       - rockspec
-      - tlu
-      - wlua
-    filenames:
-      - .busted
-      - .lua_history
-      - .luacheckrc
-      - config.ld
-      - rock_manifest
+    shebangs:
+      - lua
+      - luajit
+    servers:
+      - lua-language-server
     grammar: lua
   - id: luau
-    extensions:
+    language_id: luau
+    file_types:
+      - luau
+    servers:
       - luau
     grammar: luau
-  - id: lynx
-    filenames:
-      - lynx.cfg
-  - id: lyrics
-    extensions:
-      - lrc
-  - id: m3build
-    filenames:
-      - m3makefile
-      - m3overrides
-  - id: m3quake
-    extensions:
-      - quake
-    filenames:
-      - cm3.cfg
-  - id: m4
-    extensions:
-      - m4
-      - mc
-    filenames:
-      - .m4_history
   - id: mail
-    extensions:
+    language_id: mail
+    file_types:
       - eml
-      - mbox
-    filenames:
-      - .article
-      - .followup
-      - .letter
-  - id: mailaliases
-    filenames:
-      - /etc/aliases
-      - /etc/mail/aliases
-  - id: mailcap
-    filenames:
-      - .mailcap
-      - mailcap
   - id: make
-    extensions:
+    language_id: make
+    file_types:
       - mak
       - make
-      - makefile
       - mk
-      - mkfile
-    filenames:
-      - BSDmakefile
+    globs:
       - GNUmakefile
-      - Kbuild
       - Makefile
-      - Makefile.boot
-      - Makefile.frag
-      - Makefile.in
-      - Makefile.inc
-      - Makefile.pc
-      - Makefile.wat
+      - OCamlMakefile
       - makefile
-      - makefile.sco
-      - mkfile
-    related:
-      - mf
+    shebangs:
+      - gmake
+      - make
     grammar: make
-  - id: mako
-    extensions:
-      - mako
-      - mao
-  - id: mallard
-    extensions:
-      - page
-  - id: manconf
-    filenames:
-      - /etc/man.conf
-      - man.config
-  - id: maple
-    extensions:
-      - mpl
-      - mv
-      - mws
+  - id: markdoc
+    language_id: markdoc
+    file_types:
+      - mdoc
+    servers:
+      - markdoc-ls
   - id: markdown
-    extensions:
+    language_id: markdown
+    file_types:
+      - livemd
+      - markdn
       - markdown
       - md
       - mdown
+      - mdtext
+      - mdtxt
       - mdwn
+      - mdx
       - mkd
       - mkdn
-      - mkdown
-      - ronn
       - workbook
-    filenames:
-      - contents.lr
-    related:
-      - pandoc
-  - id: markdown.mdx
-  - id: marko
-    extensions:
-      - marko
-  - id: masm
-    extensions:
-      - masm
-  - id: mason
-    extensions:
-      - mason
-      - mhtml
-  - id: master
-    extensions:
-      - mas
-      - master
+    globs:
+      - PULLREQ_EDITMSG
+    servers:
+      - marksman
+      - markdown-oxide
+      - rumdl
+    grammar: markdown
   - id: matlab
-    extensions:
+    language_id: matlab
+    file_types:
+      - m
+    shebangs:
       - matlab
-    related:
-      - octave
-    grammar: matlab
-  - id: maxima
-    extensions:
-      - demo
-      - dm1
-      - dm2
-      - dm3
-      - dmt
-      - wxm
-    filenames:
-      - maxima-init.mac
-  - id: mbsync
-    extensions:
-      - mbsyncrc
-    filenames:
-      - isyncrc
-  - id: mcfunction
-    extensions:
-      - mcfunction
-  - id: mdx
-    extensions:
-      - mdx
-  - id: mediawiki
-    extensions:
-      - mediawiki
-      - mw
-      - wiki
-      - wikitext
-  - id: mel
-    extensions:
-      - mel
-  - id: menhir
-    extensions:
-      - menhir
+      - octave-cli
+    grammar: objc
   - id: mermaid
-    extensions:
+    language_id: mermaid
+    file_types:
       - mermaid
       - mmd
-      - mmdc
+    grammar: mermaid
   - id: meson
-    filenames:
+    language_id: meson
+    globs:
       - meson.build
       - meson.options
       - meson_options.txt
-  - id: metamath-zero
-  - id: mf
-    extensions:
-      - mf
-    related:
-      - make
-  - id: mgl
-    extensions:
-      - mgl
-  - id: mgp
-    extensions:
-      - mgp
-  - id: mib
-    extensions:
-      - mib
-      - my
-  - id: microcad
-    extensions:
-      - microcad
+    servers:
+      - mesonlsp
+    grammar: meson
+  - id: metamath
+    language_id: metamath
+    file_types:
+      - mm
+    servers:
+      - mm-lsp-server
   - id: mint
-    extensions:
+    language_id: mint
+    file_types:
       - mint
-  - id: mix
-    extensions:
-      - mix
-      - mixal
-  - id: mlir
-    extensions:
-      - mlir
-  - id: mma
-    extensions:
-      - ma
-      - mathematica
-      - mt
-      - nb
-      - nbp
-      - wl
-      - wls
-      - wlt
-  - id: mmp
-    extensions:
-      - mmp
-  - id: modconf
-    filenames:
-      - /etc/conf.modules
-      - /etc/modules
-      - /etc/modules.conf
-  - id: modula2
-    extensions:
-      - DEF
-  - id: modula3
-    extensions:
-      - i3
-      - ig
-      - lm3
-      - m3
-      - mg
+    servers:
+      - mint
+  - id: miseconfig
+    language_id: miseconfig
+    globs:
+      - .config/mise.toml
+      - .config/mise/conf.d/*.toml
+      - .mise.*.toml
+      - .mise.toml
+      - .mise/config.toml
+      - mise.*.toml
+      - mise.toml
+      - mise/config.toml
+    servers:
+      - taplo
+      - tombi
+    grammar: toml
   - id: mojo
-    extensions:
+    language_id: mojo
+    file_types:
       - mojo
-  - id: monk
-    extensions:
-      - isc
-      - monk
-      - ssc
-      - tsc
-  - id: moo
-    extensions:
-      - moo
-  - id: moonscript
-    extensions:
-      - moon
-  - id: motoko
-    extensions:
-      - motoko
+      - 🔥
+    servers:
+      - mojo-lsp-server
+  - id: moonbit
+    language_id: moonbit
+    file_types:
+      - mbt
+      - mbti
+    servers:
+      - moonbit-lsp
   - id: move
-    extensions:
+    language_id: move
+    file_types:
       - move
-  - id: mp
-    extensions:
-      - mp
-  - id: mplayerconf
-    filenames:
-      - /.mplayer/config
-      - mplayer.conf
-  - id: mrxvtrc
-    filenames:
-      - .mrxvtrc
-      - mrxvtrc
   - id: msbuild
-    extensions:
-      - msbuild
-  - id: msidl
-    extensions:
-      - mof
-      - odl
-  - id: msmtp
-    filenames:
-      - .msmtprc
-      - msmtprc
-  - id: msql
-    extensions:
-      - msql
-  - id: mss
-    extensions:
-      - mss
-  - id: mupad
-    extensions:
-      - mu
-  - id: mush
-    extensions:
-      - mush
-  - id: mustache
-    extensions:
-      - mustache
-  - id: muttrc
-    filenames:
-      - Muttngrc
-      - Muttrc
-  - id: mysql
-    extensions:
-      - mysql
-    filenames:
-      - .mysql_history
-  - id: n1ql
-    extensions:
-      - n1ql
-      - nql
-  - id: nanorc
-    extensions:
-      - nanorc
-    filenames:
-      - .nanorc
-      - /etc/nanorc
-      - nanorc
+    language_id: msbuild
+    file_types:
+      - csproj
+      - fsproj
+      - proj
+      - props
+      - targets
+      - vbproj
+    grammar: xml
   - id: nasm
-    extensions:
-      - a51
+    language_id: nasm
+    file_types:
+      - S
       - asm
-      - nas
       - nasm
-      - s
-    related:
-      - asm
-  - id: natural
-    extensions:
-      - NSA
-      - NSC
-      - NSG
-      - NSL
-      - NSM
-      - NSN
-      - NSP
-      - NSS
-  - id: ncf
-    extensions:
-      - ncf
-  - id: ncl
-  - id: nelua
-    extensions:
-      - nelua
-  - id: neomuttrc
-    filenames:
-      - Neomuttrc
-  - id: neon
-    extensions:
-      - neon
-  - id: netlinx
-    extensions:
-      - axi
-      - axs
-  - id: netrc
-    filenames:
-      - .netrc
-  - id: nextflow
-    extensions:
-      - nf
-    filenames:
-      - nextflow.config
+    servers:
+      - asm-lsp
+    grammar: asm
+  - id: nearley
+    language_id: nearley
+    file_types:
+      - ne
+  - id: nestedtext
+    language_id: nestedtext
+    file_types:
+      - nt
+    grammar: yaml
   - id: nginx
-    extensions:
-      - nginx
-      - nginxconf
-      - vhost
-    filenames:
+    language_id: nginx
+    globs:
+      - conf.d/*.conf
       - nginx.conf
+      - sites-available/*.conf
+      - sites-enabled/*.conf
+    servers:
+      - nginx-language-server
     grammar: nginx
   - id: nickel
-    extensions:
+    language_id: nickel
+    file_types:
       - ncl
+    servers:
+      - nls
     grammar: nickel
   - id: nim
-    extensions:
+    language_id: nim
+    file_types:
       - nim
-      - nim.cfg
       - nimble
-      - nimrod
       - nims
-    filenames:
-      - nim.cfg
-  - id: ninja
-    extensions:
-      - ninja
+    servers:
+      - nimlangserver
+    grammar: nim
   - id: nix
-    extensions:
+    language_id: nix
+    file_types:
       - nix
+    servers:
+      - nil
+      - nixd
     grammar: nix
-  - id: njk
-    related:
-      - nunjucks
-  - id: nlp
-    extensions:
-      - nlp
-  - id: nomad
-  - id: norg
-    extensions:
-      - norg
-  - id: nq
-    extensions:
-      - nq
-  - id: nqc
-    extensions:
-      - nqc
-  - id: nroff
-    extensions:
-      - "1"
-      - 1in
-      - 1m
-      - 1x
-      - "2"
-      - "3"
-      - 3in
-      - 3m
-      - 3p
-      - 3pm
-      - 3qt
-      - 3x
-      - "4"
-      - "5"
-      - "6"
-      - "7"
-      - "8"
-      - "9"
-      - man
-      - mdoc
-      - me
-      - ms
-      - n
-      - nr
-      - rno
-      - roff
-      - tmac
-      - tr
-    filenames:
-      - eqnrc
-      - mmn
-      - mmt
-      - troffrc
-      - troffrc-end
-    related:
-      - groff
-  - id: nsis
-    extensions:
-      - nsh
-      - nsi
-  - id: ntriples
-    extensions:
-      - nt
   - id: nu
-    extensions:
+    language_id: nu
+    file_types:
       - nu
-    filenames:
-      - Nukefile
-  - id: numbat
-    extensions:
-      - nbt
+      - nuon
+    shebangs:
+      - nu
+    servers:
+      - nu-lsp
+      - nu-lint
+    grammar: nu
   - id: nunjucks
-    extensions:
+    language_id: nunjucks
+    file_types:
       - njk
-    related:
-      - njk
-  - id: obj
-    extensions:
-      - obj
-  - id: objc
-    extensions:
-      - m
-    grammar: objc
-  - id: objcpp
-    extensions:
-      - objcpp
-  - id: objdump
-    extensions:
-      - cppobjdump
-      - objdump
-  - id: objectscript_routine
-    extensions:
-      - rtn
-  - id: obse
-    extensions:
-      - obl
-      - oblivion
-      - obscript
-      - obse
   - id: ocaml
-    extensions:
-      - eliom
-      - eliomi
+    language_id: ocaml
+    file_types:
       - ml
-      - ml4
-      - mli
-      - mlip
-      - mll
-      - mlp
-      - mlt
-      - mly
-    filenames:
-      - .ocamlinit
+    shebangs:
+      - ocaml
+      - ocamlrun
+      - ocamlscript
+    servers:
+      - ocamllsp
+    grammar: ocaml
     markers:
       - dune-project
-  - id: ocamlinterface
-  - id: ocamllex
-    extensions:
-      - ocamllex
-  - id: occam
-    extensions:
-      - occ
-  - id: octave
-    filenames:
-      - .octaverc
-      - octave.conf
-      - octaverc
-    related:
-      - matlab
+  - id: ocaml-interface
+    language_id: ocaml-interface
+    file_types:
+      - mli
+    servers:
+      - ocamllsp
   - id: odin
-    extensions:
+    language_id: odin
+    file_types:
       - odin
+    servers:
+      - ols
     grammar: odin
-  - id: omnimark
-    extensions:
-      - xin
-      - xom
-  - id: ondir
-    filenames:
-      - .ondirrc
-  - id: opam
-    extensions:
-      - opam
-    filenames:
-      - opam
-      - opam.locked
+  - id: ohm
+    language_id: ohm
+    file_types:
+      - ohm
   - id: opencl
-    extensions:
+    language_id: opencl
+    file_types:
       - cl
-      - opencl
-  - id: openroad
-    extensions:
-      - or
+    servers:
+      - clangd
   - id: openscad
-    extensions:
+    language_id: openscad
+    file_types:
       - scad
-  - id: opentofu
-    extensions:
-      - opentofu
-    related:
-      - hcl
-      - terraform
-  - id: opentofu-vars
-  - id: openvpn
-    extensions:
-      - ovpn
-  - id: opl
-    extensions:
-      - OPL
-      - OPl
-      - OpL
-      - Opl
-      - oPL
-      - oPl
-      - opL
-      - opl
-  - id: ora
-    extensions:
-      - ora
+    servers:
+      - openscad-lsp
   - id: org
-    extensions:
+    language_id: org
+    file_types:
       - org
-      - org_archive
-  - id: os
-    extensions:
-      - os
-  - id: overlay
   - id: p
-  - id: p8
-  - id: pact
-    extensions:
-      - pact
-  - id: pamconf
-    filenames:
-      - /etc/pam.conf
-  - id: pamenv
-    filenames:
-      - .pam_environment
-      - pam_env.conf
-  - id: pandoc
-    extensions:
-      - pandoc
-      - pd
-      - pdc
-      - pdk
-    related:
-      - markdown
-  - id: papp
-    extensions:
-      - papp
-      - pxml
-      - pxsl
+    language_id: p
+    file_types:
+      - p
   - id: pascal
-    extensions:
-      - dfm
-      - dpr
+    language_id: pascal
+    file_types:
+      - inc
+      - lfm
       - lpr
       - pas
-      - pascal
+    servers:
+      - pasls
     grammar: pascal
   - id: passwd
-    filenames:
-      - /etc/passwd
-      - /etc/passwd-
-      - /etc/passwd.edit
-      - /etc/shadow
-      - /etc/shadow-
-      - /etc/shadow.edit
-      - /var/backups/passwd.bak
-      - /var/backups/shadow.bak
-  - id: pbtxt
-    extensions:
-      - aconfig
-      - pbtxt
-      - textpb
-      - textproto
-      - txtpb
-  - id: pccts
-    extensions:
-      - g
-  - id: pcf
-  - id: pcmk
-    extensions:
-      - pcmk
-  - id: pdf
-    extensions:
-      - pdf
-  - id: pdll
-    extensions:
-      - pdll
+    language_id: passwd
+    globs:
+      - passwd
+    grammar: passwd
   - id: pem
-    extensions:
-      - cer
+    language_id: pem
+    file_types:
+      - cert
       - crt
-      - csr
       - pem
+    grammar: pem
+  - id: penrose
+    language_id: penrose
+    file_types:
+      - domain
+      - style
+      - substance
   - id: perl
-    extensions:
-      - al
-      - perl
-      - ph
-      - pl
-      - plx
-      - pm
-      - psgi
-      - t
-    filenames:
-      - .gitolite.rc
-      - .latexmkrc
-      - Makefile.PL
-      - Rexfile
-      - ack
-      - cpanfile
-      - example.gitolite.rc
-      - gitolite.rc
-      - latexmkrc
-    markers:
-      - cpanfile
-      - Makefile.PL
-  - id: pest
-    extensions:
-      - pest
-  - id: pf
-    filenames:
-      - pf.conf
-  - id: pfmain
-    filenames:
-      - main.cf
-      - main.cf.proto
-  - id: php
-    extensions:
-      - aw
-      - ctp
-      - php
-      - php0
-      - php1
-      - php2
-      - php3
-      - php4
-      - php5
-      - php6
-      - php7
-      - php8
-      - php9
-      - phps
-      - phpt
-      - phtml
-      - theme
-    filenames:
-      - .php
-      - .php_cs
-      - .php_cs.dist
-      - Phakefile
-    markers:
-      - composer.json
-    grammar: php
-  - id: pike
-    extensions:
-      - pike
-      - pmod
-  - id: pilrc
-    extensions:
-      - rcp
-  - id: pine
-    filenames:
-      - .pinerc
-      - .pinercex
-      - pinerc
-      - pinercex
-  - id: pinfo
-    filenames:
-      - /.pinforc
-      - /etc/pinforc
-  - id: pkl
-    extensions:
-      - pcf
-      - pkl
-    filenames:
-      - PklProject
-  - id: plaintex
-    extensions:
-      - plaintex
-  - id: pli
-    extensions:
-      - pl1
-      - pli
-  - id: plm
-    extensions:
-      - p36
-      - pac
-      - plm
-  - id: plp
-    extensions:
-      - plp
-  - id: plsql
-    extensions:
-      - bdy
-      - fnc
-      - pck
-      - plb
-      - pls
-      - plsql
-      - spc
-      - tpb
-      - tps
-      - trg
-      - vw
-  - id: po
-    extensions:
-      - po
-      - pot
-  - id: pod
-    extensions:
-      - pod
-  - id: poefilter
-    extensions:
-      - filter
-  - id: poke
-    extensions:
-      - pk
-  - id: polar
-    extensions:
-      - polar
-  - id: pony
-    extensions:
-      - pony
-  - id: pory
-    extensions:
-      - pory
-  - id: postcss
-    extensions:
-      - pcss
-      - postcss
-  - id: postscr
-    extensions:
-      - afm
-      - ai
-      - eps
-      - epsf
-      - epsi
-      - pfa
-      - ps
-  - id: pov
-    extensions:
-      - pov
-  - id: povini
-    filenames:
-      - .povrayrc
-  - id: ppd
-    extensions:
-      - ppd
-  - id: ppwiz
-    extensions:
-      - ih
-      - it
-  - id: pq
-    extensions:
-      - pq
-  - id: prisma
-    extensions:
-      - prisma
-  - id: privoxy
-    extensions:
-      - action
-  - id: proc
-    extensions:
-      - pc
-  - id: procmail
-    filenames:
-      - .procmail
-      - .procmailrc
-  - id: profile
-    extensions:
-      - profile
-  - id: prolog
-    extensions:
-      - pdb
-      - pro
-      - prolog
-      - yap
-  - id: promela
-    extensions:
-      - pml
-  - id: proto
-    extensions:
-      - proto
-    grammar: proto
-  - id: protocols
-    filenames:
-      - /etc/protocols
-  - id: prql
-    extensions:
-      - prql
-  - id: ps1
-    extensions:
-      - ps1
-      - psd1
-      - psm1
-      - pssc
-  - id: ps1xml
-    extensions:
-      - ps1xml
-  - id: psf
-    extensions:
-      - psf
-  - id: psl
-    extensions:
-      - psl
-  - id: ptx
-    extensions:
-      - ptx
-  - id: pug
-    extensions:
-      - jade
-      - pug
-  - id: puppet
-    extensions:
-      - pp
-    filenames:
-      - Modulefile
-    grammar: puppet
-  - id: purescript
-    extensions:
-      - purs
-  - id: pymanifest
-    filenames:
-      - MANIFEST.in
-  - id: pyret
-    extensions:
-      - arr
-  - id: pyrex
-    extensions:
-      - pxd
-      - pxi
-      - pyx
-      - pyx+
-  - id: python
-    extensions:
-      - ipy
-      - lmi
-      - ptl
-      - py
-      - py3
-      - pyde
-      - pyi
-      - pyp
-      - pyt
-      - pyw
-      - rpy
-      - tac
-      - vpy
-      - wsgi
-      - xpy
-    filenames:
-      - .gclient
-      - .jline-jython.history
-      - .python_history
-      - .pythonrc
-      - .pythonstartup
-      - DEPS
-      - SConscript
-      - SConstruct
-      - wscript
-    markers:
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - requirements.txt
-      - Pipfile
-    grammar: python
-  - id: ql
-    extensions:
-      - ql
-      - qll
-    grammar: ql
-  - id: qml
-    extensions:
-      - qbs
-      - qml
-  - id: qmldir
-    filenames:
-      - qmldir
-  - id: qmljs
-    extensions:
-      - qmljs
-    grammar: qmljs
-  - id: quarto
-    extensions:
-      - qmd
-  - id: query
-    extensions:
-      - query
-  - id: quickbms
-    extensions:
-      - bms
-  - id: r
-    extensions:
-      - r
-      - rhistory
-      - rsx
-    filenames:
-      - .Rapp.history
-      - .Rhistory
-      - .Rprofile
-      - Rprofile
-      - Rprofile.site
-      - expr-dist
-    grammar: r
-  - id: racket
-    extensions:
-      - rkt
-      - rktd
-      - rktl
-      - scrbl
-    grammar: racket
-  - id: radiance
-    extensions:
-      - mat
-      - rad
-  - id: radvd
-    filenames:
-      - radvd.conf
-  - id: raku
-    extensions:
-      - 6pl
-      - 6pm
+    language_id: perl
+    file_types:
       - nqp
       - p6
-      - p6l
-      - p6m
+      - pl
       - pl6
+      - pm
       - pm6
-      - pod6
+      - psgi
       - raku
       - rakudoc
       - rakumod
       - rakutest
-      - t6
-  - id: raml
-    extensions:
-      - raml
-  - id: rapid
-    extensions:
-      - MODX
-      - MODx
-      - ModX
-      - Modx
-      - SYSX
-      - SYSx
-      - SysX
-      - Sysx
-      - modX
-      - modx
-      - sysX
-      - sysx
-  - id: rasi
-    extensions:
-      - rasi
-      - rasinc
-  - id: ratpoison
-    filenames:
-      - .ratpoisonrc
-      - ratpoisonrc
-  - id: razor
-    extensions:
-      - cshtml
-      - razor
-  - id: rbs
-    extensions:
-      - rbs
-    grammar: rbs
-  - id: readline
-    filenames:
-      - .inputrc
-      - inputrc
-  - id: reason
-    extensions:
-      - rei
-  - id: rego
-    extensions:
-      - rego
-  - id: remind
-    extensions:
-      - rem
-      - remind
-    filenames:
-      - .reminders
-  - id: requirements
-    extensions:
-      - pip
-    filenames:
+      - t
+    globs:
+      - .latexmkrc
+      - latexmkrc
+    shebangs:
+      - perl
+    servers:
+      - perlnavigator
+    grammar: perl
+    markers:
+      - Makefile.PL
+      - cpanfile
+  - id: pest
+    language_id: pest
+    file_types:
+      - pest
+    servers:
+      - pest-language-server
+  - id: php
+    language_id: php
+    file_types:
+      - ctp
+      - inc
+      - php
+      - php4
+      - php5
+      - phtml
+    shebangs:
+      - php
+    servers:
+      - intelephense
+    grammar: php
+    markers:
+      - composer.json
+  - id: picat
+    language_id: picat
+    file_types:
+      - pi
+      - picat
+    shebangs:
+      - picat
+  - id: pip-requirements
+    language_id: pip-requirements
+    globs:
       - constraints.txt
-      - requirements.in
       - requirements.txt
     grammar: requirements
+  - id: pkgbuild
+    language_id: pkgbuild
+    globs:
+      - PKGBUILD
+    servers:
+      - termux-language-server
+      - bash-language-server
+    grammar: bash
+  - id: pkl
+    language_id: pkl
+    file_types:
+      - pcf
+      - pkl
+    globs:
+      - PklProject
+    servers:
+      - pkl-lsp
+    grammar: pkl
+  - id: po
+    language_id: po
+    file_types:
+      - po
+      - pot
+    grammar: po
+  - id: pod
+    language_id: pod
+    file_types:
+      - pod
+    grammar: pod
+  - id: ponylang
+    language_id: ponylang
+    file_types:
+      - pony
+    servers:
+      - pony-lsp
+  - id: powershell
+    language_id: powershell
+    file_types:
+      - ps1
+      - pscc
+      - psd1
+      - psm1
+      - psrc
+    shebangs:
+      - powershell
+      - pwsh
+  - id: prisma
+    language_id: prisma
+    file_types:
+      - prisma
+    servers:
+      - prisma-language-server
+    grammar: prisma
+  - id: prolog
+    language_id: prolog
+    file_types:
+      - pl
+      - prolog
+    shebangs:
+      - swipl
+    servers:
+      - swipl
+  - id: properties
+    language_id: properties
+    file_types:
+      - prefs
+      - properties
+  - id: protobuf
+    language_id: protobuf
+    file_types:
+      - proto
+    servers:
+      - buf
+      - pbkit
+      - protols
+    grammar: proto
+  - id: proverif
+    language_id: proverif
+    file_types:
+      - pv
+  - id: prql
+    language_id: prql
+    file_types:
+      - prql
+    grammar: prql
+  - id: ptx
+    language_id: ptx
+    file_types:
+      - ptx
+  - id: pug
+    language_id: pug
+    file_types:
+      - pug
+    grammar: pug
+  - id: puppet
+    language_id: puppet
+    file_types:
+      - pp
+    servers:
+      - puppet-languageserver
+    grammar: puppet
+  - id: purescript
+    language_id: purescript
+    file_types:
+      - purs
+    servers:
+      - purescript-language-server
+    grammar: purescript
+  - id: python
+    language_id: python
+    file_types:
+      - cpy
+      - ipy
+      - ptl
+      - py
+      - py3
+      - pyi
+      - pyt
+      - pyw
+      - rpy
+    globs:
+      - "*SConscript"
+      - "*SConstruct"
+      - "*sconstruct"
+      - .python_history
+      - .pythonrc
+      - .pythonstartup
+    shebangs:
+      - python
+      - uv
+    servers:
+      - ty
+      - ruff
+      - jedi
+      - pylsp
+      - zuban
+    grammar: python
+    markers:
+      - Pipfile
+      - pyproject.toml
+      - requirements.txt
+      - setup.cfg
+      - setup.py
+  - id: qml
+    language_id: qml
+    file_types:
+      - qml
+    servers:
+      - qmlls
+    grammar: qmljs
+  - id: qmv
+    language_id: qmv
+    globs:
+      - /tmp/qmv*
+  - id: quarto
+    language_id: qmd
+    file_types:
+      - qmd
+    grammar: markdown
+  - id: quint
+    language_id: quint
+    file_types:
+      - qnt
+    servers:
+      - quint-language-server
+  - id: r
+    language_id: r
+    file_types:
+      - R
+      - r
+    globs:
+      - .RHistory
+      - .Rprofile
+      - .radian_profile
+      - Rprofile.site
+      - radian/profile
+    shebangs:
+      - R
+      - r
+    servers:
+      - r
+    grammar: r
+  - id: racket
+    language_id: racket
+    file_types:
+      - rkt
+      - rktd
+      - rktl
+      - scrbl
+      - zuo
+    shebangs:
+      - racket
+      - zuo
+    servers:
+      - racket
+    grammar: racket
+  - id: regex
+    language_id: regex
+    file_types:
+      - regex
+    globs:
+      - .Rbuildignore
+  - id: rego
+    language_id: rego
+    file_types:
+      - rego
+    servers:
+      - regols
+    grammar: rego
   - id: rescript
-    extensions:
+    language_id: rescript
+    file_types:
       - res
-      - resi
-  - id: resolv
-    filenames:
-      - resolv.conf
-  - id: reva
-    extensions:
-      - frt
-  - id: rexx
-    extensions:
-      - jrexx
-      - orx
-      - pprx
-      - rex
-      - rexx
-      - rexxj
-      - rxj
-      - rxo
-      - testGroup
-      - testUnit
-  - id: rhelp
-    extensions:
-      - Rd
-      - rd
-  - id: rib
-    extensions:
-      - rib
-  - id: rmd
-    extensions:
+    servers:
+      - rescript-language-server
+    grammar: rescript
+  - id: ripple
+    language_id: ripple
+    file_types:
+      - ripple
+    servers:
+      - ripple-lsp
+  - id: rmarkdown
+    language_id: rmd
+    file_types:
       - Rmd
-      - Smd
       - rmd
-      - smd
-  - id: rnc
-    extensions:
-      - rnc
-  - id: rng
-    extensions:
-      - rng
-  - id: rnoweb
-    extensions:
-      - Rnw
-      - Snw
-      - rnw
-      - snw
+    servers:
+      - r
+    grammar: markdown
   - id: robot
-    extensions:
+    language_id: robotframework
+    file_types:
       - resource
       - robot
-  - id: robots
-    filenames:
+    servers:
+      - robotcode
+      - robotframework_ls
+    grammar: robot
+  - id: robots.txt
+    language_id: robots.txt
+    globs:
       - robots.txt
-  - id: roc
-    extensions:
-      - roc
   - id: ron
-    extensions:
+    language_id: ron
+    file_types:
       - ron
-  - id: roslyn
-    extensions:
-      - roslyn
-  - id: routeros
-    extensions:
-      - rsc
-  - id: rpcgen
-    extensions:
-      - x
-  - id: rpgle
-    extensions:
-      - rpgle
-      - rpgleinc
-      - sqlrpgle
-  - id: rpl
-    extensions:
-      - rpl
-  - id: rrst
-    extensions:
-      - Rrst
-      - Srst
-      - rrst
-      - srst
+    servers:
+      - ron-lsp
+    grammar: ron
+  - id: rpmspec
+    language_id: rpmspec
+    file_types:
+      - spec
+  - id: rshtml
+    language_id: rshtml
+    globs:
+      - "*.rs.html"
+    servers:
+      - rshtml-analyzer
+      - vscode-html-language-server
+      - superhtml
   - id: rst
-    extensions:
-      - rest
-      - rest.txt
+    language_id: rst
+    file_types:
       - rst
-      - rst.txt
     grammar: rst
-  - id: rtf
-    extensions:
-      - rtf
   - id: ruby
-    extensions:
-      - builder
-      - eye
+    language_id: ruby
+    file_types:
       - gemspec
-      - god
+      - irb
+      - jb
       - jbuilder
-      - mspec
-      - pluginspec
       - podspec
-      - prawn
       - rabl
       - rake
-      - rant
       - rb
       - rbi
-      - rbuild
-      - rbw
-      - rbx
+      - rbs
       - rjs
-      - ru
-      - ruby
-      - rxml
-      - thor
-      - watchr
-    filenames:
-      - .irb_history
+    globs:
+      - "*.Brewfile"
       - .irbrc
-      - .pryrc
       - .simplecov
+      - Appfile
       - Appraisals
       - Berksfile
+      - Berksfile.lock
       - Brewfile
-      - Buildfile
       - Capfile
-      - Dangerfile
+      - Cheffile
       - Deliverfile
       - Fastfile
       - Gemfile
       - Guardfile
-      - Jarfile
-      - Mavenfile
+      - Gymfile
+      - Hobofile
+      - Matchfile
       - Podfile
       - Puppetfile
       - Rakefile
       - Rantfile
+      - Scanfile
       - Snapfile
-      - Steepfile
       - Thorfile
       - Vagrantfile
-      - buildfile
-      - irb_history
-      - irbrc
+      - gemfile
       - rakefile
-      - rantfile
+    shebangs:
+      - ruby
+    servers:
+      - ruby-lsp
+      - solargraph
+    grammar: rbs
     markers:
       - Gemfile
-    grammar: ruby
-  - id: rune
-    extensions:
-      - rune
   - id: rust
-    extensions:
+    language_id: rust
+    file_types:
       - rs
-      - rs.in
+    shebangs:
+      - cargo
+      - rust-script
+    servers:
+      - rust-analyzer
+    grammar: rust
     markers:
       - Cargo.toml
-    grammar: rust
   - id: sage
-    extensions:
+    language_id: sage
+    file_types:
       - sage
-      - sagews
-  - id: salt
-    extensions:
-      - sls
-  - id: samba
-    filenames:
-      - smb.conf
-  - id: sas
-    extensions:
-      - sas
-  - id: sass
-    extensions:
-      - sass
-  - id: sbt
-    extensions:
-      - sbt
+    grammar: python
   - id: scala
-    extensions:
-      - kojo
-      - mill
+    language_id: scala
+    file_types:
+      - sbt
       - sc
       - scala
+    servers:
+      - metals
+    grammar: scala
     markers:
       - build.sbt
       - build.sc
-    grammar: scala
+  - id: scfg
+    language_id: scfg
+    globs:
+      - kanshi/config
   - id: scheme
-    extensions:
-      - music
-      - satc
-      - sch
+    language_id: scheme
+    file_types:
       - scm
       - sld
-      - sprite
-      - sps
       - ss
-      - stcd
-      - stcp
-      - stf
-      - stl
-      - strf
-      - stsg
-      - stwm
-      - stxt
-    filenames:
-      - .guile
-      - .lips_repl_history
+    shebangs:
+      - chicken
+      - guile
+      - scheme
     grammar: scheme
-  - id: scheme.guile
-  - id: scilab
-    extensions:
-      - sce
-      - sci
-      - tst
-  - id: screen
-    filenames:
-      - .screenrc
-      - screenrc
   - id: scss
-    extensions:
+    language_id: scss
+    file_types:
       - scss
-  - id: sd
-    extensions:
-      - sd
-  - id: sdc
-    extensions:
-      - sdc
-    related:
-      - tcl
-      - xdc
-  - id: sdl
-    extensions:
-      - pr
-      - sdl
-  - id: sed
-    extensions:
-      - sed
-  - id: sensors
-    filenames:
-      - /etc/sensors.conf
-      - /etc/sensors3.conf
-  - id: services
-    filenames:
-      - /etc/services
-  - id: setserial
-    filenames:
-      - /etc/serial.conf
-  - id: sexplib
-    extensions:
-      - sexp
+    servers:
+      - vscode-css-language-server
+    grammar: scss
   - id: sgf
-    extensions:
+    language_id: sgf
+    file_types:
       - sgf
-  - id: sh
-    extensions:
-      - bash
-      - command
-      - ksh
-      - la
-      - lai
-      - lo
-      - mdd
-      - pacscript
-      - sbatch
-      - sh
-      - sh.in
-      - slurm
-      - tmux
-      - tool
-      - trigger
-    filenames:
-      - .ash_history
-      - .bash_aliases
-      - .bash_functions
-      - .bash_history
-      - .bash_logout
-      - .bash_profile
-      - .bashrc
-      - .cshrc
-      - .devscripts
-      - .envrc
-      - .flaskenv
-      - .kshrc
-      - .login
-      - .makepkg.conf
-      - .profile
-      - .xinitrc
-      - .xprofile
-      - .xsession
-      - /etc/udev/cdsymlinks.conf
-      - 9fs
-      - PKGBUILD
-      - bash_aliases
-      - bash_logout
-      - bash_profile
-      - bashrc
-      - cshrc
-      - devscripts.conf
-      - gradlew
-      - kshrc
-      - login
-      - makepkg.conf
-      - man
-      - mvnw
-      - profile
-      - tmux.conf
-      - user-dirs.defaults
-      - user-dirs.dirs
-      - xinitrc
-      - xsession
-      - zlogin
-      - zlogout
-      - zprofile
-      - zshenv
-      - zshrc
-    related:
-      - bash
-      - zsh
-    grammar: bash
-  - id: shaderslang
-    extensions:
-      - slang
-  - id: sieve
-    extensions:
-      - sieve
-      - siv
-  - id: simula
-    extensions:
-      - sim
-  - id: sinda
-    extensions:
-      - s85
-      - sin
-  - id: sisu
-    extensions:
-      - -sst
-      - _sst
-      - ssi
-      - ssm
-      - sst
-  - id: sixtyfps
-    extensions:
-      - sixtyfps
-  - id: skhd
-    filenames:
-      - .skhdrc
-      - skhdrc
-  - id: skill
-    extensions:
-      - cdf
-      - il
-      - ils
+  - id: shellcheckrc
+    language_id: shellcheckrc
+    globs:
+      - .shellcheckrc
+      - shellcheckrc
   - id: slang
-    extensions:
-      - sl
-  - id: slice
-    extensions:
-      - ice
-  - id: slim
-    extensions:
-      - slim
+    language_id: slang
+    file_types:
+      - slang
+    servers:
+      - slangd
+    grammar: slang
   - id: slint
-    extensions:
+    language_id: slint
+    file_types:
       - slint
-  - id: slpconf
-    filenames:
-      - /etc/slp.conf
-  - id: slpreg
-    filenames:
-      - /etc/slp.reg
-  - id: slpspi
-    filenames:
-      - /etc/slp.spi
-  - id: slrnrc
-    filenames:
-      - .slrnrc
-  - id: slrnsc
-    extensions:
-      - score
-  - id: sls
-  - id: sm
-    filenames:
-      - sendmail.cf
+    servers:
+      - slint-lsp
+    grammar: slint
+  - id: slisp
+    language_id: slisp
+    file_types:
+      - sl
   - id: smali
-    extensions:
+    language_id: smali
+    file_types:
       - smali
-  - id: smarty
-    extensions:
-      - tpl
-  - id: smcl
-    extensions:
-      - hlp
-      - ihlp
-      - smcl
-  - id: smith
-    extensions:
-      - smith
-      - smt
+    servers:
+      - smalisp
+    grammar: smali
   - id: smithy
-    extensions:
+    language_id: smithy
+    file_types:
       - smithy
+    servers:
+      - cs
+    grammar: smithy
   - id: sml
-    extensions:
+    language_id: sml
+    file_types:
       - fun
       - sig
       - sml
-  - id: smt2
-    extensions:
-      - smt2
+    servers:
+      - millet
   - id: snakemake
-    extensions:
+    language_id: snakemake
+    file_types:
       - smk
-      - snakefile
-    filenames:
+    globs:
       - Snakefile
-  - id: snobol4
-    extensions:
-      - sno
-      - spt
+    servers:
+      - pylsp
+    grammar: snakemake
   - id: solidity
-    extensions:
+    language_id: solidity
+    file_types:
       - sol
+    servers:
+      - solc
     grammar: solidity
-  - id: solution
-    extensions:
-      - sln
-  - id: soy
-    extensions:
-      - soy
-  - id: spade
-    extensions:
-      - spade
-  - id: sparql
-    extensions:
-      - rq
-      - sparql
-  - id: spec
-    extensions:
-      - spec
-  - id: spice
-    extensions:
+  - id: sourcepawn
+    language_id: sourcepawn
+    file_types:
+      - inc
       - sp
-      - spice
-  - id: spup
-    extensions:
-      - spd
-      - spdata
-      - speedup
-  - id: spyce
-    extensions:
-      - spi
-      - spy
+    servers:
+      - sourcepawn-studio
+  - id: spade
+    language_id: spade
+    file_types:
+      - spade
+    servers:
+      - spade-language-server
+  - id: spicedb
+    language_id: spicedb
+    file_types:
+      - zed
   - id: sql
-    extensions:
-      - pkb
-      - pks
+    language_id: sql
+    file_types:
+      - dsql
       - sql
-      - tab
-      - tyb
-      - tyc
-      - udf
-      - viw
-    filenames:
-      - .sqlite_history
-  - id: sqlj
-    extensions:
-      - sqlj
-  - id: sqr
-    extensions:
-      - sqi
-      - sqr
-  - id: squid
-    filenames:
-      - squid.conf
-  - id: squirrel
-    extensions:
-      - nut
-  - id: srec
-    extensions:
-      - mot
-      - s19
-      - s28
-      - s37
-      - srec
-  - id: srt
-    extensions:
-      - srt
-  - id: ss
-  - id: ssa
-    extensions:
-      - ass
-      - ssa
-  - id: sshallowedsigners
-    extensions:
-      - allowed_signers
-    filenames:
-      - allowed_signers
-  - id: sshconfig
-    filenames:
-      - ssh-config
-      - ssh_config
-      - sshconfig
-      - sshconfig.snip
-      - sshd-config
-    related:
-      - sshdconfig
-  - id: sshdconfig
-    filenames:
-      - sshd_config
-    related:
-      - sshconfig
-  - id: st
-    extensions:
-      - st
-  - id: stan
-    extensions:
-      - stan
-  - id: star
+    grammar: sql
+  - id: ssh_client_config
+    language_id: ssh_client_config
+    globs:
+      - .ssh/config
+      - /etc/ssh/ssh_config
+      - ssh_config.d/*.conf
   - id: starlark
-    extensions:
-      - ipd
-      - sky
-      - star
-      - starlark
-    filenames:
-      - BUILD.bazel
-      - MODULE.bazel
-      - WORKSPACE.bazel
-    related:
+    language_id: starlark
+    file_types:
+      - bazel
+      - bxl
       - bzl
+      - star
+    globs:
+      - BUCK
+      - BUILD
+      - BUILD.*
+      - PACKAGE
+      - WORKSPACE
+      - WORKSPACE.bzlmod
+    servers:
+      - starpls
+      - buck2
     grammar: starlark
-  - id: stata
-    extensions:
-      - ado
-      - do
-      - doh
-      - imata
-      - mata
-      - matah
-      - sthlp
-  - id: stp
-    extensions:
-      - stp
-  - id: stylus
-    extensions:
-      - styl
-      - stylus
-  - id: sudoers
-    filenames:
-      - /etc/sudoers
-      - sudoers.tmp
-  - id: sugarss
-    extensions:
-      - sss
+  - id: strace
+    language_id: strace
+    file_types:
+      - strace
+  - id: strictdoc
+    language_id: strictdoc
+    file_types:
+      - sdoc
+      - sgra
+  - id: styx
+    language_id: styx
+    file_types:
+      - styx
+    servers:
+      - styx
   - id: supercollider
-    extensions:
+    language_id: supercollider
+    file_types:
       - quark
+      - sc
       - scd
-  - id: superhtml
-    extensions:
-      - superhtml
-  - id: surface
-    extensions:
-      - sface
+    grammar: supercollider
   - id: svelte
-    extensions:
+    language_id: svelte
+    file_types:
       - svelte
-    markers:
-      - package.json
+    servers:
+      - svelteserver
     grammar: html
     embeds:
       - javascript
       - tsx
       - typescript
-  - id: svg
-    extensions:
-      - svg
+    markers:
+      - package.json
   - id: sway
-    extensions:
+    language_id: sway
+    file_types:
       - sw
+    servers:
+      - forc
+    grammar: sway
   - id: swift
-    extensions:
+    language_id: swift
+    file_types:
       - swift
       - swiftinterface
+    servers:
+      - sourcekit-lsp
+    grammar: swift
     markers:
       - Package.swift
       - project.pbxproj
-    grammar: swift
-  - id: swig
-    extensions:
-      - i
-      - swg
-      - swig
-  - id: sysctl
-    filenames:
-      - /etc/sysctl.conf
-  - id: sysml
-    extensions:
-      - sysml
   - id: systemd
-    extensions:
-      - systemd
+    language_id: systemd
+    file_types:
+      - automount
+      - build
+      - container
+      - device
+      - image
+      - kube
+      - mount
+      - network
+      - nspawn
+      - path
+      - scope
+      - service
+      - slice
+      - socket
+      - swap
+      - target
+      - timer
+      - volume
+    globs:
+      - containers/systemd/**/*.pod
+      - systemd/**/*.conf
+    servers:
+      - systemd-lsp
   - id: systemverilog
-    extensions:
+    language_id: systemverilog
+    file_types:
       - sv
       - svh
-      - vh
+    servers:
+      - svlangserver
+      - verible-verilog-ls
+    grammar: systemverilog
+  - id: t32
+    language_id: t32
+    file_types:
+      - cmm
+      - t32
   - id: tablegen
-    extensions:
+    language_id: tablegen
+    file_types:
       - td
-  - id: tags
-    filenames:
-      - tags
-  - id: tak
-    extensions:
-      - tak
-  - id: tal
-    extensions:
-      - tal
-  - id: taskdata
-    filenames:
-      - completed.data
-      - pending.data
-      - undo.data
-  - id: taskedit
-    extensions:
+    grammar: tablegen
+  - id: tact
+    language_id: tact
+    file_types:
+      - tact
+  - id: task
+    language_id: task
+    file_types:
       - task
   - id: tcl
-    extensions:
-      - adp
-      - itcl
-      - itk
-      - jacl
+    language_id: tcl
+    file_types:
       - tcl
-      - tcl.in
-      - tk
-      - tm
-      - xdc
-    filenames:
-      - .tclsh-history
-      - .tclshrc
-      - .wishrc
-      - .xsctcmdhistory
-      - .xsdbcmdhistory
-      - owh
-      - starfield
-      - tclsh.rc
-    related:
-      - sdc
-      - xdc
+    shebangs:
+      - jimsh
+      - tclish
+      - tclsh
+      - wish
+    grammar: tcl
   - id: teal
-    extensions:
+    language_id: teal
+    file_types:
       - tl
+    servers:
+      - teal-language-server
+    grammar: teal
   - id: templ
-    extensions:
+    language_id: templ
+    file_types:
+      - templ
+    servers:
       - templ
     grammar: templ
-  - id: template
-    extensions:
-      - tmpl
   - id: tera
-    extensions:
+    language_id: tera
+    file_types:
       - tera
     grammar: tera
-  - id: terminfo
-    extensions:
-      - ti
-  - id: terraform
-    extensions:
-      - terraform
-    related:
-      - hcl
-      - opentofu
-    grammar: hcl
-  - id: terraform-vars
-    extensions:
+  - id: textproto
+    language_id: textproto
+    file_types:
+      - textpb
+      - textproto
+      - txtpb
+  - id: tfvars
+    language_id: terraform-vars
+    file_types:
       - tfvars
-    grammar: hcl
-  - id: tesc
-  - id: tese
-  - id: tex
-    extensions:
-      - aux
-      - bbl
-      - bbx
-      - beamer
-      - brf
-      - cbx
-      - clo
-      - dtx
-      - eps_tex
-      - ind
-      - ins
-      - latex
-      - lbx
-      - loe
-      - lof
-      - ltx
-      - nav
-      - nlo
-      - nls
-      - pdf_tex
-      - pgf
-      - pygstyle
-      - pygtex
-      - sty
-      - tex
-      - thm
-      - tikz
-      - toc
-      - vrb
-  - id: texinfo
-    extensions:
-      - texi
-      - texinfo
-      - txi
-  - id: texmf
-    filenames:
-      - texmf.cnf
-  - id: text
-    extensions:
-      - no
-      - text
-      - txt
-    filenames:
-      - AUTHORS
-      - CITATION
-      - CITATIONS
-      - COPYING
-      - COPYING.regex
-      - COPYRIGHT.regex
-      - FONTLOG
-      - INSTALL
-      - INSTALL.mysql
-      - LICENSE
-      - LICENSE.mysql
-      - NEWS
-      - README.me
-      - README.mysql
-      - README.nss
-      - README.pc
-      - click.me
-      - delete.me
-      - keep.me
-      - package.mask
-      - package.use.mask
-      - package.use.stable.mask
-      - read.me
-      - readme.1st
-      - test.me
-      - use.mask
-      - use.stable.mask
-  - id: tf
-    filenames:
-      - .tfrc
-      - tfrc
+    servers:
+      - terraform-ls
     grammar: hcl
   - id: thrift
-    extensions:
+    language_id: thrift
+    file_types:
       - thrift
-  - id: tidy
-    filenames:
-      - .tidyrc
-      - tidy.conf
-      - tidyrc
-  - id: tiger
-    extensions:
-      - tig
-  - id: tiltfile
-    extensions:
-      - Tiltfile
+    grammar: thrift
+  - id: tilt
+    language_id: tilt
+    file_types:
       - tiltfile
-    filenames:
+    globs:
       - Tiltfile
-      - tiltfile
-  - id: tla
-    extensions:
+    servers:
+      - tilt
+    grammar: python
+  - id: tlaplus
+    language_id: tlaplus
+    file_types:
       - tla
-  - id: tli
-    extensions:
-      - tli
-  - id: tmux
-    filenames:
-      - .tmux.conf
+  - id: todotxt
+    language_id: todotxt
+    file_types:
+      - todotxt
+    globs:
+      - "*.todo.txt"
   - id: tolk
-    extensions:
+    language_id: tolk
+    file_types:
       - tolk
   - id: toml
-    extensions:
+    language_id: toml
+    file_types:
       - toml
-      - toml.example
-    filenames:
-      - .black
-      - /.cargo/config
-      - /.cargo/credentials
+    globs:
       - Cargo.lock
-      - Cargo.toml.orig
-      - Gopkg.lock
-      - Pipfile
-      - mise.local.lock
-      - mise.lock
+      - containers.conf
+      - containers.conf.d/*.conf
+      - containers.conf.modules/*.conf
+      - mounts.conf
       - pdm.lock
       - poetry.lock
+      - policy.conf
+      - registries.conf
+      - staticcheck.conf
+      - storage.conf
       - uv.lock
-  - id: tpp
-    extensions:
-      - tpp
-  - id: tptp
-    extensions:
-      - tptp
-  - id: trace32
-    extensions:
-      - cmm
-      - cmmt
-      - t32
-  - id: treetop
-    extensions:
-      - treetop
-  - id: trig
-    extensions:
-      - trig
-  - id: trustees
-    filenames:
-      - trustees.conf
-  - id: tsalt
-    extensions:
-      - slt
-  - id: tsscl
-    extensions:
-      - tsscl
-  - id: tssgm
-    extensions:
-      - tssgm
-  - id: tssop
-    extensions:
-      - tssop
-  - id: tsv
-    extensions:
-      - tsv
-      - vcf
-  - id: ttcn
-    extensions:
-      - ttcn
-  - id: ttl
-  - id: turtle
-    extensions:
-      - ttl
-  - id: tutor
-    extensions:
-      - tutor
+    servers:
+      - taplo
+      - tombi
+    grammar: toml
+  - id: tql
+    language_id: tql
+    file_types:
+      - tql
+  - id: tsq
+    language_id: tsq
+    globs:
+      - highlights.scm
+      - indents.scm
+      - injections.scm
+      - locals.scm
+      - queries/*.scm
+      - tags.scm
+      - textobjects.scm
+    servers:
+      - ts_query_ls
+    grammar: query
+  - id: tsx
+    language_id: typescriptreact
+    file_types:
+      - tsx
+    servers:
+      - typescript-language-server
+    grammar: tsx
+    markers:
+      - package.json
+      - tsconfig.json
   - id: twig
-    extensions:
+    language_id: twig
+    file_types:
       - twig
-  - id: typ
+    grammar: twig
   - id: typescript
-    extensions:
+    language_id: typescript
+    file_types:
       - cts
       - mts
       - ts
-    filenames:
-      - .ts_node_repl_history
+    shebangs:
+      - bun
+      - deno
+      - ts-node
+    servers:
+      - typescript-language-server
+    grammar: typescript
     markers:
-      - tsconfig.json
-      - package.json
       - deno.json
       - deno.jsonc
-    grammar: typescript
-  - id: typescript.glimmer
-    extensions:
-      - gts
-  - id: typescriptreact
-    extensions:
-      - tsx
-    markers:
-      - tsconfig.json
       - package.json
-    grammar: tsx
+      - tsconfig.json
   - id: typespec
-    extensions:
+    language_id: typespec
+    file_types:
       - tsp
+    servers:
+      - typespec
+    grammar: typespec
   - id: typst
-    extensions:
+    language_id: typst
+    file_types:
       - typ
-  - id: uc
-    extensions:
-      - uc
-  - id: udevconf
-    filenames:
-      - /etc/udev/udev.conf
-  - id: uil
-    extensions:
-      - uil
-      - uit
-  - id: uiua
-    extensions:
-      - ua
+      - typst
+    servers:
+      - tinymist
+    grammar: typst
   - id: ungrammar
-    extensions:
+    language_id: ungrammar
+    file_types:
       - ungram
+      - ungrammar
+    grammar: ungrammar
   - id: unison
-    extensions:
+    language_id: unison
+    file_types:
       - u
-      - uu
-  - id: updatedb
-    filenames:
-      - /etc/updatedb.conf
-  - id: upf
-    extensions:
-      - upf
-  - id: upstreamlog
-    filenames:
-      - fdrupstream.log
-  - id: urlshortcut
-    extensions:
-      - url
-  - id: usd
-    extensions:
-      - usd
-      - usda
-  - id: uvl
-    extensions:
-      - uvl
+    grammar: unison
+  - id: uxntal
+    language_id: uxntal
+    file_types:
+      - tal
   - id: v
-    extensions:
+    language_id: v
+    file_types:
       - v
       - vsh
       - vv
-    related:
-      - vlang
+    shebangs:
+      - v run
+    servers:
+      - vlang-language-server
+    grammar: v
   - id: vala
-    extensions:
+    language_id: vala
+    file_types:
       - vala
       - vapi
-  - id: vb
-    extensions:
-      - ctl
-      - dob
-      - dsm
-      - dsr
-      - pag
-      - sba
-      - vb
-      - vbs
-  - id: vdf
-    extensions:
-      - vdf
-      - vmf
-  - id: vdmpp
-    extensions:
-      - vdmpp
-      - vpp
-  - id: vdmrt
-    extensions:
-      - vdmrt
-  - id: vdmsl
-    extensions:
-      - vdm
-      - vdmsl
+    servers:
+      - vala-language-server
+    grammar: vala
+  - id: varlink
+    language_id: varlink
+    file_types:
+      - varlink
+    servers:
+      - varlink-language-server
   - id: vento
-    extensions:
+    language_id: vento
+    file_types:
       - vto
-  - id: vera
-    extensions:
-      - vr
-      - vrh
-      - vri
+    grammar: vento
   - id: verilog
-    extensions:
-      - veo
-  - id: verilogams
-    extensions:
-      - va
-      - vams
-  - id: vert
-  - id: veryl
-    extensions:
-      - veryl
-  - id: vgrindefs
-    filenames:
-      - vgrindefs
-  - id: vhd
+    language_id: verilog
+    file_types:
+      - v
+      - vh
+    servers:
+      - verible-verilog-ls
   - id: vhdl
-    extensions:
-      - hdl
-      - vbe
+    language_id: vhdl
+    file_types:
       - vhd
       - vhdl
-      - vhf
-      - vhi
-      - vho
-      - vhs
-      - vht
-      - vhw
-      - vst
+    servers:
+      - vhdl_ls
     grammar: vhdl
   - id: vhs
-    extensions:
+    language_id: vhs
+    file_types:
       - tape
+    grammar: vhs
   - id: vim
-    extensions:
-      - vba
+    language_id: vim
+    file_types:
       - vim
-      - vimrc
-      - vmb
-    filenames:
+    globs:
       - .exrc
-      - .gvimrc
-      - .netrwhist
       - .nvimrc
       - .vimrc
-      - _exrc
-      - _vimrc
-      - gvimrc
-      - nvimrc
-      - vimrc
-  - id: viminfo
-    filenames:
-      - .viminfo
-      - _viminfo
-  - id: visualforce
-    extensions:
-      - visualforce
-  - id: vlang
-    extensions:
-      - vlang
-    related:
-      - v
-  - id: vmasm
-    extensions:
-      - mar
-  - id: voscm
-    extensions:
-      - cm
-  - id: vrml
-    extensions:
-      - wrl
-  - id: vroom
-    extensions:
-      - vroom
-  - id: vsh
   - id: vue
-    extensions:
+    language_id: vue
+    file_types:
       - vue
-    markers:
-      - package.json
+    servers:
+      - vuels
     grammar: html
     embeds:
       - javascript
       - tsx
       - typescript
-  - id: vue-html
-  - id: vv
-  - id: wat
-    extensions:
+    markers:
+      - package.json
+  - id: wast
+    language_id: wast
+    file_types:
       - wast
+  - id: wat
+    language_id: wat
+    file_types:
       - wat
-  - id: wdl
-    extensions:
-      - wdl
-  - id: webmacro
-    extensions:
-      - wm
-  - id: wget
-    filenames:
-      - .wgetrc
-      - wgetrc
-  - id: wget2
-    filenames:
-      - .wget2rc
-      - wget2rc
+    servers:
+      - wasm-language-tools
+  - id: webc
+    language_id: webc
+    file_types:
+      - webc
+    grammar: html
+  - id: werk
+    language_id: werk
+    file_types:
+      - werk
+    globs:
+      - Werkfile
+  - id: wesl
+    language_id: wesl
+    file_types:
+      - wesl
   - id: wgsl
-    extensions:
+    language_id: wgsl
+    file_types:
       - wgsl
-  - id: winbatch
-    extensions:
-      - wbt
-    related:
-      - dosbatch
+    servers:
+      - wgsl-analyzer
+    grammar: wgsl
+  - id: wikitext
+    language_id: wikitext
+    file_types:
+      - mediawiki
+      - wikimedia
+      - wikitext
+    servers:
+      - wikitext-lsp
   - id: wit
-    extensions:
+    language_id: wit
+    file_types:
       - wit
-  - id: wks
-    extensions:
-      - wks
-  - id: wml
-    extensions:
-      - wml
-  - id: wsh
-    extensions:
-      - wsc
-      - wsf
-  - id: wsml
-    extensions:
-      - wsml
-  - id: wvdial
-    filenames:
-      - .wvdialrc
-      - wvdial.conf
-  - id: xcompose
-    filenames:
-      - .XCompose
-      - Compose
-      - XCompose
-      - xcompose
-    grammar: xcompose
-  - id: xdc
-    related:
-      - sdc
-      - tcl
-  - id: xdefaults
-    extensions:
-      - ad
-    filenames:
-      - .Xdefaults
-      - .Xpdefaults
-      - .Xresources
-      - xdm-config
-  - id: xhtml
-    extensions:
-      - xht
-      - xhtml
-    related:
-      - html
-  - id: xinetd
-    filenames:
-      - /etc/xinetd.conf
-  - id: xmath
-    extensions:
-      - msc
-      - msf
+    grammar: wit
+  - id: woodpecker-ci
+    language_id: woodpecker-ci
+    globs:
+      - .woodpecker.yaml
+      - .woodpecker/*.yaml
+      - .woodpecker/*.yml
+    servers:
+      - yaml-language-server
+    grammar: yaml
+  - id: wren
+    language_id: wren
+    file_types:
+      - wren
+  - id: xit
+    language_id: xit
+    file_types:
+      - xit
   - id: xml
-    extensions:
-      - adml
-      - admx
-      - ant
+    language_id: xml
+    file_types:
+      - ascx
       - atom
       - axaml
       - axml
-      - builds
-      - bxml
-      - ccproj
-      - ccxml
-      - cdxml
-      - clixml
-      - cproject
-      - cscfg
-      - csdef
+      - bpmn
+      - checkstyle
+      - cpt
       - csl
-      - csproj
-      - ct
-      - depproj
+      - csproj.user
       - dita
       - ditamap
-      - ditaval
-      - dll.config
-      - dotsettings
-      - filters
-      - fsproj
+      - dtml
+      - fods
+      - fodt
       - fxml
-      - glade
+      - gir
+      - glif
       - gml
-      - gmx
       - gpx
-      - grxml
-      - gst
-      - hzp
-      - icls
       - iml
-      - ivy
-      - jelly
-      - jsproj
+      - isml
+      - itermcolors
+      - jmx
       - kml
       - launch
-      - mdpolicy
-      - meta4
-      - mjml
-      - mm
-      - mmi
+      - menu
+      - mobileconfig
       - mpd
+      - musicxml
       - mxml
-      - natvis
-      - ndproj
-      - nproj
+      - ncx
       - nuspec
-      - odd
+      - opml
+      - osc
       - osm
-      - pkgproj
-      - proj
-      - props
-      - psc1
+      - plist
+      - policy
+      - pproj
       - pt
+      - publishsettings
       - pubxml
-      - qhelp
+      - pubxml.user
+      - rbxlx
       - rbxmx
-      - rdf
-      - reanim
       - resx
+      - rng
       - rss
-      - scxml
-      - sfproj
       - shproj
-      - slnx
-      - spfm
-      - srdf
+      - smil
       - storyboard
       - sublime-snippet
-      - targets
-      - tml
-      - tpm
+      - svg
+      - terminal
+      - tld
+      - tmx
       - ui
-      - urdf
-      - ux
-      - vbproj
+      - vbproj.user
       - vcxproj
-      - vsixmanifest
-      - vssettings
-      - vstemplate
-      - vxml
+      - vcxproj.filters
       - wixproj
-      - wpl
       - wsdl
       - wxi
-      - wxl
       - wxs
-      - x3d
-      - xacro
       - xaml
-      - xba
-      - xcu
+      - xbl
       - xib
-      - xlb
-      - xlc
       - xlf
       - xliff
-      - xmi
       - xml
-      - xml.dist
       - xmp
-      - xpfm
-      - xpr
-      - xproj
-      - xspec
+      - xoml
+      - xpdl
+      - xrc
+      - xsd
+      - xsl
       - xul
-      - zcml
-    filenames:
-      - .classpath
-      - .cproject
-      - .project
-      - /etc/blkid.tab
-      - /etc/blkid.tab.old
-      - App.config
-      - Directory.Build.props
-      - Directory.Build.targets
-      - Directory.Packages.props
-      - NuGet.config
-      - Settings.StyleCop
-      - Web.Debug.config
-      - Web.Release.config
-      - Web.config
-      - fglrxrc
-      - fonts.conf
-      - packages.config
-    related:
-      - xsd
-  - id: xpm2
-    extensions:
-      - xpm2
-  - id: xquery
-    extensions:
-      - xq
-      - xql
-      - xqm
-      - xquery
-      - xqy
-  - id: xs
-    extensions:
-      - xs
-  - id: xsd
-    extensions:
-      - xsd
-    related:
-      - xml
-  - id: xsl
-    related:
-      - xslt
-  - id: xslt
-    extensions:
-      - xsl
-      - xslt
-    related:
-      - xsl
-  - id: yacc
-    extensions:
-      - y
-      - y++
-      - yacc
-      - yxx
-      - yy
+    globs:
+      - "*.tm[Ll]anguage"
+      - "*.tm[Pp]references"
+      - "*.tm[Tt]heme"
+    grammar: xml
+  - id: xtc
+    language_id: xtc
+    file_types:
+      - xoa
+      - xpc
+      - xtc
+  - id: xwiki
+    language_id: xwiki
+    file_types:
+      - xwiki
   - id: yaml
-    extensions:
-      - cff
-      - eyaml
-      - ksy
-      - kyaml
-      - kyml
-      - mir
-      - mplstyle
-      - reek
-      - rviz
+    language_id: yaml
+    file_types:
+      - bu
       - sublime-syntax
-      - syntax
       - yaml
-      - yaml-tmlanguage
-      - yaml.sed
       - yml
-      - yml.mysql
-    filenames:
+    globs:
+      - .bundle/config
       - .clang-format
       - .clang-tidy
       - .clangd
-      - .condarc
-      - .gemrc
-      - .mambarc
-      - CITATION.cff
-      - buf.lock
-      - condarc
-      - glide.lock
-      - mambarc
-      - matplotlibrc
-      - pixi.lock
+      - .gem/credentials
+      - .kube/config
+      - .kube/kuberc
+      - .prettierrc
+      - .puppeteerrc
+      - .stylelintrc
       - yarn.lock
-    related:
-      - yml
+    servers:
+      - yaml-language-server
+      - ansible-language-server
     grammar: yaml
-  - id: yaml.ansible
-  - id: yaml.docker-compose
-  - id: yaml.gitlab
-  - id: yaml.helm-values
-  - id: yaml.openapi
-  - id: yang
-    extensions:
-      - yang
-  - id: yar
   - id: yara
-    extensions:
+    language_id: yara
+    file_types:
       - yar
       - yara
-  - id: yml
-    related:
-      - yaml
-  - id: yql
-    extensions:
-      - yql
+    servers:
+      - yls
   - id: yuck
-    extensions:
+    language_id: yuck
+    file_types:
       - yuck
-  - id: z8a
-    extensions:
-      - z8a
-  - id: zathurarc
-    filenames:
-      - zathurarc
-  - id: zf
-    extensions:
-      - zf
+    grammar: yuck
   - id: zig
-    extensions:
+    language_id: zig
+    file_types:
       - zig
-      - zig.zon
       - zon
+    servers:
+      - zls
+    grammar: zig
     markers:
       - build.zig
-    grammar: zig
-  - id: ziggy
-    extensions:
-      - ziggy
-  - id: ziggy_schema
-    extensions:
-      - ziggy-schema
-  - id: zimbu
-    extensions:
-      - zu
-  - id: zimbutempl
-    extensions:
-      - zut
-  - id: zir
-    extensions:
-      - zir
-  - id: zserio
-    extensions:
-      - zs
-  - id: zsh
-    extensions:
-      - zsh
-      - zsh-theme
-      - zunit
-    filenames:
-      - .zcompdump
-      - .zfbfmarks
-      - .zlogin
-      - .zlogout
-      - .zprofile
-      - .zsh_history
-      - .zshenv
-      - .zshrc
-      - /etc/zprofile
-    related:
-      - bash
-      - sh
-    grammar: zsh

@@ -1,4 +1,4 @@
-schema_version: 2
+schema_version: 3
 filetypes:
   astro:
     markers:
@@ -35,27 +35,27 @@ filetypes:
     grammar: go
   haskell:
     markers:
-      - stack.yaml
       - cabal.project
-      - package.yaml
       - hie.yaml
+      - package.yaml
+      - stack.yaml
   java:
     markers:
-      - pom.xml
       - build.gradle
       - build.gradle.kts
+      - pom.xml
     grammar: java
   javascript:
     markers:
-      - package.json
-      - jsconfig.json
       - deno.json
       - deno.jsonc
-    grammar: javascript
-  javascriptreact:
-    markers:
-      - package.json
       - jsconfig.json
+      - package.json
+    grammar: javascript
+  jsx:
+    markers:
+      - jsconfig.json
+      - package.json
     grammar: javascript
   julia:
     markers:
@@ -65,24 +65,24 @@ filetypes:
       - dune-project
   perl:
     markers:
-      - cpanfile
       - Makefile.PL
+      - cpanfile
   php:
     markers:
       - composer.json
     grammar: php
   python:
     markers:
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - requirements.txt
       - Pipfile
+      - pyproject.toml
+      - requirements.txt
+      - setup.cfg
+      - setup.py
     grammar: python
   ruby:
     markers:
       - Gemfile
-    grammar: ruby
+    grammar: rbs
   rust:
     markers:
       - Cargo.toml
@@ -107,15 +107,15 @@ filetypes:
     grammar: swift
   typescript:
     markers:
-      - tsconfig.json
-      - package.json
       - deno.json
       - deno.jsonc
-    grammar: typescript
-  typescriptreact:
-    markers:
-      - tsconfig.json
       - package.json
+      - tsconfig.json
+    grammar: typescript
+  tsx:
+    markers:
+      - package.json
+      - tsconfig.json
     grammar: tsx
   vue:
     markers:
@@ -133,9 +133,7 @@ filetypes:
     grammar: ada
   agda:
     grammar: agda
-  arduino:
-    grammar: arduino
-  asm:
+  nasm:
     grammar: asm
   bash:
     grammar: bash
@@ -143,18 +141,14 @@ filetypes:
     grammar: beancount
   bicep:
     grammar: bicep
-  bpftrace:
-    grammar: bpftrace
   c:
     grammar: c
   cmake:
     grammar: cmake
   cpp:
-    grammar: cpp
+    grammar: cuda
   css:
     grammar: css
-  cuda:
-    grammar: cuda
   cue:
     grammar: cue
   d:
@@ -167,14 +161,8 @@ filetypes:
     grammar: earthfile
   fish:
     grammar: fish
-  foam:
-    grammar: foam
   gdscript:
     grammar: gdscript
-  gdshader:
-    grammar: gdshader
-  gitattributes:
-    grammar: gitattributes
   hcl:
     grammar: hcl
   html:
@@ -192,34 +180,28 @@ filetypes:
   make:
     grammar: make
   matlab:
-    grammar: matlab
+    grammar: objc
   nginx:
     grammar: nginx
   nickel:
     grammar: nickel
   nix:
     grammar: nix
-  objc:
-    grammar: objc
   odin:
     grammar: odin
   pascal:
     grammar: pascal
-  proto:
+  protobuf:
     grammar: proto
   puppet:
     grammar: puppet
-  ql:
+  codeql:
     grammar: ql
-  qmljs:
-    grammar: qmljs
   r:
     grammar: r
   racket:
     grammar: racket
-  rbs:
-    grammar: rbs
-  requirements:
+  pip-requirements:
     grammar: requirements
   rst:
     grammar: rst
@@ -235,19 +217,9 @@ filetypes:
     grammar: tera
   vhdl:
     grammar: vhdl
-  xcompose:
-    grammar: xcompose
   yaml:
     grammar: yaml
-  zsh:
-    grammar: zsh
-  cs:
+  c-sharp:
     grammar: c_sharp
-  terraform:
+  tfvars:
     grammar: hcl
-  tf:
-    grammar: hcl
-  terraform-vars:
-    grammar: hcl
-  sh:
-    grammar: bash
