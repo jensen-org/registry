@@ -72,21 +72,24 @@ Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`R
 
 ## Tools
 
-Nothing in `tools/` is written by hand except the overrides. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
+Only the overrides, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
 at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime and no download of any
-tool, and writes generic YAML. Every file has `schema_version: 2`, an `upstream` block naming the pin it
-was generated from, and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
+tool, and writes generic YAML. Every file has `schema_version: 3`, an `upstream` block naming the pin it
+was generated from (`source: hand maintained in registry` for the two hand written catalogs), and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
 order, so `node registry.mjs validate --online` regenerates everything from the pins and requires the
 same bytes.
 
 | File | Source | Entry |
 |---|---|---|
 | `packages.yaml` | the Mason registry release (`registry.json.zip`, checked against its pinned sha256 and the checksum Mason publishes) | one package: `source` (the purl type), `coordinate`, `version`, `description`, `homepage`, `languages` (Mason's names), `filetypes` (the Neovim filetypes those map to), `categories`, `lspconfig`, `bin` (each name with its `client` and `target`), `share`, `opt`, and `artifacts` |
-| `servers.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | `cmd`, `filetypes`, `root_markers`, `settings`, joined to its package by its command matching a Mason `bin` name |
+| `servers.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | `cmd`, `filetypes`, `root_markers`, `settings`, joined to its `package` by its command matching a Mason `bin` name (a spelling that differs only in case is accepted and corrected), and a `settings_schema` taken from nvim-lspconfig through the Mason `lspconfig` name |
+| `settings_sources.yaml` | nvim-lspconfig (pinned commit) | the settings schemas servers refer to: each `url`, its `commit` and its `sha256` |
 | `formatters.yaml` | conform.nvim | `command`, `args`, `range_args`, `stdin`, `cwd_markers`, `require_cwd`, `exit_codes`, `env`, joined to the package that ships `command` |
 | `linters.yaml` | nvim-lint | `cmd`, `args`, `stdin`, `append_file`, `stream`, `ignore_exitcode`, `env`, and `parser` |
 | `debuggers.yaml` | mason-nvim-dap | the adapter (`bin` names a package binary), its `filetypes` and its `configurations` |
-| `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, and its `grammar` |
+| `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, its `grammar`, its `highlights` (Helix's `runtime/queries/<id>/highlights.scm`, with inherited queries followed), and the `markers` and `embeds` from the overrides |
+| `entrypoints.yaml` | hand maintained in registry | a project manifest (`manifest`, `format`, `declarations` of entry points by `selector`, and the `implicit` paths a toolchain assumes) |
+| `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root_markers`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
 
 Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `tools/overrides/filetypes.yaml` adds `markers`, `grammar` and `embeds` by language id.
 Every other source names languages its own way, so `tools/harmonize.mjs` resolves each name to one Helix language: an exact name, then Helix's own
@@ -114,15 +117,14 @@ All four are optional and say nothing a client may not ignore.
 - `servers[].priority`: an integer, 0 when absent, set by override. A client installs, for each
   language, the eligible server with the highest priority. `validate` rejects a filetype whose highest
   priority is shared by two eligible servers (runnable and joined to a package), so the default is
-  never a tie. Canonical servers carry 10, general purpose helpers such as `tailwindcss` and `biome`
-  carry a negative value.
+  never a tie. Canonical servers carry 10, and a server that should only run when nothing better serves
+  the language carries a negative value (`vscode-eslint-language-server` carries -10).
 - `packages[].requires`: the program names that must be found on the host (`npm`, `node`, `python3`,
   `cargo`), generated from `requires.program` of the package's client and of the launchers of its
   `bin` entries. A client that finds one missing shows the tool once as unavailable, with the reason.
   `validate` checks the shape only: unique, non empty, lowercase program names without spaces.
 
-An override may also correct a server's `filetypes`, which is how `symfony_lsp` is held to `php` and
-`twig`.
+An override may also correct a server's `filetypes`.
 
 ### Placeholders in tool entries
 
@@ -140,13 +142,13 @@ and any that cannot be are left out and reported, never guessed.
 
 ### What `track` cannot read
 
-Lua is read statically: literal tables, string concatenation, a short list of helpers
+Servers and filetypes come from Helix's TOML, which holds only data. Formatters, linters and debuggers still come from Lua (conform.nvim, nvim-lint and mason-nvim-dap), which is read statically: literal tables, string concatenation, a short list of helpers
 (`root_pattern`, `root_file`, `from_node_modules`, `exepath`, `from_pattern`, `from_errorformat`)
 and functions that only return the buffer path. A field set by any other function is skipped and
 counted, and `npm run track` prints the count for each kind. A `cmd` function is read when it only
 starts an rpc client with a literal command, or falls back to a literal binary. An entry still missing
 a required field (a server `cmd`, a formatter `command`, a linter `cmd` or `parser`, a debugger
-`adapter`) stays in its file with `runnable: false`, and `npm run track` prints how many each kind has. A host must skip an entry marked `runnable: false`; an override completes it.
+`adapter`), naming a filetype Helix does not have, or whose command is not a binary of its package (`package_binary`) stays in its file with `runnable: false`, and `npm run track` prints what is missing for each. A host must skip an entry marked `runnable: false`; an override completes it.
 
 ### Overrides
 

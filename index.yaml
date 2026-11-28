@@ -922,6 +922,66 @@ mcp:
         url: https://raw.githubusercontent.com/jensen-org/registry/main/mcp/locks/fetch/requirements.txt
         sha256: 7d0f89d21aee20efc59b2e09ec43ddcf7a1ded09d8009f84cbba9cb8b74f22e8
     env: []
+  - id: figma-bridge
+    description: Run Plugin API scripts in an open Figma file through a local plugin, so Jensen can write design tokens and frames from notes.
+    provider: Hopp
+    license: MIT
+    advised: false
+    tags:
+      - design
+    serves:
+      - figma
+    design_bridge:
+      script:
+        tool: run_script
+        code: code
+        enable:
+          env: FIGMA_BRIDGE_ENABLE_RUN_SCRIPT
+          value: "1"
+      status:
+        tool: list_files
+    transport: stdio
+    package:
+      ecosystem: npm
+      name: "@gethopp/figma-mcp-bridge"
+      version: 0.0.27
+      purl: pkg:npm/%40gethopp/figma-mcp-bridge@0.0.27
+      bin: figma-mcp-bridge
+      lockfile:
+        path: mcp/locks/figma-bridge/package-lock.json
+        url: https://raw.githubusercontent.com/jensen-org/registry/main/mcp/locks/figma-bridge/package-lock.json
+        sha256: 465a3e8c07735eb088254a234593ec679864d56d5671b7fe2b5127803606d2d0
+    env: []
+  - id: figma-console
+    description: Read and write Figma files through a desktop bridge, including running Plugin API scripts, with your own personal access token.
+    provider: Southleft
+    license: MIT
+    advised: false
+    tags:
+      - design
+    serves:
+      - figma
+    design_bridge:
+      script:
+        tool: figma_execute
+        code: code
+      status:
+        tool: figma_get_status
+    transport: stdio
+    package:
+      ecosystem: npm
+      name: figma-console-mcp
+      version: 1.46.0
+      purl: pkg:npm/figma-console-mcp@1.46.0
+      bin: figma-console-mcp
+      lockfile:
+        path: mcp/locks/figma-console/package-lock.json
+        url: https://raw.githubusercontent.com/jensen-org/registry/main/mcp/locks/figma-console/package-lock.json
+        sha256: 59f26d297800869219c81a28e86745d7a24ccc1e9ae5546dcd171042867f954f
+    env:
+      - name: FIGMA_ACCESS_TOKEN
+        secret: true
+        description: A Figma personal access token.
   - id: figma-developer
     description: Read Figma designs with your own personal access token, so the hosted server's monthly call limit does not apply.
     provider: Framelink
@@ -1088,10 +1148,18 @@ integrations:
           - name: FIGMA_API_KEY
             secret: true
             description: A Figma personal access token.
+          - name: FIGMA_ACCESS_TOKEN
+            secret: true
+            optional: true
+            description: The same personal access token, for the figma-console server.
     default_mcp: figma
     mcp:
       - id: figma
         default: true
+      - id: figma-bridge
+        default: false
+      - id: figma-console
+        default: false
       - id: figma-developer
         default: false
     permissions: []

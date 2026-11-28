@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import { checksummed, getBytes, getJson } from "./lib.mjs";
+import { checksummed, entryFiles, getBytes, getJson } from "./lib.mjs";
 import { requiresOf } from "./tools/generate.mjs";
 import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageRequirementProblems, workspaceServerProblems } from "./tools/validate.mjs";
 
@@ -106,6 +106,9 @@ test("a package requires the programs its client and its launchers need", () => 
   assert.equal(requiresOf({ source: "github", bin: { a: { client: "path" } } }, clients), undefined);
 });
 
+test("entryFiles throws for a directory that does not exist", () => {
+  assert.throws(() => entryFiles("tools/overrides/no-such-kind"), /does not exist/);
+});
 
 test("checksums.txt vouches for index.yaml, the contract every registry client reads", () => {
   assert.deepEqual(checksummed(), ["index.yaml"]);

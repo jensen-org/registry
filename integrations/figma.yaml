@@ -17,5 +17,9 @@ auth:
       - name: FIGMA_API_KEY
         secret: true
         description: A Figma personal access token.
+      - name: FIGMA_ACCESS_TOKEN
+        secret: true
+        optional: true
+        description: The same personal access token, for the figma-console server.
 default_mcp: figma
 permissions: []

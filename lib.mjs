@@ -29,7 +29,7 @@ export function checksumsText(files = checksummed()) {
 export const writeText = (path, text) => writeFileSync(join(ROOT, path), text);
 
 export function entryFiles(dir) {
-  if (!existsSync(join(ROOT, dir))) return [];
+  if (!existsSync(join(ROOT, dir))) throw new Error(`${dir} does not exist`);
   return readdirSync(join(ROOT, dir))
     .filter((name) => name.endsWith(".yaml"))
     .sort()
