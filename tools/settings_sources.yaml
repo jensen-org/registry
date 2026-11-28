@@ -130,28 +130,28 @@ sources:
     commit: e686b3dec6307e505fa3d1cc0a2d21bcc2ba2836
     sha256: 7828be25521992eb27b7ee900de726c1f816cc4285d823d6c52e9dd2724ec6f2
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/css-language-features/package.json
-    commit: aa8b6108589ac94b357e919d633f885c0fb12375
+    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
     sha256: e43f59340adba81f251fb7311d343d4bd2c8e276c7f64f145a79cc05f258bd3e
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/css-language-features/package.nls.json
-    commit: aa8b6108589ac94b357e919d633f885c0fb12375
+    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
     sha256: 3c9526bf7eb8a8a7daf54d98b571c313b7291740c95e23fddaa57872f3a20d67
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/html-language-features/package.json
-    commit: aa8b6108589ac94b357e919d633f885c0fb12375
+    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
     sha256: 855536ae423edd29f501b8337f333143c92a1fc9907ba325b0e2c662677f0ed7
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/html-language-features/package.nls.json
-    commit: aa8b6108589ac94b357e919d633f885c0fb12375
+    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
     sha256: 6471e57a3a3f5fca714044383e2930e4d51fd2417eb1ec5920323d5e3f51e955
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/typescript-language-features/package.json
-    commit: aa8b6108589ac94b357e919d633f885c0fb12375
+    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
     sha256: 0340aefc463ed22bdb3c8389c71e18713b09cf2530bb0250a6733d7a3aec1918
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/typescript-language-features/package.nls.json
-    commit: aa8b6108589ac94b357e919d633f885c0fb12375
+    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
     sha256: 70afd9ec1e8e36ee2437522f44eb3142e96328fca3ad9d92b0ad33e8d2559b47
   - url: https://raw.githubusercontent.com/microsoft/vscode/master/extensions/json-language-features/package.json
-    commit: aa8b6108589ac94b357e919d633f885c0fb12375
+    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
     sha256: 3ac4bc6874f12a9f79b2bfbab8455c94ebcf8e4f25d5ad1ae3194e8e571bad58
   - url: https://raw.githubusercontent.com/microsoft/vscode/master/extensions/json-language-features/package.nls.json
-    commit: aa8b6108589ac94b357e919d633f885c0fb12375
+    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
     sha256: 2fce07d98b43f4f859828c73ed0fbc3c32037453de7454b1c2e537cfa024dfdd
   - url: https://raw.githubusercontent.com/nickel-lang/nickel/master/lsp/vscode-extension/package.json
     commit: 219562611995ef3082be5141b6abe3b58ff76830
