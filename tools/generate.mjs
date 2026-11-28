@@ -13,6 +13,8 @@ import { filetypesFor, linguistLookup, nameByExtension, relatedFiletypes, supple
 import { readServers } from "./sources/lspconfig.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
 import { buildPackages } from "./sources/mason.mjs";
+import { buildNpmPackages } from "./sources/npmpins.mjs";
+import { buildReleasePackages } from "./sources/releases.mjs";
 
 export const SCHEMA_VERSION = 2;
 export const KINDS = { server: "servers", formatter: "formatters", linter: "linters", debugger: "debuggers" };
@@ -101,7 +103,9 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
     known: previousDigests(retryMissing),
   });
   const programs = clientPrograms();
-  const packages = built.packages.map((pkg) => {
+  const released = [...(await buildReleasePackages(upstreams.releases)), ...(await buildNpmPackages(upstreams.npm))];
+  for (const pkg of released) if (built.packages.some((entry) => entry.id === pkg.id)) throw new Error(`tools/upstreams.yaml: ${pkg.id} repeats a package of the Mason registry`);
+  const packages = [...built.packages, ...released].sort((a, b) => byText(a.id, b.id)).map((pkg) => {
     const requires = requiresOf(pkg, programs);
     return requires ? { ...pkg, requires } : pkg;
   });
@@ -194,7 +198,7 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
     ["tools/filetypes.yaml", dump({ ...header(sources.neovim), filetypes: filetypeEntries(table, [...named], related, readYaml(LANGUAGES_FILE).filetypes) })],
   ]);
   const summary = {
-    packages: built.summary,
+    packages: { ...built.summary, released: released.length },
     servers: servers.summary,
     settings_schemas: { built: settings.schemas.size, skipped: settings.skipped },
     formatters: formatters.summary,

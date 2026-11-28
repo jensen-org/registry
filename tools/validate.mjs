@@ -3,6 +3,8 @@ import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import { validateClients } from "../clients/validate.mjs";
 import { ROOT, readYaml } from "../lib.mjs";
+import { npmPinProblems } from "./sources/npmpins.mjs";
+import { releasePinProblems } from "./sources/releases.mjs";
 import { KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
 
 const POLICY = new Set(["config", "priority", "root_strategy", "remedies", "filetypes", "root_markers"]);
@@ -119,6 +121,7 @@ export function validateOffline({ problems }) {
   for (const [name, pin] of Object.entries(upstreams.sources ?? {})) {
     if (!FULL_SHA.test(pin.sha ?? "")) problems.push(`tools/upstreams.yaml: ${name} must be pinned to a full commit sha`);
   }
+  problems.push(...releasePinProblems(upstreams.releases), ...npmPinProblems(upstreams.npm));
   for (const name of LEGACY) if (existsSync(join(ROOT, name))) problems.push(`${name}: legacy file must not exist`);
 
   const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });

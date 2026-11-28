@@ -1,0 +1,110 @@
+schema_version: 1
+harnesses:
+  # ~/.claude.json holds the harness state and its MCP server commands, a command written there runs on the host the next time the harness starts outside Jensen. It stays writable because the harness cannot keep its login or settings without it, see docs/security/threat-model.md in Jensen.
+  - id: claude
+    write:
+      - ~/.claude
+      - ~/.claude.json
+    domains:
+      - api.anthropic.com
+      - claude.ai
+      - mcp-proxy.anthropic.com
+      - platform.claude.com
+    source: https://code.claude.com/docs/en/network-config#network-access-requirements
+  - id: codex
+    native_sandbox_off_env:
+      CODEX_CONFIG: '{"sandbox_mode":"danger-full-access"}'
+    write:
+      - ~/.codex
+    domains:
+      - api.openai.com
+      - auth.openai.com
+      - chatgpt.com
+    source: https://github.com/openai/codex/blob/main/codex-rs/login/src/server.rs
+    native_sandbox_source: https://github.com/agentclientprotocol/codex-acp#runtime-options
+  - id: gemini
+    native_sandbox_off_env:
+      GEMINI_SANDBOX: "false"
+    write:
+      - ~/.gemini
+    domains:
+      - cloudcode-pa.googleapis.com
+      - generativelanguage.googleapis.com
+      - www.googleapis.com
+    source: https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/code_assist/server.ts
+    native_sandbox_source: https://github.com/google-gemini/gemini-cli/blob/main/packages/cli/src/config/sandboxConfig.ts
+toolchains:
+  - id: bun
+    markers:
+      - bun.lock
+      - bun.lockb
+    write:
+      - ~/.bun/install/cache
+    domains:
+      - registry.npmjs.org
+    source: https://bun.sh/docs/install/cache
+  # These folders hold extracted source that host builds compile or run later, so a poisoned file is a persistent host escape. They stay writable because a build must extract into them, and narrowing them to the checksummed download caches would break builds. Listed as a limit in Jensen's docs/security/threat-model.md.
+  - id: cargo
+    markers:
+      - Cargo.toml
+    write:
+      - ~/.cargo/.global-cache
+      - ~/.cargo/.package-cache
+      - ~/.cargo/.package-cache-mutate
+      - ~/.cargo/git
+      - ~/.cargo/registry
+    domains:
+      - crates.io
+      - index.crates.io
+      - static.crates.io
+      - static.rust-lang.org
+    source: https://doc.rust-lang.org/cargo/guide/cargo-home.html
+  - id: git
+    read:
+      - ~/.config/git
+      - ~/.gitconfig
+    domains:
+      - github.com
+    source: https://git-scm.com/docs/git-config
+  # These folders hold extracted source that host builds compile or run later, so a poisoned file is a persistent host escape. They stay writable because a build must extract into them, and narrowing them to the checksummed download caches would break builds. Listed as a limit in Jensen's docs/security/threat-model.md.
+  - id: go
+    markers:
+      - go.mod
+    write:
+      - ~/.cache/go-build
+      - ~/Library/Caches/go-build
+      - ~/go/pkg
+    domains:
+      - proxy.golang.org
+      - sum.golang.org
+    source: https://pkg.go.dev/cmd/go#hdr-Build_and_test_caching
+  - id: npm
+    markers:
+      - package.json
+    write:
+      - ~/.npm/_cacache
+      - ~/.npm/_logs
+    domains:
+      - registry.npmjs.org
+    source: https://docs.npmjs.com/cli/v10/configuring-npm/folders
+  - id: pip
+    markers:
+      - pyproject.toml
+      - requirements.txt
+    write:
+      - ~/.cache/pip
+      - ~/Library/Caches/pip
+    domains:
+      - files.pythonhosted.org
+      - pypi.org
+    source: https://pip.pypa.io/en/stable/topics/caching/
+  # These folders hold extracted source that host builds compile or run later, so a poisoned file is a persistent host escape. They stay writable because a build must extract into them, and narrowing them to the checksummed download caches would break builds. Listed as a limit in Jensen's docs/security/threat-model.md.
+  - id: pnpm
+    markers:
+      - pnpm-lock.yaml
+    write:
+      - ~/.local/share/pnpm/store
+      - ~/Library/pnpm/store
+    domains:
+      - registry.npmjs.org
+    source: https://pnpm.io/cli/store
