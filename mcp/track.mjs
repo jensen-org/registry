@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import semver from "semver";
 import { RAW_BASE, ROOT, loadEntries, purl, sha256 } from "../lib.mjs";
-import { MIN_RELEASE_AGE_DAYS, npmLatest, pypiLatest, pypiPythonRequirement, requireNpmCooldown } from "../latest.mjs";
+import { MIN_RELEASE_AGE_DAYS, cutoff, npmLatest, pypiLatest, pypiPythonRequirement, requireNpmCooldown } from "../latest.mjs";
 import { mcpProblems } from "./checks.mjs";
 
 async function latestVersion(pkg) {
@@ -17,11 +17,12 @@ async function pythonVersion(pkg, version) {
   const requirement = await pypiPythonRequirement(pkg.name, version);
   const minimum = requirement && semver.minVersion(semver.validRange(requirement.replaceAll(/\s+/g, "").replaceAll(",", " ")) ?? "");
   if (!minimum) throw new Error(`${pkg.name} ${version} declares no usable requires_python (${requirement})`);
-  return `${minimum.major}.${minimum.minor}`;
+  return minimum.version;
 }
 
 function run(command, args, options) {
-  const result = spawnSync(command, args, { encoding: "utf8", ...options });
+  const { GITHUB_TOKEN, GH_TOKEN, REGISTRY_BUMP_TOKEN, ...environment } = process.env;
+  const result = spawnSync(command, args, { encoding: "utf8", env: environment, ...options });
   if (result.status !== 0) {
     throw new Error(`${command} ${args.join(" ")} failed: ${result.stderr || result.error}`);
   }
@@ -42,7 +43,7 @@ function lockPypi(pkg, version, python, dir) {
   writeFileSync(join(dir, "requirements.in"), `${pkg.name}==${version}\n`);
   run(
     "uv",
-    ["pip", "compile", "--generate-hashes", "--no-header", "--python-version", python, "-o", "requirements.txt", "requirements.in"],
+    ["pip", "compile", "--generate-hashes", "--no-header", "--no-build", "--exclude-newer", cutoff().toISOString(), "--python-version", python, "-o", "requirements.txt", "requirements.in"],
     { cwd: dir },
   );
   return "requirements.txt";

@@ -28,3 +28,12 @@ test("the online check names a plugin whose pinned sha256 is not what GitHub pub
   const problems = await pluginOnlineProblems({ release: async () => release(), download });
   assert.ok(problems.some((line) => /sha256 is not the digest GitHub publishes/.test(line)) || problems.length === 0);
 });
+
+test("an index entry from a repository or tag that sources.yaml does not list is refused before anything is fetched", async () => {
+  const entry = { id: "dev.jensen.demo", repo: "evil/plugins", tag: "demo-v1.2.0", sha256: "0".repeat(64) };
+  const fetchNothing = async () => assert.fail("must not fetch");
+  const problems = await pluginOnlineProblems({ index: { plugins: [entry] }, release: fetchNothing, download });
+  assert.match(problems.join("\n"), /plugins\/sources\.yaml does not list/);
+  const wrongTag = { ...entry, repo: "jensen-org/official-plugins", tag: "other-v1.0.0" };
+  assert.match((await pluginOnlineProblems({ index: { plugins: [wrongTag] }, release: fetchNothing, download })).join("\n"), /does not list/);
+});
