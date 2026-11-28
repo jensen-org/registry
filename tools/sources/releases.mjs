@@ -1,0 +1,88 @@
+import { github } from "../../lib.mjs";
+import { byText } from "./common.mjs";
+import { releaseDigests } from "./fetch.mjs";
+
+const SHA256 = /^[0-9a-f]{64}$/;
+const FULL_SHA = /^[0-9a-f]{40}$/;
+const TARGET = /^(linux|darwin|win|unix)(_[a-z0-9]+)*$/;
+
+export function releasePinProblems(releases = {}) {
+  const problems = [];
+  for (const [id, pin] of Object.entries(releases)) {
+    const at = `tools/upstreams.yaml: releases.${id}`;
+    if (!/^[a-z0-9][a-z0-9._-]*$/.test(id)) problems.push(`${at} is not a lowercase package id`);
+    if (!/^[\w.-]+\/[\w.-]+$/.test(pin.repo ?? "")) problems.push(`${at} needs a repo as owner/name`);
+    if (!pin.tag) problems.push(`${at} needs a release tag`);
+    if (!FULL_SHA.test(pin.commit ?? "")) problems.push(`${at} must pin the tag to a full commit sha`);
+    if (!pin.description?.trim()) problems.push(`${at} needs a description`);
+    if (!pin.bin?.trim()) problems.push(`${at} needs the name of the binary it ships`);
+    const assets = Object.entries(pin.assets ?? {});
+    if (!assets.length) problems.push(`${at} lists no assets`);
+    for (const [target, asset] of assets) {
+      if (!TARGET.test(target)) problems.push(`${at}.assets: ${target} is not a Mason target`);
+      if (!asset.name) problems.push(`${at}.assets.${target} needs the asset name`);
+      if (!SHA256.test(asset.sha256 ?? "")) problems.push(`${at}.assets.${target} needs the sha256 GitHub publishes for it`);
+      if (asset.bin !== undefined && (typeof asset.bin !== "string" || !asset.bin || asset.bin.startsWith("/") || asset.bin.split("/").includes(".."))) {
+        problems.push(`${at}.assets.${target}.bin must be a relative path inside the archive`);
+      }
+    }
+  }
+  return problems;
+}
+
+export function releasePackage(id, pin) {
+  const problems = releasePinProblems({ [id]: pin });
+  if (problems.length) throw new Error(problems.join("\n"));
+  const windows = (target) => target === "win" || target.startsWith("win_");
+  return {
+    id,
+    source: "github",
+    coordinate: pin.repo,
+    version: pin.tag,
+    description: pin.description.trim(),
+    homepage: `https://github.com/${pin.repo}`,
+    bin: { [pin.bin]: { client: "path" } },
+    artifacts: Object.entries(pin.assets)
+      .sort(([a], [b]) => byText(a, b))
+      .map(([target, asset]) => ({
+        targets: [target],
+        files: [{ name: asset.name, url: `https://github.com/${pin.repo}/releases/download/${pin.tag}/${asset.name}`, sha256: asset.sha256 }],
+        bin: { [pin.bin]: asset.bin ?? (windows(target) ? `${pin.bin}.exe` : pin.bin) },
+      })),
+  };
+}
+
+export async function verifyRelease(id, pin) {
+  const published = await releaseDigests(pin.repo, pin.tag);
+  for (const [target, asset] of Object.entries(pin.assets)) {
+    const digest = published.get(asset.name);
+    if (!digest) throw new Error(`tools/upstreams.yaml: releases.${id}.assets.${target}: ${pin.repo} ${pin.tag} publishes no sha256 for ${asset.name}`);
+    if (digest !== asset.sha256) throw new Error(`tools/upstreams.yaml: releases.${id}.assets.${target}: ${asset.name} is pinned to ${asset.sha256} and GitHub publishes ${digest}`);
+  }
+  const head = await github(`/repos/${pin.repo}/commits/${encodeURIComponent(pin.tag)}`);
+  if (head.sha !== pin.commit) throw new Error(`tools/upstreams.yaml: releases.${id}: ${pin.repo} ${pin.tag} is at ${head.sha}, pinned to ${pin.commit}`);
+}
+
+export async function buildReleasePackages(releases = {}) {
+  const packages = [];
+  for (const [id, pin] of Object.entries(releases)) {
+    await verifyRelease(id, pin);
+    packages.push(releasePackage(id, pin));
+  }
+  return packages;
+}
+
+export async function newestRelease(id, pin) {
+  const release = await github(`/repos/${pin.repo}/releases/latest`);
+  if (release.tag_name === pin.tag) return pin;
+  const assets = {};
+  for (const [target, asset] of Object.entries(pin.assets)) {
+    const name = asset.name.replaceAll(pin.tag, release.tag_name);
+    const found = (release.assets ?? []).find((candidate) => candidate.name === name);
+    if (!found) throw new Error(`releases.${id}: ${pin.repo} ${release.tag_name} has no asset ${name} for ${target}`);
+    if (!found.digest?.startsWith("sha256:")) throw new Error(`releases.${id}: ${pin.repo} ${release.tag_name} publishes no sha256 for ${name}`);
+    assets[target] = { name, sha256: found.digest.slice("sha256:".length), ...(asset.bin ? { bin: asset.bin.replaceAll(pin.tag, release.tag_name) } : {}) };
+  }
+  const head = await github(`/repos/${pin.repo}/commits/${encodeURIComponent(release.tag_name)}`);
+  return { repo: pin.repo, tag: release.tag_name, commit: head.sha, description: pin.description, bin: pin.bin, assets };
+}

@@ -1,5 +1,7 @@
 import { dump, getBytes, github, readYaml, writeText } from "../lib.mjs";
 import { generate, settingsPinned } from "./generate.mjs";
+import { newestNpm } from "./sources/npmpins.mjs";
+import { newestRelease } from "./sources/releases.mjs";
 
 export const upstreams = () => readYaml("tools/upstreams.yaml");
 
@@ -13,10 +15,16 @@ async function newestPins(current) {
     const head = await github(`/repos/${pin.repo}/commits/HEAD`);
     sources[name] = { repo: pin.repo, sha: head.sha };
   }
+  const releases = {};
+  for (const [id, pin] of Object.entries(current.releases ?? {})) releases[id] = await newestRelease(id, pin);
+  const npm = {};
+  for (const [id, pin] of Object.entries(current.npm ?? {})) npm[id] = await newestNpm(id, pin);
   return {
     schema_version: current.schema_version,
     mason: { repo: current.mason.repo, tag: release.tag_name, sha256: line.split(/\s+/)[0] },
     sources,
+    releases,
+    npm,
   };
 }
 

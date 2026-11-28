@@ -14334,6 +14334,48 @@ packages:
       - go
     filetypes:
       - go
+  - id: ripgrep
+    source: github
+    coordinate: BurntSushi/ripgrep
+    version: 16.0.0
+    description: Line oriented search tool that sandbox-runtime uses to find the paths it must deny.
+    homepage: https://github.com/BurntSushi/ripgrep
+    bin:
+      rg:
+        client: path
+    artifacts:
+      - targets:
+          - darwin_arm64
+        files:
+          - name: ripgrep-16.0.0-aarch64-apple-darwin.tar.gz
+            url: https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz
+            sha256: 5a145656d5067144001bfce6648767fd3254599aa736f1ffdb7fb907760b8ca1
+        bin:
+          rg: ripgrep-16.0.0-aarch64-apple-darwin/rg
+      - targets:
+          - darwin_x64
+        files:
+          - name: ripgrep-16.0.0-x86_64-apple-darwin.tar.gz
+            url: https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-apple-darwin.tar.gz
+            sha256: aa9183b0e0bfac03c5818895ad18b75001c402d230063898abfe5a58cd413caa
+        bin:
+          rg: ripgrep-16.0.0-x86_64-apple-darwin/rg
+      - targets:
+          - linux_arm64_gnu
+        files:
+          - name: ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz
+            url: https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz
+            sha256: 0b0bddcfaf42be1f3c56bf929d70defd1a2d96f2577aecbd7029a3734ddb4740
+        bin:
+          rg: ripgrep-16.0.0-aarch64-unknown-linux-gnu/rg
+      - targets:
+          - linux_x64_gnu
+        files:
+          - name: ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz
+            url: https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz
+            sha256: 165451eaf35f977c0bd6cff1fb93e4fcce0ebd87e90a4b5e976507baf50f4a03
+        bin:
+          rg: ripgrep-16.0.0-x86_64-unknown-linux-gnu/rg
   - id: ripper-tags
     source: gem
     coordinate: ripper-tags
@@ -15135,6 +15177,22 @@ packages:
       - python3
     filetypes:
       - salt
+  - id: sandbox-runtime
+    source: npm
+    coordinate: "@anthropic-ai/sandbox-runtime"
+    version: 0.0.83
+    qualifiers:
+      integrity: sha512-yEusORnVJrNseF/9fvjVYyk6tr79/aFbIB3T/X8p2puLZdaaiGNeYN50v0CE+1DT70v7XuzKOAnTivh1f5cksA==
+      license: Apache-2.0
+      node: ">=22.12.0"
+    description: Confines a process with Seatbelt on macOS and bubblewrap on Linux, with a filtering network proxy.
+    homepage: https://github.com/anthropics/sandbox-runtime
+    bin:
+      srt:
+        client: npm
+        target: srt
+    requires:
+      - npm
   - id: selene
     source: github
     coordinate: Kampfkarren/selene
