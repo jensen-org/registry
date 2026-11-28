@@ -197,6 +197,28 @@ reproducible: the commit is what is verified. Jensen builds it on the user's mac
 and refuses a `generate` entry because generating a parser runs code from the repository. A parser that is
 also installable is never listed twice, and `validate` rejects a source that is not a pinned github.com commit.
 
+### Queries
+
+Jensen's code index reads up to five queries per grammar: `tags` and `locals` (symbols), `imports` (the import
+graph), `metrics` (complexity) and `injections` (embedded languages). Nothing is written per language. A
+query is the one the grammar's upstream publishes, its crate or its nvim-treesitter queries, or else one
+generated from the grammar's own `src/node-types.json`:
+
+- `tags`: a node with a `name` field and a definition like type, such as `function_definition`.
+- `imports`: an import, use, include or require node, captured on the field that names the module.
+- `metrics`: a node with a `body` field and a function like name is a `@function`, its parameters come from the
+  node's `parameters` field, `if`, `case`, `catch` and `ternary` like nodes are `@branch`, `for`, `while` and `loop`
+  like nodes are `@loop`, a node whose `operator` field holds `&&`, `||`, `and` or `or` is `@boolean`, and
+  branches, loops, `try`, `switch`, `match` and `with` are `@nesting`.
+
+`locals` and `injections` come from upstream only. A generated file starts with the line `; generated from
+node-types.json by registry.mjs` and its entry carries `generated: true`. A grammar whose repository ships no
+`node-types.json`, as with parsers that must be generated first, gets no generated query. A generated query
+that matches too much or too little is fixed in `grammars/generate.mjs` for every grammar, never with a file for
+one. `npm run track` writes the queries of a new grammar, `npm run queries` writes all of them again, and
+`validate --online` regenerates every generated query and requires identical bytes. `node registry.mjs report`
+shows how many grammars use a generated query per kind.
+
 ## Checking a download against its source
 
 Two checks protect a download. The registry's own files are checked against the release `checksums.txt`. The

@@ -1,8 +1,8 @@
 schema_version: 2
 upstream:
   repo: mason-org/mason-registry
-  tag: 2026-11-27-apt-meter
-  sha256: 3826faa5dabcd652257b04e2fc7c8f936847785e6af7f46bdb210fc64d8a5e5b
+  tag: 2026-11-28-chief-loan
+  sha256: 6f8a13d14986ca45e6c47e3f16167e2e4d570ab6846b4a179f6efcb9f59383e2
 packages:
   - id: actionlint
     source: github
@@ -1243,7 +1243,7 @@ packages:
   - id: biome
     source: npm
     coordinate: "@biomejs/biome"
-    version: 2.6.8
+    version: 2.6.9
     description: Toolchain of the web. Successor to Rome.
     homepage: https://biomejs.dev
     languages:
@@ -1360,7 +1360,7 @@ packages:
   - id: bqls
     source: github
     coordinate: kitagry/bqls
-    version: v0.8.8
+    version: v0.8.9
     description: BigQuery language server
     homepage: https://github.com/kitagry/bqls/
     languages:
@@ -1375,33 +1375,33 @@ packages:
       - targets:
           - darwin_arm64
         files:
-          - name: bqls_0.8.8_darwin_arm64.tar.gz
-            url: https://github.com/kitagry/bqls/releases/download/v0.8.8/bqls_0.8.8_darwin_arm64.tar.gz
-            sha256: 36801ac970c872084ca996bb2b9f04b1f846a2a14f7026d7c383996d65e38fef
+          - name: bqls_0.8.9_darwin_arm64.tar.gz
+            url: https://github.com/kitagry/bqls/releases/download/v0.8.9/bqls_0.8.9_darwin_arm64.tar.gz
+            sha256: 65ba43a20839b2c858e64f7ab11ea1897c38106b87e73a57e4f6a6e52eb5b737
         bin:
           bqls: bqls
       - targets:
           - darwin_x64
         files:
-          - name: bqls_0.8.8_darwin_amd64.tar.gz
-            url: https://github.com/kitagry/bqls/releases/download/v0.8.8/bqls_0.8.8_darwin_amd64.tar.gz
-            sha256: 2d512bc9ca2cccc6604d1101580ee7c5be270ad0061dd764340dd2f0b634a074
+          - name: bqls_0.8.9_darwin_amd64.tar.gz
+            url: https://github.com/kitagry/bqls/releases/download/v0.8.9/bqls_0.8.9_darwin_amd64.tar.gz
+            sha256: e770fa45d891d3f3b933c84640039b03c0a3afbd303c0f36d9a9edd950d2984f
         bin:
           bqls: bqls
       - targets:
           - linux_x64
         files:
-          - name: bqls_0.8.8_linux_amd64.tar.gz
-            url: https://github.com/kitagry/bqls/releases/download/v0.8.8/bqls_0.8.8_linux_amd64.tar.gz
-            sha256: 92049fecf9acb09424c236fdcfc74fd99001b5bdcf430588ec66e523ee952894
+          - name: bqls_0.8.9_linux_amd64.tar.gz
+            url: https://github.com/kitagry/bqls/releases/download/v0.8.9/bqls_0.8.9_linux_amd64.tar.gz
+            sha256: f8155889d46da542991fe434b4184a859d77cc4fc4cd07b91c9796759c30189b
         bin:
           bqls: bqls
       - targets:
           - linux_arm64
         files:
-          - name: bqls_0.8.8_linux_arm64.tar.gz
-            url: https://github.com/kitagry/bqls/releases/download/v0.8.8/bqls_0.8.8_linux_arm64.tar.gz
-            sha256: 975297a1b77e3d7343f4a8890abf54cd87fd5e5ead2e37a29d156ef722c53c66
+          - name: bqls_0.8.9_linux_arm64.tar.gz
+            url: https://github.com/kitagry/bqls/releases/download/v0.8.9/bqls_0.8.9_linux_arm64.tar.gz
+            sha256: a19faf538de303fd0501e788706f7f56c9b851ae907d7100780d1ee8d1298d92
         bin:
           bqls: bqls
     filetypes:
@@ -2116,7 +2116,7 @@ packages:
   - id: claude-agent-acp
     source: npm
     coordinate: "@agentclientprotocol/claude-agent-acp"
-    version: 0.110.1
+    version: 0.112.0
     description: ACP adapter for the Claude Agent SDK
     homepage: https://github.com/agentclientprotocol/claude-agent-acp
     bin:
@@ -2728,7 +2728,7 @@ packages:
   - id: codex-acp
     source: npm
     coordinate: "@agentclientprotocol/codex-acp"
-    version: 2.10.0
+    version: 2.12.0
     description: ACP adapter for Codex CLI
     homepage: https://github.com/agentclientprotocol/codex-acp
     bin:
@@ -2849,7 +2849,7 @@ packages:
   - id: copilot-language-server
     source: npm
     coordinate: "@github/copilot-language-server"
-    version: 1.574.1
+    version: 1.574.2
     description: The Copilot Language Server enables any editor or IDE to integrate with GitHub Copilot via the language server protocol.
     homepage: https://www.npmjs.com/package/@github/copilot-language-server
     categories:
@@ -3068,7 +3068,7 @@ packages:
   - id: cronstrue
     source: npm
     coordinate: cronstrue
-    version: 3.46.0
+    version: 3.50.0
     description: JavaScript library that translates Cron expressions into human readable descriptions.
     homepage: https://github.com/bradymholt/cRonstrue
     bin:
@@ -4014,7 +4014,7 @@ packages:
   - id: djlint
     source: pypi
     coordinate: djlint
-    version: 1.54.0
+    version: 1.54.2
     description: HTML Template Linter and Formatter. Django - Jinja - Nunjucks - Handlebars - GoLang.
     homepage: https://github.com/Riverside-Healthcare/djLint
     languages:
@@ -6931,7 +6931,7 @@ packages:
   - id: gotests
     source: golang
     coordinate: github.com/cweill/gotests/gotests
-    version: v1.9.0
+    version: v1.10.0
     description: |-
       Gotests is a Golang commandline tool that generates table driven tests based on its target source files' function and
       method signatures.
@@ -10054,7 +10054,7 @@ packages:
   - id: m68k-lsp-server
     source: npm
     coordinate: m68k-lsp-server
-    version: 0.17.0
+    version: 0.18.0
     description: Language Server Protocol implementation for Motorola 68000 assembly
     homepage: https://github.com/grahambates/m68k-lsp
     languages:
@@ -11822,7 +11822,7 @@ packages:
   - id: opa
     source: github
     coordinate: open-policy-agent/opa
-    version: v1.22.4
+    version: v1.23.0
     description: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
     homepage: https://github.com/open-policy-agent/opa
     languages:
@@ -11840,40 +11840,40 @@ packages:
           - darwin_arm64
         files:
           - name: opa_darwin_arm64_static
-            url: https://github.com/open-policy-agent/opa/releases/download/v1.22.4/opa_darwin_arm64_static
-            sha256: e6dfa065844e3a1553d665ccc4a2c0a25d1ca3925f6ed8fbaf0fa1ec2060d2a5
+            url: https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_darwin_arm64_static
+            sha256: d20ed65d9aefffa419eb59a270f95f00104d98177649c292eb2761eaa1e03651
         bin:
           opa: opa_darwin_arm64_static
       - targets:
           - darwin_x64
         files:
           - name: opa_darwin_amd64
-            url: https://github.com/open-policy-agent/opa/releases/download/v1.22.4/opa_darwin_amd64
-            sha256: b49637ad3606644ca7052611daf9672aa436428f5dc0e22c7cc28ba8c64c8cd7
+            url: https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_darwin_amd64
+            sha256: d62067007a9473aa9d7efc5936e901d7ef49afffdbcdadf23f5daa95045f9903
         bin:
           opa: opa_darwin_amd64
       - targets:
           - linux_arm64
         files:
           - name: opa_linux_arm64_static
-            url: https://github.com/open-policy-agent/opa/releases/download/v1.22.4/opa_linux_arm64_static
-            sha256: 9e9afee01319a5044790e59b1a2ece39a943f9b6059b97bd86c7aab88830d833
+            url: https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_linux_arm64_static
+            sha256: 488a597d39a09eb2909663f75d6ab918bcf38cd31a67c4475eb73313938fbd6b
         bin:
           opa: opa_linux_arm64_static
       - targets:
           - linux_x64
         files:
           - name: opa_linux_amd64_static
-            url: https://github.com/open-policy-agent/opa/releases/download/v1.22.4/opa_linux_amd64_static
-            sha256: 35e3b352e715e80624ead6c89930d8585f6f7d94cdc409eb2a9fe36620dcccba
+            url: https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_linux_amd64_static
+            sha256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
         bin:
           opa: opa_linux_amd64_static
       - targets:
           - win_x64
         files:
           - name: opa_windows_amd64.exe
-            url: https://github.com/open-policy-agent/opa/releases/download/v1.22.4/opa_windows_amd64.exe
-            sha256: 4cd179b95041aa50c44241324da3becf35d0b28dca92bf10a07f32d002724d5e
+            url: https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_windows_amd64.exe
+            sha256: ceac79fc9f9ee73a27429e8f291f8841d6638768db2e93be2bab277f5fdfaf1c
         bin:
           opa: opa_windows_amd64.exe
     filetypes:
@@ -12151,7 +12151,7 @@ packages:
   - id: panache
     source: github
     coordinate: jolars/panache
-    version: v3.19.0
+    version: v3.20.0
     description: An LSP, formatter, and linter for Markdown, Quarto, and R Markdown.
     homepage: https://panache.bz
     languages:
@@ -12171,64 +12171,64 @@ packages:
           - darwin_arm64
         files:
           - name: panache-aarch64-apple-darwin.tar.gz
-            url: https://github.com/jolars/panache/releases/download/v3.19.0/panache-aarch64-apple-darwin.tar.gz
-            sha256: ce43ecdeb5c197ff5c56132289acd97c4c41b39ab0b0a3dbe6a93bd2d3cbf25e
+            url: https://github.com/jolars/panache/releases/download/v3.20.0/panache-aarch64-apple-darwin.tar.gz
+            sha256: cf7ddcac2ad1a7f7c98be1cc29951b6799abfa26283f984f213bd28ee392e396
         bin:
           panache: panache
       - targets:
           - darwin_x64
         files:
           - name: panache-x86_64-apple-darwin.tar.gz
-            url: https://github.com/jolars/panache/releases/download/v3.19.0/panache-x86_64-apple-darwin.tar.gz
-            sha256: 0931443adab72d1fb40ab8938541ce43a77b26794e90541da85dd93ad013b185
+            url: https://github.com/jolars/panache/releases/download/v3.20.0/panache-x86_64-apple-darwin.tar.gz
+            sha256: 1469e5e76b8414a4dc0941bc836e7aceec8cc65d3bbc65491074d4bc62fd3841
         bin:
           panache: panache
       - targets:
           - linux_arm64_gnu
         files:
           - name: panache-aarch64-unknown-linux-gnu.tar.gz
-            url: https://github.com/jolars/panache/releases/download/v3.19.0/panache-aarch64-unknown-linux-gnu.tar.gz
-            sha256: 02ccfcc2ed274353b5d1ccd25217d8cdfe3d3130ba44eccefad55fd72a545e1b
+            url: https://github.com/jolars/panache/releases/download/v3.20.0/panache-aarch64-unknown-linux-gnu.tar.gz
+            sha256: 274785203d8f51a0a61f1dbcb1c206a0fa2829db930a080e045f7e94f57c71cb
         bin:
           panache: panache
       - targets:
           - linux_x64_gnu
         files:
           - name: panache-x86_64-unknown-linux-gnu.tar.gz
-            url: https://github.com/jolars/panache/releases/download/v3.19.0/panache-x86_64-unknown-linux-gnu.tar.gz
-            sha256: 787a7a19cf582fa2b546015b5bc70c37342b2cbfc262a419980b1ca8eb56277b
+            url: https://github.com/jolars/panache/releases/download/v3.20.0/panache-x86_64-unknown-linux-gnu.tar.gz
+            sha256: 27169068dcb21e88b850629bb8d4014ad3fc848b2f6bc88cdd098f7d4390b4db
         bin:
           panache: panache
       - targets:
           - linux_arm64_musl
         files:
           - name: panache-aarch64-unknown-linux-musl.tar.gz
-            url: https://github.com/jolars/panache/releases/download/v3.19.0/panache-aarch64-unknown-linux-musl.tar.gz
-            sha256: 5b4cbf913ce6aec98ef09ce7a48f2281b2c7a27a1d2acd5bb2d25e42dfc35539
+            url: https://github.com/jolars/panache/releases/download/v3.20.0/panache-aarch64-unknown-linux-musl.tar.gz
+            sha256: 4d8cd018a2b4f01521706ff6e35fefc6ea56468dcb567ec4694ba2808efcf202
         bin:
           panache: panache
       - targets:
           - linux_x64_musl
         files:
           - name: panache-x86_64-unknown-linux-musl.tar.gz
-            url: https://github.com/jolars/panache/releases/download/v3.19.0/panache-x86_64-unknown-linux-musl.tar.gz
-            sha256: 8e3278e6dba7ffd4a059b051aa0173372857912fde55d3a33dd19e1129556225
+            url: https://github.com/jolars/panache/releases/download/v3.20.0/panache-x86_64-unknown-linux-musl.tar.gz
+            sha256: 9bcfa7d0a49306193405f8d686280555aee81c79748fca5ab488edef4ad7a4fa
         bin:
           panache: panache
       - targets:
           - win_arm64
         files:
           - name: panache-aarch64-pc-windows-msvc.zip
-            url: https://github.com/jolars/panache/releases/download/v3.19.0/panache-aarch64-pc-windows-msvc.zip
-            sha256: 98327d07a35696d6465ad5417c1469862066ea41698c150267db448519b3f1d4
+            url: https://github.com/jolars/panache/releases/download/v3.20.0/panache-aarch64-pc-windows-msvc.zip
+            sha256: 543454d7e79ba630f7c29d2bfe03f68670d0b2ba5884aeebc41e1c7ebd55b0da
         bin:
           panache: panache.exe
       - targets:
           - win_x64
         files:
           - name: panache-x86_64-pc-windows-msvc.zip
-            url: https://github.com/jolars/panache/releases/download/v3.19.0/panache-x86_64-pc-windows-msvc.zip
-            sha256: 6ea6e4fc01ed48b5f1c5c5bf7684c9ff3fced07f687e09234fa4e7c801aa0689
+            url: https://github.com/jolars/panache/releases/download/v3.20.0/panache-x86_64-pc-windows-msvc.zip
+            sha256: 823ccee268020ac053b838e37d09e8a4881e89b619f3e8f96be1a8001c9a5046
         bin:
           panache: panache.exe
     filetypes:
@@ -13328,7 +13328,7 @@ packages:
   - id: psalm
     source: composer
     coordinate: vimeo/psalm
-    version: 7.21.1
+    version: 7.22.1
     description: A static analysis tool for finding errors in PHP applications.
     homepage: https://psalm.dev/
     languages:
@@ -13689,7 +13689,7 @@ packages:
   - id: pymobiledevice3
     source: pypi
     coordinate: pymobiledevice3
-    version: 11.64.0
+    version: 11.65.0
     description: Pure python3 implementation for working with iDevices (iPhone, etc...).
     homepage: https://github.com/doronz88/pymobiledevice3
     languages:
@@ -14862,7 +14862,7 @@ packages:
   - id: rumdl
     source: github
     coordinate: rvben/rumdl
-    version: v0.3.6
+    version: v0.3.7
     description: Fast Markdown linter and formatter.
     homepage: https://github.com/rvben/rumdl
     languages:
@@ -14879,57 +14879,57 @@ packages:
       - targets:
           - darwin_arm64
         files:
-          - name: rumdl-v0.3.6-aarch64-apple-darwin.tar.gz
-            url: https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-aarch64-apple-darwin.tar.gz
-            sha256: 9689d82616a08593fc6203a3d73c8cc9d4663f5745e55b0d7410de824c451ebd
+          - name: rumdl-v0.3.7-aarch64-apple-darwin.tar.gz
+            url: https://github.com/rvben/rumdl/releases/download/v0.3.7/rumdl-v0.3.7-aarch64-apple-darwin.tar.gz
+            sha256: 8f9178cd11f01f637fe65d973b2034608970708f8c35277f9201198a01438b28
         bin:
           rumdl: rumdl
       - targets:
           - darwin_x64
         files:
-          - name: rumdl-v0.3.6-x86_64-apple-darwin.tar.gz
-            url: https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-x86_64-apple-darwin.tar.gz
-            sha256: 6f6f68999f8e2b77175728b22738888c9297db35430a21ed89d4a2d8ac2cc1a0
+          - name: rumdl-v0.3.7-x86_64-apple-darwin.tar.gz
+            url: https://github.com/rvben/rumdl/releases/download/v0.3.7/rumdl-v0.3.7-x86_64-apple-darwin.tar.gz
+            sha256: b7132dba4d73ff9b510dea7a9d37ded2e0048bd8f468336abf389d2f58024c10
         bin:
           rumdl: rumdl
       - targets:
           - linux_x64_gnu
         files:
-          - name: rumdl-v0.3.6-x86_64-unknown-linux-gnu.tar.gz
-            url: https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-x86_64-unknown-linux-gnu.tar.gz
-            sha256: dceca66687b4ae5bc129f34378268f329f830b9d736cd34b8c515790dc6347ee
+          - name: rumdl-v0.3.7-x86_64-unknown-linux-gnu.tar.gz
+            url: https://github.com/rvben/rumdl/releases/download/v0.3.7/rumdl-v0.3.7-x86_64-unknown-linux-gnu.tar.gz
+            sha256: f6a972fee9a99a8201c40f3fe3da2f974b286f10323a7f8b2be8b8a13ef73d4e
         bin:
           rumdl: rumdl
       - targets:
           - linux_arm64_gnu
         files:
-          - name: rumdl-v0.3.6-aarch64-unknown-linux-gnu.tar.gz
-            url: https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-aarch64-unknown-linux-gnu.tar.gz
-            sha256: e03b97d17ffb28c13dc077416dd39d57c10dddfe6cedb8169764987af0fbcfcd
+          - name: rumdl-v0.3.7-aarch64-unknown-linux-gnu.tar.gz
+            url: https://github.com/rvben/rumdl/releases/download/v0.3.7/rumdl-v0.3.7-aarch64-unknown-linux-gnu.tar.gz
+            sha256: 30e35b109ee3af388e280138fcb9bce6a92f9a52025f0b18af475f45ff4c3973
         bin:
           rumdl: rumdl
       - targets:
           - linux_x64
         files:
-          - name: rumdl-v0.3.6-x86_64-unknown-linux-musl.tar.gz
-            url: https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-x86_64-unknown-linux-musl.tar.gz
-            sha256: a50fe06c5a878b81d617cbf1cb98c3c245ebf7fef1fb1463345d85922e7e1c32
+          - name: rumdl-v0.3.7-x86_64-unknown-linux-musl.tar.gz
+            url: https://github.com/rvben/rumdl/releases/download/v0.3.7/rumdl-v0.3.7-x86_64-unknown-linux-musl.tar.gz
+            sha256: 77f22b8408db103e39a226bf803e34ffdfc975550f8f79276b3f39738ec2c3e5
         bin:
           rumdl: rumdl
       - targets:
           - linux_arm64
         files:
-          - name: rumdl-v0.3.6-aarch64-unknown-linux-musl.tar.gz
-            url: https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-aarch64-unknown-linux-musl.tar.gz
-            sha256: 6c18087963f88f9d7d923d8e77d68b29fc9d12f384bf49790c0213b574b8e84a
+          - name: rumdl-v0.3.7-aarch64-unknown-linux-musl.tar.gz
+            url: https://github.com/rvben/rumdl/releases/download/v0.3.7/rumdl-v0.3.7-aarch64-unknown-linux-musl.tar.gz
+            sha256: 236d0c162755b3c9597148b193243e74abe6c304cdeaf1045823220dc7234df0
         bin:
           rumdl: rumdl
       - targets:
           - win_x64
         files:
-          - name: rumdl-v0.3.6-x86_64-pc-windows-msvc.zip
-            url: https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-x86_64-pc-windows-msvc.zip
-            sha256: 9efb4f038fcf4b85d3ed6a23783ad3b223ac12296d1c9305607ddb692dbed545
+          - name: rumdl-v0.3.7-x86_64-pc-windows-msvc.zip
+            url: https://github.com/rvben/rumdl/releases/download/v0.3.7/rumdl-v0.3.7-x86_64-pc-windows-msvc.zip
+            sha256: dd2caf61f0a2efaef69780ed6d09c2035ba944d20d5a6c1c5ec3ba3b013984b3
         bin:
           rumdl: rumdl.exe
     filetypes:
@@ -15013,7 +15013,7 @@ packages:
   - id: rust-glancer
     source: github
     coordinate: rust-glancer/rust-glancer
-    version: v0.5.1
+    version: v0.5.2
     description: An experimental Rust LSP implementation that is optimized for low memory usage and near-instant editor restarts.
     homepage: https://github.com/rust-glancer/rust-glancer
     languages:
@@ -15029,35 +15029,35 @@ packages:
           - linux_x64_gnu
         files:
           - name: rust-glancer-0.2.0-x86_64-unknown-linux-gnu.tar.gz
-            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.1/rust-glancer-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-x86_64-unknown-linux-gnu.tar.gz
         bin:
           rust-glancer: rust-glancer
       - targets:
           - linux_arm64_gnu
         files:
           - name: rust-glancer-0.2.0-aarch64-unknown-linux-gnu.tar.gz
-            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.1/rust-glancer-0.2.0-aarch64-unknown-linux-gnu.tar.gz
+            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-aarch64-unknown-linux-gnu.tar.gz
         bin:
           rust-glancer: rust-glancer
       - targets:
           - darwin_x64
         files:
           - name: rust-glancer-0.2.0-x86_64-apple-darwin.tar.gz
-            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.1/rust-glancer-0.2.0-x86_64-apple-darwin.tar.gz
+            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-x86_64-apple-darwin.tar.gz
         bin:
           rust-glancer: rust-glancer
       - targets:
           - darwin_arm64
         files:
           - name: rust-glancer-0.2.0-aarch64-apple-darwin.tar.gz
-            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.1/rust-glancer-0.2.0-aarch64-apple-darwin.tar.gz
+            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-aarch64-apple-darwin.tar.gz
         bin:
           rust-glancer: rust-glancer
       - targets:
           - win_x64
         files:
           - name: rust-glancer-0.2.0-x86_64-pc-windows-msvc.tar.gz
-            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.1/rust-glancer-0.2.0-x86_64-pc-windows-msvc.tar.gz
+            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-x86_64-pc-windows-msvc.tar.gz
         bin:
           rust-glancer: rust-glancer.exe
     filetypes:
@@ -15511,7 +15511,7 @@ packages:
   - id: shopify-cli
     source: npm
     coordinate: "@shopify/cli"
-    version: 5.0.2
+    version: 5.1.0
     description: Command-line interface tool that helps you generate and work with Shopify apps, themes and custom storefronts.
     homepage: https://shopify.dev/docs/api/shopify-cli
     languages:
@@ -15675,7 +15675,7 @@ packages:
   - id: slang
     source: github
     coordinate: shader-slang/slang
-    version: v2026.22.1
+    version: v2026.23
     description: |-
       Slang is a shading language that makes it easier to build and maintain large shader codebases in a modular and
       extensible fashion, while also maintaining the highest possible performance on modern GPUs and graphics APIs. Slang is
@@ -15696,45 +15696,45 @@ packages:
       - targets:
           - linux_x64_gnu
         files:
-          - name: slang-2026.22.1-linux-x86_64.tar.gz
-            url: https://github.com/shader-slang/slang/releases/download/v2026.22.1/slang-2026.22.1-linux-x86_64.tar.gz
-            sha256: 37156099ebaabf62cd92522eba55eb93b8663e65ea3be618ce015d9a8edda6bc
+          - name: slang-2026.23-linux-x86_64.tar.gz
+            url: https://github.com/shader-slang/slang/releases/download/v2026.23/slang-2026.23-linux-x86_64.tar.gz
+            sha256: 04b9bb43ec35431dac1d2edf3579885cdc2275be10b5d4e5f9581274f9243331
         bin:
           slangd: bin/slangd
           slangc: bin/slangc
       - targets:
           - darwin_x64
         files:
-          - name: slang-2026.22.1-macos-x86_64.tar.gz
-            url: https://github.com/shader-slang/slang/releases/download/v2026.22.1/slang-2026.22.1-macos-x86_64.tar.gz
-            sha256: 4288c32f577d2444b211f6d40f490bfe73276c48ffc5bb8ce90e4ff29b209d2b
+          - name: slang-2026.23-macos-x86_64.tar.gz
+            url: https://github.com/shader-slang/slang/releases/download/v2026.23/slang-2026.23-macos-x86_64.tar.gz
+            sha256: 117c88cdaf397fe1971a9d34c7358fa5defb054de1e42017ad6f179d8a134291
         bin:
           slangd: bin/slangd
           slangc: bin/slangc
       - targets:
           - darwin_arm64
         files:
-          - name: slang-2026.22.1-macos-aarch64.tar.gz
-            url: https://github.com/shader-slang/slang/releases/download/v2026.22.1/slang-2026.22.1-macos-aarch64.tar.gz
-            sha256: 1d5370a07be409b94685ea4bd84b7bd191313a6b1fae8795f451009bc0dc3fd7
+          - name: slang-2026.23-macos-aarch64.tar.gz
+            url: https://github.com/shader-slang/slang/releases/download/v2026.23/slang-2026.23-macos-aarch64.tar.gz
+            sha256: 74cf600026e89e714540d07e200d59c9496be773b95fc39fe2495e8684216d88
         bin:
           slangd: bin/slangd
           slangc: bin/slangc
       - targets:
           - win_x64
         files:
-          - name: slang-2026.22.1-windows-x86_64.zip
-            url: https://github.com/shader-slang/slang/releases/download/v2026.22.1/slang-2026.22.1-windows-x86_64.zip
-            sha256: e72344f7b0323cec8b039c534caaf4680e7ba629489fc796ea4c7f7adb7deb68
+          - name: slang-2026.23-windows-x86_64.zip
+            url: https://github.com/shader-slang/slang/releases/download/v2026.23/slang-2026.23-windows-x86_64.zip
+            sha256: 9fce5e31cc458a6e5752843c7b32f2f3c523efffdc65fad2031208fc0495c8b2
         bin:
           slangd: bin/slangd.exe
           slangc: bin/slangc.exe
       - targets:
           - win_arm64
         files:
-          - name: slang-2026.22.1-windows-aarch64.zip
-            url: https://github.com/shader-slang/slang/releases/download/v2026.22.1/slang-2026.22.1-windows-aarch64.zip
-            sha256: 7c50b36af8428533f524604d10cf84936dbd94d8536940d0611cb754ad4bea7c
+          - name: slang-2026.23-windows-aarch64.zip
+            url: https://github.com/shader-slang/slang/releases/download/v2026.23/slang-2026.23-windows-aarch64.zip
+            sha256: 1305277cb0632326792cd4d57046ad08ad1588bc17d3d56e1a8183df3f7fc855
         bin:
           slangd: bin/slangd.exe
           slangc: bin/slangc.exe
@@ -16423,7 +16423,7 @@ packages:
   - id: sorbet
     source: gem
     coordinate: sorbet
-    version: 0.6.13728
+    version: 0.6.13729
     description: Sorbet is a fast, powerful type checker designed for Ruby.
     homepage: https://sorbet.org/
     languages:
@@ -16539,7 +16539,7 @@ packages:
   - id: spyglassmc-language-server
     source: npm
     coordinate: "@spyglassmc/language-server"
-    version: 0.4.73
+    version: 0.4.74
     description: This is a language server wrapped around some other Spyglass packages.
     homepage: https://github.com/SpyglassMC/Spyglass/tree/main/packages/language-server
     languages:
@@ -19203,7 +19203,7 @@ packages:
   - id: twig-cs-fixer
     source: composer
     coordinate: vincentlanglet/twig-cs-fixer
-    version: 4.1.2
+    version: 4.2.0
     description: A tool to automatically fix Twig Coding Standards issues
     homepage: https://github.com/VincentLanglet/Twig-CS-Fixer
     languages:
@@ -19269,7 +19269,7 @@ packages:
   - id: ty
     source: pypi
     coordinate: ty
-    version: 0.0.111
+    version: 0.0.112
     description: An extremely fast Python type checker and language server, written in Rust.
     homepage: https://github.com/astral-sh/ty
     languages:
@@ -19827,7 +19827,7 @@ packages:
   - id: vale
     source: github
     coordinate: errata-ai/vale
-    version: v3.28.1
+    version: v3.29.0
     description: A syntax-aware linter for prose built with speed and extensibility in mind.
     homepage: https://vale.sh/
     languages:
@@ -19843,41 +19843,41 @@ packages:
       - targets:
           - darwin_x64
         files:
-          - name: vale_3.28.1_macOS_64-bit.tar.gz
-            url: https://github.com/errata-ai/vale/releases/download/v3.28.1/vale_3.28.1_macOS_64-bit.tar.gz
-            sha256: 4a59f52678b4e6bd55846fb6c22371ed531a274a614ea8e4d51a365c365b563e
+          - name: vale_3.29.0_macOS_64-bit.tar.gz
+            url: https://github.com/errata-ai/vale/releases/download/v3.29.0/vale_3.29.0_macOS_64-bit.tar.gz
+            sha256: 5c983d634074ea0a7a9b40e6450dff1035f2b406a3f79b130ec4cddd8ff14675
         bin:
           vale: vale
       - targets:
           - darwin_arm64
         files:
-          - name: vale_3.28.1_macOS_arm64.tar.gz
-            url: https://github.com/errata-ai/vale/releases/download/v3.28.1/vale_3.28.1_macOS_arm64.tar.gz
-            sha256: b5362c16d2c95db9d773078b957f5bd59cef27d05dac34c5248a93fed130e9f1
+          - name: vale_3.29.0_macOS_arm64.tar.gz
+            url: https://github.com/errata-ai/vale/releases/download/v3.29.0/vale_3.29.0_macOS_arm64.tar.gz
+            sha256: 62b0eb911aa9255ad4520afa5284d0b8a27f11eea5ffe40390a1eaaca9baab73
         bin:
           vale: vale
       - targets:
           - linux_x64
         files:
-          - name: vale_3.28.1_Linux_64-bit.tar.gz
-            url: https://github.com/errata-ai/vale/releases/download/v3.28.1/vale_3.28.1_Linux_64-bit.tar.gz
-            sha256: 068954ad869ebec24b8dec6ebcd1cbb1fd5f5a83e966a35baedfae8b2cdc093a
+          - name: vale_3.29.0_Linux_64-bit.tar.gz
+            url: https://github.com/errata-ai/vale/releases/download/v3.29.0/vale_3.29.0_Linux_64-bit.tar.gz
+            sha256: 00356ae1bacd1160aa415664f3ed0d34ce9ef5319c61d31123a97366ea1a2f64
         bin:
           vale: vale
       - targets:
           - linux_arm64
         files:
-          - name: vale_3.28.1_Linux_arm64.tar.gz
-            url: https://github.com/errata-ai/vale/releases/download/v3.28.1/vale_3.28.1_Linux_arm64.tar.gz
-            sha256: af0ca36ec6133ba20093295591e43ed2823b2632520d1f3811293aa4cbe758f2
+          - name: vale_3.29.0_Linux_arm64.tar.gz
+            url: https://github.com/errata-ai/vale/releases/download/v3.29.0/vale_3.29.0_Linux_arm64.tar.gz
+            sha256: ffff63b3aaf97ca3c7e0a0c5226a8ddf7c21f21f1695e40461b0037d2189ba74
         bin:
           vale: vale
       - targets:
           - win_x64
         files:
-          - name: vale_3.28.1_Windows_64-bit.zip
-            url: https://github.com/errata-ai/vale/releases/download/v3.28.1/vale_3.28.1_Windows_64-bit.zip
-            sha256: 5ad37282f16f3903bb2ec89a7b7b9e718ef838577ffc1657f892a0068cd9b0f3
+          - name: vale_3.29.0_Windows_64-bit.zip
+            url: https://github.com/errata-ai/vale/releases/download/v3.29.0/vale_3.29.0_Windows_64-bit.zip
+            sha256: 5977efcb833248b69c870759c74d368cdaf8845103ac59b986cad1467affc1a0
         bin:
           vale: vale.exe
     filetypes:
@@ -21494,7 +21494,7 @@ packages:
   - id: zuban
     source: pypi
     coordinate: zuban
-    version: 0.10.2
+    version: 0.11.0
     description: Zuban is a high-performant Mypy-compatible LSP and type checker built in Rust.
     homepage: https://zubanls.com
     languages:

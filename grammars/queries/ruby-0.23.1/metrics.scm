@@ -1,25 +1,27 @@
-(method) @function
-(singleton_method) @function
-(lambda) @function
-(method_parameters [(identifier) (optional_parameter) (keyword_parameter) (splat_parameter) (hash_splat_parameter) (block_parameter)] @parameter)
-(if) @branch
-(elsif) @branch
-(unless) @branch
-(when) @branch
-(rescue) @branch
+; generated from node-types.json by registry.mjs
+(binary operator: ["&&" "and" "or" "||"]) @boolean
+(case) @branch
+(case_match) @branch
 (conditional) @branch
-(if_modifier) @branch
-(unless_modifier) @branch
-(while) @loop
-(until) @loop
+(do) @loop
+(do) @nesting
+(elsif) @branch
 (for) @loop
-(while_modifier) @loop
-(until_modifier) @loop
-(binary operator: ["&&" "||" "and" "or"]) @boolean
-(if) @nesting
-(unless) @nesting
-(case) @nesting
-(begin) @nesting
-(while) @nesting
-(until) @nesting
 (for) @nesting
+(if) @branch
+(if) @nesting
+(if_guard) @branch
+(lambda) @function
+(lambda_parameters [(block_parameter) (destructured_parameter) (forward_parameter) (hash_splat_nil) (hash_splat_parameter) (identifier) (keyword_parameter) (optional_parameter) (splat_parameter)] @parameter)
+(method) @function
+(method_parameters [(block_parameter) (destructured_parameter) (forward_parameter) (hash_splat_nil) (hash_splat_parameter) (identifier) (keyword_parameter) (optional_parameter) (splat_parameter)] @parameter)
+(rescue) @branch
+(singleton_method) @function
+(unless) @branch
+(unless) @nesting
+(unless_guard) @branch
+(until) @loop
+(until) @nesting
+(when) @branch
+(while) @loop
+(while) @nesting

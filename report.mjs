@@ -10,6 +10,7 @@ export function coverage({ filetypes, grammars, sources, servers, formatters, li
   const grammarOf = (type) => [type.id, type.grammar, ...(type.related ?? [])].some((name) => name && grammarIds.has(name));
   const missing = (test) => filetypes.filter((type) => !test(type)).map((type) => type.id);
   const queries = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind)).length]));
+  const generated = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind && query.generated)).length]));
   const ledger = sources.skip ?? [];
   const totalBytes = grammars.length;
   return {
@@ -17,6 +18,7 @@ export function coverage({ filetypes, grammars, sources, servers, formatters, li
     grammars: totalBytes,
     ledger: ledger.length,
     queries,
+    generated,
     withGrammar: filetypes.length - missing(grammarOf).length,
     withServer: filetypes.length - missing((type) => covered(type, [servers])).length,
     withFormatter: filetypes.length - missing((type) => covered(type, [formatters])).length,
@@ -42,7 +44,7 @@ export function formatReport(result) {
   const lines = [
     `filetypes ${result.filetypes}, grammars ${result.grammars}, ledger ${result.ledger}`,
     `filetypes with a grammar ${result.withGrammar}, a server ${result.withServer}, a formatter ${result.withFormatter}, a linter ${result.withLinter}`,
-    `grammars with queries: ${Object.entries(result.queries).map(([kind, count]) => `${kind} ${count}`).join(", ")}`,
+    `grammars with queries: ${Object.entries(result.queries).map(([kind, count]) => `${kind} ${count} (${result.generated[kind]} generated)`).join(", ")}`,
     `grammars without an imports query: ${result.grammarsWithoutImports.length}`,
   ];
   return lines.join("\n");

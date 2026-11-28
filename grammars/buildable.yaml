@@ -10,12 +10,11 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/briot/tree-sitter-ada/a45fd9c65a791cbe7d146e85a53fbe43a6d52a61/queries/locals.scm
         sha256: a4da6105c4304197738d97aeae9363e11d5588199aba338977c66ac6d2753328
-      - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/ada/metrics.scm
-        sha256: 0b130c836b259cb6026bd6557169ac3edb975b95752b91354994bb74ca296017
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/ada/tags.scm
-        sha256: 1b1647d8c0ec5b02ecc71223753d588d055b1c357008e0fc9cb4ba2d109ded88
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ada-a45fd9c65a791cbe7d146e85a53fbe43a6d52a61/tags.scm
+        path: grammars/queries/ada-a45fd9c65a791cbe7d146e85a53fbe43a6d52a61/tags.scm
+        sha256: 2935573c18f48b3300b520523712dba1d01f83d3d8520f08b6ccb4a496fb7973
+        generated: true
   - id: apex
     version: da568eee10ce4724a40f368b2b7e795dacb4f1ba
     source:
@@ -29,15 +28,17 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/aheber/tree-sitter-sfapex/da568eee10ce4724a40f368b2b7e795dacb4f1ba/apex/queries/locals.scm
         sha256: ff293647041add58c79298b7b41dd460ed4c9bd8b06a46fff0eb762809af009a
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/apex-da568eee10ce4724a40f368b2b7e795dacb4f1ba/metrics.scm
+        path: grammars/queries/apex-da568eee10ce4724a40f368b2b7e795dacb4f1ba/metrics.scm
+        sha256: 8a6de64df49238478fe804a84ef63566b49e623f94376135938cf044afa9cf4b
+        generated: true
   - id: asm
     version: 839741fef4dab5128952334624905c82b40c7133
     source:
       repo: https://github.com/RubixDev/tree-sitter-asm
       revision: 839741fef4dab5128952334624905c82b40c7133
-    queries:
-      - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/asm/metrics.scm
-        sha256: 8f08c3536ec96bd3d16c232e8e9220631ea9f46ca715b0dc2997387a6857fe4f
+    queries: []
   - id: astro
     version: 213f6e6973d9b456c6e50e86f19f66877e7ef0ee
     source:
@@ -56,12 +57,22 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/mleonidas/tree-sitter-authzed/83e5c26a8687eb4688fe91d690c735cc3d21ad81/queries/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/authzed-83e5c26a8687eb4688fe91d690c735cc3d21ad81/imports.scm
+        path: grammars/queries/authzed-83e5c26a8687eb4688fe91d690c735cc3d21ad81/imports.scm
+        sha256: 752bedace45d74c8464cca101cbfb408511c7d8f06a3cddb805465e9aa933dad
+        generated: true
   - id: awk
     version: 34bbdc7cce8e803096f47b625979e34c1be38127
     source:
       repo: https://github.com/Beaglefoot/tree-sitter-awk
       revision: 34bbdc7cce8e803096f47b625979e34c1be38127
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/awk-34bbdc7cce8e803096f47b625979e34c1be38127/tags.scm
+        path: grammars/queries/awk-34bbdc7cce8e803096f47b625979e34c1be38127/tags.scm
+        sha256: f572c3d271def026f3dabfa240629d3e3f50e56a8caf8c54afb294b3ccb49289
+        generated: true
   - id: bass
     version: 28dc7059722be090d04cd751aed915b2fee2f89a
     source:
@@ -86,6 +97,21 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-bitbake/a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b/queries/injections.scm
         sha256: 07566db2dced23f5012b57818c22f1307029467b1ce8155140573ed149874428
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bitbake-a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b/tags.scm
+        path: grammars/queries/bitbake-a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b/tags.scm
+        sha256: beb5c9ef3de7a2b59c36ef0b507a10cd760565400c76a2121fbd5240285c210f
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bitbake-a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b/metrics.scm
+        path: grammars/queries/bitbake-a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b/metrics.scm
+        sha256: 0c16327d3150efb9fde3a847b23fc66fef9508ea5af05d499f143b4c45d644c1
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bitbake-a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b/imports.scm
+        path: grammars/queries/bitbake-a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b/imports.scm
+        sha256: a295bf478907953b4be4ec3ea650f7630a9cae9ff5eafd9284a40384535be7c3
+        generated: true
   - id: blade
     version: b5291d1ba207a8ebb8383b2ecb8a8a6535210a50
     source:
@@ -116,6 +142,16 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/ajdelcimmuto/tree-sitter-brightscript/0c534d56bb04778d0a3510bed5e720d1fe15cb76/queries/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/brightscript-0c534d56bb04778d0a3510bed5e720d1fe15cb76/tags.scm
+        path: grammars/queries/brightscript-0c534d56bb04778d0a3510bed5e720d1fe15cb76/tags.scm
+        sha256: ca8922f89873f4437ec968e508114e27d6a27d15dfadd5777618d550f9a4d2c9
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/brightscript-0c534d56bb04778d0a3510bed5e720d1fe15cb76/metrics.scm
+        path: grammars/queries/brightscript-0c534d56bb04778d0a3510bed5e720d1fe15cb76/metrics.scm
+        sha256: 5513d3325bf88d9e42f67d33da97671ee8e244a9026b2dfb5169b8eb980999d3
+        generated: true
   - id: c3
     version: e4d3418873ff9f36c71474b5b08c204289f46fb0
     source:
@@ -125,6 +161,16 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/c3lang/tree-sitter-c3/e4d3418873ff9f36c71474b5b08c204289f46fb0/queries/injections.scm
         sha256: 54e69a34df675a26262747c95a30ef305097b7d452c99c7cfb9ce6bedf50afc5
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c3-e4d3418873ff9f36c71474b5b08c204289f46fb0/tags.scm
+        path: grammars/queries/c3-e4d3418873ff9f36c71474b5b08c204289f46fb0/tags.scm
+        sha256: 0478d5cd6c6ca3eeddac7b00976dcf91ef5e31f30c3452ec3a5edf6d1ea67dfa
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c3-e4d3418873ff9f36c71474b5b08c204289f46fb0/metrics.scm
+        path: grammars/queries/c3-e4d3418873ff9f36c71474b5b08c204289f46fb0/metrics.scm
+        sha256: 9ba5ca3d0b0539d1fa83185803791e3eef3543db58c7eb664c9641091514a02f
+        generated: true
   - id: cairo
     version: 6238f609bea233040fe927858156dee5515a0745
     source:
@@ -137,6 +183,16 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-cairo/6238f609bea233040fe927858156dee5515a0745/queries/injections.scm
         sha256: e62a5e9fac60b319d3aeb12d563900d275a1831978d9b2d28b79cb3f239d5ac5
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cairo-6238f609bea233040fe927858156dee5515a0745/tags.scm
+        path: grammars/queries/cairo-6238f609bea233040fe927858156dee5515a0745/tags.scm
+        sha256: 6faae67a855c9f6aeaa9355c05a69826673dcf2230803b0f77415242164fdacb
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cairo-6238f609bea233040fe927858156dee5515a0745/imports.scm
+        path: grammars/queries/cairo-6238f609bea233040fe927858156dee5515a0745/imports.scm
+        sha256: aeafb4d0d560ae6a44742404c61f0d8d568c3f56949c75308611d706f18d0804
+        generated: true
   - id: capnp
     version: 7b0883c03e5edd34ef7bcf703194204299d7099f
     source:
@@ -167,6 +223,21 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/Decurity/tree-sitter-circom/02150524228b1e6afef96949f2d6b7cc0aaf999e/queries/locals.scm
         sha256: dd5eda70a1916a25ee372b1056e88f08b9f92f49e256170187e4db97025e7758
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/circom-02150524228b1e6afef96949f2d6b7cc0aaf999e/tags.scm
+        path: grammars/queries/circom-02150524228b1e6afef96949f2d6b7cc0aaf999e/tags.scm
+        sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/circom-02150524228b1e6afef96949f2d6b7cc0aaf999e/metrics.scm
+        path: grammars/queries/circom-02150524228b1e6afef96949f2d6b7cc0aaf999e/metrics.scm
+        sha256: 9a68e9ac7ea735e8bd389384a97e52e916637e08119dc8057c2891ba35fd0cd8
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/circom-02150524228b1e6afef96949f2d6b7cc0aaf999e/imports.scm
+        path: grammars/queries/circom-02150524228b1e6afef96949f2d6b7cc0aaf999e/imports.scm
+        sha256: 2a992e3ecbaf3c67d34ac1708459205d0ef7b6895c3f4a31b7bac57e19c4de10
+        generated: true
   - id: clojure
     version: e43eff80d17cf34852dcd92ca5e6986d23a7040f
     source:
@@ -182,9 +253,6 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/uyha/tree-sitter-cmake/58993af75218bc99a1f5a04c832a5937e7c422cb/queries/injections.scm
         sha256: e1610c4b058fc5b3b646c4dffcc7327ceaa1a049cdd2058471eb845bd2f08d4d
-      - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/cmake/metrics.scm
-        sha256: c15e7b470aa4b449b7db5daab96e94ed59f619432a7ea15b6afa0b65c8d11f61
   - id: corn
     version: 464654742cbfd3a3de560aba120998f1d5dfa844
     source:
@@ -225,12 +293,16 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/eonpatapon/tree-sitter-cue/ba4356732fcf8b203f7f98cfb6e70390d5dc1da8/queries/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
-      - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/cue/imports.scm
-        sha256: 7d58a62072bf1c25f3286e4f56597fd9739dd4c85e30fa9e617be3a19a00b125
       - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/cue/metrics.scm
-        sha256: 617a263ee6e4f89b8bcd64dcb2a867d53dc647edaf00c4116f8f807d2af654bb
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cue-ba4356732fcf8b203f7f98cfb6e70390d5dc1da8/metrics.scm
+        path: grammars/queries/cue-ba4356732fcf8b203f7f98cfb6e70390d5dc1da8/metrics.scm
+        sha256: 24a6d31475a64ff65573122883ebeb727462e5772f3db83ab6f2dd0d645f736e
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cue-ba4356732fcf8b203f7f98cfb6e70390d5dc1da8/imports.scm
+        path: grammars/queries/cue-ba4356732fcf8b203f7f98cfb6e70390d5dc1da8/imports.scm
+        sha256: 6a17e4ba707dc19e07aceaaf27052c866fcb2772ec18d91463e20ae95f3a7076
+        generated: true
   - id: d
     version: 64f27931b4e6fdd75af1102c79bacbca68a8dacc
     source:
@@ -243,9 +315,6 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/gdamore/tree-sitter-d/64f27931b4e6fdd75af1102c79bacbca68a8dacc/queries/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
-      - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/d/metrics.scm
-        sha256: 92f48ceea6392c3e36e060c51740ad241efff56d8f157d08c3b77f50a09be0cc
   - id: dart
     version: 3f0c7a8309d89927e7cc6bef39569c815fddb2e5
     source:
@@ -255,6 +324,11 @@ grammars:
       - name: tags
         url: https://raw.githubusercontent.com/UserNobody14/tree-sitter-dart/3f0c7a8309d89927e7cc6bef39569c815fddb2e5/queries/tags.scm
         sha256: 8fe038cc09d042897d6e7e927e44aca273821115f82b1ae74766936cc77738ba
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/dart-3f0c7a8309d89927e7cc6bef39569c815fddb2e5/metrics.scm
+        path: grammars/queries/dart-3f0c7a8309d89927e7cc6bef39569c815fddb2e5/metrics.scm
+        sha256: ec5e8dd3735349acdbdeb9cf502ac047ba077be01ff5b12179d15f1f2e74782a
+        generated: true
   - id: desktop
     version: b539d279ad9d88c27708794d3a798395f1080233
     source:
@@ -362,7 +436,12 @@ grammars:
     source:
       repo: https://github.com/WhatsApp/tree-sitter-erlang
       revision: 62c82e67b73e13f3ef06e4c8c07ff035a8235d30
-    queries: []
+    queries:
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/erlang-62c82e67b73e13f3ef06e4c8c07ff035a8235d30/metrics.scm
+        path: grammars/queries/erlang-62c82e67b73e13f3ef06e4c8c07ff035a8235d30/metrics.scm
+        sha256: e80ef9edb6809f1737c75d75724e50075506f0a2b455a356f4c8f11e31d0f71f
+        generated: true
   - id: faust
     version: 6074204d3511392fd0b9c4fa1cef347ded65b246
     source:
@@ -375,6 +454,11 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/khiner/tree-sitter-faust/6074204d3511392fd0b9c4fa1cef347ded65b246/queries/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/faust-6074204d3511392fd0b9c4fa1cef347ded65b246/tags.scm
+        path: grammars/queries/faust-6074204d3511392fd0b9c4fa1cef347ded65b246/tags.scm
+        sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
+        generated: true
   - id: fennel
     version: 8c0d338cdb95285eb5d59a70b513ddaae374786c
     source:
@@ -400,8 +484,10 @@ grammars:
       revision: b7f1d682941e0c62dfcd6bf9ef481638351bab16
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/fish/tags.scm
-        sha256: 66eabdd7d500c9c334be820a6dabcab6350b75a8af05362b1b09d20cb0667ae9
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/fish-b7f1d682941e0c62dfcd6bf9ef481638351bab16/tags.scm
+        path: grammars/queries/fish-b7f1d682941e0c62dfcd6bf9ef481638351bab16/tags.scm
+        sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
+        generated: true
   - id: foam
     version: f72e493dadcca6a334c113b4cbaf864460541de4
     source:
@@ -432,6 +518,11 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/stadelmanma/tree-sitter-fortran/2bc0220f34ca660ec9571c54ea57ed5363338de1/queries/locals.scm
         sha256: 974a8ff44a1b85a333d4ea85e5515e7dfc095b79f2b927326b38d875b5617122
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/fortran-2bc0220f34ca660ec9571c54ea57ed5363338de1/imports.scm
+        path: grammars/queries/fortran-2bc0220f34ca660ec9571c54ea57ed5363338de1/imports.scm
+        sha256: 8fbd4672354bf625499d2a9f968bc60cdb5047ee8f800b7842c27d0e4d3cdd95
+        generated: true
   - id: fsh
     version: fad2e175099a45efbc98f000cc196d3674cc45e0
     source:
@@ -454,12 +545,27 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/ionide/tree-sitter-fsharp/aefd0c8741bdf3aeb827a228aa4a996a6536697e/queries/injections.scm
         sha256: 12fd940546eab37406ca1a479db48dd0ce6115bd34e37759017181cfe96f5c69
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/fsharp-aefd0c8741bdf3aeb827a228aa4a996a6536697e/metrics.scm
+        path: grammars/queries/fsharp-aefd0c8741bdf3aeb827a228aa4a996a6536697e/metrics.scm
+        sha256: bbae4eb586fccacaa44e073f52e54916265cd57806f2db515b5bd790d7e482ba
+        generated: true
   - id: func
     version: f780ca55e65e7d7360d0229331763e16c452fc98
     source:
       repo: https://github.com/tree-sitter-grammars/tree-sitter-func
       revision: f780ca55e65e7d7360d0229331763e16c452fc98
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/func-f780ca55e65e7d7360d0229331763e16c452fc98/tags.scm
+        path: grammars/queries/func-f780ca55e65e7d7360d0229331763e16c452fc98/tags.scm
+        sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/func-f780ca55e65e7d7360d0229331763e16c452fc98/metrics.scm
+        path: grammars/queries/func-f780ca55e65e7d7360d0229331763e16c452fc98/metrics.scm
+        sha256: d6dfcd34baf24e79507e598ec1997e253dbc9f3ec86d813a7ba3e239a46a14cb
+        generated: true
   - id: gdscript
     version: 9686853b696db07118ad110e440d6de0ca6498b4
     source:
@@ -467,8 +573,15 @@ grammars:
       revision: 9686853b696db07118ad110e440d6de0ca6498b4
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/gdscript/tags.scm
-        sha256: 167d1a01f2b487b7b23d3dec6d83cd80b2f019a94121620df6824ea39694a422
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gdscript-9686853b696db07118ad110e440d6de0ca6498b4/tags.scm
+        path: grammars/queries/gdscript-9686853b696db07118ad110e440d6de0ca6498b4/tags.scm
+        sha256: e03be5417ab86157bb949b0f1ef49d01c1639b040dfa3c8ae0466046592da055
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gdscript-9686853b696db07118ad110e440d6de0ca6498b4/metrics.scm
+        path: grammars/queries/gdscript-9686853b696db07118ad110e440d6de0ca6498b4/metrics.scm
+        sha256: 009c02290082bf0319a19083a2443e7b066564c8f77e1911a13745c8fbcd55b7
+        generated: true
   - id: gdshader
     version: 68268631c8b6dc093985f1246b099f81b30ea7d1
     source:
@@ -481,6 +594,11 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/airblast-dev/tree-sitter-gdshader/68268631c8b6dc093985f1246b099f81b30ea7d1/queries/locals.scm
         sha256: 121c80dde99cedc95b39830cd0e960647b46090032ce716e9b214d0a3bf07ec1
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gdshader-68268631c8b6dc093985f1246b099f81b30ea7d1/imports.scm
+        path: grammars/queries/gdshader-68268631c8b6dc093985f1246b099f81b30ea7d1/imports.scm
+        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        generated: true
   - id: gitattributes
     version: 1b7af09d45b579f9f288453b95ad555f1f431645
     source:
@@ -508,12 +626,37 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/gleam-lang/tree-sitter-gleam/fa6d0d94804f1b342e175865a3dbeb316ee5115e/queries/injections.scm
         sha256: b087205fd54bbac35357db680040fd8a477249535a1cc55b56a8ac84a2748272
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gleam-fa6d0d94804f1b342e175865a3dbeb316ee5115e/metrics.scm
+        path: grammars/queries/gleam-fa6d0d94804f1b342e175865a3dbeb316ee5115e/metrics.scm
+        sha256: 4b3ed5d48116063a1a3993bc637eb9cf8bf680d31bf0d267ecbce330881d795d
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gleam-fa6d0d94804f1b342e175865a3dbeb316ee5115e/imports.scm
+        path: grammars/queries/gleam-fa6d0d94804f1b342e175865a3dbeb316ee5115e/imports.scm
+        sha256: 5b13cd44b72bca4effb1546cebe167e542f59f094d27f8620443f4543dc10e8d
+        generated: true
   - id: glsl
     version: 24a6c8ef698e4480fecf8340d771fbcb5de8fbb4
     source:
       repo: https://github.com/tree-sitter-grammars/tree-sitter-glsl
       revision: 24a6c8ef698e4480fecf8340d771fbcb5de8fbb4
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/glsl-24a6c8ef698e4480fecf8340d771fbcb5de8fbb4/tags.scm
+        path: grammars/queries/glsl-24a6c8ef698e4480fecf8340d771fbcb5de8fbb4/tags.scm
+        sha256: 2b0f2c4c66fbba4874f36e35cbd194920135c01d2d500f46ad5192797e7b5547
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/glsl-24a6c8ef698e4480fecf8340d771fbcb5de8fbb4/metrics.scm
+        path: grammars/queries/glsl-24a6c8ef698e4480fecf8340d771fbcb5de8fbb4/metrics.scm
+        sha256: da7d1bf51c39539a7cf7d3c41f5af8efdbdef18477dfe09c8d9ddeb5057e5f2d
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/glsl-24a6c8ef698e4480fecf8340d771fbcb5de8fbb4/imports.scm
+        path: grammars/queries/glsl-24a6c8ef698e4480fecf8340d771fbcb5de8fbb4/imports.scm
+        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        generated: true
   - id: gn
     version: bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05
     source:
@@ -583,12 +726,32 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/murtaza64/tree-sitter-groovy/2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c/queries/injections.scm
         sha256: a8c71750d30b2d4449bb0bbca7f3a5f69e11ff1c4c3339f6afa7c3b135f9bbee
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/groovy-2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c/tags.scm
+        path: grammars/queries/groovy-2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c/tags.scm
+        sha256: d461a05685bb03fb6c4f841f1bd36803c61ce2d4785d70d8ed5ec3dd0177b7d3
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/groovy-2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c/metrics.scm
+        path: grammars/queries/groovy-2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c/metrics.scm
+        sha256: 853b5992f88879aaf18246f7d36b58481918f1c627a266682f5abac1751a81ca
+        generated: true
   - id: hack
     version: 1a7ded90288189746c54861ac144ede97df95081
     source:
       repo: https://github.com/slackhq/tree-sitter-hack
       revision: 1a7ded90288189746c54861ac144ede97df95081
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/hack-1a7ded90288189746c54861ac144ede97df95081/tags.scm
+        path: grammars/queries/hack-1a7ded90288189746c54861ac144ede97df95081/tags.scm
+        sha256: 72021792ced4326e24caca2d404d04a59538cb27b39234205f82e6def2a14c0b
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/hack-1a7ded90288189746c54861ac144ede97df95081/metrics.scm
+        path: grammars/queries/hack-1a7ded90288189746c54861ac144ede97df95081/metrics.scm
+        sha256: 3c18170bbf2adf3399d1e152a301e21cfbe312f13631c67e31f656b42e3d49cf
+        generated: true
   - id: hare
     version: eed7ddf6a66b596906aa8ca3d40521b8278adc6f
     source:
@@ -601,15 +764,22 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-hare/eed7ddf6a66b596906aa8ca3d40521b8278adc6f/queries/injections.scm
         sha256: f664a733061b1d93cc3fcab8ae17d2a2eeac7345c6c2dcd3de8b96738540ce14
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/hare-eed7ddf6a66b596906aa8ca3d40521b8278adc6f/tags.scm
+        path: grammars/queries/hare-eed7ddf6a66b596906aa8ca3d40521b8278adc6f/tags.scm
+        sha256: df242f5791bfaf4df11545ff2d573b8a8e84762b1c3b6fa10dc8f170984c30a3
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/hare-eed7ddf6a66b596906aa8ca3d40521b8278adc6f/metrics.scm
+        path: grammars/queries/hare-eed7ddf6a66b596906aa8ca3d40521b8278adc6f/metrics.scm
+        sha256: 37f3bb31dcc9dd4df5eaf865da509a85e19753dd20c6e458e6e0252564f99663
+        generated: true
   - id: hcl
     version: 64ad62785d442eb4d45df3a1764962dafd5bc98b
     source:
       repo: https://github.com/tree-sitter-grammars/tree-sitter-hcl
       revision: 64ad62785d442eb4d45df3a1764962dafd5bc98b
-    queries:
-      - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/hcl/metrics.scm
-        sha256: 10ae1461a69304a495fcc0c87b6a625fff7837b161e6d1abefbfeacf36dfd6d3
+    queries: []
   - id: heex
     version: 5842537f734d7c12685bf27d6005313e3e5a47a0
     source:
@@ -637,7 +807,22 @@ grammars:
     source:
       repo: https://github.com/tree-sitter-grammars/tree-sitter-hlsl
       revision: bab9111922d53d43668fabb61869bec51bbcb915
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/hlsl-bab9111922d53d43668fabb61869bec51bbcb915/tags.scm
+        path: grammars/queries/hlsl-bab9111922d53d43668fabb61869bec51bbcb915/tags.scm
+        sha256: 7edf349a1fc4818390a310cde0f829afe0cf1c33264c5cc3ee85bdd6f6ce1b8d
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/hlsl-bab9111922d53d43668fabb61869bec51bbcb915/metrics.scm
+        path: grammars/queries/hlsl-bab9111922d53d43668fabb61869bec51bbcb915/metrics.scm
+        sha256: 7c49679ed95a2ad491184aac573bb8d11d7fd17bd842a1a64a8c05421a077175
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/hlsl-bab9111922d53d43668fabb61869bec51bbcb915/imports.scm
+        path: grammars/queries/hlsl-bab9111922d53d43668fabb61869bec51bbcb915/imports.scm
+        sha256: dffebf966ad20faee7806a522f54238342f2fa3f5d2ee8dc93dd3a63cbc226d7
+        generated: true
   - id: hoon
     version: 1545137aadcc63660c47db9ad98d02fa602655d0
     source:
@@ -682,7 +867,17 @@ grammars:
     source:
       repo: https://github.com/inko-lang/tree-sitter-inko
       revision: a2bef1fc87e64adbf65f353b86e10275e693b5fe
-    queries: []
+    queries:
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/inko-a2bef1fc87e64adbf65f353b86e10275e693b5fe/metrics.scm
+        path: grammars/queries/inko-a2bef1fc87e64adbf65f353b86e10275e693b5fe/metrics.scm
+        sha256: 41df9cf64376c7d1540a8e2cdc9a12f68cbe5eb961076222d4517393241009fc
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/inko-a2bef1fc87e64adbf65f353b86e10275e693b5fe/imports.scm
+        path: grammars/queries/inko-a2bef1fc87e64adbf65f353b86e10275e693b5fe/imports.scm
+        sha256: 4828e4a530c7b71eb769812ebc1fa66e53332f93ec5ceb26fd128630bde62921
+        generated: true
   - id: ispc
     version: ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447
     source:
@@ -692,6 +887,21 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-ispc/ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/queries/injections.scm
         sha256: 320a457ff249acad8d31a8bce3e56645d04f0716f12eb93ba5d82de6c1509fc2
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ispc-ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/tags.scm
+        path: grammars/queries/ispc-ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/tags.scm
+        sha256: 2b0f2c4c66fbba4874f36e35cbd194920135c01d2d500f46ad5192797e7b5547
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ispc-ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/metrics.scm
+        path: grammars/queries/ispc-ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/metrics.scm
+        sha256: 0520dc6aa4d910dcec7f6d9ac906ed5ad630ac06eeb737efcec1867e38b578f2
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ispc-ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/imports.scm
+        path: grammars/queries/ispc-ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/imports.scm
+        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        generated: true
   - id: jinja
     version: c213d3745ccdcaaa858869181c7b1bf9557a025f
     source:
@@ -732,6 +942,11 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/sourcegraph/tree-sitter-jsonnet/ddd075f1939aed8147b7aa67f042eda3fce22790/queries/locals.scm
         sha256: 3ad0e92f6d7f11c49975c4893d3dd439bd2345dfad7d161626978810cfcb969c
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/jsonnet-ddd075f1939aed8147b7aa67f042eda3fce22790/metrics.scm
+        path: grammars/queries/jsonnet-ddd075f1939aed8147b7aa67f042eda3fce22790/metrics.scm
+        sha256: 09abdef25127fffa66eb3cae754e2781be2002c84e750fe4f257bfe14aa6f0fc
+        generated: true
   - id: just
     version: 5685543a6e64f66335e25518c9ae8ffa1dae3d01
     source:
@@ -743,7 +958,17 @@ grammars:
     source:
       repo: https://github.com/kcl-lang/tree-sitter-kcl
       revision: 6a5cc921928660cd6756cd6e0d636d9e24ea348e
-    queries: []
+    queries:
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/kcl-6a5cc921928660cd6756cd6e0d636d9e24ea348e/metrics.scm
+        path: grammars/queries/kcl-6a5cc921928660cd6756cd6e0d636d9e24ea348e/metrics.scm
+        sha256: a1aee78e21a0a800c491d52c5c4843a07484a6ef8adbffd3d579183a632a4e19
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/kcl-6a5cc921928660cd6756cd6e0d636d9e24ea348e/imports.scm
+        path: grammars/queries/kcl-6a5cc921928660cd6756cd6e0d636d9e24ea348e/imports.scm
+        sha256: 58be326a0f691d87c1fa6fd8886a58b2a4e3d3b3dfb8372959362c188e4a14b4
+        generated: true
   - id: kdl
     version: e8ff98a113e175b84b92ec2096820517c1e10a66
     source:
@@ -765,6 +990,11 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/OXY2DEV/tree-sitter-kitty/0e3eca6e786356bd37b1633f5e8b5a1c864333c1/queries/injections.scm
         sha256: 2549dec113154fdf1a4e9fee66b0c67222e7e4f30833e710f8a1eb663841d46f
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/kitty-0e3eca6e786356bd37b1633f5e8b5a1c864333c1/imports.scm
+        path: grammars/queries/kitty-0e3eca6e786356bd37b1633f5e8b5a1c864333c1/imports.scm
+        sha256: 4169b04a69247bd255f50938e32cb5030518ef93e8bc6b4004f220fe2384c35e
+        generated: true
   - id: kos
     version: a7338629da17c5246dc2129cd2a493a6ee59e922
     source:
@@ -777,21 +1007,17 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/kos-lang/tree-sitter-kos/a7338629da17c5246dc2129cd2a493a6ee59e922/queries/injections.scm
         sha256: 5ef338c75d9dc7e745f93ca4d74d7c96fa508eace58722e97e39367414ce2a70
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/kos-a7338629da17c5246dc2129cd2a493a6ee59e922/imports.scm
+        path: grammars/queries/kos-a7338629da17c5246dc2129cd2a493a6ee59e922/imports.scm
+        sha256: 4828e4a530c7b71eb769812ebc1fa66e53332f93ec5ceb26fd128630bde62921
+        generated: true
   - id: kotlin
     version: 1852ea17b7f60fb3f9d84e0b1555d56b46b39fb1
     source:
       repo: https://github.com/fwcd/tree-sitter-kotlin
       revision: 1852ea17b7f60fb3f9d84e0b1555d56b46b39fb1
-    queries:
-      - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/kotlin/imports.scm
-        sha256: 6d0320066ee1ff0162a63ca6272bb6037c54d110e4dfc24ce3a9e986a9dad7e9
-      - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/kotlin/metrics.scm
-        sha256: ab661207d45faf353fbfb66536b173839fffd81d447258d57576853cb3d1bae1
-      - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/kotlin/tags.scm
-        sha256: 8c9d2f92e52f7042438dd8570a91714d01c00017720e8676350100bc9b348839
+    queries: []
   - id: lalrpop
     version: 27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192
     source:
@@ -819,6 +1045,11 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/r001/tree-sitter-leo/6bc5564917edacd070afc4d33cf5e2e677831ea9/queries/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/leo-6bc5564917edacd070afc4d33cf5e2e677831ea9/tags.scm
+        path: grammars/queries/leo-6bc5564917edacd070afc4d33cf5e2e677831ea9/tags.scm
+        sha256: 0389f7c58a41101816089caff147c0e7d084bea15c0b962d5e124779d7ff7547
+        generated: true
   - id: liquid
     version: e45dbac8c5fa95b1f0e00e7e0c04bc8855823391
     source:
@@ -844,8 +1075,10 @@ grammars:
       revision: f03d0347acd8bb05d4edd8c845ac1718729e1fad
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/matlab/tags.scm
-        sha256: 1ef96c030651c367fe83332879b17d339a286296332efe2e204c70004d5852b0
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/matlab-f03d0347acd8bb05d4edd8c845ac1718729e1fad/tags.scm
+        path: grammars/queries/matlab-f03d0347acd8bb05d4edd8c845ac1718729e1fad/tags.scm
+        sha256: 0a1fcc2a9cdc63f543ea2a4cef367978885de04e05dc3fb17329a8230fa70c85
+        generated: true
   - id: menhir
     version: be8866a6bcc2b563ab0de895af69daeffa88fe70
     source:
@@ -874,6 +1107,11 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/artagnon/tree-sitter-mlir/103d1d89836cf07d986ad7c0aeca5f154e4574d7/queries/locals.scm
         sha256: baea3d7032735e1dcfd28c9595ac95894b46968ee9b70b0554a928bc5175a083
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/mlir-103d1d89836cf07d986ad7c0aeca5f154e4574d7/metrics.scm
+        path: grammars/queries/mlir-103d1d89836cf07d986ad7c0aeca5f154e4574d7/metrics.scm
+        sha256: 71eb72aad6a7b677d4b1eedc6f309ee12e14d542795853115db25b61c33ff0db
+        generated: true
   - id: nasm
     version: d1b3638d017f2a8585e26dcfc66fe1df94185e30
     source:
@@ -883,6 +1121,16 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/naclsn/tree-sitter-nasm/d1b3638d017f2a8585e26dcfc66fe1df94185e30/queries/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/nasm-d1b3638d017f2a8585e26dcfc66fe1df94185e30/tags.scm
+        path: grammars/queries/nasm-d1b3638d017f2a8585e26dcfc66fe1df94185e30/tags.scm
+        sha256: 5f523d6cdcb4f432a2ffc0856917560c9a3c9534bdcc2bb32b7766dab93fde16
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/nasm-d1b3638d017f2a8585e26dcfc66fe1df94185e30/imports.scm
+        path: grammars/queries/nasm-d1b3638d017f2a8585e26dcfc66fe1df94185e30/imports.scm
+        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        generated: true
   - id: nginx
     version: 7cdf006ed1addef698fc680ae31721950f85e5e9
     source:
@@ -906,7 +1154,22 @@ grammars:
     source:
       repo: https://github.com/alaviss/tree-sitter-nim
       revision: ac72ba30d16edf0be021588a9301ede4accd6cf4
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/nim-ac72ba30d16edf0be021588a9301ede4accd6cf4/tags.scm
+        path: grammars/queries/nim-ac72ba30d16edf0be021588a9301ede4accd6cf4/tags.scm
+        sha256: 74cd79b4393fe4cf06686f4de0f5096b82c70495e229b597e4163e48a67f14e8
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/nim-ac72ba30d16edf0be021588a9301ede4accd6cf4/metrics.scm
+        path: grammars/queries/nim-ac72ba30d16edf0be021588a9301ede4accd6cf4/metrics.scm
+        sha256: ffa6b2d8f7f29e88d4e49df23697dd34ab365edf14c41e850a04fd23bd8faac8
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/nim-ac72ba30d16edf0be021588a9301ede4accd6cf4/imports.scm
+        path: grammars/queries/nim-ac72ba30d16edf0be021588a9301ede4accd6cf4/imports.scm
+        sha256: 7732940ecafd4960a97dd3f555f60d655d4d8e65d97a98d2e974eb076b845962
+        generated: true
   - id: ninja
     version: 0a95cfdc0745b6ae82f60d3a339b37f19b7b9267
     source:
@@ -928,6 +1191,11 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/nix-community/tree-sitter-nix/32c3ce98afdafc2ec9aedf0280a678750f76254c/queries/injections.scm
         sha256: 738139a3fc2002e94c978c672350a6dadc5ef3615ffccfb565ff65f0dfdafa5a
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/nix-32c3ce98afdafc2ec9aedf0280a678750f76254c/metrics.scm
+        path: grammars/queries/nix-32c3ce98afdafc2ec9aedf0280a678750f76254c/metrics.scm
+        sha256: ebb5a9e09a2407fb8968895b409a54e118c24d11f533371cfa28abe4ae9ab37e
+        generated: true
   - id: nqc
     version: 14e6da1627aaef21d2b2aa0c37d04269766dcc1d
     source:
@@ -940,12 +1208,32 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-nqc/14e6da1627aaef21d2b2aa0c37d04269766dcc1d/queries/injections.scm
         sha256: e721d3ecb16a6bb63c84329693d5756b63e1aa3d3732f03631921bfa0d13d536
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/nqc-14e6da1627aaef21d2b2aa0c37d04269766dcc1d/tags.scm
+        path: grammars/queries/nqc-14e6da1627aaef21d2b2aa0c37d04269766dcc1d/tags.scm
+        sha256: 2b0f2c4c66fbba4874f36e35cbd194920135c01d2d500f46ad5192797e7b5547
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/nqc-14e6da1627aaef21d2b2aa0c37d04269766dcc1d/metrics.scm
+        path: grammars/queries/nqc-14e6da1627aaef21d2b2aa0c37d04269766dcc1d/metrics.scm
+        sha256: a5d450ad96b557b719cee4fa0cbf6abc5395f9aaeee5b7db6f811f2031aa675e
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/nqc-14e6da1627aaef21d2b2aa0c37d04269766dcc1d/imports.scm
+        path: grammars/queries/nqc-14e6da1627aaef21d2b2aa0c37d04269766dcc1d/imports.scm
+        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        generated: true
   - id: nu
     version: 4f577aaa735154f934594b598a69ed7b1b707cf6
     source:
       repo: https://github.com/nushell/tree-sitter-nu
       revision: 4f577aaa735154f934594b598a69ed7b1b707cf6
-    queries: []
+    queries:
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/nu-4f577aaa735154f934594b598a69ed7b1b707cf6/metrics.scm
+        path: grammars/queries/nu-4f577aaa735154f934594b598a69ed7b1b707cf6/metrics.scm
+        sha256: 88904f7ff2379e7a6d18c40ae79b3f2560ab27e081d44902519d24585b25c5cc
+        generated: true
   - id: objdump
     version: 28d3b2e25a0b1881d1b47ed1924ca276c7003d45
     source:
@@ -971,6 +1259,11 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/Isopod/tree-sitter-pascal/042119eca2e18a60e56317fb06ee3ba5c32cb447/queries/locals.scm
         sha256: 3a08fd858f30d89a7ba428fd3f92f1a30c185c9d97d830496130fbd2c3854e42
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/pascal-042119eca2e18a60e56317fb06ee3ba5c32cb447/metrics.scm
+        path: grammars/queries/pascal-042119eca2e18a60e56317fb06ee3ba5c32cb447/metrics.scm
+        sha256: 8905951d9b97884f1ea068595d572447aff6b6d6b393fab959b38fce941e42a0
+        generated: true
   - id: passwd
     version: 20239395eacdc2e0923a7e5683ad3605aee7b716
     source:
@@ -1055,8 +1348,10 @@ grammars:
         url: https://raw.githubusercontent.com/coder3101/tree-sitter-proto/18366491f37d43d6d5d02cbb1e79b650b5728145/queries/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
       - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/proto/imports.scm
-        sha256: 254d53bda5614e14b2a94824fa31e363be01f4b0de279a43dc5a6534a971867b
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/proto-18366491f37d43d6d5d02cbb1e79b650b5728145/imports.scm
+        path: grammars/queries/proto-18366491f37d43d6d5d02cbb1e79b650b5728145/imports.scm
+        sha256: 4828e4a530c7b71eb769812ebc1fa66e53332f93ec5ceb26fd128630bde62921
+        generated: true
   - id: prql
     version: 09e158cd3650581c0af4c49c2e5b10c4834c8646
     source:
@@ -1066,6 +1361,11 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/PRQL/tree-sitter-prql/09e158cd3650581c0af4c49c2e5b10c4834c8646/queries/injections.scm
         sha256: aaa6a43d53278004cc704577e22259b5cf24c5bc24db00ab9854f08a564abba0
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/prql-09e158cd3650581c0af4c49c2e5b10c4834c8646/tags.scm
+        path: grammars/queries/prql-09e158cd3650581c0af4c49c2e5b10c4834c8646/tags.scm
+        sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
+        generated: true
   - id: pug
     version: 13e9195370172c86a8b88184cc358b23b677cc46
     source:
@@ -1084,6 +1384,11 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/postsolar/tree-sitter-purescript/f541f95ffd6852fbbe88636317c613285bc105af/queries/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/purescript-f541f95ffd6852fbbe88636317c613285bc105af/imports.scm
+        path: grammars/queries/purescript-f541f95ffd6852fbbe88636317c613285bc105af/imports.scm
+        sha256: 5b13cd44b72bca4effb1546cebe167e542f59f094d27f8620443f4543dc10e8d
+        generated: true
   - id: pymanifest
     version: debbdb83fe6356adc7261c41c69b45ba49c97294
     source:
@@ -1108,12 +1413,21 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/yuja/tree-sitter-qmljs/de96ed62abded51fcdfcbeaaa120e0dd0d20c697/queries/locals.scm
         sha256: e406a9ce72569e7a860af7d6cf3e64bbf5fad471354961e9d4d4ce7d55a24563
-      - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/qmljs/imports.scm
-        sha256: 61bb405c94630d43272fe950b7fcdab14eaa4cea94b16bb07fff2dd363b9b512
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/qmljs/tags.scm
-        sha256: 5528ea2285997db1afc680fdc7cb73377a2a8a340174101e4cd601feb0b1a100
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/qmljs-de96ed62abded51fcdfcbeaaa120e0dd0d20c697/tags.scm
+        path: grammars/queries/qmljs-de96ed62abded51fcdfcbeaaa120e0dd0d20c697/tags.scm
+        sha256: 9b73f59235b18c7e2a9a01c2033596875e837274c459231284d71a79e97dfd2f
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/qmljs-de96ed62abded51fcdfcbeaaa120e0dd0d20c697/metrics.scm
+        path: grammars/queries/qmljs-de96ed62abded51fcdfcbeaaa120e0dd0d20c697/metrics.scm
+        sha256: 79bc23b39478717eba774f42aa041be9018fe610e568c3522d8b22f64892bf5f
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/qmljs-de96ed62abded51fcdfcbeaaa120e0dd0d20c697/imports.scm
+        path: grammars/queries/qmljs-de96ed62abded51fcdfcbeaaa120e0dd0d20c697/imports.scm
+        sha256: 87f209fc4222fb3dc6ccd2c0f151d46c1b5e831978ac071ab7b98638874d62e3
+        generated: true
   - id: query
     version: 8e9e223812ff30854fbc912adbec696ba5f0e023
     source:
@@ -1141,6 +1455,11 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/Fymyte/tree-sitter-rasi/e735c6881d8b475aaa4ef8f0a2bdfd825b438143/queries/locals.scm
         sha256: 89f153ae0b10593128db0df8050916076a3f350b868b3d9643e3d9f4b481b61c
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/rasi-e735c6881d8b475aaa4ef8f0a2bdfd825b438143/imports.scm
+        path: grammars/queries/rasi-e735c6881d8b475aaa4ef8f0a2bdfd825b438143/imports.scm
+        sha256: 79720b1ddeecaf3dd8187a5d48f1087875427f004ade01164fb79ea4315d45dd
+        generated: true
   - id: razor
     version: d4664e409caaea12f73c9525484e3cf88b1cf718
     source:
@@ -1150,6 +1469,21 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/tris203/tree-sitter-razor/d4664e409caaea12f73c9525484e3cf88b1cf718/queries/injections.scm
         sha256: 2108017d815becdcbfa380f91eb5b99876148b6b2032da4ee89601f7bdc846b2
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/razor-d4664e409caaea12f73c9525484e3cf88b1cf718/tags.scm
+        path: grammars/queries/razor-d4664e409caaea12f73c9525484e3cf88b1cf718/tags.scm
+        sha256: a063b2e0d1a659cbab37183805284ca96b6326f5d19d47c9c746439918504be5
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/razor-d4664e409caaea12f73c9525484e3cf88b1cf718/metrics.scm
+        path: grammars/queries/razor-d4664e409caaea12f73c9525484e3cf88b1cf718/metrics.scm
+        sha256: 4013027a82f0a423f91981bd570757b79fa56795a18041df332d397d29811ff7
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/razor-d4664e409caaea12f73c9525484e3cf88b1cf718/imports.scm
+        path: grammars/queries/razor-d4664e409caaea12f73c9525484e3cf88b1cf718/imports.scm
+        sha256: c595036e3e087b2c67acec5f7175a92a9f84176a617c6fe51144ea2370069838
+        generated: true
   - id: rbs
     version: ff2d91789c0edec421b5c51bad79f59a2abfa81e
     source:
@@ -1159,6 +1493,11 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/joker1007/tree-sitter-rbs/ff2d91789c0edec421b5c51bad79f59a2abfa81e/queries/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/rbs-ff2d91789c0edec421b5c51bad79f59a2abfa81e/metrics.scm
+        path: grammars/queries/rbs-ff2d91789c0edec421b5c51bad79f59a2abfa81e/metrics.scm
+        sha256: 6ee829360b01cb0443eb05cf9903d73985a37d915e5b281804db9f3a46b5bff6
+        generated: true
   - id: readline
     version: 6b744c527aebd12e46a5ecb3aebdb8d621a8e83e
     source:
@@ -1189,6 +1528,11 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/rescript-lang/tree-sitter-rescript/90643a6302057b969c51e1bf235b8ecf1da49232/queries/injections.scm
         sha256: 71b604e8b31ca74b77ace81e22b942ad0a543bf417110868cb7e37081c972c89
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/rescript-90643a6302057b969c51e1bf235b8ecf1da49232/metrics.scm
+        path: grammars/queries/rescript-90643a6302057b969c51e1bf235b8ecf1da49232/metrics.scm
+        sha256: 1ee6ae575177ef6634d8133e7f3c1a8e2993a2d9ef0b4afe87bf49ad6b739b65
+        generated: true
   - id: rnoweb
     version: 1a74dc0ed731ad07db39f063e2c5a6fe528cae7f
     source:
@@ -1219,6 +1563,11 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/faldor20/tree-sitter-roc/40e52f343f1b1f270d6ecb2ca898ca9b8cba6936/queries/injections.scm
         sha256: 542f683f040768c314d80cba6e9bfde0f6c3363d496f72372e5fc9648babe69c
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/roc-40e52f343f1b1f270d6ecb2ca898ca9b8cba6936/metrics.scm
+        path: grammars/queries/roc-40e52f343f1b1f270d6ecb2ca898ca9b8cba6936/metrics.scm
+        sha256: fe5a3cb9f050a4d39bb604219355323277ee52c99be26643b9d060d2ea3005c8
+        generated: true
   - id: ron
     version: 78938553b93075e638035f624973083451b29055
     source:
@@ -1254,7 +1603,22 @@ grammars:
     source:
       repo: https://github.com/tree-sitter-grammars/tree-sitter-slang
       revision: 1dbcc4abc7b3cdd663eb03d93031167d6ed19f56
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/slang-1dbcc4abc7b3cdd663eb03d93031167d6ed19f56/tags.scm
+        path: grammars/queries/slang-1dbcc4abc7b3cdd663eb03d93031167d6ed19f56/tags.scm
+        sha256: 6b4b0000c0cfd9d6d96cecc03e6857c4ad452ab11fccb5e3b6f8b084e268bbe6
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/slang-1dbcc4abc7b3cdd663eb03d93031167d6ed19f56/metrics.scm
+        path: grammars/queries/slang-1dbcc4abc7b3cdd663eb03d93031167d6ed19f56/metrics.scm
+        sha256: 7c49679ed95a2ad491184aac573bb8d11d7fd17bd842a1a64a8c05421a077175
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/slang-1dbcc4abc7b3cdd663eb03d93031167d6ed19f56/imports.scm
+        path: grammars/queries/slang-1dbcc4abc7b3cdd663eb03d93031167d6ed19f56/imports.scm
+        sha256: dffebf966ad20faee7806a522f54238342f2fa3f5d2ee8dc93dd3a63cbc226d7
+        generated: true
   - id: slim
     version: d4ff7e388eb271c04662f2176c08548c9c51078f
     source:
@@ -1272,7 +1636,12 @@ grammars:
     source:
       repo: https://github.com/slint-ui/tree-sitter-slint
       revision: 68b25244cec6eb9d7f8f790ef781c29c822d8f84
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/slint-68b25244cec6eb9d7f8f790ef781c29c822d8f84/tags.scm
+        path: grammars/queries/slint-68b25244cec6eb9d7f8f790ef781c29c822d8f84/tags.scm
+        sha256: af4bc7708b69cae338064d0aac87052c3833578e0bd5b87526fe321ca6f63001
+        generated: true
   - id: smali
     version: fdfa6a1febc43c7467aa7e937b87b607956f2346
     source:
@@ -1296,7 +1665,22 @@ grammars:
     source:
       repo: https://github.com/osthomas/tree-sitter-snakemake
       revision: 68010430c3e51c0e84c1ce21c6551df0e2469f51
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/snakemake-68010430c3e51c0e84c1ce21c6551df0e2469f51/tags.scm
+        path: grammars/queries/snakemake-68010430c3e51c0e84c1ce21c6551df0e2469f51/tags.scm
+        sha256: 15e614b220d3709e608e8c1a25460df7927e97fc1c4032931daa111a26fd0035
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/snakemake-68010430c3e51c0e84c1ce21c6551df0e2469f51/metrics.scm
+        path: grammars/queries/snakemake-68010430c3e51c0e84c1ce21c6551df0e2469f51/metrics.scm
+        sha256: dec6d965b4c9c396a59dcb559c24e056960c9b9449e6520813bf236593122b9a
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/snakemake-68010430c3e51c0e84c1ce21c6551df0e2469f51/imports.scm
+        path: grammars/queries/snakemake-68010430c3e51c0e84c1ce21c6551df0e2469f51/imports.scm
+        sha256: a295bf478907953b4be4ec3ea650f7630a9cae9ff5eafd9284a40384535be7c3
+        generated: true
   - id: solidity
     version: 048fe686cb1fde267243739b8bdbec8fc3a55272
     source:
@@ -1309,9 +1693,16 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/JoranHonig/tree-sitter-solidity/048fe686cb1fde267243739b8bdbec8fc3a55272/queries/locals.scm
         sha256: 4cb184ece9f6e725e2365451a119596768c8c6d1080bddacd07f6b50e5eacb31
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/solidity-048fe686cb1fde267243739b8bdbec8fc3a55272/metrics.scm
+        path: grammars/queries/solidity-048fe686cb1fde267243739b8bdbec8fc3a55272/metrics.scm
+        sha256: 3cfb753cf3dc20f3a167dcd013e8452314da0f43f6e581663aaf4dd45ca2f969
+        generated: true
       - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/solidity/imports.scm
-        sha256: e34fcb213f0fc0a758f9f38dad96b09a0ada24eb8504fd72e3b1c33aa850a484
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/solidity-048fe686cb1fde267243739b8bdbec8fc3a55272/imports.scm
+        path: grammars/queries/solidity-048fe686cb1fde267243739b8bdbec8fc3a55272/imports.scm
+        sha256: b9b5afc82878b540c2259e5468be1855e3c49958952703bdf58333a2adca7369
+        generated: true
   - id: sparql
     version: 1ef52d35a73a2a5f2e433ecfd1c751c1360a923b
     source:
@@ -1348,6 +1739,16 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/madskjeldgaard/tree-sitter-supercollider/2b03ff49dd19b046add072d0861c4d1ca8a384c8/queries/injections.scm
         sha256: 54e69a34df675a26262747c95a30ef305097b7d452c99c7cfb9ce6bedf50afc5
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/supercollider-2b03ff49dd19b046add072d0861c4d1ca8a384c8/tags.scm
+        path: grammars/queries/supercollider-2b03ff49dd19b046add072d0861c4d1ca8a384c8/tags.scm
+        sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/supercollider-2b03ff49dd19b046add072d0861c4d1ca8a384c8/metrics.scm
+        path: grammars/queries/supercollider-2b03ff49dd19b046add072d0861c4d1ca8a384c8/metrics.scm
+        sha256: b681044fce39e88541a570f67c9dcab5ad3ff963e6278aea70aa694bebf64a4a
+        generated: true
   - id: superhtml
     version: f0deee80ae422938d5cdc43a5598c417670db38b
     source:
@@ -1388,12 +1789,32 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/FuelLabs/tree-sitter-sway/9b7845ce06ecb38b040c3940970b4fd0adc331d1/queries/injections.scm
         sha256: 7a2a5f9b28dbde596ea955639ab0905705940cf9c2dcc370b54e4f491172b97a
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/sway-9b7845ce06ecb38b040c3940970b4fd0adc331d1/tags.scm
+        path: grammars/queries/sway-9b7845ce06ecb38b040c3940970b4fd0adc331d1/tags.scm
+        sha256: 0601b06b827f82d7738a35ac549946b1aaf7d1c7a7e4e21fca364bc1b3d11671
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/sway-9b7845ce06ecb38b040c3940970b4fd0adc331d1/metrics.scm
+        path: grammars/queries/sway-9b7845ce06ecb38b040c3940970b4fd0adc331d1/metrics.scm
+        sha256: b730bcd5010eb8d256fb9881f82e1cf9e468667990948335f5cb6a4f245d5b32
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/sway-9b7845ce06ecb38b040c3940970b4fd0adc331d1/imports.scm
+        path: grammars/queries/sway-9b7845ce06ecb38b040c3940970b4fd0adc331d1/imports.scm
+        sha256: 61bd82d4d1dd9e1cd057276b3199b318ab099961688a692746f224ed8bccaa12
+        generated: true
   - id: systemverilog
     version: d6be6119fe4d04c65c567e7b79625aa6280fea34
     source:
       repo: https://github.com/gmlarumbe/tree-sitter-systemverilog
       revision: d6be6119fe4d04c65c567e7b79625aa6280fea34
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/systemverilog-d6be6119fe4d04c65c567e7b79625aa6280fea34/tags.scm
+        path: grammars/queries/systemverilog-d6be6119fe4d04c65c567e7b79625aa6280fea34/tags.scm
+        sha256: 1ec8ea583475fcd8d9aeaaff35dca1467fcb0652754d6b0858ac6f7125dc3679
+        generated: true
   - id: tablegen
     version: b1170880c61355aaf38fc06f4af7d3c55abdabc4
     source:
@@ -1406,12 +1827,22 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-tablegen/b1170880c61355aaf38fc06f4af7d3c55abdabc4/queries/injections.scm
         sha256: 505900ff99a8dde345c00fff6b68f9c01242b3204805617d91ce1a44210be81e
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tablegen-b1170880c61355aaf38fc06f4af7d3c55abdabc4/tags.scm
+        path: grammars/queries/tablegen-b1170880c61355aaf38fc06f4af7d3c55abdabc4/tags.scm
+        sha256: 8fe9d32421c264170ff309b6a5c71986814b9ffbbf256beb7c4a233f33d61676
+        generated: true
   - id: tcl
     version: 850a72ab6436e06645b33b11cfa60cbdb04b1f01
     source:
       repo: https://github.com/tree-sitter-grammars/tree-sitter-tcl
       revision: 850a72ab6436e06645b33b11cfa60cbdb04b1f01
-    queries: []
+    queries:
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tcl-850a72ab6436e06645b33b11cfa60cbdb04b1f01/metrics.scm
+        path: grammars/queries/tcl-850a72ab6436e06645b33b11cfa60cbdb04b1f01/metrics.scm
+        sha256: 845663121a642c7e4c922dd9a031a9d4aa310e9c08ceeac887c24c943a00ddd9
+        generated: true
   - id: teal
     version: ac6b42ffb23d5d52b582c02508dd3524ac0ba3df
     source:
@@ -1422,18 +1853,37 @@ grammars:
       - name: locals
         url: https://raw.githubusercontent.com/euclidianAce/tree-sitter-teal/ac6b42ffb23d5d52b582c02508dd3524ac0ba3df/queries/locals.scm
         sha256: 0761c59421cf3c9aa5d03715a87fa8d4b8f22c9eaa4ef59ada6bba741214df55
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/teal-ac6b42ffb23d5d52b582c02508dd3524ac0ba3df/tags.scm
+        path: grammars/queries/teal-ac6b42ffb23d5d52b582c02508dd3524ac0ba3df/tags.scm
+        sha256: f7cb005b8884f3b472dd7a48b43f9dd86c87b5da64aada3f1c3dbd840895e6ab
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/teal-ac6b42ffb23d5d52b582c02508dd3524ac0ba3df/metrics.scm
+        path: grammars/queries/teal-ac6b42ffb23d5d52b582c02508dd3524ac0ba3df/metrics.scm
+        sha256: 1c8baec77de1662ad8fa1b6a3c134d6cd56bc5695b9f759a098fc3a97bdd9bf7
+        generated: true
   - id: templ
     version: 2c0a72e907d2a95a7b6dd29703e38c95818e956a
     source:
       repo: https://github.com/vrischmann/tree-sitter-templ
       revision: 2c0a72e907d2a95a7b6dd29703e38c95818e956a
     queries:
-      - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/templ/imports.scm
-        sha256: 7d58a62072bf1c25f3286e4f56597fd9739dd4c85e30fa9e617be3a19a00b125
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/templ/tags.scm
-        sha256: 0465f65f207b7c97a4ef5033646e4739ac2507913421974a6ecb8d8bed60a6be
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/templ-2c0a72e907d2a95a7b6dd29703e38c95818e956a/tags.scm
+        path: grammars/queries/templ-2c0a72e907d2a95a7b6dd29703e38c95818e956a/tags.scm
+        sha256: 4cc808ddbfe405e8a018eed6453d2451df8427dfce2d3d38c3806d937d1106e0
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/templ-2c0a72e907d2a95a7b6dd29703e38c95818e956a/metrics.scm
+        path: grammars/queries/templ-2c0a72e907d2a95a7b6dd29703e38c95818e956a/metrics.scm
+        sha256: f8909fbab1da0db850ec7649e75f9948e23a110cf9ab02da7d3668e2a8503810
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/templ-2c0a72e907d2a95a7b6dd29703e38c95818e956a/imports.scm
+        path: grammars/queries/templ-2c0a72e907d2a95a7b6dd29703e38c95818e956a/imports.scm
+        sha256: 6a17e4ba707dc19e07aceaaf27052c866fcb2772ec18d91463e20ae95f3a7076
+        generated: true
   - id: tera
     version: 54b3f8b43aecdbcf12a7366920f0bc8274af1dd0
     source:
@@ -1447,8 +1897,10 @@ grammars:
         url: https://raw.githubusercontent.com/uncenter/tree-sitter-tera/54b3f8b43aecdbcf12a7366920f0bc8274af1dd0/queries/injections.scm
         sha256: 35e58083832679931dc32f6f9d692e40719f9e71a15380ba956c3eff0309dbd0
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/grammars/own/tera/tags.scm
-        sha256: 1cbcfa781b78fae2baed9ee72ff7a5695752fb229ef82b67df3187a8e99c4bd6
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tera-54b3f8b43aecdbcf12a7366920f0bc8274af1dd0/tags.scm
+        path: grammars/queries/tera-54b3f8b43aecdbcf12a7366920f0bc8274af1dd0/tags.scm
+        sha256: 081347afc424f13d817c7459c1d51a2e808b9b6aed87869c6ee886752e9d29c1
+        generated: true
   - id: terraform
     version: 64ad62785d442eb4d45df3a1764962dafd5bc98b
     source:
@@ -1483,6 +1935,16 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/ambroisie/tree-sitter-tiger/4a77b2d7a004587646bddc4e854779044b6db459/queries/injections.scm
         sha256: 34931080bd020fb8f5ef51f8547a512a92ab70ae798ae5e35a6871a5b08c3c6c
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tiger-4a77b2d7a004587646bddc4e854779044b6db459/metrics.scm
+        path: grammars/queries/tiger-4a77b2d7a004587646bddc4e854779044b6db459/metrics.scm
+        sha256: da3173e5ad90b27b55c4ff963b72ca5d8bf5db8aeb6f5faabecd77991dd2af94
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tiger-4a77b2d7a004587646bddc4e854779044b6db459/imports.scm
+        path: grammars/queries/tiger-4a77b2d7a004587646bddc4e854779044b6db459/imports.scm
+        sha256: 17ad54963be130e1d2cc156eb1f23361003507fe44d96ecb974a2420b8c046a3
+        generated: true
   - id: toml
     version: 64b56832c2cffe41758f28e05c756a3a98d16f41
     source:
@@ -1520,6 +1982,16 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/happenslol/tree-sitter-typespec/395bef1e1eb4dd18365401642beb534e8a244056/queries/injections.scm
         sha256: edfcbbed9177774167daa384193be4bcccb1ba163dd6bbfca886c2e12c85a0e1
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/typespec-395bef1e1eb4dd18365401642beb534e8a244056/tags.scm
+        path: grammars/queries/typespec-395bef1e1eb4dd18365401642beb534e8a244056/tags.scm
+        sha256: 88be37cec4b7d7ba4d73e376a98294fa84dd1eea17da5e0547953cac18d55830
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/typespec-395bef1e1eb4dd18365401642beb534e8a244056/imports.scm
+        path: grammars/queries/typespec-395bef1e1eb4dd18365401642beb534e8a244056/imports.scm
+        sha256: 6fd4e6000469be4398aeba59a083db0c3c86c1f39d3325daca1044029c9a57e6
+        generated: true
   - id: typst
     version: 46cf4ded12ee974a70bf8457263b67ad7ee0379d
     source:
@@ -1557,7 +2029,17 @@ grammars:
       repo: https://github.com/vlang/v-analyzer
       revision: 925d4570d1668746762a2cdf0ecb9a25be704a67
       location: tree_sitter_v
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/v-925d4570d1668746762a2cdf0ecb9a25be704a67/tags.scm
+        path: grammars/queries/v-925d4570d1668746762a2cdf0ecb9a25be704a67/tags.scm
+        sha256: 582950446050792d2b787c7ee545d00856cd0b1f86e5a6342bab157f16f9497b
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/v-925d4570d1668746762a2cdf0ecb9a25be704a67/metrics.scm
+        path: grammars/queries/v-925d4570d1668746762a2cdf0ecb9a25be704a67/metrics.scm
+        sha256: fff065ee3ebabd4281d899a41067933fdbf77fd42fdc0f8ffb0e6c15953dff2b
+        generated: true
   - id: vala
     version: 97e6db3c8c73b15a9541a458d8e797a07f588ef4
     source:
@@ -1593,7 +2075,17 @@ grammars:
     source:
       repo: https://github.com/szebniok/tree-sitter-wgsl
       revision: 40259f3c77ea856841a4e0c4c807705f3e4a2b65
-    queries: []
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/wgsl-40259f3c77ea856841a4e0c4c807705f3e4a2b65/tags.scm
+        path: grammars/queries/wgsl-40259f3c77ea856841a4e0c4c807705f3e4a2b65/tags.scm
+        sha256: 0389f7c58a41101816089caff147c0e7d084bea15c0b962d5e124779d7ff7547
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/wgsl-40259f3c77ea856841a4e0c4c807705f3e4a2b65/metrics.scm
+        path: grammars/queries/wgsl-40259f3c77ea856841a4e0c4c807705f3e4a2b65/metrics.scm
+        sha256: 85f03ebe0e53d73454d65667bdfeb31f74c4f1369ea412dd5016a91207ca9977
+        generated: true
   - id: wit
     version: da195e4e3a670187abdddee948a115dbe30ebc21
     source:
@@ -1603,6 +2095,16 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/bytecodealliance/tree-sitter-wit/da195e4e3a670187abdddee948a115dbe30ebc21/queries/injections.scm
         sha256: 54e69a34df675a26262747c95a30ef305097b7d452c99c7cfb9ce6bedf50afc5
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/wit-da195e4e3a670187abdddee948a115dbe30ebc21/tags.scm
+        path: grammars/queries/wit-da195e4e3a670187abdddee948a115dbe30ebc21/tags.scm
+        sha256: 8adf8bde0a99bdda59baebb7099ad123e3a6a22d9a1789d3ed627d173873ae7b
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/wit-da195e4e3a670187abdddee948a115dbe30ebc21/imports.scm
+        path: grammars/queries/wit-da195e4e3a670187abdddee948a115dbe30ebc21/imports.scm
+        sha256: 77b2f6655739285ecc2bf216da250021f5a80c4f784b8d5cc6648b0a5edb9e79
+        generated: true
   - id: yang
     version: 2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502
     source:

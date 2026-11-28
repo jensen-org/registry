@@ -1,2 +1,0 @@
-(transaction) @function
-(posting) @parameter

@@ -1,3 +1,4 @@
+; generated from node-types.json by registry.mjs
 (class_specifier name: (_) @name) @definition.class
 (enum_specifier name: (_) @name) @definition.type
 (module_declaration name: (_) @name) @definition.module

@@ -1,8 +1,10 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import pMap from "p-map";
-import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, github, readYaml, sha256, writeText, schemaHeader } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, dump, getBytes, github, readYaml, sha256, writeText, schemaHeader } from "../lib.mjs";
 import { canonical, loadParsers, repoPath } from "./discover.mjs";
+import { GENERATED_NAMES, generateQueries } from "./generate.mjs";
+import { queryEntries, queryPath, writeQuery } from "./track.mjs";
 
 export const BUILDABLE_FILE = "grammars/buildable.yaml";
 export const BUILDABLE_REASON = /^no wasm published upstream|^no crates\.io release|has no grammar at|above the \d+ MB/;
@@ -24,13 +26,13 @@ export const defaultIo = {
   },
 };
 
-function ownQueries(id) {
-  const dir = join(ROOT, "grammars/own", id);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((file) => file.endsWith(".scm"))
-    .map((file) => file.slice(0, -4))
-    .map((name) => ({ name, url: `${RAW_BASE}/${REF}/grammars/own/${id}/${name}.scm`, sha256: sha256(readFileSync(join(dir, `${name}.scm`))) }));
+async function generatedQueries(grammar, repo, location, upstream, io) {
+  const missing = GENERATED_NAMES.filter((name) => !upstream.some((query) => query.name === name));
+  for (const name of GENERATED_NAMES.filter((candidate) => !missing.includes(candidate))) rmSync(join(ROOT, queryPath(grammar, name)), { force: true });
+  const fresh = missing.filter((name) => !existsSync(join(ROOT, queryPath(grammar, name))));
+  const bytes = fresh.length ? await io.raw(repo, grammar.version, [location, "src/node-types.json"].filter(Boolean).join("/")) : null;
+  if (bytes) for (const [name, text] of Object.entries(generateQueries(JSON.parse(bytes.toString("utf8")), fresh))) writeQuery(grammar, name, text);
+  return queryEntries(grammar).filter((query) => missing.includes(query.name));
 }
 
 async function upstreamQueries(repo, revision, location, io) {
@@ -62,10 +64,8 @@ export async function buildableEntries({ skipped, parsers, previous = new Map(),
       }
       const revision = FULL_SHA.test(parser.revision ?? nvim.revision) ? (parser.revision ?? nvim.revision) : await io.commit(repo, nvim.revision);
       const before = previous.get(id);
-      const upstream = before?.source.revision === revision && before.source.repo === parser.url ? before.queries.filter((query) => !query.url.startsWith(RAW_BASE)) : await upstreamQueries(repo, revision, nvim.location, io);
-      const own = ownQueries(id);
-      const names = new Set(own.map((query) => query.name));
-      const queries = [...upstream.filter((query) => !names.has(query.name)), ...own];
+      const upstream = before?.source.revision === revision && before.source.repo === parser.url ? before.queries.filter((query) => query.url.startsWith(`https://raw.githubusercontent.com/${repo}/${revision}/`)) : await upstreamQueries(repo, revision, nvim.location, io);
+      const queries = [...upstream, ...(await generatedQueries({ id, version: revision }, repo, nvim.location, upstream, io))];
       return {
         id,
         version: revision,
@@ -107,8 +107,8 @@ export function buildableProblems({ published, installedIds }) {
     }
     for (const query of entry.queries) {
       if (!/^[0-9a-f]{64}$/.test(query.sha256 ?? "")) problems.push(`${label}: ${entry.id} ${query.name} has no sha256`);
-      const own = ownQueries(entry.id).find((candidate) => candidate.name === query.name);
-      if (own ? own.url !== query.url || own.sha256 !== query.sha256 : !query.url.startsWith(`https://raw.githubusercontent.com/${repoPath(entry.source.repo)}/${entry.source.revision}/`)) problems.push(`${label}: ${entry.id} ${query.name} does not come from its repository at the pinned commit or from grammars/own`);
+      const generated = queryEntries(entry).find((candidate) => candidate.name === query.name && candidate.generated);
+      if (generated ? generated.url !== query.url || generated.sha256 !== query.sha256 : !query.url.startsWith(`https://raw.githubusercontent.com/${repoPath(entry.source.repo)}/${entry.source.revision}/`)) problems.push(`${label}: ${entry.id} ${query.name} does not come from its repository at the pinned commit or from a generated query`);
     }
   }
   return problems;
@@ -117,7 +117,7 @@ export function buildableProblems({ published, installedIds }) {
 export async function buildableOnlineProblems({ published }) {
   const problems = [];
   await pMap(
-    (published.grammars ?? []).flatMap((entry) => entry.queries.filter((query) => !query.url.startsWith(RAW_BASE)).map((query) => ({ entry, query }))),
+    (published.grammars ?? []).flatMap((entry) => entry.queries.filter((query) => !query.generated).map((query) => ({ entry, query }))),
     async ({ entry, query }) => {
       if (sha256(await getBytes(query.url)) !== query.sha256) problems.push(`${BUILDABLE_FILE}: ${entry.id} ${query.name} at ${query.url} does not match its sha256`);
     },

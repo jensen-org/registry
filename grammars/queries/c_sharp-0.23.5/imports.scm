@@ -1,1 +1,2 @@
-(using_directive [(identifier) (qualified_name)] @import)
+; generated from node-types.json by registry.mjs
+(using_directive name: (_) @import)

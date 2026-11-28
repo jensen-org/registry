@@ -16,7 +16,8 @@
         "name": { "enum": ["tags", "locals", "injections", "metrics", "imports"] },
         "url": { "$ref": "#/$defs/https" },
         "path": { "type": "string" },
-        "sha256": { "$ref": "#/$defs/sha256" }
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "generated": { "const": true }
       }
     },
     "installable": {

@@ -1,14 +1,14 @@
 {
-  "grammars": 72,
-  "withGrammar": 87,
-  "withServer": 378,
+  "grammars": 228,
+  "withGrammar": 245,
+  "withServer": 383,
   "withFormatter": 146,
   "withLinter": 102,
   "queries": {
-    "tags": 41,
-    "locals": 26,
-    "injections": 20,
-    "imports": 21,
-    "metrics": 33
+    "tags": 84,
+    "locals": 75,
+    "injections": 102,
+    "imports": 45,
+    "metrics": 68
   }
 }
