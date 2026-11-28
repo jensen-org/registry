@@ -42,28 +42,6 @@ check ids. The `release` workflow does this on every push to `develop` and publi
 `releases/latest/download/<file>` being the stable address and a tag the way to pin one. Nothing is paged: a client
 downloads `checksums.txt`, and only the bundles whose hash changed.
 
-## Signed metadata
-
-`checksums.txt` of the release is the one signed target. The `sign` workflow turns it into a TUF repository with
-`tuftool` 0.17.0 (awslabs/bottlerocket), on every push to `develop` and every six hours, and publishes it to the `tuf`
-branch with `metadata/` and `targets/`. Because that file names every bundle by sha256, a client that verifies it and then
-each bundle against it trusts exactly what the registry built. The Jensen client does not verify the TUF metadata yet: it
-checks each bundle against the `checksums.txt` it downloaded over TLS from the release. `node registry.mjs tuf stage <folder>` writes the target and
-`validate` checks it lists every bundle.
-
-- Roles: `root` is offline, its keys are never in CI, and it signs only `tuf/roots/<n>.root.json`, the trust anchor
-  Jensen embeds. `targets`, `snapshot` and `timestamp` have one key each, held as the secrets `TUF_TARGETS_KEY`,
-  `TUF_SNAPSHOT_KEY` and `TUF_TIMESTAMP_KEY` (an unencrypted PEM RSA private key). Metadata expires after 14 days
-  (targets), 7 days (snapshot) and 3 days (timestamp), and consistent snapshots are on. Versions are the signing
-  time in seconds, so every re-sign is newer than the last.
-- A client that cannot verify the metadata fails, there is no unsigned path. If the schedule stops for three days every
-  client stops reading the registry until it runs again.
-- Rotating the root: edit a copy of the newest root with `tuftool root`, raise its version, sign it with the old and
-  the new root key (`tuftool root sign --cross-sign`), and commit it as the next `tuf/roots/<n>.root.json`. Every
-  version stays in that folder so a client on an older root can walk the chain. Rotating `targets`, `snapshot` or
-  `timestamp` keys is a root rotation.
-- `tuf/rehearse.sh` signs the registry with a throwaway root and checks that a download verifies. Pull requests run it.
-
 ## Tools
 
 Nothing in `tools/` is written by hand except the pins and the overrides. `track` reads each upstream
@@ -221,10 +199,10 @@ also installable is never listed twice, and `validate` rejects a source that is 
 
 ## Checking a download against its source
 
-Two checks protect a download. The registry's own files are checked against the release `checksums.txt` and the signed
-metadata. The download itself is checked against its source: an entry that points at a file records the
-`sha256` the registry saw and its provenance, and Jensen also asks the source for its current value, so a
-difference can be named instead of only refused. A grammar's `provenance` is `github-digest` (the digest
+Two checks protect a download. The registry's own files are checked against the release `checksums.txt`. The
+download itself is checked against the `sha256` its entry records, together with its provenance. Asking the source
+for its current value, so a difference can be named instead of only refused, is defined by `verify.mjs` and is not
+built into the Jensen client yet. A grammar's `provenance` is `github-digest` (the digest
 GitHub publishes for the asset) or `computed` (GitHub publishes none and the registry hashed the download).
 A package's provenance is derived by `verify.mjs`: `upstream-checksum` when the package manager publishes a
 checksum (npm, PyPI, crates.io, RubyGems, the Go checksum database, NuGet), `github-digest` when every file of

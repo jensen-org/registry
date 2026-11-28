@@ -57,24 +57,6 @@ test("the seed workflow is manual, resolves once and builds the grammars in para
   assert.equal(workflow.jobs.build.strategy.matrix.shard.length, total);
 });
 
-test("the sign workflow runs on develop and on a schedule, with the signing keys only from secrets", () => {
-  const workflow = load("sign.yml");
-  assert.deepEqual(workflow.on.push.branches, ["develop"]);
-  assert.ok(workflow.on.schedule.length > 0, "short lived timestamps need a scheduled re-sign");
-  const steps = workflow.jobs.sign.steps;
-  assert.equal(steps.find((step) => step.uses?.startsWith("actions/checkout@")).with.ref, "develop");
-  const sign = steps.find((step) => /tuf\/publish\.sh/.test(step.run ?? ""));
-  assert.deepEqual(Object.keys(sign.env).sort(), ["TUF_SNAPSHOT_KEY", "TUF_TARGETS_KEY", "TUF_TIMESTAMP_KEY"]);
-  for (const value of Object.values(sign.env)) assert.match(value, /^\$\{\{ secrets\.TUF_[A-Z]+_KEY \}\}$/);
-  assert.ok(!/root\.pem|TUF_ROOT/.test(JSON.stringify(workflow)), "the root key never reaches CI");
-});
-
-test("the sign workflow and the validate rehearsal install the same pinned tuftool", () => {
-  const pinned = (name, job) => load(name).jobs[job].steps.find((step) => /cargo install tuftool/.test(step.run ?? "")).run;
-  assert.match(pinned("sign.yml", "sign"), /--locked --version \d+\.\d+\.\d+/);
-  assert.equal(pinned("sign.yml", "sign"), pinned("validate.yml", "tuf"));
-});
-
 test("pull requests from outside the organisation are closed and suggestions go through an issue form", () => {
   const workflow = load("close-outside-prs.yml");
   assert.deepEqual(Object.keys(workflow.on), ["pull_request_target"]);
@@ -96,5 +78,5 @@ test("the release publishes the bundles from develop only, and nothing but the t
   const publish = steps.find((step) => /gh release create/.test(step.run ?? ""));
   assert.match(publish.run, /dist\/\*/);
   assert.deepEqual(Object.keys(publish.env), ["GH_TOKEN"]);
-  assert.ok(!/secrets\.TUF/.test(JSON.stringify(workflow)), "the release never sees the signing keys");
+  assert.ok(!/secrets\./.test(JSON.stringify(workflow)), "the release uses only the workflow token");
 });
