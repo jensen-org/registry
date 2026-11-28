@@ -23,38 +23,15 @@ test("the scheduled track runs on the branch its pull request targets", () => {
   assert.equal(track.env.REGISTRY_REF, pullRequest.with.base);
 });
 
-test("the track job provides the wasi-sdk before it builds a grammar", () => {
-  const steps = load("track.yml").jobs.track.steps;
-  const install = steps.findIndex((step) => /wasi-sdk-29[\s\S]*bin\/clang/.test(step.run ?? ""));
-  const track = steps.findIndex((step) => step.run === "node registry.mjs track");
-  assert.ok(install >= 0, "no step installs the wasi-sdk");
-  assert.ok(install < track, "the wasi-sdk must be installed before track");
-});
-
 test("validate and track resolve urls against the same branch", () => {
   const validate = load("validate.yml").jobs.validate.steps.find((step) => step.run === "node registry.mjs validate --online");
   const track = load("track.yml").jobs.track.steps.find((step) => step.run === "node registry.mjs track");
   assert.equal(validate.env.REGISTRY_REF, track.env.REGISTRY_REF);
 });
 
-test("the nightly track only re-pins and never discovers new grammars", () => {
+test("the nightly track needs no grammar build toolchain", () => {
   const steps = load("track.yml").jobs.track.steps;
-  assert.ok(!steps.some((step) => /registry\.mjs discover/.test(step.run ?? "")));
-});
-
-test("the seed workflow is manual, resolves once and builds the grammars in parallel shards", () => {
-  const workflow = load("seed.yml");
-  assert.deepEqual(Object.keys(workflow.on), ["workflow_dispatch"]);
-  assert.deepEqual(Object.keys(workflow.jobs), ["resolve", "build", "merge"]);
-  assert.equal(workflow.jobs.build.needs, "resolve");
-  assert.equal(workflow.jobs.merge.needs, "build");
-  assert.equal(workflow.jobs.build.strategy["fail-fast"], false);
-  const steps = workflow.jobs.build.steps;
-  const install = steps.findIndex((step) => /wasi-sdk-29[\s\S]*bin\/clang/.test(step.run ?? ""));
-  const build = steps.findIndex((step) => /registry\.mjs seed \$\{\{ matrix\.shard \}\}\/\d+/.test(step.run ?? ""));
-  assert.ok(install >= 0 && install < build);
-  const total = Number(/\/(\d+)/.exec(steps[build].run)[1]);
-  assert.equal(workflow.jobs.build.strategy.matrix.shard.length, total);
+  assert.ok(!steps.some((step) => /wasi-sdk|tree-sitter-cli/.test(step.run ?? "")));
 });
 
 test("pull requests from outside the organisation are closed and suggestions go through an issue form", () => {

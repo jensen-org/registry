@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, checksumsText, dump, loadEntries, readYaml, validator, writeText } from "./lib.mjs";
 import { QUERIES_DIR } from "./grammars/track.mjs";
 import { baselineProblems, formatReport, loadCoverage, writeBaseline } from "./report.mjs";
-import { buildShard, mergeShards, parseShard, resolveGrammars, seedGrammars } from "./grammars/seed.mjs";
 import { trackRuntimes } from "./runtimes/track.mjs";
 import { validateRuntimes } from "./runtimes/validate.mjs";
 import { trackAgents } from "./agents/track.mjs";
@@ -73,17 +72,6 @@ async function validate(online) {
 const [command, flag] = process.argv.slice(2);
 const commands = {
   track,
-  seed: async () => {
-    if (flag === "resolve") await resolveGrammars();
-    else if (flag === "merge") {
-      mergeShards();
-      await track();
-    } else if (flag?.includes("/")) await buildShard(parseShard(flag));
-    else {
-      await seedGrammars({ only: flag });
-      await track();
-    }
-  },
   queries: async () => {
     rmSync(join(ROOT, QUERIES_DIR), { recursive: true, force: true });
     await track();
@@ -100,7 +88,7 @@ const commands = {
   },
 };
 if (!commands[command]) {
-  console.error("usage: node registry.mjs track | bundle | seed [id | resolve | index/total | merge] | queries | report [--update] | validate [--online]");
+  console.error("usage: node registry.mjs track | bundle | queries | report [--update] | validate [--online]");
   process.exit(2);
 }
 commands[command]().catch((error) => {

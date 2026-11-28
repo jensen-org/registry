@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { UNDETECTABLE, canonical, crateNames, parseParsers, repoPath, resolveCrates, undetectableParsers, wantedParsers, withDiscovered } from "./discover.mjs";
+import { canonical, crateNames, parseParsers, repoPath, resolveCrates, wantedParsers } from "./discover.mjs";
 
 const LUA = `---@type nvim-ts.parsers
 return {
@@ -47,20 +47,6 @@ test("the crate is looked up under the repository name first, then under the par
 
 test("a language whose crate carries another name is looked up under it too", () => {
   assert.ok(crateNames("markdown", { url: "https://github.com/tree-sitter-grammars/tree-sitter-markdown" }).includes("tree-sitter-md"));
-});
-
-test("discovered grammars join the existing ones in id order and never replace one", () => {
-  const sources = { grammars: [{ id: "go", crate: "tree-sitter-go", version: "0.25.0" }, { id: "rust", crate: "tree-sitter-rust", version: "0.24.2" }] };
-  const merged = withDiscovered(sources, [{ id: "ada", crate: "tree-sitter-ada", version: "1.0.0" }]);
-  assert.deepEqual(merged.grammars.map((grammar) => grammar.id), ["ada", "go", "rust"]);
-  assert.equal(merged.grammars.find((grammar) => grammar.id === "go").version, "0.25.0");
-});
-
-test("a parser no filetype can detect is named so it can be recorded instead of dropped", () => {
-  const filetypes = { filetypes: [{ id: "ada" }] };
-  assert.deepEqual(undetectableParsers(parseParsers(LUA), filetypes), ["apex", "c_sharp"]);
-  assert.deepEqual(undetectableParsers(parseParsers(LUA), filetypes, new Set(["apex"]), new Set(["c_sharp"])), []);
-  assert.match(UNDETECTABLE, /no filetype/);
 });
 
 test("one run resolves every candidate, however many there are, and records why each other one is left out", async () => {

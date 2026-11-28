@@ -4,7 +4,7 @@ import { ROOT, readYaml } from "./lib.mjs";
 
 const QUERY_KINDS = ["tags", "locals", "injections", "imports", "metrics"];
 
-export function coverage({ filetypes, grammars, sources, servers, formatters, linters }) {
+export function coverage({ filetypes, grammars, servers, formatters, linters }) {
   const grammarIds = new Set(grammars.map((grammar) => grammar.id));
   const covered = (type, lists) => lists.some((list) => list.some((entry) => (entry.filetypes ?? []).includes(type.id)));
   const grammarOf = (type) => [type.id, type.grammar, ...(type.related ?? [])].some((name) => name && grammarIds.has(name));
@@ -12,12 +12,10 @@ export function coverage({ filetypes, grammars, sources, servers, formatters, li
   const queries = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind)).length]));
   const queryIds = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind)).map((grammar) => grammar.id).sort()]));
   const generated = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind && query.generated)).length]));
-  const ledger = sources.skip ?? [];
   const totalBytes = grammars.length;
   return {
     filetypes: filetypes.length,
     grammars: totalBytes,
-    ledger: ledger.length,
     queries,
     queryIds,
     generated,
@@ -35,7 +33,6 @@ export function loadCoverage() {
   return coverage({
     filetypes: readYaml("tools/filetypes.yaml").filetypes,
     grammars: [...readYaml("grammars/grammars.yaml").grammars, ...readYaml("grammars/buildable.yaml").grammars],
-    sources: readYaml("grammars/sources.yaml"),
     servers: readYaml("tools/servers.yaml").servers,
     formatters: readYaml("tools/formatters.yaml").formatters,
     linters: readYaml("tools/linters.yaml").linters,
@@ -44,7 +41,7 @@ export function loadCoverage() {
 
 export function formatReport(result) {
   const lines = [
-    `filetypes ${result.filetypes}, grammars ${result.grammars}, ledger ${result.ledger}`,
+    `filetypes ${result.filetypes}, grammars ${result.grammars}`,
     `filetypes with a grammar ${result.withGrammar}, a server ${result.withServer}, a formatter ${result.withFormatter}, a linter ${result.withLinter}`,
     `grammars with queries: ${Object.entries(result.queries).map(([kind, count]) => `${kind} ${count} (${result.generated[kind]} generated)`).join(", ")}`,
     `grammars without an imports query: ${result.grammarsWithoutImports.length}`,
