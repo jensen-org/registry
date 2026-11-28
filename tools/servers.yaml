@@ -1,7 +1,7 @@
 schema_version: 2
 upstream:
   repo: neovim/nvim-lspconfig
-  sha: 4648fd8ba5c678d7e2db75ae44ffac269bb589d8
+  sha: 76f4cafc49677a34dc8ad8142b773d78ab4a041e
 servers:
   - id: ada_ls
     cmd:
@@ -626,12 +626,16 @@ servers:
             completion:
               type: object
               properties:
+                enabled:
+                  description: Enables completion suggestions for Ansible files. If disabled, no completion items are offered by this extension.
+                  type: boolean
+                  default: true
                 provideModuleOptionAliases:
-                  description: Toggle alias provider when completing module options.
+                  description: Toggle alias provider when completing module options. Requires `#ansible.completion.enabled#` to be enabled.
                   type: boolean
                   default: true
                 provideRedirectModules:
-                  description: Toggle redirected module provider when completing modules.
+                  description: Toggle redirected module provider when completing modules. Requires `#ansible.completion.enabled#` to be enabled.
                   type: boolean
                   default: true
             validation:
@@ -3097,6 +3101,10 @@ servers:
       - c
       - cpp
       - cuda
+      - objc
+      - objcpp
+      - opencl
+      - hip
     root_markers:
       - clice.toml
       - compile_commands.json
@@ -20346,6 +20354,7 @@ servers:
       - opencl
     root_markers:
       - .git
+    priority: 10
   - id: openscad_ls
     cmd:
       - openscad-language-server

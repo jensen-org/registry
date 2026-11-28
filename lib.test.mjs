@@ -127,6 +127,7 @@ test("a package requires the programs its client and its launchers need", () => 
   assert.equal(requiresOf({ source: "github", bin: { a: { client: "path" } } }, clients), undefined);
 });
 
-test("the sparse manifest is checksummed so its file hashes have a root of trust", () => {
-  assert.ok(checksummed().includes("sparse/manifest.json"));
+
+test("checksums.txt vouches for index.yaml, the contract every registry client reads", () => {
+  assert.deepEqual(checksummed(), ["index.yaml"]);
 });

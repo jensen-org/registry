@@ -33,7 +33,7 @@ export function filetypeGrammarProblems(filetypes, grammarIds) {
   const problems = [];
   for (const entry of filetypes) {
     for (const id of [entry.grammar, ...(entry.embeds ?? [])].filter(Boolean)) {
-      if (!grammarIds.has(id)) problems.push(`tools/filetypes.yaml: ${entry.id} names the grammar ${id}, which grammars/grammars.yaml does not publish`);
+      if (!grammarIds.has(id)) problems.push(`tools/filetypes.yaml: ${entry.id} names the grammar ${id}, which neither grammars/grammars.yaml nor grammars/buildable.yaml publishes`);
     }
   }
   return problems;
@@ -143,7 +143,7 @@ export function validateOffline({ problems }) {
   if (Object.keys(FILES).some((name) => !data[name])) return;
   const packageIds = new Set(data.packages.map((pkg) => pkg.id));
   const filetypeIds = new Set(data.filetypes.map((entry) => entry.id));
-  const grammarIds = new Set((readYaml("grammars/grammars.yaml").grammars ?? []).map((entry) => entry.id));
+  const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars ?? []).map((entry) => entry.id));
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
   problems.push(...serverPriorityProblems(data.servers), ...workspaceServerProblems(data.servers), ...packageRequirementProblems(data.packages));

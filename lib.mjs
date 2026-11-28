@@ -18,6 +18,14 @@ export const readYaml = (path) => parse(readFileSync(join(ROOT, path), "utf8"));
 
 export const dump = (value) => stringify(value, { lineWidth: 0, sortMapEntries: false });
 
+export const schemaHeader = (resource, def) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/${resource}/schema.json#/$defs/${def}\n`;
+
+export const checksummed = () => ["index.yaml"];
+
+export function checksumsText(files = checksummed()) {
+  return files.map((name) => `${sha256(readFileSync(join(ROOT, name)))}  ${name}\n`).join("");
+}
+
 export const writeText = (path, text) => writeFileSync(join(ROOT, path), text);
 
 export function entryFiles(dir) {
@@ -45,7 +53,7 @@ export function purl(ecosystem, name, version) {
   return `pkg:${ecosystem}/${encoded}@${version}`;
 }
 
-const SCHEMAS = ["skills", "mcp", "integrations", "agents", "runtimes"];
+const SCHEMAS = ["skills", "mcp", "integrations", "agents", "runtimes", "grammars"];
 
 export function validator() {
   const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
@@ -141,18 +149,3 @@ export async function github(path) {
   }
 }
 
-const TOOL_FILES = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints"].map((name) => `tools/${name}.yaml`);
-
-export const checksummed = () => [
-  "index.yaml",
-  "grammars/grammars.yaml",
-  "grammars/buildable.yaml",
-  "sparse/manifest.json",
-  "plugins/index.json",
-  ...TOOL_FILES,
-  ...entryFiles("clients"),
-];
-
-export function checksumsText(files = checksummed()) {
-  return files.map((name) => `${sha256(readFileSync(join(ROOT, name)))}  ${name}\n`).join("");
-}

@@ -1,33 +1,28 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { ROOT, checksummed } from "./lib.mjs";
-import { SPARSE_DIR } from "./sparse.mjs";
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { RESOURCES, buildBundles } from "./bundle.mjs";
+import { ROOT } from "./lib.mjs";
 
 export const SEPARATOR = "~";
 export const ROOTS_DIR = "tuf/roots";
 
-const walk = (folder) =>
-  readdirSync(join(ROOT, folder), { withFileTypes: true }).flatMap((entry) =>
-    entry.isDirectory() ? walk(`${folder}/${entry.name}`) : [`${folder}/${entry.name}`],
-  );
+export const TARGET = "checksums.txt";
 
 export const targetName = (path) => path.split("/").join(SEPARATOR);
 
-export function targetPaths() {
-  const paths = new Set([...checksummed(), ...(existsSync(join(ROOT, SPARSE_DIR)) ? walk(SPARSE_DIR) : [])]);
-  return [...paths].sort();
-}
+export const targetPaths = () => [TARGET];
 
 export function tufProblems() {
   const problems = [];
-  const names = new Map();
-  for (const path of targetPaths()) {
-    if (path.includes(SEPARATOR)) problems.push(`${path} contains ${SEPARATOR}, which names a path separator in a signed target`);
-    if (!existsSync(join(ROOT, path))) problems.push(`${path} is a signed target and does not exist`);
-    const name = targetName(path);
-    if (names.has(name)) problems.push(`${path} and ${names.get(name)} would share the signed target name ${name}`);
-    names.set(name, path);
-  }
+  const listed = new Set(
+    buildBundles()
+      .get(TARGET)
+      .toString()
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => line.split("  ")[1]),
+  );
+  for (const resource of RESOURCES) if (!listed.has(`${resource}.json.zip`)) problems.push(`${TARGET} does not list ${resource}.json.zip, so the signed target would not vouch for it`);
   const roots = existsSync(join(ROOT, ROOTS_DIR)) ? readdirSync(join(ROOT, ROOTS_DIR)).sort() : [];
   if (!roots.length) problems.push(`${ROOTS_DIR} holds no root.json, the trust anchor of the signed metadata`);
   roots.forEach((file, index) => {
@@ -41,11 +36,6 @@ export function stageTargets(outdir) {
   if (problems.length) throw new Error(problems.join("\n"));
   if (existsSync(outdir) && readdirSync(outdir).length) throw new Error(`${outdir} is not empty`);
   mkdirSync(outdir, { recursive: true });
-  const paths = targetPaths();
-  for (const path of paths) {
-    const destination = join(outdir, targetName(path));
-    mkdirSync(dirname(destination), { recursive: true });
-    copyFileSync(join(ROOT, path), destination);
-  }
-  return paths.length;
+  writeFileSync(join(outdir, TARGET), buildBundles().get(TARGET));
+  return 1;
 }

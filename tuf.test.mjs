@@ -1,22 +1,18 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { ROOT, checksummed } from "./lib.mjs";
-import { pluginProblems } from "./plugins/validate.mjs";
+import { ROOT } from "./lib.mjs";
 import { ROOTS_DIR, SEPARATOR, stageTargets, targetName, targetPaths, tufProblems } from "./tuf.mjs";
 
 test("a signed target name is the registry path with its separators replaced", () => {
-  assert.equal(targetName("sparse/pages/servers/0.json"), `sparse${SEPARATOR}pages${SEPARATOR}servers${SEPARATOR}0.json`);
+  assert.equal(targetName("dist/tools.json.zip"), `dist${SEPARATOR}tools.json.zip`);
   assert.equal(targetName("index.yaml"), "index.yaml");
 });
 
-test("every file the clients read is a signed target", () => {
-  const paths = new Set(targetPaths());
-  for (const path of checksummed()) assert.ok(paths.has(path), path);
-  assert.ok([...paths].some((path) => path.startsWith("sparse/pages/")));
-  assert.ok(!paths.has("checksums.txt"));
+test("the one signed target is the checksums.txt that lists every bundle", () => {
+  assert.deepEqual(targetPaths(), ["checksums.txt"]);
 });
 
 test("the targets, the root chain and the names are consistent", () => {
@@ -36,22 +32,14 @@ test("the committed roots are signed root metadata that list the four roles", ()
   }
 });
 
-test("staging writes one flat file per target and refuses a folder that is not empty", () => {
+test("staging writes the built checksums.txt and refuses a folder that is not empty", () => {
   const folder = mkdtempSync(join(tmpdir(), "stage-"));
   try {
-    const count = stageTargets(join(folder, "out"));
-    assert.equal(count, targetPaths().length);
-    assert.equal(readdirSync(join(folder, "out")).length, count);
-    assert.ok(existsSync(join(folder, "out", "plugins~index.json")));
-    assert.ok(existsSync(join(folder, "out", "tools~packages.yaml")));
+    assert.equal(stageTargets(join(folder, "out")), 1);
+    assert.deepEqual(readdirSync(join(folder, "out")), ["checksums.txt"]);
+    assert.ok(readFileSync(join(folder, "out", "checksums.txt"), "utf8").includes("tools.json.zip"));
     assert.throws(() => stageTargets(join(folder, "out")), /is not empty/);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
-});
-
-test("the plugin index is a reviewed file in the checksummed set and passes its schema", () => {
-  assert.ok(checksummed().includes("plugins/index.json"));
-  assert.ok(targetPaths().includes("plugins/index.json"));
-  assert.deepEqual(pluginProblems(), []);
 });
