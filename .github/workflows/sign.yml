@@ -1,10 +1,6 @@
 name: sign
 
 on:
-  push:
-    branches: [develop]
-  schedule:
-    - cron: "7 */6 * * *"
   workflow_dispatch:
 
 permissions:

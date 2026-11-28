@@ -57,10 +57,9 @@ test("the seed workflow is manual, resolves once and builds the grammars in para
   assert.equal(workflow.jobs.build.strategy.matrix.shard.length, total);
 });
 
-test("the sign workflow runs on develop and on a schedule, with the signing keys only from secrets", () => {
+test("the sign workflow is manual until a client verifies the metadata, and takes its one key only from a secret", () => {
   const workflow = load("sign.yml");
-  assert.deepEqual(workflow.on.push.branches, ["develop"]);
-  assert.ok(workflow.on.schedule.length > 0, "short lived timestamps need a scheduled re-sign");
+  assert.deepEqual(Object.keys(workflow.on), ["workflow_dispatch"]);
   const steps = workflow.jobs.sign.steps;
   assert.equal(steps.find((step) => step.uses?.startsWith("actions/checkout@")).with.ref, "develop");
   const sign = steps.find((step) => /tuf\/publish\.sh/.test(step.run ?? ""));
