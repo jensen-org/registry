@@ -13,7 +13,7 @@
       "additionalProperties": false,
       "required": ["name", "url", "sha256"],
       "properties": {
-        "name": { "enum": ["highlights", "tags", "locals", "injections", "metrics", "imports"] },
+        "name": { "enum": ["tags", "locals", "injections", "metrics", "imports"] },
         "url": { "$ref": "#/$defs/https" },
         "path": { "type": "string" },
         "sha256": { "$ref": "#/$defs/sha256" }

@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, readYaml } from "./lib.mjs";
 
-const QUERY_KINDS = ["highlights", "tags", "locals", "injections", "imports", "metrics"];
+const QUERY_KINDS = ["tags", "locals", "injections", "imports", "metrics"];
 
 export function coverage({ filetypes, grammars, sources, servers, formatters, linters }) {
   const grammarIds = new Set(grammars.map((grammar) => grammar.id));
