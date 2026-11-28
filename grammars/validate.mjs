@@ -1,10 +1,13 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, SCHEMA_VERSION, readYaml } from "../lib.mjs";
+import pMap from "p-map";
+import { ROOT, SCHEMA_VERSION, getBytes, readYaml } from "../lib.mjs";
 import { Language, Parser, Query } from "web-tree-sitter";
 import { upstreamBytes, upstreamProblems } from "./upstream.mjs";
 import { BUILDABLE_FILE, buildableOnlineProblems, buildableProblems } from "./buildable.mjs";
-import { GRAMMARS_FILE, expectedEntries, queryPath, wasmFile } from "./track.mjs";
+import { repoPath } from "./discover.mjs";
+import { generateQueries } from "./generate.mjs";
+import { GRAMMARS_FILE, QUERIES_DIR, expectedEntries, fetchCrate, queryPath, readNodeTypes, wasmFile } from "./track.mjs";
 
 const METRIC_CAPTURES = new Set(["function", "parameter", "branch", "loop", "boolean", "nesting"]);
 
@@ -75,7 +78,6 @@ export async function validateGrammars({ check, problems, online }) {
     for (const query of entry.queries) {
       const text = readFileSync(join(ROOT, queryPath(grammar, query.name)), "utf8");
       if (text.trim() === "") problems.push(`${queryPath(grammar, query.name)} is empty`);
-      if (query.name === "metrics" && !(grammar.own_queries ?? []).includes("metrics")) problems.push(`${queryPath(grammar, query.name)} has no source in grammars/own/${grammar.id}, a version bump would drop it`);
       if (!language) continue;
       const checks = { tags: tagsProblems, imports: importsProblems, metrics: metricsProblems };
       if (checks[query.name]) problems.push(...checks[query.name](text, language, queryPath(grammar, query.name)));
@@ -90,5 +92,50 @@ export async function validateGrammars({ check, problems, online }) {
   if (JSON.stringify(published.grammars ?? []) !== expected) problems.push(`${GRAMMARS_FILE}: differs from grammars/sources.yaml, grammars/wasm and the upstream wasm, run npm run track`);
   const buildable = readYaml(BUILDABLE_FILE);
   problems.push(...buildableProblems({ published: buildable, installedIds: ids }));
-  if (online) problems.push(...(await buildableOnlineProblems({ published: buildable })));
+  problems.push(...orphanQueryProblems([...expectedEntries().map(({ entry }) => entry), ...(buildable.grammars ?? [])]));
+  if (online) {
+    problems.push(...(await buildableOnlineProblems({ published: buildable })));
+    problems.push(...(await generatedProblems({ installable: expectedEntries(), buildable: buildable.grammars ?? [] })));
+  }
+}
+
+export function orphanQueryProblems(entries) {
+  const keep = new Set(entries.map((entry) => `${entry.id}-${entry.version}`));
+  const dir = join(ROOT, QUERIES_DIR);
+  return existsSync(dir) ? readdirSync(dir).filter((name) => !keep.has(name)).map((name) => `${QUERIES_DIR}/${name} belongs to no published grammar, run npm run track`) : [];
+}
+
+const generatedNames = (entry) => (entry.queries ?? []).filter((query) => query.generated).map((query) => query.name);
+
+function regenerated(grammar, names, nodeTypes, problems) {
+  const wanted = nodeTypes ? generateQueries(nodeTypes, names) : {};
+  for (const name of names) {
+    if (wanted[name] !== readFileSync(join(ROOT, queryPath(grammar, name)), "utf8")) problems.push(`${queryPath(grammar, name)} differs from what its node-types.json generates, run npm run queries`);
+  }
+}
+
+export async function generatedProblems({ installable, buildable }) {
+  const problems = [];
+  await pMap(
+    installable.filter(({ entry }) => generatedNames(entry).length),
+    async ({ grammar, entry }) => {
+      const { work, source } = await fetchCrate(grammar);
+      try {
+        regenerated(grammar, generatedNames(entry), readNodeTypes(join(source, grammar.path ?? ".", "src/node-types.json"), source), problems);
+      } finally {
+        rmSync(work, { recursive: true, force: true });
+      }
+    },
+    { concurrency: 4 },
+  );
+  await pMap(
+    buildable.filter((entry) => generatedNames(entry).length),
+    async (entry) => {
+      const location = [entry.source.location, "src/node-types.json"].filter(Boolean).join("/");
+      const bytes = await getBytes(`https://raw.githubusercontent.com/${repoPath(entry.source.repo)}/${entry.source.revision}/${location}`);
+      regenerated({ id: entry.id, version: entry.version }, generatedNames(entry), JSON.parse(bytes.toString("utf8")), problems);
+    },
+    { concurrency: 8 },
+  );
+  return problems;
 }

@@ -1,0 +1,22 @@
+; generated from node-types.json by registry.mjs
+(case_expr) @branch
+(catch_clause) @branch
+(catch_expr) @branch
+(cond_match_expr) @nesting
+(function_clause) @function
+(guard) @branch
+(guard_clause) @branch
+(if_clause) @branch
+(if_expr) @branch
+(if_expr) @nesting
+(match_expr) @nesting
+(pp_elif) @branch
+(pp_if) @branch
+(pp_if) @nesting
+(replacement_expr_guard) @branch
+(replacement_guard_and) @branch
+(replacement_guard_or) @branch
+(try_after) @nesting
+(try_class) @nesting
+(try_expr) @nesting
+(try_stack) @nesting

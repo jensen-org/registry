@@ -1,18 +1,19 @@
 import { execFileSync, spawn } from "node:child_process";
-import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, sep } from "node:path";
 import { trackBuildable } from "./buildable.mjs";
 import { adoptUpstreamWasm } from "./upstream.mjs";
 import { loadParsers } from "./discover.mjs";
+import { generateQueries, isGenerated } from "./generate.mjs";
 import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, getJson, readYaml, sha256, schemaHeader, writeText } from "../lib.mjs";
 
 export const GRAMMARS_FILE = "grammars/grammars.yaml";
 export const WASM_DIR = "grammars/wasm";
 export const QUERIES_DIR = "grammars/queries";
 export const QUERY_NAMES = ["tags", "locals", "injections", "metrics", "imports"];
-export const OWN_QUERIES_DIR = "grammars/own";
 const MAX_QUERY_BYTES = 256 * 1024;
+const MAX_NODE_TYPES_BYTES = 8 * 1024 * 1024;
 export const BUILD_TIMEOUT_MS = 5 * 60 * 1000;
 export const MAX_WASM_BYTES = 5 * 1024 * 1024;
 
@@ -25,13 +26,11 @@ export const wasmPath = (grammar) => `${WASM_DIR}/${wasmFile(grammar)}`;
 export const queryPath = (grammar, name) => `${QUERIES_DIR}/${grammar.id}-${grammar.version}/${name}.scm`;
 export const queryUrl = (grammar, name) => `${RAW_BASE}/${REF}/${queryPath(grammar, name)}`;
 
-function queryEntries(grammar) {
-  return QUERY_NAMES.filter((name) => existsSync(join(ROOT, queryPath(grammar, name)))).map((name) => ({
-    name,
-    url: queryUrl(grammar, name),
-    path: queryPath(grammar, name),
-    sha256: sha256(readFileSync(join(ROOT, queryPath(grammar, name)))),
-  }));
+export function queryEntries(grammar) {
+  return QUERY_NAMES.filter((name) => existsSync(join(ROOT, queryPath(grammar, name)))).map((name) => {
+    const bytes = readFileSync(join(ROOT, queryPath(grammar, name)));
+    return { name, url: queryUrl(grammar, name), path: queryPath(grammar, name), sha256: sha256(bytes), ...(isGenerated(bytes.toString("utf8")) ? { generated: true } : {}) };
+  });
 }
 
 export function expectedEntries() {
@@ -81,39 +80,52 @@ function inheritedQueries(grammar, name) {
     .filter((text) => text !== "");
 }
 
-function copyOwnQueries(grammar) {
-  for (const name of grammar.own_queries ?? []) {
-    const from = join(ROOT, OWN_QUERIES_DIR, grammar.id, `${name}.scm`);
-    if (!existsSync(from)) throw new Error(`${from} is listed in own_queries of ${grammar.id} and does not exist`);
-    regularFileWithin(from, join(ROOT, OWN_QUERIES_DIR));
-    mkdirSync(dirname(join(ROOT, queryPath(grammar, name))), { recursive: true });
-    copyFileSync(from, join(ROOT, queryPath(grammar, name)));
+export function readNodeTypes(file, crateRoot) {
+  if (!existsSync(file)) return null;
+  regularFileWithin(file, crateRoot, MAX_NODE_TYPES_BYTES);
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
+export function writeQuery(grammar, name, text) {
+  mkdirSync(dirname(join(ROOT, queryPath(grammar, name))), { recursive: true });
+  writeFileSync(join(ROOT, queryPath(grammar, name)), text);
+}
+
+function copyCrateQueries(grammar, source) {
+  const folders = grammar.path ? [join(source, grammar.path, "queries"), join(source, "queries")] : [join(source, "queries")];
+  const folder = folders.find((candidate) => existsSync(candidate));
+  if (!folder) return;
+  if (lstatSync(folder).isSymbolicLink() || !realpathSync(folder).startsWith(realpathSync(source) + sep)) {
+    throw new Error(`${folder} is not a folder inside the crate, refusing to publish it`);
+  }
+  for (const name of QUERY_NAMES) {
+    const from = join(folder, `${name}.scm`);
+    if (!existsSync(from)) continue;
+    regularFileWithin(from, source);
+    const inherited = inheritedQueries(grammar, name);
+    writeQuery(grammar, name, inherited.length === 0 ? readFileSync(from, "utf8") : `${inherited.join("\n")}\n${readFileSync(from, "utf8")}`);
   }
 }
 
 async function extractQueries(grammar) {
-  copyOwnQueries(grammar);
   const { work, source } = await fetchCrate(grammar);
   try {
-    const folders = grammar.path ? [join(source, grammar.path, "queries"), join(source, "queries")] : [join(source, "queries")];
-    const folder = folders.find((candidate) => existsSync(candidate));
-    if (!folder) return;
-    if (lstatSync(folder).isSymbolicLink() || !realpathSync(folder).startsWith(realpathSync(source) + sep)) {
-      throw new Error(`${folder} is not a folder inside the crate, refusing to publish it`);
-    }
-    for (const name of QUERY_NAMES) {
-      if ((grammar.own_queries ?? []).includes(name)) continue;
-      const from = join(folder, `${name}.scm`);
-      if (!existsSync(from)) continue;
-      regularFileWithin(from, source);
-      mkdirSync(dirname(join(ROOT, queryPath(grammar, name))), { recursive: true });
-      const inherited = inheritedQueries(grammar, name);
-      if (inherited.length === 0) copyFileSync(from, join(ROOT, queryPath(grammar, name)));
-      else writeFileSync(join(ROOT, queryPath(grammar, name)), `${inherited.join("\n")}\n${readFileSync(from, "utf8")}`);
+    copyCrateQueries(grammar, source);
+    const nodeTypes = readNodeTypes(join(source, grammar.path ?? ".", "src/node-types.json"), source);
+    if (!nodeTypes) return;
+    for (const [name, text] of Object.entries(generateQueries(nodeTypes))) {
+      if (!existsSync(join(ROOT, queryPath(grammar, name)))) writeQuery(grammar, name, text);
     }
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
+}
+
+export function pruneQueries(published) {
+  const keep = new Set(published.map((grammar) => `${grammar.id}-${grammar.version}`));
+  const dir = join(ROOT, QUERIES_DIR);
+  if (!existsSync(dir)) return;
+  for (const name of readdirSync(dir)) if (!keep.has(name)) rmSync(join(dir, name), { recursive: true, force: true });
 }
 
 export function runWithTimeout(command, args, { cwd, timeoutMs }) {
@@ -176,12 +188,10 @@ export async function trackGrammars() {
   for (const { grammar, file } of ordered) {
     if (grammar.upstream_wasm) rmSync(file, { force: true });
     else if (!existsSync(file)) await build(grammar, sources.tree_sitter_cli);
-    const fromCrate = QUERY_NAMES.filter((name) => !(grammar.own_queries ?? []).includes(name));
-    if (fromCrate.some((name) => existsSync(join(ROOT, queryPath(grammar, name))))) copyOwnQueries(grammar);
-    else await extractQueries(grammar);
+    if (!QUERY_NAMES.some((name) => existsSync(join(ROOT, queryPath(grammar, name))))) await extractQueries(grammar);
   }
   const entries = expectedEntries().map(({ entry }) => entry);
   writeText(GRAMMARS_FILE, schemaHeader("grammars", "installableFile") + dump({ schema_version: SCHEMA_VERSION, grammars: entries }));
-  await trackBuildable({ sources, installed: entries });
+  pruneQueries([...entries, ...(await trackBuildable({ sources, installed: entries }))]);
   return entries;
 }

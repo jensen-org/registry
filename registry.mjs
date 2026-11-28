@@ -1,7 +1,7 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, checksumsText, dump, loadEntries, readYaml, validator, writeText } from "./lib.mjs";
-import { generateQueries } from "./grammars/generate.mjs";
+import { QUERIES_DIR } from "./grammars/track.mjs";
 import { baselineProblems, formatReport, loadCoverage, writeBaseline } from "./report.mjs";
 import { buildShard, mergeShards, parseShard, resolveGrammars, seedGrammars } from "./grammars/seed.mjs";
 import { trackRuntimes } from "./runtimes/track.mjs";
@@ -77,7 +77,6 @@ const commands = {
     if (flag === "resolve") await resolveGrammars();
     else if (flag === "merge") {
       mergeShards();
-      await generateQueries();
       await track();
     } else if (flag?.includes("/")) await buildShard(parseShard(flag));
     else {
@@ -86,7 +85,7 @@ const commands = {
     }
   },
   queries: async () => {
-    await generateQueries();
+    rmSync(join(ROOT, QUERIES_DIR), { recursive: true, force: true });
     await track();
   },
   report: async () => {

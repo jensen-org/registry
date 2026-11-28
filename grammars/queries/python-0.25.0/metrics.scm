@@ -1,19 +1,21 @@
-(function_definition) @function
-(lambda) @function
-(parameters [(identifier) (typed_parameter) (default_parameter) (typed_default_parameter) (list_splat_pattern) (dictionary_splat_pattern)] @parameter)
-(lambda_parameters [(identifier) (default_parameter) (list_splat_pattern) (dictionary_splat_pattern)] @parameter)
-(if_statement) @branch
-(elif_clause) @branch
-(except_clause) @branch
+; generated from node-types.json by registry.mjs
+(boolean_operator operator: ["and" "or"]) @boolean
 (case_clause) @branch
 (conditional_expression) @branch
-(for_statement) @loop
-(while_statement) @loop
+(elif_clause) @branch
+(except_clause) @branch
 (for_in_clause) @loop
-(boolean_operator) @boolean
-(if_statement) @nesting
+(for_statement) @loop
 (for_statement) @nesting
-(while_statement) @nesting
-(try_statement) @nesting
+(function_definition) @function
+(if_clause) @branch
+(if_statement) @branch
+(if_statement) @nesting
+(lambda) @function
+(lambda_parameters [(default_parameter) (dictionary_splat_pattern) (identifier) (list_splat_pattern) (tuple_pattern) (typed_default_parameter) (typed_parameter)] @parameter)
 (match_statement) @nesting
+(parameters [(default_parameter) (dictionary_splat_pattern) (identifier) (list_splat_pattern) (tuple_pattern) (typed_default_parameter) (typed_parameter)] @parameter)
+(try_statement) @nesting
+(while_statement) @loop
+(while_statement) @nesting
 (with_statement) @nesting

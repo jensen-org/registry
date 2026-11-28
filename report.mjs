@@ -10,6 +10,8 @@ export function coverage({ filetypes, grammars, sources, servers, formatters, li
   const grammarOf = (type) => [type.id, type.grammar, ...(type.related ?? [])].some((name) => name && grammarIds.has(name));
   const missing = (test) => filetypes.filter((type) => !test(type)).map((type) => type.id);
   const queries = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind)).length]));
+  const queryIds = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind)).map((grammar) => grammar.id).sort()]));
+  const generated = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind && query.generated)).length]));
   const ledger = sources.skip ?? [];
   const totalBytes = grammars.length;
   return {
@@ -17,6 +19,8 @@ export function coverage({ filetypes, grammars, sources, servers, formatters, li
     grammars: totalBytes,
     ledger: ledger.length,
     queries,
+    queryIds,
+    generated,
     withGrammar: filetypes.length - missing(grammarOf).length,
     withServer: filetypes.length - missing((type) => covered(type, [servers])).length,
     withFormatter: filetypes.length - missing((type) => covered(type, [formatters])).length,
@@ -42,7 +46,7 @@ export function formatReport(result) {
   const lines = [
     `filetypes ${result.filetypes}, grammars ${result.grammars}, ledger ${result.ledger}`,
     `filetypes with a grammar ${result.withGrammar}, a server ${result.withServer}, a formatter ${result.withFormatter}, a linter ${result.withLinter}`,
-    `grammars with queries: ${Object.entries(result.queries).map(([kind, count]) => `${kind} ${count}`).join(", ")}`,
+    `grammars with queries: ${Object.entries(result.queries).map(([kind, count]) => `${kind} ${count} (${result.generated[kind]} generated)`).join(", ")}`,
     `grammars without an imports query: ${result.grammarsWithoutImports.length}`,
   ];
   return lines.join("\n");
@@ -57,6 +61,7 @@ const floorOf = (result) => ({
   withFormatter: result.withFormatter,
   withLinter: result.withLinter,
   queries: result.queries,
+  queryIds: result.queryIds,
 });
 
 export function regressions(result, baseline) {
@@ -65,6 +70,11 @@ export function regressions(result, baseline) {
   for (const [key, floor] of Object.entries(baseline)) {
     if (key === "queries") {
       for (const [kind, count] of Object.entries(floor)) if ((now.queries[kind] ?? 0) < count) found.push(`${kind} queries dropped from ${count} to ${now.queries[kind] ?? 0}`);
+    } else if (key === "queryIds") {
+      for (const [kind, ids] of Object.entries(floor)) {
+        const lost = ids.filter((id) => !(now.queryIds[kind] ?? []).includes(id));
+        if (lost.length) found.push(`${kind} query lost by ${lost.join(", ")}`);
+      }
     } else if (now[key] < floor) found.push(`${key} dropped from ${floor} to ${now[key]}`);
   }
   return found;

@@ -1,0 +1,44 @@
+; generated from node-types.json by registry.mjs
+(binary_expr operator: ["&&" "||"]) @boolean
+(case_range) @branch
+(case_stmt) @branch
+(catch_unwrap) @branch
+(catch_unwrap_list) @branch
+(ct_case_stmt) @branch
+(ct_for_cond) @loop
+(ct_for_cond) @nesting
+(ct_for_stmt) @loop
+(ct_for_stmt) @nesting
+(ct_foreach_cond) @loop
+(ct_foreach_cond) @nesting
+(ct_foreach_stmt) @loop
+(ct_foreach_stmt) @nesting
+(ct_if_cond) @branch
+(ct_if_cond) @nesting
+(ct_if_stmt) @branch
+(ct_if_stmt) @nesting
+(ct_switch_cond) @nesting
+(ct_switch_stmt) @nesting
+(defer_catch_ident) @branch
+(do_stmt) @loop
+(do_stmt) @nesting
+(for_cond) @loop
+(for_cond) @nesting
+(for_stmt) @loop
+(for_stmt) @nesting
+(foreach_cond) @loop
+(foreach_cond) @nesting
+(foreach_stmt) @loop
+(foreach_stmt) @nesting
+(foreach_var) @loop
+(foreach_var) @nesting
+(func_definition) @function
+(if_stmt) @branch
+(if_stmt) @nesting
+(macro_func_body) @function
+(switch_stmt) @nesting
+(ternary_expr) @branch
+(try_unwrap) @nesting
+(unary_expr operator: ["&&"]) @boolean
+(while_stmt) @loop
+(while_stmt) @nesting

@@ -5,17 +5,23 @@ on:
     types: [opened, reopened]
 
 permissions:
+  contents: read
   pull-requests: write
 
 jobs:
   close:
-    if: ${{ !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) && github.event.pull_request.user.type != 'Bot' }}
+    if: ${{ github.event.pull_request.user.type != 'Bot' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Close the pull request and point to the issue form
+      - name: Close the pull request unless its author can write to the repository
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
+          permission="$(gh api "repos/$REPO/collaborators/$AUTHOR/permission" --jq .permission)" || { echo "could not read the permission of $AUTHOR, closing" >&2; permission=none; }
+          case "$permission" in
+            admin|maintain|write) exit 0 ;;
+          esac
           gh pr close "$PR" --repo "$REPO" --comment "This registry takes no pull requests from outside the organisation. To suggest a tool, a grammar or any other entry, open an issue with the suggestion form: https://github.com/$REPO/issues/new/choose"
