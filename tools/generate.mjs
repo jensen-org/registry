@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, dump, entryFiles, readYaml } from "../lib.mjs";
+import { ROOT, dump, entryFiles, readYaml, sha256 } from "../lib.mjs";
 import { harmonizer, reachable, resolveAll } from "./harmonize.mjs";
 import { readFormatters } from "./sources/conform.mjs";
 import { bySource, byText, compact, packageForBin } from "./sources/common.mjs";
@@ -142,6 +142,12 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
     return schema ? { ...entry, settings_schema: schema } : entry;
   });
 
+  const helixFiles = await repoFiles(sources.helix.repo, sources.helix.sha);
+  const highlightsOf = (id) => {
+    const path = `runtime/queries/${id}/highlights.scm`;
+    const bytes = helixFiles.get(path);
+    return bytes && bytes.toString("utf8").trim() ? { url: `https://raw.githubusercontent.com/${sources.helix.repo}/${sources.helix.sha}/${path}`, sha256: sha256(bytes) } : undefined;
+  };
   const serverIds = new Set(merged.server.map((entry) => entry.id));
   const languageOverrides = readYaml(LANGUAGES_FILE).filetypes ?? {};
   const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars ?? []).map((entry) => entry.id));
@@ -155,6 +161,7 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
         globs: language.globs,
         shebangs: language.shebangs,
         servers: (language.servers ?? []).map((link) => link.id).filter((id) => serverIds.has(id)),
+        highlights: highlightsOf(language.id),
         grammar: extra.grammar ?? (grammarIds.has(language.grammar) ? language.grammar : undefined),
         embeds: extra.embeds,
         markers: extra.markers,
