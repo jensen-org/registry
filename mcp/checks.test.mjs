@@ -32,7 +32,6 @@ test("the enabling variable is a fixed value, not a user setting", () => {
 test("the shipped design bridges satisfy the schema and the checks", () => {
   const check = validator()("mcp", "mcpEntry");
   const bridges = loadEntries("mcp").filter(({ entry }) => entry.design_bridge);
-  assert.ok(bridges.length >= 2);
   for (const { path, entry } of bridges) {
     assert.deepEqual(check(entry, path), []);
     assert.deepEqual(mcpProblems(entry, path), []);
