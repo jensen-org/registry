@@ -1,4 +1,5 @@
 import { getJson } from "../../lib.mjs";
+import { npmLatest } from "../../latest.mjs";
 
 const INTEGRITY = /^sha512-[A-Za-z0-9+/]{86}==$/;
 const NAME = /^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
@@ -57,8 +58,8 @@ export async function buildNpmPackages(pins = {}) {
 }
 
 export async function newestNpm(id, pin) {
-  const latest = (await getJson(`https://registry.npmjs.org/${pin.name.replace("/", "%2F")}`))["dist-tags"]?.latest;
-  if (!latest) throw new Error(`npm.${id}: ${pin.name} has no latest dist-tag`);
+  const latest = await npmLatest(pin.name);
+  if (!latest) throw new Error(`npm.${id}: ${pin.name} has no stable version older than the cooldown`);
   if (latest === pin.version) return pin;
   const published = await packument(pin.name, latest);
   return { ...pin, version: latest, integrity: published.dist.integrity, license: published.license, node: published.engines?.node };
