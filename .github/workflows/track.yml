@@ -22,15 +22,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: lts/*
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npx ncu --upgrade --cooldown 7
-      - run: npm install --ignore-scripts --no-audit --no-fund
-      - uses: suzuki-shunsuke/pinact-action@b1a1f46bb10f2908950d95f626ca8cc109e2cf7d # v3.1.0
-        with:
-          update: true
-          skip_push: true
-          min_age: 7
-          verify: true
       - run: node registry.mjs track
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,5 +37,5 @@ jobs:
           commit-message: "chore: bump tracked upstreams"
           title: "chore: bump tracked upstreams"
           body: |
-            Resolved by `registry.mjs track`, `ncu` and `pinact`, each taking only releases older than 7 days. Review what moved before merging.
+            Resolved by `registry.mjs track`, taking only releases older than 7 days. Review what moved before merging.
             Nothing here merges on its own.

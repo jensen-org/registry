@@ -18,7 +18,8 @@ import { validateSkills } from "./skills/validate.mjs";
 import { trackTools } from "./tools/track.mjs";
 import { validateTools } from "./tools/validate.mjs";
 import { validateSandbox } from "./sandbox/validate.mjs";
-import { pluginProblems } from "./plugins/validate.mjs";
+import { trackPlugins } from "./plugins/track.mjs";
+import { pluginOnlineProblems, pluginProblems } from "./plugins/validate.mjs";
 import { DIST_DIR, bundleProblems, writeBundles } from "./bundle.mjs";
 
 async function track() {
@@ -35,6 +36,7 @@ async function track() {
     process.exit(1);
   }
   const grammars = await trackGrammars();
+  await trackPlugins();
   await trackTools();
   writeText("index.yaml", dump({ schema_version: SCHEMA_VERSION, skills, mcp, integrations, agents, runtimes }));
   writeText("checksums.txt", checksumsText());
@@ -62,6 +64,7 @@ async function validate(online) {
   validateIntegrations({ ...context, mcpEntries: loadEntries("mcp") });
   if (readFileSync(join(ROOT, "checksums.txt"), "utf8") !== checksumsText()) problems.push("checksums.txt does not match index.yaml, run npm run track");
   problems.push(...pluginProblems());
+  if (online) problems.push(...(await pluginOnlineProblems()));
   if (problems.length) {
     console.error(problems.join("\n"));
     process.exit(1);

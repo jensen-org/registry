@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
-import { ROOT } from "../lib.mjs";
+import { ROOT, github } from "../lib.mjs";
+import { manifestOf } from "./track.mjs";
 
 export const PLUGIN_INDEX = "plugins/index.json";
 
@@ -19,6 +20,22 @@ export function pluginProblems() {
   for (const plugin of index.plugins ?? []) {
     if (seen.has(plugin.id)) problems.push(`${PLUGIN_INDEX}: ${plugin.id} is listed twice`);
     seen.add(plugin.id);
+  }
+  return problems;
+}
+
+export async function pluginOnlineProblems({ release = (repo, tag) => github(`/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`), download } = {}) {
+  const problems = [];
+  for (const plugin of JSON.parse(readFileSync(join(ROOT, PLUGIN_INDEX), "utf8")).plugins ?? []) {
+    try {
+      const { manifest, sha256: digest } = await manifestOf(await release(plugin.repo, plugin.tag), { download });
+      if (digest !== plugin.sha256) problems.push(`${PLUGIN_INDEX}: ${plugin.id} sha256 is not the digest GitHub publishes for ${plugin.tag}`);
+      for (const [field, value] of [["id", manifest.id], ["version", manifest.version], ["min_app_version", manifest.minAppVersion]]) {
+        if (plugin[field] !== value) problems.push(`${PLUGIN_INDEX}: ${plugin.id} ${field} is ${plugin[field]} and its manifest says ${value}`);
+      }
+    } catch (error) {
+      problems.push(`${PLUGIN_INDEX}: ${plugin.id} ${error.message}`);
+    }
   }
   return problems;
 }

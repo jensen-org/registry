@@ -54,3 +54,9 @@ test("an npm that ignores min-release-age is refused instead of silently skippin
   assert.throws(() => requireNpmCooldown("11.6.2"), /ignores min-release-age/);
   assert.doesNotThrow(() => requireNpmCooldown("11.10.0"));
 });
+
+test("a pypi release is only as old as its newest file", async () => {
+  const { pypiCandidates } = await import("./latest.mjs");
+  const project = { releases: { "1.0.0": [{ upload_time_iso_8601: daysAgo(60) }, { upload_time_iso_8601: daysAgo(1) }], "0.9.0": [{ upload_time_iso_8601: daysAgo(60) }] } };
+  assert.equal(newestSettled(pypiCandidates(project), { now: NOW, days: 7 }), "0.9.0");
+});

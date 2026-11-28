@@ -72,15 +72,16 @@ test("every action is pinned to a commit with its tag in a comment and no node v
   }
 });
 
-test("the track job moves dependencies and actions behind the same cooldown before it tracks", () => {
-  const steps = load("track.yml").jobs.track.steps;
+test("dependencies and actions move in their own job, behind the same cooldown, and never next to a project script", () => {
+  const steps = load("deps.yml").jobs.deps.steps;
   const ncu = steps.findIndex((step) => /ncu --upgrade --cooldown 7/.test(step.run ?? ""));
   const pinact = steps.findIndex((step) => step.uses?.startsWith("suzuki-shunsuke/pinact-action@"));
-  const track = steps.findIndex((step) => step.run === "node registry.mjs track");
-  assert.ok(ncu >= 0 && ncu < track, "ncu must run before track");
-  assert.ok(pinact >= 0 && pinact < track, "pinact must run before track");
+  assert.ok(ncu >= 0 && pinact >= 0);
   assert.equal(steps[pinact].with.min_age, 7);
   assert.equal(steps[pinact].with.update, true);
+  assert.ok(!steps.some((step) => /registry\.mjs/.test(step.run ?? "")), "no registry code may run in the deps job");
+  const track = load("track.yml").jobs.track.steps;
+  assert.ok(!track.some((step) => /ncu|pinact/.test(`${step.run ?? ""}${step.uses ?? ""}`)), "the track job never bumps dependencies");
   assert.match(readFileSync(fileURLToPath(new URL("./.npmrc", import.meta.url)), "utf8"), /^min-release-age=7$/m);
 });
 
@@ -89,4 +90,11 @@ test("validate fails when an action is not pinned", () => {
   const pinact = steps.findIndex((step) => step.uses?.startsWith("suzuki-shunsuke/pinact-action@"));
   assert.ok(pinact >= 0);
   assert.equal(steps[pinact + 1].run, "git diff --exit-code .github");
+});
+
+test("the track job provides uv before it locks a pypi mcp server", () => {
+  const steps = load("track.yml").jobs.track.steps;
+  const uv = steps.findIndex((step) => step.uses?.startsWith("astral-sh/setup-uv@"));
+  const track = steps.findIndex((step) => step.run === "node registry.mjs track");
+  assert.ok(uv >= 0 && uv < track);
 });
