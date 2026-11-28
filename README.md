@@ -1,32 +1,35 @@
-# jensen-registry
+# registry
 
-The one catalog Jensen reads for developer tools, grammars, skills, preset agents, MCP servers and integrations.
+The one catalog Jensen reads for developer tools, grammars, skills, preset agents, agent runtimes, MCP servers, integrations and plugins.
 It works the way the Mason registry does: entries are yaml files in git, each checked against a JSON Schema, and
-every change to `develop` publishes a release with one compiled bundle per resource and a `checksums.txt`. A client
+every change to `develop` publishes an immutable release with one compiled bundle per resource and a `checksums.txt`. A client
 downloads the bundle it needs, checks it against `checksums.txt`, caches it on disk and queries it locally.
-There is no hosted service and no seed copy anywhere else. Jensen's code holds no catalog: what you
+There is no hosted service and no copy of the catalog anywhere else. Jensen's code holds no catalog: what you
 publish here is what Jensen offers.
+
+Nothing in this repository is a hand typed version, tag, commit or sha256. An entry names what to follow, and `track` resolves and hashes the rest. See [Staying current](#staying-current).
 
 ## Layout
 
-There are seven folders. Each holds its entries, the assets generated from them, and the code that
-checks them.
+There are ten folders. Each holds its entries, the assets generated from them, and the code that checks them.
 
 | Folder | Entries | Assets | Code |
 |---|---|---|---|
-| `tools/` | `upstreams.yaml` (the pins), `overrides/<kind>/<id>.yaml` (policy upstream cannot say) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
+| `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `overrides/<kind>/<id>.yaml` (policy upstream cannot say) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
 | `clients/` | `<id>.yaml`: how to install a package of one type, or launch a binary through one runtime | | `schema.json`, `validate.mjs` |
-| `grammars/` | `sources.yaml`: the crates.io release each tree-sitter grammar is pinned to, and the nvim-treesitter commit that lists the rest | `grammars.yaml` and `buildable.yaml` (generated), `queries/`, `own/` | `schema.json`, `track.mjs`, `validate.mjs` |
+| `grammars/` | `sources.yaml`: the grammars `track` resolved from crates.io and the nvim-treesitter commit it read | `grammars.yaml` and `buildable.yaml` (generated), `queries/` | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `upstream.mjs`, `buildable.mjs`, `generate.mjs`, `validate.mjs` |
 | `skills/` | `<id>.yaml`: the repo, path and ref a skill tracks | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `agents/` | `<id>.yaml`: a preset agent, its prompt, its wake rule (`ask` or `diff`) and the skills it relies on | | `schema.json`, `track.mjs`, `validate.mjs` |
+| `runtimes/` | `<id>.yaml`: an agent runtime Jensen can drive, its program, its ACP adapter and how it takes an MCP server | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `mcp/` | `<id>.yaml`: a server's package or url, its env, its auth, and the integrations it `serves` | `locks/<id>/`: the lockfile a stdio server installs from | `schema.json`, `track.mjs`, `checks.mjs`, `validate.mjs` |
 | `integrations/` | `<id>.yaml`: a service Jensen connects to | `icons/<name>.svg` | `schema.json`, `track.mjs`, `checks.mjs`, `validate.mjs`, `icons.mjs` |
+| `plugins/` | `sources.yaml`: the repositories whose releases are plugins | `index.json` (generated) | `schema.json`, `track.mjs`, `validate.mjs` |
+| `sandbox/` | `policies.yaml`: what each agent harness and each toolchain may write and reach inside Jensen's sandbox | | `schema/`, `validate.mjs` |
 
-At the root: `index.yaml` (generated, never hand edited), `checksums.txt`, `registry.mjs` (runs the
-folders), `lib.mjs` (shared helpers) and `package.json`.
+At the root: `index.yaml` (generated, never hand edited), `checksums.txt`, `registry.mjs` (runs the folders), `bundle.mjs` (builds the release bundles), `latest.mjs` (the one place that picks the newest release), `verify.mjs`, `report.mjs`, `lib.mjs` (shared helpers) and `package.json`.
 
 - `index.yaml`: every entry resolved and pinned. Skills carry the commit, each file's url and sha256 and a content hash. Stdio servers carry an exact version and a hashed lockfile. Every server lists the env it needs. Tools are not captured: a server lists them itself once it is connected. Every integration lists the servers that serve it and its pinned icon.
-- `checksums.txt`: `<sha256>  index.yaml`. The other readers of this registry (skills, MCP servers, integrations, agents and any registry a user adds) check `index.yaml` against it. The release carries a different `checksums.txt`, described below.
+- `checksums.txt`: `<sha256>  index.yaml`. The readers of this registry that fetch files directly (skills, MCP servers, integrations, agents and any registry a user adds) check `index.yaml` against it. The release carries a different `checksums.txt`, described below.
 
 ## Release bundles
 
@@ -38,13 +41,38 @@ entry against its schema.
 `node registry.mjs bundle` compiles each resource into `dist/<resource>.json.zip`, one member `<resource>.json` shaped
 `{ schema_version, resource, data }`, and writes `dist/checksums.txt` with the sha256 of every bundle. The output is
 deterministic (sorted, fixed zip timestamps), so building twice gives the same bytes and `validate` rebuilds it to
-check ids. The `release` workflow does this on every push to `develop` and publishes the ten files as a dated release,
+check ids. The `release` workflow does this on every push to `develop` and publishes the ten files as a dated, immutable release,
 `releases/latest/download/<file>` being the stable address and a tag the way to pin one. Nothing is paged: a client
 downloads `checksums.txt`, and only the bundles whose hash changed.
 
+## Staying current
+
+Entries name what to follow, a repository, a package or a crate, and the tooling resolves and hashes the rest.
+
+| What | Resolved by | From |
+|---|---|---|
+| Tools, servers, formatters, linters, debuggers | `track`, nightly | The newest Mason release and the head of each upstream project |
+| Grammars | `track`, nightly | The newest crates.io release that publishes a wasm, and nvim-treesitter's parser list |
+| Skills, MCP servers and their lockfiles | `track`, nightly | The head of each `ref`, and npm or PyPI for each package, with the locks rebuilt every run |
+| Plugins | `track`, nightly | The newest release of each repository in `plugins/sources.yaml`, read from its `manifest.json` |
+| npm dependencies and GitHub Actions | the `deps` workflow, nightly | `ncu` and `pinact`, in a job that runs no project code |
+
+Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`REGISTRY_COOLDOWN_DAYS` overrides it for one run, and `.npmrc` sets `min-release-age` for installs). A release that is younger, yanked or a prerelease is skipped and the previous pin stays. Commit pins use the commit date, which an upstream controls, so they are data that is read and never code that is run, and every move is a pull request. The npm lock step refuses an npm older than 11.10, which ignores `min-release-age`, and PyPI locks are compiled with `--no-build` and `--exclude-newer`.
+
+`track` and `deps` each open a bump pull request against `develop` with the `REGISTRY_BUMP_TOKEN` secret, a fine grained token limited to this repository. Nothing merges on its own.
+
+## Security
+
+- **Review:** `develop` and `main` are protected: changes arrive by pull request, with linear history, no force push and no deletion. `.github/CODEOWNERS` names the maintainer for every trusted path. `validate`, which runs the tests and the online checks, is a required status check.
+- **Releases:** a published release and its tag cannot change. The release workflow runs `gh release verify` on the tag it publishes.
+- **Verification by the client:** the client checks each bundle and `index.yaml` against `checksums.txt`, and every download against the sha256 its entry pins. There is no signing layer on top: trust rests on HTTPS to GitHub, the hashes, and review of every change.
+- **Workflows:** only listed GitHub Actions run, each pinned to a commit and kept current by `pinact`. Token permissions default to read only and a job that writes asks for it. The job that moves dependencies and actions runs no project code, and the job that runs project code does not move them.
+- **Outside contributions:** pull requests from outside the organisation are closed automatically. Suggestions go through the issue form.
+- **Scanning:** CodeQL and secret scanning are on. Dependabot is not used: `track` and `deps` replace it.
+
 ## Tools
 
-Nothing in `tools/` is written by hand except the pins and the overrides. `track` reads each upstream
+Nothing in `tools/` is written by hand except the overrides. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
 at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime and no download of any
 tool, and writes generic YAML. Every file has `schema_version: 2`, an `upstream` block naming the pin it
 was generated from, and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
@@ -69,6 +97,8 @@ A name that resolves to nothing or to several languages is left out, and the gen
 `servers.yaml` and `filetypes.yaml` are derived from Helix's `languages.toml`, which is under the Mozilla Public License 2.0. Both files stay under that
 licence: `LICENSES/MPL-2.0.txt` holds its text, the `upstream` block of each file names the repository, pinned commit and licence, and `validate` fails
 when either is missing. The rest of the registry is a larger work under its own terms (MPL-2.0 section 3.3).
+
+Besides the Mason packages, `tools/upstreams.yaml` can follow a GitHub release (`releases`, such as ripgrep) or an npm package (`npm`, such as sandbox-runtime). `track` picks the newest settled release and reads the sha256 GitHub or npm publishes for it, and `validate --online` checks both again.
 
 ### Project markers, workspace servers, priorities and requirements
 
@@ -137,7 +167,7 @@ a recorded sha256 while the url is unchanged.
 
 A client file says how to install one kind of package or launch one kind of binary. They are the only
 install logic: a host that can run argv lists, download, extract and write a shim can install every
-package in `packages.yaml`, and holds no per package manager code.
+package in `packages.yaml`, and holds no per package manager code. Jensen installs system wide, with launchers in `~/.local/bin` and package files in `~/.local/lib/jensen`, so other editors that have `~/.local/bin` on their PATH use the same tools.
 
 - `kind: package-manager` with a `source`: npm, pypi, cargo, golang, gem, nuget, composer, luarocks,
   opam, openvsx, github and generic. A package's `source` picks the client.
@@ -175,33 +205,65 @@ Jensen reads imports through tree-sitter grammars and holds none itself. When a 
 language, Jensen installs that language's grammar from here: it downloads the wasm the entry in
 `grammars/grammars.yaml` names, checks it against the sha256 there, and loads it into a sandboxed wasm
 runtime. Nothing native is loaded. The wasm is always the upstream project's own release asset: this
-registry stores no wasm. A grammar whose upstream publishes none is listed in `grammars/buildable.yaml`
-(the `grammar-sources` kind), pinned to a repository commit, and the client builds it on the machine
-with git and the `tree-sitter` command.
+registry stores no wasm and builds none.
 
-`grammars/sources.yaml` pins each upstream wasm grammar to a crates.io release, whose checksum `track`
-verifies against what crates.io publishes. To add or update a grammar, change `sources.yaml` and run
-`npm run track`. It adopts the upstream release asset, records its sha256 in `grammars/grammars.yaml`,
-lists the rest in `grammars/buildable.yaml`, and refreshes `checksums.txt`. `validate` checks that each
-entry matches its release asset, that the wasm loads, and that the recorded entries match the sources.
-
-A grammar whose crate version is also a release of its repository with a `.wasm` asset (the same tag, so the
-wasm and the queries come from one release) is not built or stored here: `track` records an `upstream_wasm`
-block in `sources.yaml` (tag, asset url, sha256 and `provenance`), deletes any file it had built, and the
-entry in `grammars.yaml` points at the asset. `provenance` is `github-digest` when the sha256 is the digest
+`track` keeps `grammars/sources.yaml` current with no hand edit. It moves the pinned nvim-treesitter commit to the newest settled one and moves each grammar to the newest crates.io release that publishes a `.wasm` asset
+(the same tag, so the wasm and the queries come from one release). It also adds a parser nvim-treesitter lists when a filetype of the catalog uses it, its crate is published from the same repository and a wasm is attached.
+Each entry records an `upstream_wasm` block (tag, asset url, sha256 and `provenance`) and `grammars.yaml` points at the asset. `provenance` is `github-digest` when the sha256 is the digest
 GitHub publishes for the asset, which `validate --online` checks again, and `computed` when GitHub publishes
 none and the registry hashed the download. `validate --online` downloads every such wasm, checks its sha256,
 loads it and compiles its queries against it. A wasm that does not load in `web-tree-sitter` is not adopted
 and `track` says so. nvim-treesitter points a few parsers at a fork with no release, such as haskell and
-julia, and `discover.mjs` resolves those through their canonical repository.
+julia, and `discover.mjs` resolves those through their canonical repository. A release newer than the settled age, or one with no loadable wasm, leaves the grammar on the version it has.
 
-A parser that no crate builds (143 at the time of writing) is not lost: `grammars/buildable.yaml` lists it as
+A parser that a filetype of the catalog uses and that no release covers is not lost: `grammars/buildable.yaml` lists it as
 an entry of the `grammar-sources` kind, pinned to a commit of its repository (`source.repo`, `source.revision`,
 `source.location` for a subfolder, `source.generate` when its parser must be generated first) with its queries
 as raw urls at that commit and their sha256. It holds no wasm and no sha256 of one, because a build is not
 reproducible: the commit is what is verified. Jensen builds it on the user's machine with the tree-sitter CLI,
 and refuses a `generate` entry because generating a parser runs code from the repository. A parser that is
 also installable is never listed twice, and `validate` rejects a source that is not a pinned github.com commit.
+
+### Queries
+
+Jensen's code index reads up to five queries per grammar: `tags` and `locals` (symbols), `imports` (the import
+graph), `metrics` (complexity) and `injections` (embedded languages). Nothing is written per language. A
+query is the one the grammar's upstream publishes, its crate or its nvim-treesitter queries, or else one
+generated from the grammar's own `src/node-types.json`:
+
+- `tags`: a node with a `name` field and a definition like type, such as `function_definition`.
+- `imports`: an import, use, include or require node, captured on the field that names the module.
+- `metrics`: a node with a `body` field and a function like name is a `@function`, its parameters come from the
+  node's `parameters` field, `if`, `case`, `catch` and `ternary` like nodes are `@branch`, `for`, `while` and `loop`
+  like nodes are `@loop`, a node whose `operator` field holds `&&`, `||`, `and` or `or` is `@boolean`, and
+  branches, loops, `try`, `switch`, `match` and `with` are `@nesting`.
+
+`locals` and `injections` come from upstream only. A generated file starts with the line `; generated from
+node-types.json by registry.mjs` and its entry carries `generated: true`. A grammar whose repository ships no
+`node-types.json`, as with parsers that must be generated first, gets no generated query. A generated query
+that matches too much or too little is fixed in `grammars/generate.mjs` for every grammar, never with a file for
+one. `npm run track` writes the queries of a new grammar, `npm run queries` writes all of them again, and
+`validate --online` regenerates every generated query and requires identical bytes. `node registry.mjs report`
+shows how many grammars use a generated query per kind, and `coverage.baseline.json` fails `validate` when a grammar loses a query.
+
+## Runtimes
+
+A runtime entry describes an agent Jensen can drive: its program and aliases, the config folder it keeps,
+the ACP adapter to install and how, and the command that adds an MCP server to it. Every field is backed by
+a vendor documentation link, and install commands name a package without a version.
+
+## Sandbox
+
+`sandbox/policies.yaml` says what Jensen's sandbox lets through. Each harness (Claude, Codex, Gemini and so on) lists the home
+paths it may write and the network domains it needs, with the vendor page that says so. Each toolchain (bun, cargo and so on) is
+chosen by marker files in the project and lists the cache folders and registry domains its builds need. A path is under `~/`, a domain is a
+host name, and every entry carries its source.
+
+## Plugins
+
+`plugins/sources.yaml` lists the repositories that publish plugins, with the tag prefix of each plugin and its category. `track` reads the newest settled release of each, takes
+the plugin's `manifest.json` (id, name, author, description, version, minimum app version) and the digest GitHub publishes for it, and writes `plugins/index.json`.
+`validate --online` downloads each manifest again and requires the same digest, and refuses an entry whose repository or tag `sources.yaml` does not list.
 
 ## Checking a download against its source
 
@@ -242,7 +304,7 @@ run, only the protocol in Jensen's code knows which binary to ask. `default_on: 
 integration on without setup, and is accepted only when no credential is needed and a `default_mcp`
 is set.
 
-Icons are one `<path>` on a 24 by 24 canvas and nothing else. `track` generates them from the pinned
+Icons are one `<path>` on a 24 by 24 canvas and nothing else. `track` generates them from the
 `simple-icons` package, rebuilding each file from the path data alone, and `validate` refuses any byte
 that differs. An integration with no Simple Icons slug supplies `integrations/icons/<id>.svg` in the
 same form and sets `icon: { local: true, hex: ... }`. Clients must check the sha256 in `index.yaml`,
@@ -265,17 +327,10 @@ and runs `npm ci --ignore-scripts` against the lockfile. For pypi it runs
 
 ## Adding an item
 
-1. Add `skills/<id>.yaml`, `mcp/<id>.yaml` or `integrations/<id>.yaml`.
-2. Run `npm ci && npm run track` (needs `uv` for pypi servers). It rewrites `index.yaml`, the lockfiles, the icons and `checksums.txt`.
+1. Add `skills/<id>.yaml`, `mcp/<id>.yaml`, `integrations/<id>.yaml`, `agents/<id>.yaml` or `runtimes/<id>.yaml`. For a plugin, add its repository to `plugins/sources.yaml`. A tool or grammar needs no file: `track` finds it upstream.
+2. Run `npm ci && npm run track` (needs `uv` for pypi servers and an npm of 11.10 or newer). It rewrites `index.yaml`, the lockfiles, the icons and `checksums.txt`.
 3. Open a pull request. `npm test` runs the unit tests and `node registry.mjs validate --online` regenerates the tool catalogs from their pins and checks every entry against its folder's `schema.json`, that `index.yaml` matches them, that every hash matches its file, and that every skill file still downloads to its pinned sha256.
-
-## Staying current
-
-`track` runs daily. It re-resolves each `ref` head and each package's latest version, moves every pin
-in `tools/upstreams.yaml` to the newest Mason release and the head of each Lua project, regenerates the
-tool catalogs, re-pins, and opens a bump pull request against `develop`. Nothing merges without review: the code owner approves every change to a
-trusted path.
 
 ## Suggesting an entry
 
-This registry takes no pull requests from outside the organisation: a workflow closes them with a pointer to the suggestion form. To suggest a tool, grammar, skill, agent, MCP server or integration, open an issue with the "Suggest an entry" form. Maintainers and the scheduled track job are the only ones who change the files.
+This registry takes no pull requests from outside the organisation: a workflow closes them with a pointer to the suggestion form. To suggest a tool, grammar, skill, agent, MCP server or integration, open an issue with the "Suggest an entry" form. Maintainers and the scheduled `track` and `deps` jobs are the only ones who change the files.

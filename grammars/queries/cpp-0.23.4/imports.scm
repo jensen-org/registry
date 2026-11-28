@@ -1,1 +1,3 @@
-(preproc_include path: (string_literal) @import)
+; generated from node-types.json by registry.mjs
+(preproc_include path: (_) @import)
+(using_declaration [(identifier) (qualified_identifier)] @import)

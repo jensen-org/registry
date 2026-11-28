@@ -20,7 +20,7 @@ const SOURCES = {
   plugins: () => JSON.parse(readFileSync(join(ROOT, "plugins/index.json"), "utf8")),
   clients: () => ({ clients: entryFiles("clients").map((path) => readYaml(path)) }),
   grammars: () => ({ installable: readYaml("grammars/grammars.yaml"), buildable: readYaml("grammars/buildable.yaml") }),
-  tools: () => Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readYaml(`tools/${kind}.yaml`)])),
+  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readYaml(`tools/${kind}.yaml`)])), sandbox: readYaml("sandbox/policies.yaml") }),
 };
 
 export function bundleOf(resource) {

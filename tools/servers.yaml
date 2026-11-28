@@ -9424,10 +9424,6 @@ servers:
     package: omnisharp
     cmd:
       - OmniSharp
-      - -z
-      - DotNet:enablePackageRestore=false
-      - --encoding
-      - utf-8
       - --languageserver
     filetypes:
       - c-sharp

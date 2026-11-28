@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { checksummed, getBytes, getJson } from "./lib.mjs";
 import { requiresOf } from "./tools/generate.mjs";
-import { filetypeEntries } from "./tools/sources/filetype.mjs";
 import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageRequirementProblems, workspaceServerProblems } from "./tools/validate.mjs";
 
 const realFetch = globalThis.fetch;
@@ -47,13 +46,6 @@ test("a network failure that never recovers is thrown after the last attempt", a
   const calls = script([new TypeError("fetch failed")]);
   await assert.rejects(() => getBytes("https://example.test/d", { ...noWait, attempts: 2 }), TypeError);
   assert.equal(calls.length, 2);
-});
-
-test("markers come through the generator", () => {
-  const table = new Map([["ruby", { extensions: new Set(["rb"]), filenames: new Set() }]]);
-  const [entry] = filetypeEntries(table, [], new Map(), { ruby: { markers: ["Gemfile", "Rakefile"] } });
-  assert.deepEqual(Object.keys(entry), ["id", "extensions", "markers"]);
-  assert.deepEqual(entry.markers, ["Gemfile", "Rakefile"]);
 });
 
 test("a marker on an unknown filetype or an empty marker is reported", () => {

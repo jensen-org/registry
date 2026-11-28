@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jensen-org/jensen-registry/skills/schema.json",
+  "$id": "https://github.com/jensen-org/registry/skills/schema.json",
   "title": "Jensen registry skills",
   "description": "Entry files under skills/ and the skill items of index.yaml.",
   "$defs": {

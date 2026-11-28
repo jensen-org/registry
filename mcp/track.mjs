@@ -1,21 +1,28 @@
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { RAW_BASE, ROOT, getJson, loadEntries, purl, sha256 } from "../lib.mjs";
+import semver from "semver";
+import { RAW_BASE, ROOT, loadEntries, purl, sha256 } from "../lib.mjs";
+import { MIN_RELEASE_AGE_DAYS, cutoff, npmLatest, pypiLatest, pypiPythonRequirement, requireNpmCooldown } from "../latest.mjs";
 import { mcpProblems } from "./checks.mjs";
 
 async function latestVersion(pkg) {
-  if (pkg.version) return pkg.version;
-  if (pkg.ecosystem === "npm") {
-    const encoded = pkg.name.replace("/", "%2f");
-    return (await getJson(`https://registry.npmjs.org/${encoded}/latest`)).version;
-  }
-  return (await getJson(`https://pypi.org/pypi/${pkg.name}/json`)).info.version;
+  const version = await (pkg.ecosystem === "npm" ? npmLatest(pkg.name) : pypiLatest(pkg.name));
+  if (!version) throw new Error(`${pkg.name} has no stable ${pkg.ecosystem} release older than the cooldown`);
+  return version;
+}
+
+async function pythonVersion(pkg, version) {
+  const requirement = await pypiPythonRequirement(pkg.name, version);
+  const minimum = requirement && semver.minVersion(semver.validRange(requirement.replaceAll(/\s+/g, "").replaceAll(",", " ")) ?? "");
+  if (!minimum) throw new Error(`${pkg.name} ${version} declares no usable requires_python (${requirement})`);
+  return minimum.version;
 }
 
 function run(command, args, options) {
-  const result = spawnSync(command, args, { encoding: "utf8", ...options });
+  const { GITHUB_TOKEN, GH_TOKEN, REGISTRY_BUMP_TOKEN, ...environment } = process.env;
+  const result = spawnSync(command, args, { encoding: "utf8", env: environment, ...options });
   if (result.status !== 0) {
     throw new Error(`${command} ${args.join(" ")} failed: ${result.stderr || result.error}`);
   }
@@ -26,16 +33,17 @@ export const npmManifest = (name, version) =>
   `${JSON.stringify({ name: "jensen-mcp", private: true, dependencies: { [name]: version } }, null, 2)}\n`;
 
 function lockNpm(pkg, version, dir) {
+  requireNpmCooldown(run("npm", ["--version"]).trim());
   writeFileSync(join(dir, "package.json"), npmManifest(pkg.name, version));
-  run("npm", ["install", "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd: dir });
+  run("npm", ["install", "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund", `--min-release-age=${MIN_RELEASE_AGE_DAYS}`], { cwd: dir });
   return "package-lock.json";
 }
 
-function lockPypi(pkg, version, dir) {
+function lockPypi(pkg, version, python, dir) {
   writeFileSync(join(dir, "requirements.in"), `${pkg.name}==${version}\n`);
   run(
     "uv",
-    ["pip", "compile", "--generate-hashes", "--no-header", "--python-version", "3.12", "-o", "requirements.txt", "requirements.in"],
+    ["pip", "compile", "--generate-hashes", "--no-header", "--no-build", "--exclude-newer", cutoff().toISOString(), "--python-version", python, "-o", "requirements.txt", "requirements.in"],
     { cwd: dir },
   );
   return "requirements.txt";
@@ -65,20 +73,15 @@ async function trackMcp(entry, previous) {
   const version = await latestVersion(pkg);
   const lockName = pkg.ecosystem === "npm" ? "package-lock.json" : "requirements.txt";
   const lockPath = `mcp/locks/${entry.id}/${lockName}`;
-  const same = previous?.package?.version === version && existsSync(join(ROOT, lockPath));
+  const dir = mkdtempSync(join(tmpdir(), `registry-${entry.id}-`));
   let lockSha;
-  if (same) {
+  try {
+    const produced = pkg.ecosystem === "npm" ? lockNpm(pkg, version, dir) : lockPypi(pkg, version, await pythonVersion(pkg, version), dir);
+    mkdirSync(join(ROOT, "mcp/locks", entry.id), { recursive: true });
+    copyFileSync(join(dir, produced), join(ROOT, lockPath));
     lockSha = sha256(readFileSync(join(ROOT, lockPath)));
-  } else {
-    const dir = mkdtempSync(join(tmpdir(), `registry-${entry.id}-`));
-    try {
-      const produced = pkg.ecosystem === "npm" ? lockNpm(pkg, version, dir) : lockPypi(pkg, version, dir);
-      mkdirSync(join(ROOT, "mcp/locks", entry.id), { recursive: true });
-      copyFileSync(join(dir, produced), join(ROOT, lockPath));
-      lockSha = sha256(readFileSync(join(ROOT, lockPath)));
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
   return {
     ...base,

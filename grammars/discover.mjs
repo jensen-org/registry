@@ -1,14 +1,14 @@
 import { basename } from "node:path";
 import { gunzipSync } from "fflate";
-import { dump, getBytes, getJson, readYaml, writeText } from "../lib.mjs";
+import { getBytes, getJson } from "../lib.mjs";
+import { crateLatest } from "../latest.mjs";
 import { rawText, untar } from "../tools/sources/fetch.mjs";
 
 export const SOURCES_FILE = "grammars/sources.yaml";
 const PARSERS_FILE = "lua/nvim-treesitter/parsers.lua";
-const CRATES_PAUSE_MS = 1100;
+export const CRATES_PAUSE_MS = 1100;
 
-const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+export const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const repositoryKey = (url) => url.replace(/\.git$/, "").replace(/\/$/, "").toLowerCase();
 
 export function parseParsers(lua) {
@@ -37,17 +37,10 @@ const detectable = (filetypes) => {
   return names;
 };
 
-export function wantedParsers(parsers, filetypes, skip = new Set()) {
+export function wantedParsers(parsers, filetypes) {
   const names = detectable(filetypes);
-  return [...parsers].filter(([name]) => names.has(name) && !skip.has(name));
+  return [...parsers].filter(([name]) => names.has(name));
 }
-
-export function undetectableParsers(parsers, filetypes, known = new Set(), skip = new Set()) {
-  const names = detectable(filetypes);
-  return [...parsers.keys()].filter((name) => !names.has(name) && !known.has(name) && !skip.has(name)).sort();
-}
-
-export const UNDETECTABLE = "no filetype of the catalog names this language, so nothing would select its grammar";
 
 const REPOSITORY_ALIASES = {
   haskell: "https://github.com/tree-sitter/tree-sitter-haskell",
@@ -78,11 +71,7 @@ export function crateNames(name, parser) {
   return [...new Set([last, `tree-sitter-${name.replace(/_/g, "-")}`, ...(CRATE_ALIASES[name] ?? [])])];
 }
 
-export function withDiscovered(sources, added) {
-  return { ...sources, grammars: [...sources.grammars, ...added].sort(byId) };
-}
-
-async function release(crate, parser) {
+export async function release(crate, parser) {
   let found;
   try {
     found = await getJson(`https://crates.io/api/v1/crates/${crate}`);
@@ -92,7 +81,7 @@ async function release(crate, parser) {
   }
   const repository = found.crate.repository ?? "";
   if (repositoryKey(repository) !== repositoryKey(parser.url)) return null;
-  return found.crate.max_stable_version ?? null;
+  return crateLatest(found);
 }
 
 async function buildsFromTheRoot(crate, version, location) {
@@ -131,23 +120,4 @@ export async function resolveCrates(wanted, { known, log, lookup = release, buil
 
 export async function loadParsers(sources) {
   return parseParsers(await rawText(sources.upstream.repo, sources.upstream.sha, PARSERS_FILE));
-}
-
-export const skippedIds = (sources) => new Set((sources.skip ?? []).map((entry) => entry.id));
-
-export async function loadCandidates(sources, only) {
-  const lua = await rawText(sources.upstream.repo, sources.upstream.sha, PARSERS_FILE);
-  const parsers = parseParsers(lua);
-  if (only) {
-    const parser = parsers.get(only);
-    if (!parser) throw new Error(`${only} is not a parser of ${sources.upstream.repo}`);
-    return { wanted: [[only, parser]], undetectable: [] };
-  }
-  const filetypes = readYaml("tools/filetypes.yaml");
-  const skip = skippedIds(sources);
-  const known = new Set(sources.grammars.map((grammar) => grammar.id));
-  return {
-    wanted: wantedParsers(parsers, filetypes, skip),
-    undetectable: undetectableParsers(parsers, filetypes, known, skip).map((id) => ({ id, reason: UNDETECTABLE })),
-  };
 }

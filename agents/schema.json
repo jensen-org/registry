@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jensen-org/jensen-registry/agents/schema.json",
+  "$id": "https://github.com/jensen-org/registry/agents/schema.json",
   "title": "Jensen registry agents",
   "description": "Entry files under agents/ and the agent items of index.yaml.",
   "$defs": {

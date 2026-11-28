@@ -12,6 +12,8 @@ import { readLinters } from "./sources/lint.mjs";
 import { linguistLookup } from "./sources/linguist.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
 import { buildPackages } from "./sources/mason.mjs";
+import { buildNpmPackages } from "./sources/npmpins.mjs";
+import { buildReleasePackages } from "./sources/releases.mjs";
 
 export const SCHEMA_VERSION = 3;
 export const KINDS = { server: "servers", formatter: "formatters", linter: "linters", debugger: "debuggers" };
@@ -102,7 +104,9 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
     known: previousDigests(retryMissing),
   });
   const programs = clientPrograms();
-  const packages = built.packages.map((pkg) => {
+  const released = [...(await buildReleasePackages(upstreams.releases)), ...(await buildNpmPackages(upstreams.npm))];
+  for (const pkg of released) if (built.packages.some((entry) => entry.id === pkg.id)) throw new Error(`tools/upstreams.yaml: ${pkg.id} repeats a package of the Mason registry`);
+  const packages = [...built.packages, ...released].sort((a, b) => byText(a.id, b.id)).map((pkg) => {
     const requires = requiresOf(pkg, programs);
     return requires ? { ...pkg, requires } : pkg;
   });
@@ -223,7 +227,7 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
     ["tools/filetypes.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), filetypes })],
   ]);
   const summary = {
-    packages: built.summary,
+    packages: { ...built.summary, released: released.length },
     languages: filetypes.length,
     servers: { generated: servers.length, without_package: servers.filter((entry) => !entry.package).length },
     settings_schemas: { built: settings.schemas.size, skipped: settings.skipped },

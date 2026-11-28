@@ -1,0 +1,4 @@
+plugins:
+  - repo: jensen-org/official-plugins
+    tag_prefix: images-tools-v
+    category: media

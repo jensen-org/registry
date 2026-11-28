@@ -1,22 +1,31 @@
-import { dump, getBytes, github, readYaml, writeText } from "../lib.mjs";
+import { dump, getBytes, readYaml, writeText } from "../lib.mjs";
+import { githubCommitLatest, githubReleaseLatest } from "../latest.mjs";
 import { generate, settingsPinned } from "./generate.mjs";
+import { newestNpm } from "./sources/npmpins.mjs";
+import { newestRelease } from "./sources/releases.mjs";
 
 export const upstreams = () => readYaml("tools/upstreams.yaml");
 
 async function newestPins(current) {
-  const release = await github(`/repos/${current.mason.repo}/releases/latest`);
+  const release = await githubReleaseLatest(current.mason.repo);
+  if (!release) throw new Error(`${current.mason.repo} has no release older than the cooldown`);
   const checksums = (await getBytes(`https://github.com/${current.mason.repo}/releases/download/${release.tag_name}/checksums.txt`)).toString("utf8");
   const line = checksums.split("\n").find((entry) => entry.endsWith("  registry.json.zip"));
   if (!line) throw new Error(`mason ${release.tag_name} publishes no checksum for registry.json.zip`);
   const sources = {};
   for (const [name, pin] of Object.entries(current.sources)) {
-    const head = await github(`/repos/${pin.repo}/commits/HEAD`);
-    sources[name] = { repo: pin.repo, sha: head.sha };
+    sources[name] = { repo: pin.repo, sha: await githubCommitLatest(pin.repo) };
   }
+  const releases = {};
+  for (const [id, pin] of Object.entries(current.releases ?? {})) releases[id] = await newestRelease(id, pin);
+  const npm = {};
+  for (const [id, pin] of Object.entries(current.npm ?? {})) npm[id] = await newestNpm(id, pin);
   return {
     schema_version: current.schema_version,
     mason: { repo: current.mason.repo, tag: release.tag_name, sha256: line.split(/\s+/)[0] },
     sources,
+    releases,
+    npm,
   };
 }
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jensen-org/jensen-registry/clients/schema.json",
+  "$id": "https://github.com/jensen-org/registry/clients/schema.json",
   "$ref": "#/$defs/client",
   "$defs": {
     "argv": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
