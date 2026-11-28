@@ -1,32 +1,14 @@
-schema_version: 2
+schema_version: 3
 upstream:
   repo: neovim/nvim-lspconfig
   sha: 76f4cafc49677a34dc8ad8142b773d78ab4a041e
 sources:
-  - url: https://raw.githubusercontent.com/AdaCore/ada_language_server/master/integration/vscode/ada/package.json
-    commit: e30c28ee6b0b9a2de6ac698ddc4e9a1724087807
-    sha256: b8758079942ba82b5072f69e54928f623a121427de2f239dad48fa99458fcbd5
   - url: https://raw.githubusercontent.com/Beaglefoot/awk-language-server/master/client/package.json
     commit: dcf8345f777094786572ca28037ea215aed7f572
     sha256: 94a649751dcccd6b547244df2108703870c4c269142021a4b729e9d400bab5e6
   - url: https://raw.githubusercontent.com/DanielGavin/ols/master/misc/ols.schema.json
     commit: 459ffb7e83196d46db85beec6902c2453f277f3f
     sha256: 894118e065348316c4cd09e31f6e48c017a9cb84263fb6fa42b5acbef68fe721
-  - url: https://raw.githubusercontent.com/Dart-Code/Dart-Code/master/package.json
-    commit: 60130ffd84faeaaba4454f7b5bec1bd6eae9871f
-    sha256: bb07a6a1c0fbd403a1550a29ca0b38eced7cd385f9a6af8bfbbb8ee2cfeca70e
-  - url: https://raw.githubusercontent.com/DetachHead/basedpyright/main/packages/vscode-pyright/package.json
-    commit: 5684da2cb9ac28a52d37d6d34bd4c3f311475c98
-    sha256: 95ac4dc5076e7ec4113e2c8f1a704612a661374f6f7a0a85fd290baafb92d2ef
-  - url: https://raw.githubusercontent.com/EmmyLuaLs/emmylua-analyzer-rust/main/crates/emmylua_code_analysis/resources/schema.json
-    commit: 21fd0142b68fe516112b4d9555af55339680a13e
-    sha256: d1a97c0beded6afa913b77ebe784ab6e932a75dbf94fe72a9e135a0ada424251
-  - url: https://raw.githubusercontent.com/FractalBoy/perl-language-server/master/client/package.json
-    commit: b79ec17b11e70084b5049ee2dbe1e0caf0570174
-    sha256: bd7e2a4e5b189990792f1d7a4decc7035b4d1527a6d803e1c77ec09170907578
-  - url: https://raw.githubusercontent.com/JohnnyMorganz/StyLua/main/stylua-vscode/package.json
-    commit: d6562caedd4a45c2bd0e734574dd8ff200a44d63
-    sha256: 27f7de7cc1a4c3c972ee2b7a0ef880161aec6826f757ae72388c3bae6cc71017
   - url: https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/editors/code/package.json
     commit: 0de6a18a0259de9596264e925c1bb4e12ad754e8
     sha256: 77cd2591767684dc38670c2936b5ea6f61dc2c08b461ed476d6627c197bb6a08
@@ -42,33 +24,15 @@ sources:
   - url: https://raw.githubusercontent.com/OmniSharp/omnisharp-vscode/master/package.json
     commit: 3062c5612aa8ae658af4e662798ccce9adb7b0a8
     sha256: 9c8cac331a5e238aa48b519a861ad076846f785590b6bb4e9afe03070f33f867
-  - url: https://raw.githubusercontent.com/PowerShell/vscode-powershell/main/package.json
-    commit: 03cf548e9ad04209e03e6153cc0443ac7120eac0
-    sha256: 84085bef5442a40d027410d15efcdd6e09ccf74923793ab0982a123c08a4e73b
-  - url: https://raw.githubusercontent.com/REditorSupport/vscode-r-lsp/master/package.json
-    commit: 7d193194aa4e0c2ee495f226130063eafc9ca9fc
-    sha256: aeedeb0ac80cce430d32850c0fce6f2ef90f95040d91426ff2ada63a10bdaca5
   - url: https://raw.githubusercontent.com/Shopify/ruby-lsp/main/vscode/package.json
     commit: ada0e288531e0bef3a2d6d1c1f5584171b19ebc3
     sha256: 860e239799a8279dc6e77327ae06c552a3da912acb6f653905ac49c8f718f583
-  - url: https://raw.githubusercontent.com/alanz/vscode-hie-server/master/package.json
-    commit: 740e674409e300ed64865954ad29ab624da103e7
-    sha256: 5e63cacd3533058260d6ac0718609c909db780d4a6958ef09b60af43f6d054d7
-  - url: https://raw.githubusercontent.com/angular/angular/main/vscode-ng-language-service/package.json
-    commit: 63fa515ec74cb3690c2c48587d627c0c3120d0f0
-    sha256: 3276ae37cc3c4515a5753f688ef454d7d56468016b115f1b5c3003f0b59a573a
   - url: https://raw.githubusercontent.com/ansible/vscode-ansible/main/package.json
     commit: 636bc244368f9a79e5039ee077099c56ffed340a
     sha256: 1c06baf52b12faedd3165d38fa8ec9060f92a35e446a5be0449d25d5bf2f6dfb
-  - url: https://raw.githubusercontent.com/astral-sh/ruff-vscode/main/package.json
-    commit: 3b23ef0325805300e12852b3dae0c62ba2055d27
-    sha256: f5a5e4956d701599a4867f93fc325814cd1e24482e108374935a969863916d78
   - url: https://raw.githubusercontent.com/astral-sh/ruff/main/ruff.schema.json
-    commit: 2ce372c782d47b0ecc6c3ba12e3423ed45229cda
+    commit: 8f0189e0e975334474efb938eafc48f22855aadb
     sha256: 9c1b5776a0f1a4a5eeb006dd81d4d5bf5cf251122d7dd689140014fd4f5e587a
-  - url: https://raw.githubusercontent.com/aviatesk/jetls-vscode/refs/heads/master/package.json
-    commit: e792105ab98e7912b078b11f3636141e8095e5c3
-    sha256: 9d13897857edef9d01303d1f2ffba3fbb094c071670753f9a6141aa789f72996
   - url: https://raw.githubusercontent.com/bash-lsp/bash-language-server/master/vscode-client/package.json
     commit: 97f19d2d2bd01793ac98184bd2d2a3d9c9ae3fe8
     sha256: ed6db49ac500ee9c66948915231d8d9cfae3513aea022a12174a390750001722
@@ -84,9 +48,6 @@ sources:
   - url: https://raw.githubusercontent.com/clangd/vscode-clangd/master/package.json
     commit: 4a6fe6386dd06745692662d1285d6ddccbe306a7
     sha256: c5b6681b30052032541dcc161fe8709a42a5cbcc92d4c5a4b1b2382ec8e0d880
-  - url: https://raw.githubusercontent.com/denoland/vscode_deno/main/package.json
-    commit: a93c5fd2109381cf4723156db925b09141125c1c
-    sha256: 4f3b3854fc072e17606e932a9bc059d494004a0015a33b473439a6d9e1820f38
   - url: https://raw.githubusercontent.com/eirikpre/VSCode-SystemVerilog/master/package.json
     commit: cf034fb8637e0510f16789e63be4883449837cb7
     sha256: 1017e46bcb866247b248af96aa13e804ee9469dd9805c13ea929fcd20ec38c5b
@@ -96,15 +57,9 @@ sources:
   - url: https://raw.githubusercontent.com/elm-tooling/elm-language-client-vscode/master/package.json
     commit: 3e5c74feb0a1866b9f660a14215fa88ee2cf298d
     sha256: 255a630ff0283c4d6eb1820ee2e29cb8f04d7d45790a1d1226c96773fc967283
-  - url: https://raw.githubusercontent.com/flowtype/flow-for-vscode/master/package.json
-    commit: 361382723b6b09c21fcdbb3d9e3c561916d2a962
-    sha256: ce466bfe2a20a0eb02d7f34a1249ca91aea0d3153b94da0853fc622ad31af243
   - url: https://raw.githubusercontent.com/fwcd/vscode-kotlin/master/package.json
     commit: 4a7c1538754828c1d22a8bee8ff3400045b4352a
     sha256: 2f53933cffb9125fda117b6b74b2f40f1bf6d814db0516d1ee4cc21fa63afe44
-  - url: https://raw.githubusercontent.com/georgewfraser/java-language-server/master/package.json
-    commit: 58daaa29a0e2fe22764283607da6801cf8b493b9
-    sha256: 4e62a0da0e67db0507cfc5d2b0f18b35e05056b9dccf7847a59846ec38127897
   - url: https://raw.githubusercontent.com/golang/vscode-go/refs/heads/master/extension/package.json
     commit: 3ab28d002229a06be6d3853ab23a4583ec173d6c
     sha256: 9cd3c64320a05b7d989c9e7c088fed24ddd48b280e71be71de00c207d37d6981
@@ -114,66 +69,42 @@ sources:
   - url: https://raw.githubusercontent.com/ionide/ionide-vscode-fsharp/main/release/package.json
     commit: 12da8c46c3c6854ba46e93dd7b99dace14188a00
     sha256: ba43c9e0d6ef4b340d940e8bc7a1efe266559b21dc1c9163cfb78fbde2389932
-  - url: https://raw.githubusercontent.com/joe-re/sql-language-server/release/package.json
-    commit: dbab8d8273f2580cb493c7d27f29ed39edccf99c
-    sha256: 46d37df8bd8e4922b7d21e6b1d91e293c03a4f0199b816c66dd491015dadb68d
-  - url: https://raw.githubusercontent.com/juanfranblanco/vscode-solidity/master/package.json
-    commit: 3757fdb6e9bd4202d0dfcca771b825c4d0c75062
-    sha256: 8f3a26ec4592086c24666f067bf90306d11dee02938e3a92ab94e72cd8966495
-  - url: https://raw.githubusercontent.com/julia-vscode/julia-vscode/master/package.json
-    commit: 7299259ab716740e6a5b44613e4b76cf71521ec9
-    sha256: bb27bbd60ee93d469104cff61eb33c85e45f7b41be56187ce31bb01b6736ad07
-  - url: https://raw.githubusercontent.com/microsoft/pyright/master/packages/vscode-pyright/package.json
-    commit: 2981f9f1ce41be5c15667da1f7a3cfda4f245089
-    sha256: 7513dc22dc3d9fef229cf45a77db79eb15f4b4fa2714c6df13ac24355791a666
   - url: https://raw.githubusercontent.com/microsoft/vscode-eslint/main/package.json
     commit: e686b3dec6307e505fa3d1cc0a2d21bcc2ba2836
     sha256: 7828be25521992eb27b7ee900de726c1f816cc4285d823d6c52e9dd2724ec6f2
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/css-language-features/package.json
-    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
+    commit: b0c938524ca73f9a409d8228943b1f7b8073cc53
     sha256: e43f59340adba81f251fb7311d343d4bd2c8e276c7f64f145a79cc05f258bd3e
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/css-language-features/package.nls.json
-    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
+    commit: b0c938524ca73f9a409d8228943b1f7b8073cc53
     sha256: 3c9526bf7eb8a8a7daf54d98b571c313b7291740c95e23fddaa57872f3a20d67
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/html-language-features/package.json
-    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
+    commit: b0c938524ca73f9a409d8228943b1f7b8073cc53
     sha256: 855536ae423edd29f501b8337f333143c92a1fc9907ba325b0e2c662677f0ed7
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/html-language-features/package.nls.json
-    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
+    commit: b0c938524ca73f9a409d8228943b1f7b8073cc53
     sha256: 6471e57a3a3f5fca714044383e2930e4d51fd2417eb1ec5920323d5e3f51e955
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/typescript-language-features/package.json
-    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
+    commit: b0c938524ca73f9a409d8228943b1f7b8073cc53
     sha256: 0340aefc463ed22bdb3c8389c71e18713b09cf2530bb0250a6733d7a3aec1918
   - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/typescript-language-features/package.nls.json
-    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
+    commit: b0c938524ca73f9a409d8228943b1f7b8073cc53
     sha256: 70afd9ec1e8e36ee2437522f44eb3142e96328fca3ad9d92b0ad33e8d2559b47
   - url: https://raw.githubusercontent.com/microsoft/vscode/master/extensions/json-language-features/package.json
-    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
+    commit: b0c938524ca73f9a409d8228943b1f7b8073cc53
     sha256: 3ac4bc6874f12a9f79b2bfbab8455c94ebcf8e4f25d5ad1ae3194e8e571bad58
   - url: https://raw.githubusercontent.com/microsoft/vscode/master/extensions/json-language-features/package.nls.json
-    commit: dcf30e97e3f18239acfa7b01cfaebf5923700e98
+    commit: b0c938524ca73f9a409d8228943b1f7b8073cc53
     sha256: 2fce07d98b43f4f859828c73ed0fbc3c32037453de7454b1c2e537cfa024dfdd
   - url: https://raw.githubusercontent.com/nickel-lang/nickel/master/lsp/vscode-extension/package.json
     commit: 219562611995ef3082be5141b6abe3b58ff76830
     sha256: ad7f44f7b8721ecf9acb88dc64b2eb120f6f7c910e0a5984e7161dff8da9c621
-  - url: https://raw.githubusercontent.com/nix-community/nixd/main/nixd/docs/nixd-schema.json
-    commit: 62b03382598fc7fe97fbf88b647f005209c6b7ab
-    sha256: 91ae1e2414ee579911b1d36142bd3f10ea63b3e775385472a69a77a0163de57d
-  - url: https://raw.githubusercontent.com/nvarner/typst-lsp/refs/heads/master/editors/vscode/package.json
-    commit: ebf6d6fc722dd579c2b8915182ad813445763bb7
-    sha256: 8712c217fbe64b71e208f983073fc0de3cada6e1cacaba58b25173e94621120d
   - url: https://raw.githubusercontent.com/nwolverson/vscode-ide-purescript/master/package.json
     commit: 7f1f8104b3572c42c8207d5a224dd14c229e9bbb
     sha256: 43591b7203f8c5a2767007f70e0bd3e9e5212ac610fde3a5cf2242950f23d764
   - url: https://raw.githubusercontent.com/oxalica/nil/main/editors/coc-nil/package.json
     commit: 205c8ba65a7f956d7837a710794001b3515c65ff
     sha256: 5720a22f1edc80df39851fcf0d5eccf4af3974c07ebb7b0945bb30d133f2aeb3
-  - url: https://raw.githubusercontent.com/pherrymason/c3-lsp/main/client/vscode/package.json
-    commit: 725b25e1018949b3c205045bb4c3b7f850227ef2
-    sha256: 51306574ad5745e313f610edb9437b44f1ae5e50873ce2ecca3dab72cd18e949
-  - url: https://raw.githubusercontent.com/psalm/psalm-vscode-plugin/master/package.json
-    commit: 45947929d1bdb29892eb445e84226257c834a07b
-    sha256: b9484d754f12441a127e79b507e4f968f73ec36115096ee957a3557ca162c566
   - url: https://raw.githubusercontent.com/puppetlabs/puppet-vscode/main/package.json
     commit: 49f4b56f163499a35d028906bbbbf0e3c98a7e76
     sha256: 341c93c1c4f0b242c01014148db6647ddb0cbe76dbd9652c9d940118c7a28319
@@ -189,57 +120,21 @@ sources:
   - url: https://raw.githubusercontent.com/rescript-lang/rescript-vscode/master/package.json
     commit: 76d30468cb05401c10dd1e9dcf5a2993f8fc7140
     sha256: 26c773346c40a6113017b5db158e3537bc8164b35fafff91c758fd09f5c90a9e
-  - url: https://raw.githubusercontent.com/richterger/Perl-LanguageServer/master/clients/vscode/perl/package.json
-    commit: 2ba4cb235246950f3157ffefa02cf4af9defd452
-    sha256: 5aa2456d8436740ebd0b2215714359f4288e479a342021bdb5a5d4ffcffeb03a
-  - url: https://raw.githubusercontent.com/rome/tools/main/editors/vscode/package.json
-    commit: 392d188a49d70e495f13b1bb08cd7d9c43690f9b
-    sha256: f7328fd15612ff02044386c219ade82b3821b21fb7f6f224c7d028b9d7fbfa96
   - url: https://raw.githubusercontent.com/rust-analyzer/rust-analyzer/master/editors/code/package.json
-    commit: efc6ca74690b36e0b13961537ce043db912363f9
+    commit: b16d7c44f3af4bbe203af916458102126f2115fd
     sha256: 7be6964e26d2160bfac334e32eebf086b7732c6465b7e9cfc38dcfc304033b84
-  - url: https://raw.githubusercontent.com/slackhq/vscode-hack/master/package.json
-    commit: 264314b7ece459b0b2ec4cec50063ff6939a2aa5
-    sha256: c16fa0abbf33dff4a78a0f9c54794aa93b891893c71e6bfb5949075af1f7f606
-  - url: https://raw.githubusercontent.com/sorbet/sorbet/master/vscode_extension/package.json
-    commit: d74bc73012636213a361be26636fa6b73a18aa2f
-    sha256: 2d286d711e25fc2cde085079df276a1bcc5e64374dd40df3004e29e7ec5b7464
-  - url: https://raw.githubusercontent.com/stoplightio/vscode-spectral/master/package.json
-    commit: 98944818712f6d0c4909d5b2e1950dab8160fa97
-    sha256: 238111595f0e9a15ea5ad69b68ffc67c6906815247401b7862a3605686830196
-  - url: https://raw.githubusercontent.com/stylelint/vscode-stylelint/main/package.json
-    commit: 03bcbe137e1f70315701ec7bdc03ac891472ba26
-    sha256: c5e2161305e50377f6aa9271fced0d222df1abf05bc1869a9c919d9990f27728
   - url: https://raw.githubusercontent.com/sveltejs/language-tools/master/packages/svelte-vscode/package.json
     commit: 673e7a8179c63c460d7b458c00e88e825030fd3e
     sha256: bb7dab9e155940f12e81b6997406b9354dd74bb8c34c408363af259e5e4afe38
-  - url: https://raw.githubusercontent.com/swift-server/vscode-swift/main/package.json
-    commit: 94f9c4e9a866f48e2def2be8a2586dde760805a0
-    sha256: 5e0b4c58af5ccea175afa1149ec958648910a9ee8c8ff7469b80c702656a0c78
-  - url: https://raw.githubusercontent.com/tailwindlabs/tailwindcss-intellisense/master/packages/vscode-tailwindcss/package.json
-    commit: 8284e2de4e97e0f827a20e3378373e36e0e9dedc
-    sha256: 1f729141cc88db8316529eed31885641d46e51262d21df38e3e68ea3da6d3541
   - url: https://raw.githubusercontent.com/tombi-toml/tombi/refs/heads/main/www.schemastore.org/tombi.json
     commit: 1c2b39c43db4a3b1e23088a62c1e3f660445452a
     sha256: 0153e9b9cd9e844ba5c3f38a61659d98cf20edf0fbd35454e1b187bb88d303b7
-  - url: https://raw.githubusercontent.com/valentjn/vscode-ltex/develop/package.json
-    commit: 74484ff6e0f1f810fc24d57ba51286c347b31cf3
-    sha256: 10bdb4a6d2a9b1b18514c1db67200d7cf6b6cfd728b7eeeae851af098d5c24cb
-  - url: https://raw.githubusercontent.com/valentjn/vscode-ltex/develop/package.nls.json
-    commit: 74484ff6e0f1f810fc24d57ba51286c347b31cf3
-    sha256: 42ff29043b25710c97bed218b556fcd2adf14bf6023e54bbd85d427234e38846
   - url: https://raw.githubusercontent.com/vuejs/vetur/master/package.json
     commit: 96aaa707f8ca629f0883c57a47adb0e58995936d
     sha256: c2a98458ebfc1befe16e1de2e84cc6d543958ec6836a50d8ce7989e29b5f9a81
   - url: https://raw.githubusercontent.com/withastro/astro/main/packages/language-tools/vscode/package.json
-    commit: d5af08b89ffd1dd0bafe6eb08be8cb7d821a021b
+    commit: 3e3e70fbe143f34ae69cf63711c34a7e8c54fb47
     sha256: ea707ac75bb2bf7237e7632103c4517fb136703f71e3ccd22477c9cec1ae4b17
-  - url: https://raw.githubusercontent.com/yioneko/vtsls/main/packages/service/configuration.schema.json
-    commit: 44fbc410a3590d9e92cd72a8b350aea8314e3749
-    sha256: 57d2bbee1f7a6d4073ad657af1ddbb0a83089e1367c960dbdb1d8ebccaed9a18
   - url: https://raw.githubusercontent.com/zigtools/zls/master/schema.json
     commit: 37a0d59803419dda5f97133cbc8fe6c68098386d
     sha256: a097b6c3765ab2982262f03297c39c20039a9bbd7155eacc33dd24c955ebfc7b
-  - url: https://raw.githubusercontent.com/znck/grammarly/main/extension/package.json
-    commit: a81aac2c7da571abdb3c22a3dbb5de254af62562
-    sha256: 7bc6ddbf044ddb30ffabefbeb400b59507ea1069d2856d7a4106ad7dc6f13e5a

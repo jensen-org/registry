@@ -82,15 +82,21 @@ same bytes.
 | File | Source | Entry |
 |---|---|---|
 | `packages.yaml` | the Mason registry release (`registry.json.zip`, checked against its pinned sha256 and the checksum Mason publishes) | one package: `source` (the purl type), `coordinate`, `version`, `description`, `homepage`, `languages` (Mason's names), `filetypes` (the Neovim filetypes those map to), `categories`, `lspconfig`, `bin` (each name with its `client` and `target`), `share`, `opt`, and `artifacts` |
-| `servers.yaml` | nvim-lspconfig `lsp/*.lua` | `cmd`, `filetypes`, `root_markers`, `settings`, `init_options`, joined to its package through Mason's `lspconfig` name |
+| `servers.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | `cmd`, `filetypes`, `root_markers`, `settings`, joined to its package by its command matching a Mason `bin` name |
 | `formatters.yaml` | conform.nvim | `command`, `args`, `range_args`, `stdin`, `cwd_markers`, `require_cwd`, `exit_codes`, `env`, joined to the package that ships `command` |
 | `linters.yaml` | nvim-lint | `cmd`, `args`, `stdin`, `append_file`, `stream`, `ignore_exitcode`, `env`, and `parser` |
 | `debuggers.yaml` | mason-nvim-dap | the adapter (`bin` names a package binary), its `filetypes` and its `configurations` |
-| `filetypes.yaml` | Neovim `runtime/lua/vim/filetype.lua` | a filetype id with its `extensions` and `filenames` |
+| `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, and its `grammar` |
 
-Filetype ids are Neovim's (`sh`, `cs`, `typescriptreact`). `tools/overrides/filetypes.yaml` adds `markers` by filetype id. A formatter, linter or debugger takes its
-`filetypes` from the languages of its package: a Mason language name is looked up in GitHub Linguist
-by name or alias, and its extensions and filenames are matched against `filetypes.yaml`.
+Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `tools/overrides/filetypes.yaml` adds `markers`, `grammar` and `embeds` by language id.
+Every other source names languages its own way, so `tools/harmonize.mjs` resolves each name to one Helix language: an exact name, then Helix's own
+`injection-regex`, then the file types the name claims in its source (Neovim's filetype table or GitHub Linguist) against the file types Helix assigns.
+A name that resolves to nothing or to several languages is left out, and the generation report lists it. A formatter, linter or debugger takes its
+`filetypes` from the names its package lists, resolved this way, and is left out when none resolves.
+
+`servers.yaml` and `filetypes.yaml` are derived from Helix's `languages.toml`, which is under the Mozilla Public License 2.0. Both files stay under that
+licence: `LICENSES/MPL-2.0.txt` holds its text, the `upstream` block of each file names the repository, pinned commit and licence, and `validate` fails
+when either is missing. The rest of the registry is a larger work under its own terms (MPL-2.0 section 3.3).
 
 Besides the Mason packages, `tools/upstreams.yaml` can follow a GitHub release (`releases`, such as ripgrep) or an npm package (`npm`, such as sandbox-runtime). `track` picks the newest settled release and reads the sha256 GitHub or npm publishes for it, and `validate --online` checks both again.
 

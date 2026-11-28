@@ -1,0 +1,56 @@
+import { byText } from "./sources/common.mjs";
+
+const squash = (term) => String(term).toLowerCase().replace(/\s+/g, "");
+
+export const reachable = (language) => Boolean((language.file_types ?? []).length || (language.globs ?? []).length || (language.shebangs ?? []).length);
+
+export function harmonizer(all) {
+  const languages = all.filter(reachable);
+  const names = new Map(languages.map((language) => [squash(language.id), language.id]));
+  const owners = new Map();
+  for (const language of languages) {
+    for (const type of language.file_types ?? []) owners.set(type, [...(owners.get(type) ?? []), language.id]);
+  }
+  const patterns = languages.filter((language) => language.injection_regex).map((language) => ({ id: language.id, test: new RegExp(`^(?:${language.injection_regex})$`) }));
+
+  const byFiles = (evidence) => {
+    const scores = new Map();
+    for (const type of [...(evidence.extensions ?? []), ...(evidence.filenames ?? [])]) {
+      for (const id of owners.get(type) ?? []) scores.set(id, (scores.get(id) ?? 0) + 1);
+    }
+    const best = Math.max(0, ...scores.values());
+    return [...scores].filter(([, score]) => score === best).map(([id]) => id).sort(byText);
+  };
+
+  return function resolve(term, ...sources) {
+    const parts = String(term).split(".").filter(Boolean);
+    if (parts.length > 1) {
+      const hits = parts.map((part) => resolve(part, ...sources));
+      const ids = [...new Set(hits.flatMap((hit) => hit.ids))].sort(byText);
+      return ids.length ? { ids, how: "components" } : { ids, how: "none", candidates: [] };
+    }
+    const exact = names.get(squash(term));
+    if (exact) return { ids: [exact], how: "name" };
+    const named = patterns.filter(({ test }) => test.test(String(term).toLowerCase())).map(({ id }) => id);
+    if (named.length === 1) return { ids: named, how: "injection" };
+    for (const source of sources) {
+      const evidence = source(term);
+      if (!evidence) continue;
+      const winners = byFiles(evidence);
+      if (winners.length === 1) return { ids: winners, how: "files" };
+      if (winners.length > 1) return { ids: [], how: "ambiguous", candidates: winners };
+    }
+    return { ids: [], how: named.length ? "ambiguous" : "none", candidates: named };
+  };
+}
+
+export function resolveAll(terms, resolve, ...sources) {
+  const resolved = new Map();
+  const unresolved = [];
+  for (const term of terms) {
+    const hit = resolve(term, ...sources);
+    if (hit.ids.length) resolved.set(term, hit.ids);
+    else unresolved.push({ term, how: hit.how, candidates: hit.candidates ?? [] });
+  }
+  return { resolved, unresolved: unresolved.sort((a, b) => byText(a.term, b.term)) };
+}

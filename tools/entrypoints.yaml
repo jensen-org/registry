@@ -1,4 +1,4 @@
-schema_version: 2
+schema_version: 3
 upstream:
   source: hand maintained in registry
 entrypoints:
@@ -62,7 +62,7 @@ entrypoints:
     implicit:
       - main.go
       - cmd/*/main.go
-      - '**/*_test.go'
+      - "**/*_test.go"
   - id: maven
     manifest: pom.xml
     format: xml
@@ -91,7 +91,7 @@ entrypoints:
       - index.php
       - tests/**/*Test.php
   - id: gemspec
-    manifest: '*.gemspec'
+    manifest: "*.gemspec"
     format: ruby
     declarations: []
     implicit:
@@ -99,9 +99,9 @@ entrypoints:
       - bin/*
       - spec/**/*_spec.rb
   - id: csproj
-    manifest: '*.csproj'
+    manifest: "*.csproj"
     format: xml
     declarations: []
     implicit:
       - Program.cs
-      - '**/*Tests.cs'
+      - "**/*Tests.cs"
