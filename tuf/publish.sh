@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${KEY_DIR:?folder holding targets.pem, snapshot.pem and timestamp.pem}"
+: "${KEY_FILE:?PEM private key shared by the targets, snapshot and timestamp roles}"
 : "${OUT:?empty folder the signed repository is written to}"
 ROOTS="${ROOTS:-tuf/roots}"
 TARGETS_EXPIRES="${TARGETS_EXPIRES:-in 14 days}"
@@ -16,9 +16,7 @@ latest="$(ls "$ROOTS" | sort -n | tail -n 1)"
 node registry.mjs tuf stage "$work/targets"
 tuftool create \
   --root "$ROOTS/$latest" \
-  --key "file://$KEY_DIR/targets.pem" \
-  --key "file://$KEY_DIR/snapshot.pem" \
-  --key "file://$KEY_DIR/timestamp.pem" \
+  --key "file://$KEY_FILE" \
   --add-targets "$work/targets" \
   --targets-version "$version" --targets-expires "$TARGETS_EXPIRES" \
   --snapshot-version "$version" --snapshot-expires "$SNAPSHOT_EXPIRES" \

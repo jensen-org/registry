@@ -64,8 +64,8 @@ test("the sign workflow runs on develop and on a schedule, with the signing keys
   const steps = workflow.jobs.sign.steps;
   assert.equal(steps.find((step) => step.uses?.startsWith("actions/checkout@")).with.ref, "develop");
   const sign = steps.find((step) => /tuf\/publish\.sh/.test(step.run ?? ""));
-  assert.deepEqual(Object.keys(sign.env).sort(), ["TUF_SNAPSHOT_KEY", "TUF_TARGETS_KEY", "TUF_TIMESTAMP_KEY"]);
-  for (const value of Object.values(sign.env)) assert.match(value, /^\$\{\{ secrets\.TUF_[A-Z]+_KEY \}\}$/);
+  assert.deepEqual(Object.keys(sign.env), ["TUF_KEY"]);
+  for (const value of Object.values(sign.env)) assert.equal(value, "${{ secrets.TUF_KEY }}");
   assert.ok(!/root\.pem|TUF_ROOT/.test(JSON.stringify(workflow)), "the root key never reaches CI");
 });
 

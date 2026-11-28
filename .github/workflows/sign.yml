@@ -35,18 +35,14 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Sign the repository
         env:
-          TUF_TARGETS_KEY: ${{ secrets.TUF_TARGETS_KEY }}
-          TUF_SNAPSHOT_KEY: ${{ secrets.TUF_SNAPSHOT_KEY }}
-          TUF_TIMESTAMP_KEY: ${{ secrets.TUF_TIMESTAMP_KEY }}
+          TUF_KEY: ${{ secrets.TUF_KEY }}
         run: |
           umask 077
           keys="$RUNNER_TEMP/keys"
           mkdir -p "$keys"
           trap 'rm -rf "$keys"' EXIT
-          printf '%s\n' "$TUF_TARGETS_KEY" > "$keys/targets.pem"
-          printf '%s\n' "$TUF_SNAPSHOT_KEY" > "$keys/snapshot.pem"
-          printf '%s\n' "$TUF_TIMESTAMP_KEY" > "$keys/timestamp.pem"
-          KEY_DIR="$keys" OUT="$RUNNER_TEMP/signed" tuf/publish.sh
+          printf '%s\n' "$TUF_KEY" > "$keys/online.pem"
+          KEY_FILE="$keys/online.pem" OUT="$RUNNER_TEMP/signed" tuf/publish.sh
       - name: Publish the signed repository to the tuf branch
         env:
           TOKEN: ${{ github.token }}
