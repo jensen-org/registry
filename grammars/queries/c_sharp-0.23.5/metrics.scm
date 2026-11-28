@@ -1,5 +1,6 @@
 ; generated from node-types.json by registry.mjs
 (and_pattern operator: ["and"]) @boolean
+(anonymous_method_expression) @function
 (binary_expression operator: ["&&" "||"]) @boolean
 (catch_clause) @branch
 (catch_declaration) @branch

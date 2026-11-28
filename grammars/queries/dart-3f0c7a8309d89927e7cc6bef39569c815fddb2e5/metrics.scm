@@ -13,7 +13,9 @@
 (for_statement) @loop
 (for_statement) @nesting
 (formal_parameter_list [(formal_parameter) (optional_formal_parameters)] @parameter)
+(function_body) @function
 (function_expression) @function
+(function_expression_body) @function
 (function_signature [(formal_parameter_list) (function_type) (nullable_type) (record_type) (string_literal) (type_arguments) (type_identifier) (type_parameters) (void_type)] @parameter)
 (if_element) @branch
 (if_element) @nesting

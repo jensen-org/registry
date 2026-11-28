@@ -14,7 +14,11 @@ const KINDS = [
   ["macro", /(^|_)macro(_|$)/],
 ];
 const DEFINITION = /(definition|declaration|item|statement|def|specifier|spec)$/;
-const IMPORT_TYPE = /^(import|include|use|require|using|load|source|extern_crate|preproc_include)(_(from|statement|declaration|directive|clause|item|spec|specifier|command|stmt))*$/;
+const NAME_CHILD = /identifier/;
+const PATH_CHILD = /identifier|path|name|string|module|package/;
+const PARAMETER_LIST = /(^|_)(parameters|parameter_list|params)$/;
+const BODY_CHILD = /(^|_)(body|block)$/;
+const IMPORT_TYPE = /^(namespace_)?(import|include|use|require|using|load|source|extern_crate|preproc_include)(_(from|statement|declaration|directive|clause|item|spec|specifier|command|stmt))*$/;
 const IMPORT_FIELDS = ["source", "path", "module_name", "module", "name", "argument", "library", "file"];
 
 const FUNCTION_TOKENS = new Set(["function", "method", "lambda", "closure", "procedure", "subroutine", "def", "func", "fn", "arrow"]);
@@ -32,26 +36,6 @@ const hasField = (node, field) => Object.hasOwn(node.fields ?? {}, field);
 const hasToken = (type, wanted) => type.split("_").some((token) => wanted.has(token));
 const lines = (rules) => (rules.length ? `${GENERATED_MARK}${[...new Set(rules)].sort().join("\n")}\n` : null);
 
-export function generateTags(nodeTypes) {
-  const rules = [];
-  for (const node of concreteNamed(nodeTypes)) {
-    if (!hasField(node, "name") || !DEFINITION.test(node.type)) continue;
-    const kind = KINDS.find(([, pattern]) => pattern.test(node.type))?.[0];
-    if (kind) rules.push(`(${node.type} name: (_) @name) @definition.${kind}`);
-  }
-  return lines(rules);
-}
-
-export function generateImports(nodeTypes) {
-  const rules = [];
-  for (const node of concreteNamed(nodeTypes)) {
-    if (!IMPORT_TYPE.test(node.type)) continue;
-    const field = IMPORT_FIELDS.find((candidate) => hasField(node, candidate));
-    if (field) rules.push(`(${node.type} ${field}: (_) @import)`);
-  }
-  return lines(rules);
-}
-
 function expander(nodeTypes) {
   const byType = new Map(nodeTypes.filter((node) => node.named).map((node) => [node.type, node]));
   const expand = (reference, seen = new Set()) => {
@@ -60,17 +44,51 @@ function expander(nodeTypes) {
     const node = byType.get(reference.type);
     return node?.subtypes ? node.subtypes.flatMap((subtype) => expand(subtype, seen)) : [reference.type];
   };
-  return { byType, expand };
+  const childTypes = (node) => [...new Set((node?.children?.types ?? []).flatMap((reference) => expand(reference)))].sort();
+  return { byType, expand, childTypes };
 }
 
-function parameterRules(node, { byType, expand }) {
+const alternation = (types) => `[${types.map((type) => `(${type})`).join(" ")}]`;
+
+export function generateTags(nodeTypes) {
+  const { childTypes } = expander(nodeTypes);
   const rules = [];
-  for (const field of PARAMETER_FIELDS.filter((candidate) => hasField(node, candidate))) {
-    for (const list of node.fields[field].types.flatMap((reference) => expand(reference))) {
-      const members = [...new Set((byType.get(list)?.children?.types ?? []).flatMap((reference) => expand(reference)))].filter((type) => !NOT_A_PARAMETER.test(type)).sort();
-      if (members.length) rules.push(`(${list} [${members.map((type) => `(${type})`).join(" ")}] @parameter)`);
-      else rules.push(`(${node.type} ${field}: (_) @parameter)`);
+  for (const node of concreteNamed(nodeTypes)) {
+    if (!DEFINITION.test(node.type)) continue;
+    const kind = KINDS.find(([, pattern]) => pattern.test(node.type))?.[0];
+    if (!kind) continue;
+    if (hasField(node, "name")) rules.push(`(${node.type} name: (_) @name) @definition.${kind}`);
+    else {
+      const names = childTypes(node).filter((type) => NAME_CHILD.test(type));
+      if (names.length) rules.push(`(${node.type} ${alternation(names)} @name) @definition.${kind}`);
     }
+  }
+  return lines(rules);
+}
+
+export function generateImports(nodeTypes) {
+  const { childTypes } = expander(nodeTypes);
+  const rules = [];
+  for (const node of concreteNamed(nodeTypes)) {
+    if (!IMPORT_TYPE.test(node.type)) continue;
+    const field = IMPORT_FIELDS.find((candidate) => hasField(node, candidate));
+    if (field) rules.push(`(${node.type} ${field}: (_) @import)`);
+    else {
+      const paths = childTypes(node).filter((type) => PATH_CHILD.test(type));
+      if (paths.length) rules.push(`(${node.type} ${alternation(paths)} @import)`);
+    }
+  }
+  return lines(rules);
+}
+
+function parameterRules(node, { byType, expand, childTypes }) {
+  const declared = PARAMETER_FIELDS.filter((candidate) => hasField(node, candidate)).flatMap((field) => node.fields[field].types.flatMap((reference) => expand(reference)).map((list) => [field, list]));
+  const inferred = declared.length ? [] : childTypes(node).filter((type) => PARAMETER_LIST.test(type)).map((list) => [null, list]);
+  const rules = [];
+  for (const [field, list] of [...declared, ...inferred]) {
+    const members = childTypes(byType.get(list)).filter((type) => !NOT_A_PARAMETER.test(type));
+    if (members.length) rules.push(`(${list} ${alternation(members)} @parameter)`);
+    else if (field) rules.push(`(${node.type} ${field}: (_) @parameter)`);
   }
   return rules;
 }
@@ -84,7 +102,8 @@ export function generateMetrics(nodeTypes) {
   const helpers = expander(nodeTypes);
   const all = concreteNamed(nodeTypes);
   const flow = all.filter((node) => !hasToken(node.type, NOT_FLOW_TOKENS));
-  const functions = all.filter((node) => hasField(node, "body") && hasToken(node.type, FUNCTION_TOKENS));
+  const hasBody = (node) => hasField(node, "body") || helpers.childTypes(node).some((type) => BODY_CHILD.test(type));
+  const functions = all.filter((node) => hasBody(node) && hasToken(node.type, FUNCTION_TOKENS));
   if (!functions.length) return null;
   return lines([
     ...functions.map((node) => `(${node.type}) @function`),

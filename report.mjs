@@ -10,6 +10,7 @@ export function coverage({ filetypes, grammars, sources, servers, formatters, li
   const grammarOf = (type) => [type.id, type.grammar, ...(type.related ?? [])].some((name) => name && grammarIds.has(name));
   const missing = (test) => filetypes.filter((type) => !test(type)).map((type) => type.id);
   const queries = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind)).length]));
+  const queryIds = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind)).map((grammar) => grammar.id).sort()]));
   const generated = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind && query.generated)).length]));
   const ledger = sources.skip ?? [];
   const totalBytes = grammars.length;
@@ -18,6 +19,7 @@ export function coverage({ filetypes, grammars, sources, servers, formatters, li
     grammars: totalBytes,
     ledger: ledger.length,
     queries,
+    queryIds,
     generated,
     withGrammar: filetypes.length - missing(grammarOf).length,
     withServer: filetypes.length - missing((type) => covered(type, [servers])).length,
@@ -59,6 +61,7 @@ const floorOf = (result) => ({
   withFormatter: result.withFormatter,
   withLinter: result.withLinter,
   queries: result.queries,
+  queryIds: result.queryIds,
 });
 
 export function regressions(result, baseline) {
@@ -67,6 +70,11 @@ export function regressions(result, baseline) {
   for (const [key, floor] of Object.entries(baseline)) {
     if (key === "queries") {
       for (const [kind, count] of Object.entries(floor)) if ((now.queries[kind] ?? 0) < count) found.push(`${kind} queries dropped from ${count} to ${now.queries[kind] ?? 0}`);
+    } else if (key === "queryIds") {
+      for (const [kind, ids] of Object.entries(floor)) {
+        const lost = ids.filter((id) => !(now.queryIds[kind] ?? []).includes(id));
+        if (lost.length) found.push(`${kind} query lost by ${lost.join(", ")}`);
+      }
     } else if (now[key] < floor) found.push(`${key} dropped from ${floor} to ${now[key]}`);
   }
   return found;

@@ -10,3 +10,4 @@
 (namespace_declaration name: (_) @name) @definition.module
 (trait_declaration name: (_) @name) @definition.interface
 (type_const_declaration name: (_) @name) @definition.type
+(type_specifier [(qualified_identifier) (xhp_class_identifier) (xhp_identifier)] @name) @definition.type

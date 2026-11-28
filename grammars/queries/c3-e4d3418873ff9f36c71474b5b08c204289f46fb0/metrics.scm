@@ -35,6 +35,7 @@
 (func_definition) @function
 (if_stmt) @branch
 (if_stmt) @nesting
+(macro_func_body) @function
 (switch_stmt) @nesting
 (ternary_expr) @branch
 (try_unwrap) @nesting

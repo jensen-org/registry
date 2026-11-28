@@ -10,6 +10,7 @@
 (if_expression) @nesting
 (if_statement) @branch
 (if_statement) @nesting
+(parameters [(parameter)] @parameter)
 (switch_case) @branch
 (switch_expression) @nesting
 (try_expression) @nesting

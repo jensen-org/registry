@@ -40,6 +40,20 @@ test("an import node captures the field that names what is imported, a C include
   assert.doesNotMatch(text, /\(import /);
 });
 
+const fieldless = [
+  { type: "function_declaration", named: true, children: { types: [{ type: "simple_identifier", named: true }, { type: "function_value_parameters", named: true }, { type: "function_body", named: true }] } },
+  { type: "function_value_parameters", named: true, children: { types: [{ type: "parameter", named: true }] } },
+  { type: "import", named: true, children: { types: [{ type: "qualified_identifier", named: true }, { type: "asterisk", named: true }] } },
+];
+
+test("a grammar that declares no fields is read through the children its nodes hold", () => {
+  assert.match(generateTags(fieldless), /\(function_declaration \[\(simple_identifier\)\] @name\) @definition\.function/);
+  assert.match(generateImports(fieldless), /\(import \[\(qualified_identifier\)\] @import\)/);
+  const metrics = generateMetrics(fieldless);
+  assert.match(metrics, /\(function_declaration\) @function/);
+  assert.match(metrics, /\(function_value_parameters \[\(parameter\)\] @parameter\)/);
+});
+
 test("every generated query starts with the mark that tells it from an upstream one", () => {
   const found = generateQueries(nodeTypes);
   assert.deepEqual(Object.keys(found).sort(), ["imports", "metrics", "tags"]);

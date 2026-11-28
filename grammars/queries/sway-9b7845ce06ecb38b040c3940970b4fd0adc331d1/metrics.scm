@@ -2,6 +2,7 @@
 (binary_expression operator: ["&&" "||"]) @boolean
 (closure_expression) @function
 (closure_parameters [(boolean_literal) (captured_pattern) (char_literal) (const_block) (deref_pattern) (float_literal) (identifier) (integer_literal) (mut_pattern) (negative_literal) (or_pattern) (parameter) (range_pattern) (raw_string_literal) (ref_pattern) (reference_pattern) (remaining_field_pattern) (scoped_identifier) (slice_pattern) (string_literal) (struct_pattern) (tuple_pattern) (tuple_struct_pattern)] @parameter)
+(closure_parameters) @function
 (for_expression) @loop
 (for_expression) @nesting
 (function_item) @function

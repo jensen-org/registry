@@ -1,4 +1,5 @@
 ; generated from node-types.json by registry.mjs
+(anonymous_python_function) @function
 (boolean_operator operator: ["and" "or"]) @boolean
 (conditional_expression) @branch
 (elif_clause) @branch

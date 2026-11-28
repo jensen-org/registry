@@ -3,3 +3,4 @@
 (for_clause) @loop
 (function) @function
 (guard_clause) @branch
+(parameters [(ellipsis) (parameter)] @parameter)

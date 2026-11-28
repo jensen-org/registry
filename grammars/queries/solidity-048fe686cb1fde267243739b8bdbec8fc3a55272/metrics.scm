@@ -14,6 +14,7 @@
 (while_statement) @nesting
 (yul_for_statement) @loop
 (yul_for_statement) @nesting
+(yul_function_definition) @function
 (yul_if_statement) @branch
 (yul_if_statement) @nesting
 (yul_switch_statement) @nesting
