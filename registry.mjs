@@ -20,7 +20,6 @@ import { trackTools } from "./tools/track.mjs";
 import { validateTools } from "./tools/validate.mjs";
 import { pluginProblems } from "./plugins/validate.mjs";
 import { DIST_DIR, bundleProblems, writeBundles } from "./bundle.mjs";
-import { stageTargets, tufProblems } from "./tuf.mjs";
 
 async function track() {
   const check = validator();
@@ -61,7 +60,7 @@ async function validate(online) {
   validateRuntimes(context);
   validateIntegrations({ ...context, mcpEntries: loadEntries("mcp") });
   if (readFileSync(join(ROOT, "checksums.txt"), "utf8") !== checksumsText()) problems.push("checksums.txt does not match index.yaml, run npm run track");
-  problems.push(...pluginProblems(), ...tufProblems());
+  problems.push(...pluginProblems());
   if (problems.length) {
     console.error(problems.join("\n"));
     process.exit(1);
@@ -98,13 +97,9 @@ const commands = {
     const files = writeBundles();
     console.log(`built ${files.size - 1} bundles and checksums.txt in ${DIST_DIR}/`);
   },
-  tuf: async () => {
-    if (flag !== "stage" || !process.argv[4]) throw new Error("usage: node registry.mjs tuf stage <empty folder>");
-    console.log(`staged ${stageTargets(process.argv[4])} signed targets`);
-  },
 };
 if (!commands[command]) {
-  console.error("usage: node registry.mjs track | bundle | seed [id | resolve | index/total | merge] | queries | report [--update] | validate [--online] | tuf stage <folder>");
+  console.error("usage: node registry.mjs track | bundle | seed [id | resolve | index/total | merge] | queries | report [--update] | validate [--online]");
   process.exit(2);
 }
 commands[command]().catch((error) => {
