@@ -61,3 +61,45 @@ test("the release publishes the bundles from develop only, and nothing but the t
   assert.deepEqual(Object.keys(publish.env), ["GH_TOKEN"]);
   assert.ok(!/secrets\./.test(JSON.stringify(workflow)), "the release uses only the workflow token");
 });
+
+test("every action is pinned to a commit with its tag in a comment and no node version is typed", () => {
+  for (const name of readdirSync(folder).filter((file) => /\.ya?ml$/.test(file))) {
+    const text = readFileSync(`${folder}${name}`, "utf8");
+    for (const line of text.split("\n").filter((entry) => /^\s*-?\s*uses:/.test(entry))) {
+      assert.match(line, /uses: [^@\s]+@[0-9a-f]{40} # v?\d/, `${name}: ${line.trim()}`);
+    }
+    assert.doesNotMatch(text, /node-version: \d/, `${name} types a node version`);
+  }
+});
+
+test("dependencies and actions move in their own job, behind the same cooldown, and never next to a project script", () => {
+  const steps = load("deps.yml").jobs.deps.steps;
+  const ncu = steps.findIndex((step) => /ncu --upgrade --cooldown 7/.test(step.run ?? ""));
+  const pinact = steps.findIndex((step) => step.uses?.startsWith("suzuki-shunsuke/pinact-action@"));
+  assert.ok(ncu >= 0 && pinact >= 0);
+  assert.equal(steps[pinact].with.min_age, 7);
+  assert.equal(steps[pinact].with.update, true);
+  assert.ok(!steps.some((step) => /registry\.mjs/.test(step.run ?? "")), "no registry code may run in the deps job");
+  const track = load("track.yml").jobs.track.steps;
+  assert.ok(!track.some((step) => /ncu|pinact/.test(`${step.run ?? ""}${step.uses ?? ""}`)), "the track job never bumps dependencies");
+  assert.match(readFileSync(fileURLToPath(new URL("./.npmrc", import.meta.url)), "utf8"), /^min-release-age=7$/m);
+});
+
+test("validate fails when an action is not pinned", () => {
+  const steps = load("validate.yml").jobs.validate.steps;
+  const pinact = steps.findIndex((step) => step.uses?.startsWith("suzuki-shunsuke/pinact-action@"));
+  assert.ok(pinact >= 0);
+  assert.equal(steps[pinact + 1].run, "git diff --exit-code .github");
+});
+
+test("the track job provides uv before it locks a pypi mcp server", () => {
+  const steps = load("track.yml").jobs.track.steps;
+  const uv = steps.findIndex((step) => step.uses?.startsWith("astral-sh/setup-uv@"));
+  const track = steps.findIndex((step) => step.run === "node registry.mjs track");
+  assert.ok(uv >= 0 && uv < track);
+});
+
+test("the release verifies the immutable release it just published", () => {
+  const run = load("release.yml").jobs.release.steps.find((step) => /gh release create/.test(step.run ?? "")).run;
+  assert.ok(run.indexOf("gh release verify") > run.indexOf("gh release create"));
+});

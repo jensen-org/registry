@@ -1,14 +1,14 @@
 //! Brings the grammars that grammars/sources.yaml pins up to date: newer crate releases of the ones it lists and parsers it does not list yet.
 
 import semver from "semver";
-import { github } from "../lib.mjs";
+import { githubCommitLatest } from "../latest.mjs";
 import { CRATES_PAUSE_MS, canonical, pause, release, resolveCrates, wantedParsers } from "./discover.mjs";
 import { adoptUpstreamWasm } from "./upstream.mjs";
 
 const MINIMUM_PARSERS = 100;
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
-export async function latestParsersPin(sources, io = { head: async (repo) => (await github(`/repos/${repo}/commits/HEAD`)).sha }) {
+export async function latestParsersPin(sources, io = { head: githubCommitLatest }) {
   return { ...sources, upstream: { ...sources.upstream, sha: await io.head(sources.upstream.repo) } };
 }
 

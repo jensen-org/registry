@@ -1,6 +1,7 @@
 import { basename } from "node:path";
 import { gunzipSync } from "fflate";
 import { getBytes, getJson } from "../lib.mjs";
+import { crateLatest } from "../latest.mjs";
 import { rawText, untar } from "../tools/sources/fetch.mjs";
 
 export const SOURCES_FILE = "grammars/sources.yaml";
@@ -80,7 +81,7 @@ export async function release(crate, parser) {
   }
   const repository = found.crate.repository ?? "";
   if (repositoryKey(repository) !== repositoryKey(parser.url)) return null;
-  return found.crate.max_stable_version ?? null;
+  return crateLatest(found);
 }
 
 async function buildsFromTheRoot(crate, version, location) {
