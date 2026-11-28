@@ -98,3 +98,8 @@ test("the track job provides uv before it locks a pypi mcp server", () => {
   const track = steps.findIndex((step) => step.run === "node registry.mjs track");
   assert.ok(uv >= 0 && uv < track);
 });
+
+test("the release verifies the immutable release it just published", () => {
+  const run = load("release.yml").jobs.release.steps.find((step) => /gh release create/.test(step.run ?? "")).run;
+  assert.ok(run.indexOf("gh release verify") > run.indexOf("gh release create"));
+});

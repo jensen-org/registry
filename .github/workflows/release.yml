@@ -33,3 +33,4 @@ jobs:
         run: |
           tag="$(date -u +%Y-%m-%d)-$(git rev-parse --short HEAD)"
           gh release create "$tag" dist/* --target "$GITHUB_SHA" --title "$tag" --latest --notes "Registry bundles built from $GITHUB_SHA. checksums.txt lists the sha256 of every bundle."
+          gh release verify "$tag"

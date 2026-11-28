@@ -287,10 +287,21 @@ and runs `npm ci --ignore-scripts` against the lockfile. For pypi it runs
 
 ## Staying current
 
-`track` runs daily. It re-resolves each `ref` head and each package's latest version, moves every pin
-in `tools/upstreams.yaml` to the newest Mason release and the head of each Lua project, regenerates the
-tool catalogs, re-pins, and opens a bump pull request against `develop`. Nothing merges without review: the code owner approves every change to a
-trusted path.
+No file here holds a version, tag, commit or sha256 that a person typed. Entries name what to follow, a repository, a package or a crate, and the tooling resolves and hashes the rest.
+
+| What | Resolved by | From |
+|---|---|---|
+| Tools, servers, formatters, linters, debuggers | `track`, nightly | The newest Mason release and the head of each upstream project |
+| Grammars | `track`, nightly | The newest crates.io release that publishes a wasm, and nvim-treesitter's parser list |
+| Skills, MCP servers and their lockfiles | `track`, nightly | The head of each `ref`, and npm or PyPI for each package, locks rebuilt every run |
+| Plugins | `track`, nightly | The newest release of each repository in `plugins/sources.yaml`, read from its `manifest.json` |
+| npm dependencies and GitHub Actions | the `deps` workflow, nightly | `ncu` and `pinact`, in a job that runs no project code |
+
+Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`REGISTRY_COOLDOWN_DAYS` overrides it for one run, and `.npmrc` sets `min-release-age` for installs). A release that is younger, yanked or a prerelease is skipped and the previous pin stays. Commit pins use the commit date, which an upstream controls, so they are data read and never code run, and every move is a pull request.
+
+`track` and `deps` each open a bump pull request against `develop`. Nothing merges without review: the code owner approves every change to a trusted path. `validate` is a required check.
+
+Releases are immutable: once published, a bundle and its tag cannot change, and the release workflow runs `gh release verify` on the tag it publishes. The client checks `index.yaml` and every file against `checksums.txt` and the sha256 each entry pins.
 
 ## Suggesting an entry
 
