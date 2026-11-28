@@ -62,8 +62,12 @@ test("pull requests from outside the organisation are closed and suggestions go 
   assert.deepEqual(Object.keys(workflow.on), ["pull_request_target"]);
   const job = workflow.jobs.close;
   assert.equal(job.steps.some((step) => step.uses?.startsWith("actions/checkout@")), false, "never check out the pull request code");
-  for (const role of ["OWNER", "MEMBER", "COLLABORATOR"]) assert.match(job.if, new RegExp(role));
+  assert.doesNotMatch(job.if, /author_association/, "a private organisation member is not reported as a member, so access is read from the permission API");
   assert.match(job.if, /user\.type != 'Bot'/);
+  const script = job.steps.map((step) => step.run ?? "").join("\n");
+  assert.match(script, /collaborators\/\$AUTHOR\/permission/);
+  assert.match(script, /admin\|maintain\|write\) exit 0/);
+  assert.match(script, /permission=none/, "a failed lookup closes the pull request instead of letting it through");
   const issues = fileURLToPath(new URL("./.github/ISSUE_TEMPLATE/", import.meta.url));
   assert.equal(parse(readFileSync(`${issues}config.yml`, "utf8")).blank_issues_enabled, false);
   assert.ok(parse(readFileSync(`${issues}suggest-an-entry.yml`, "utf8")).body.length > 0);
