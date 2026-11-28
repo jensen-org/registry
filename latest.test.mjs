@@ -48,3 +48,9 @@ test("a crate release is chosen from its versions list with the same cooldown", 
   };
   assert.equal(await crateLatest(found, { now: NOW, days: 7 }), "0.3.0");
 });
+
+test("an npm that ignores min-release-age is refused instead of silently skipping the cooldown", async () => {
+  const { requireNpmCooldown } = await import("./latest.mjs");
+  assert.throws(() => requireNpmCooldown("11.6.2"), /ignores min-release-age/);
+  assert.doesNotThrow(() => requireNpmCooldown("11.10.0"));
+});

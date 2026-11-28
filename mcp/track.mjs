@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import semver from "semver";
 import { RAW_BASE, ROOT, loadEntries, purl, sha256 } from "../lib.mjs";
-import { MIN_RELEASE_AGE_DAYS, npmLatest, pypiLatest, pypiPythonRequirement } from "../latest.mjs";
+import { MIN_RELEASE_AGE_DAYS, npmLatest, pypiLatest, pypiPythonRequirement, requireNpmCooldown } from "../latest.mjs";
 import { mcpProblems } from "./checks.mjs";
 
 async function latestVersion(pkg) {
@@ -32,6 +32,7 @@ export const npmManifest = (name, version) =>
   `${JSON.stringify({ name: "jensen-mcp", private: true, dependencies: { [name]: version } }, null, 2)}\n`;
 
 function lockNpm(pkg, version, dir) {
+  requireNpmCooldown(run("npm", ["--version"]).trim());
   writeFileSync(join(dir, "package.json"), npmManifest(pkg.name, version));
   run("npm", ["install", "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund", `--min-release-age=${MIN_RELEASE_AGE_DAYS}`], { cwd: dir });
   return "package-lock.json";

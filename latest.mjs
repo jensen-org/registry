@@ -16,6 +16,10 @@ export function newestSettled(candidates, { now = Date.now(), days = MIN_RELEASE
   return found?.version ?? null;
 }
 
+export function requireNpmCooldown(version) {
+  if (!semver.gte(version, "11.10.0")) throw new Error(`npm ${version} ignores min-release-age, so the cooldown would not apply to lockfiles; use npm 11.10 or newer`);
+}
+
 export async function npmLatest(name, options) {
   const packument = await getJson(`https://registry.npmjs.org/${name.replace("/", "%2F")}`);
   const candidates = Object.entries(packument.time ?? {})
