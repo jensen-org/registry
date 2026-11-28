@@ -1,6 +1,6 @@
 schema_version: 2
 upstream:
-  source: hand maintained in jensen-registry
+  source: hand maintained in registry
 testrunners:
   - id: cargo-nextest
     filetypes:

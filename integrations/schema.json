@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jensen-org/jensen-registry/integrations/schema.json",
+  "$id": "https://github.com/jensen-org/registry/integrations/schema.json",
   "title": "Jensen registry integrations",
   "description": "Entry files under integrations/ and the integration items of index.yaml.",
   "$defs": {
@@ -140,7 +140,7 @@
                 "maxLength": 80
               },
               "fields": {
-                "$ref": "https://github.com/jensen-org/jensen-registry/mcp/schema.json#/$defs/env"
+                "$ref": "https://github.com/jensen-org/registry/mcp/schema.json#/$defs/env"
               },
               "scopes": {
                 "type": "array",

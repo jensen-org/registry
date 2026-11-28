@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jensen-org/jensen-registry/plugins/schema.json",
+  "$id": "https://github.com/jensen-org/registry/plugins/schema.json",
   "type": "object",
   "additionalProperties": false,
   "required": ["plugins"],
