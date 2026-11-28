@@ -143,10 +143,19 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
   });
 
   const helixFiles = await repoFiles(sources.helix.repo, sources.helix.sha);
-  const highlightsOf = (id) => {
+  const queryOf = (id) => {
     const path = `runtime/queries/${id}/highlights.scm`;
     const bytes = helixFiles.get(path);
-    return bytes && bytes.toString("utf8").trim() ? { url: `https://raw.githubusercontent.com/${sources.helix.repo}/${sources.helix.sha}/${path}`, sha256: sha256(bytes) } : undefined;
+    if (!bytes || !bytes.toString("utf8").trim()) return undefined;
+    const inherits = /^;\s*inherits:\s*(.+)$/m.exec(bytes.toString("utf8"))?.[1].split(",").map((name) => name.trim()).filter(Boolean) ?? [];
+    return { inherits, ref: { url: `https://raw.githubusercontent.com/${sources.helix.repo}/${sources.helix.sha}/${path}`, sha256: sha256(bytes) } };
+  };
+  const highlightsOf = (id, seen = new Set()) => {
+    const query = queryOf(id);
+    if (!query || seen.has(id)) return [];
+    seen.add(id);
+    const chain = [...query.inherits.flatMap((parent) => highlightsOf(parent, seen)), query.ref];
+    return chain.filter((ref, index) => chain.findIndex((other) => other.sha256 === ref.sha256) === index);
   };
   const serverIds = new Set(merged.server.map((entry) => entry.id));
   const languageOverrides = readYaml(LANGUAGES_FILE).filetypes ?? {};
