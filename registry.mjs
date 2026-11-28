@@ -18,6 +18,7 @@ import { validateSkills } from "./skills/validate.mjs";
 import { trackTools } from "./tools/track.mjs";
 import { validateTools } from "./tools/validate.mjs";
 import { validateSandbox } from "./sandbox/validate.mjs";
+import { validateArchitecture } from "./architecture/validate.mjs";
 import { trackPlugins } from "./plugins/track.mjs";
 import { pluginOnlineProblems, pluginProblems } from "./plugins/validate.mjs";
 import { DIST_DIR, bundleProblems, writeBundles } from "./bundle.mjs";
@@ -54,6 +55,7 @@ async function validate(online) {
   const context = { check, index, problems, same, online };
   await validateTools(context);
   validateSandbox(context);
+  validateArchitecture(context);
   await validateGrammars(context);
   problems.push(...baselineProblems(loadCoverage()));
   problems.push(...bundleProblems());

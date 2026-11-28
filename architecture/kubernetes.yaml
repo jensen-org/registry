@@ -1,0 +1,25 @@
+schema_version: 1
+provider: kubernetes
+types:
+  - type: kubernetes_namespace_v1
+    service: Namespace
+    purpose: Isolated space inside the cluster that holds one application
+    role: workload
+    group_level: 4
+    group_parent: [google_container_cluster]
+    parent_ref: [provider]
+    show: [metadata.name]
+  - type: kubernetes_deployment_v1
+    service: Deployment
+    purpose: Keeps the wanted number of copies of an application running
+    role: workload
+    group_parent: [kubernetes_namespace_v1, google_container_cluster]
+    parent_ref: [metadata.namespace, provider]
+    show: [spec.replicas, spec.template.spec.container.image]
+  - type: kubernetes_service_v1
+    service: Service
+    purpose: Gives the pods of a deployment one stable address
+    role: workload
+    group_parent: [kubernetes_namespace_v1, google_container_cluster]
+    parent_ref: [metadata.namespace, provider]
+    show: [spec.type, spec.port.port]

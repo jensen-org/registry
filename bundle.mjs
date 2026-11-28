@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { zipSync } from "fflate";
+import { architectureCheck, architectureFiles } from "./architecture/validate.mjs";
 import { ROOT, SCHEMA_VERSION, entryFiles, readYaml, sha256 } from "./lib.mjs";
 
 export const DIST_DIR = "dist";
@@ -11,6 +12,8 @@ const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
 const json = (value) => `${JSON.stringify(value)}\n`;
 const fromIndex = (key) => () => ({ [key]: readYaml("index.yaml")[key] ?? [] });
 
+export const architectureOf = () => ({ schema_version: 1, types: architectureFiles().flatMap(({ entry }) => entry.types) });
+
 const SOURCES = {
   agents: fromIndex("agents"),
   skills: fromIndex("skills"),
@@ -20,7 +23,7 @@ const SOURCES = {
   plugins: () => JSON.parse(readFileSync(join(ROOT, "plugins/index.json"), "utf8")),
   clients: () => ({ clients: entryFiles("clients").map((path) => readYaml(path)) }),
   grammars: () => ({ installable: readYaml("grammars/grammars.yaml"), buildable: readYaml("grammars/buildable.yaml") }),
-  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readYaml(`tools/${kind}.yaml`)])), sandbox: readYaml("sandbox/policies.yaml") }),
+  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readYaml(`tools/${kind}.yaml`)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf() }),
 };
 
 export function bundleOf(resource) {
@@ -74,6 +77,7 @@ export function bundleProblems(files = buildBundles()) {
       }
     }
   }
+  problems.push(...architectureCheck()("architectureBundle", bundleOf("tools").data.architecture, "tools.json architecture"));
   const grammars = bundleOf("grammars").data;
   const installable = new Set(grammars.installable.grammars.map((entry) => entry.id));
   for (const entry of grammars.buildable.grammars) if (installable.has(entry.id)) problems.push(`grammars.json: ${entry.id} is both installable and built from source`);
