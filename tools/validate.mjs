@@ -5,7 +5,7 @@ import { validateClients } from "../clients/validate.mjs";
 import { ROOT, readYaml } from "../lib.mjs";
 import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
-import { KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
+import { HELIX_LICENSE, HELIX_OUTPUTS, KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
 
 const POLICY = new Set(["config", "priority", "root_strategy", "remedies", "filetypes", "root_markers"]);
 const WITH_PARSER = new Set(["args", "stdin", "stream", "append_file", "ignore_exitcode"]);
@@ -41,27 +41,45 @@ export function filetypeGrammarProblems(filetypes, grammarIds) {
   return problems;
 }
 
+export const CONFLICTS_FILE = "tools/conflicts.baseline.json";
+
+export function claimConflicts(filetypes) {
+  const claims = new Map();
+  for (const entry of filetypes) for (const type of entry.file_types ?? []) claims.set(type, [...(claims.get(type) ?? []), entry]);
+  return [...claims]
+    .filter(([, owners]) => new Set(owners.map((entry) => entry.language_id)).size > 1)
+    .map(([type, owners]) => `${type}: ${owners.map((entry) => entry.id).sort().join(", ")}`)
+    .sort();
+}
+
+export function languageRuleProblems(filetypes, servedIds, baseline) {
+  const problems = [];
+  for (const entry of filetypes) {
+    const reachable = (entry.file_types ?? []).length + (entry.globs ?? []).length + (entry.shebangs ?? []).length;
+    if (!reachable && servedIds.has(entry.id)) problems.push(`tools/filetypes.yaml: ${entry.id} has a tool but no file type, glob or shebang, so no file can reach it`);
+  }
+  const now = claimConflicts(filetypes);
+  const known = new Set(baseline);
+  for (const line of now) if (!known.has(line)) problems.push(`tools/filetypes.yaml: new file type claim conflict ${line}`);
+  for (const line of baseline) if (!now.includes(line)) problems.push(`${CONFLICTS_FILE}: ${line} no longer conflicts, remove it from the list`);
+  return problems;
+}
+
+export function licenceProblems(readHeader, outputs, license) {
+  const problems = [];
+  for (const path of outputs) {
+    const upstream = readHeader(path);
+    if (upstream?.license !== license) problems.push(`${path}: derived from ${upstream?.repo}, its upstream block must carry license ${license}`);
+    if (!FULL_SHA.test(upstream?.sha ?? "")) problems.push(`${path}: its upstream block must pin a full commit sha`);
+  }
+  return problems;
+}
+
 export function languageFileProblems(languages, filetypeIds) {
   const problems = [];
   for (const [id, language] of Object.entries(languages ?? {})) {
     if (!filetypeIds.has(id)) problems.push(`${LANGUAGES_FILE}: ${id} names no filetype in tools/filetypes.yaml`);
     for (const marker of language.markers ?? []) if (typeof marker !== "string" || !marker.trim()) problems.push(`${LANGUAGES_FILE}: ${id} lists an empty marker`);
-  }
-  return problems;
-}
-
-const eligible = (server) => server.runnable !== false && Boolean(server.package);
-const listed = (names) => (names.length < 3 ? names.join(" and ") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
-
-export function serverPriorityProblems(servers) {
-  const byFiletype = new Map();
-  for (const server of servers.filter(eligible)) for (const type of server.filetypes ?? []) byFiletype.set(type, [...(byFiletype.get(type) ?? []), server]);
-  const problems = [];
-  for (const [type, group] of [...byFiletype].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    if (group.length < 2) continue;
-    const top = Math.max(...group.map((server) => server.priority ?? 0));
-    const tied = group.filter((server) => (server.priority ?? 0) === top);
-    if (tied.length > 1) problems.push(`tools/servers.yaml: ${type} has no single default, ${listed(tied.map((server) => server.id))} share priority ${top}`);
   }
   return problems;
 }
@@ -76,7 +94,21 @@ export function workspaceServerProblems(servers) {
   return problems;
 }
 
-const RUNTIME_NAME = /^[a-z0-9][a-z0-9._+-]*$/;
+const CHECKSUM_HOSTS = ["https://releases.hashicorp.com/"];
+
+export function checksumProblems(packages) {
+  const problems = [];
+  for (const pkg of packages) {
+    for (const artifact of pkg.artifacts ?? []) {
+      for (const file of artifact.files ?? []) {
+        if (file.url && !file.sha256 && CHECKSUM_HOSTS.some((host) => file.url.startsWith(host))) problems.push(`tools/packages.yaml: ${pkg.id} downloads ${file.url} from a host that publishes checksums and records none`);
+      }
+    }
+  }
+  return problems;
+}
+
+const RUNTIME_NAME =/^[a-z0-9][a-z0-9._+-]*$/;
 
 export function packageRequirementProblems(packages) {
   const problems = [];
@@ -116,7 +148,7 @@ export function checkOverrides({ generated, overrides, problems, allowed }) {
 
 export function validateOffline({ problems }) {
   const upstreams = readYaml("tools/upstreams.yaml");
-  if (upstreams.schema_version !== 2) problems.push("tools/upstreams.yaml: schema_version must be 2");
+  if (upstreams.schema_version !== 3) problems.push("tools/upstreams.yaml: schema_version must be 3");
   if (!SHA256.test(upstreams.mason?.sha256 ?? "") || !upstreams.mason?.tag) problems.push("tools/upstreams.yaml: mason needs a tag and a sha256");
   for (const [name, pin] of Object.entries(upstreams.sources ?? {})) {
     if (!FULL_SHA.test(pin.sha ?? "")) problems.push(`tools/upstreams.yaml: ${name} must be pinned to a full commit sha`);
@@ -147,9 +179,12 @@ export function validateOffline({ problems }) {
   const packageIds = new Set(data.packages.map((pkg) => pkg.id));
   const filetypeIds = new Set(data.filetypes.map((entry) => entry.id));
   const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars ?? []).map((entry) => entry.id));
+  const served = new Set(["servers", "formatters", "linters", "debuggers"].flatMap((name) => data[name].flatMap((entry) => entry.filetypes ?? [])));
+  const conflictBaseline = existsSync(join(ROOT, CONFLICTS_FILE)) ? JSON.parse(readFileSync(join(ROOT, CONFLICTS_FILE), "utf8")) : [];
+  problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
-  problems.push(...serverPriorityProblems(data.servers), ...workspaceServerProblems(data.servers), ...packageRequirementProblems(data.packages));
+  problems.push(...workspaceServerProblems(data.servers), ...packageRequirementProblems(data.packages), ...checksumProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name] ?? []) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);

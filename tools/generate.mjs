@@ -1,26 +1,27 @@
 import { existsSync } from "node:fs";
-import { parse } from "yaml";
 import { join } from "node:path";
-import { ROOT, dump, entryFiles, readYaml } from "../lib.mjs";
+import { ROOT, dump, entryFiles, readYaml, sha256 } from "../lib.mjs";
+import { harmonizer, reachable, resolveAll } from "./harmonize.mjs";
 import { readFormatters } from "./sources/conform.mjs";
-import { byText } from "./sources/common.mjs";
+import { bySource, byText, compact, packageForBin } from "./sources/common.mjs";
 import { readDebuggers } from "./sources/dap.mjs";
 import { hashicorpDigests, masonRegistry, rawText, releaseDigests, repoFiles } from "./sources/fetch.mjs";
-import { filetypeEntries, readFiletypes } from "./sources/filetype.mjs";
+import { readFiletypes } from "./sources/filetype.mjs";
+import { readHelixSource } from "./sources/helix.mjs";
 import { readLinters } from "./sources/lint.mjs";
-import { readNoneLs } from "./sources/nonels.mjs";
-import { filetypesFor, linguistLookup, nameByExtension, relatedFiletypes, supplementFromLinguist } from "./sources/linguist.mjs";
-import { readServers } from "./sources/lspconfig.mjs";
+import { linguistLookup } from "./sources/linguist.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
 import { buildPackages } from "./sources/mason.mjs";
 import { buildNpmPackages } from "./sources/npmpins.mjs";
 import { buildReleasePackages } from "./sources/releases.mjs";
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 export const KINDS = { server: "servers", formatter: "formatters", linter: "linters", debugger: "debuggers" };
 export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources"].map((name) => `tools/${name}.yaml`);
 
 export const LANGUAGES_FILE = "tools/overrides/filetypes.yaml";
+export const HELIX_LICENSE = "MPL-2.0";
+export const HELIX_OUTPUTS = ["tools/servers.yaml", "tools/filetypes.yaml"];
 
 export function deepMerge(base, override) {
   if (Array.isArray(override) || !override || typeof override !== "object") return override;
@@ -53,47 +54,47 @@ const previousDigests = (retryMissing) => {
   return known;
 };
 
-const NOISE = ["formatter", "format", "fmt", "linter", "lint", "check", "tidy", "fixer", "ls"];
-
-function named(entry, lookup) {
-  const words = [entry.id, entry.command, entry.cmd].filter((word) => typeof word === "string");
-  const found = new Set();
-  for (const word of words) {
-    for (const token of word.toLowerCase().split(/[-_.\s]+/)) {
-      let base = token;
-      for (const noise of NOISE) if (base.endsWith(noise) && base.length > noise.length) base = base.slice(0, -noise.length);
-      if (base.length < 2 || NOISE.includes(base)) continue;
-      for (const type of filetypesFor(base, lookup)) found.add(type);
-    }
-    if (found.size) break;
-  }
-  return found;
-}
-
-const withLanguages = (entries, packages, lookup, declared = new Map()) => {
-  const byId = new Map(packages.map((pkg) => [pkg.id, pkg]));
-  const missed = new Set();
-  const out = entries.map((entry) => {
-    const found = new Set();
-    for (const language of entry.package ? (byId.get(entry.package)?.languages ?? []) : []) {
-      const types = filetypesFor(language, lookup);
-      if (!types.size) missed.add(language);
-      for (const type of types) found.add(type);
-    }
-    if (!found.size) for (const word of [entry.command, entry.cmd, entry.id]) for (const type of declared.get(word) ?? []) found.add(type);
-    if (!found.size) for (const type of named(entry, lookup)) found.add(type);
-    if (!found.size) return entry;
-    const { id, package: pkg, ...rest } = entry;
-    return { id, package: pkg, filetypes: [...found].sort(byText), ...rest };
-  });
-  return { entries: out, missed };
-};
-
 const SETTINGS_LOCK = "tools/settings_sources.yaml";
 
 export const settingsPinned = () => existsSync(join(ROOT, SETTINGS_LOCK));
 
 const previousSettingsPins = () => new Map(settingsPinned() ? (readYaml(SETTINGS_LOCK).sources ?? []).map((pin) => [pin.url, { commit: pin.commit, sha256: pin.sha256 }]) : []);
+
+const union = (lists) => [...new Set(lists.flat())].sort(byText);
+
+export function serverEntries(helix, packages) {
+  const bins = bySource(packages);
+  return helix.servers
+    .map((server) => {
+      const languages = helix.languages.filter((language) => (language.servers ?? []).some((link) => link.id === server.id));
+      return compact({
+        id: server.id,
+        package: packageForBin(bins, server.command, "LSP")?.id,
+        cmd: [server.command, ...(server.args ?? [])],
+        filetypes: languages.map((language) => language.id).sort(byText),
+        root_markers: union(languages.map((language) => language.roots ?? [])),
+        settings: server.settings && Object.keys(server.settings).length ? server.settings : undefined,
+      });
+    })
+    .filter((entry) => entry.filetypes?.length);
+}
+
+export function harmonized(entries, packages, resolve, evidence) {
+  const languages = new Map(packages.map((pkg) => [pkg.id, pkg.languages ?? []]));
+  const dropped = [];
+  const kept = entries.flatMap((entry) => {
+    const own = resolveAll(entry.filetypes ?? [], resolve, ...evidence).resolved;
+    const fromPackage = resolveAll(entry.package ? (languages.get(entry.package) ?? []) : [], resolve, ...evidence).resolved;
+    const ids = union([...own.values(), ...(own.size ? [] : [...fromPackage.values()])]);
+    if (!ids.length) {
+      dropped.push(entry.id);
+      return [];
+    }
+    const { id, package: pkg, filetypes, ...rest } = entry;
+    return [{ id, package: pkg, filetypes: ids, ...rest }];
+  });
+  return { kept, dropped };
+}
 
 export async function generate(upstreams, { retryMissing = false, repin = false } = {}) {
   const { mason, sources } = upstreams;
@@ -109,35 +110,27 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
     const requires = requiresOf(pkg, programs);
     return requires ? { ...pkg, requires } : pkg;
   });
-  const archives = Object.fromEntries(
-    await Promise.all(["lspconfig", "conform", "lint", "dap", "nonels"].map(async (name) => [name, await repoFiles(sources[name].repo, sources[name].sha)])),
-  );
-  const filetypeSource = await rawText(sources.neovim.repo, sources.neovim.sha, "runtime/lua/vim/filetype.lua");
+  const archives = Object.fromEntries(await Promise.all(["lspconfig", "conform", "lint", "dap"].map(async (name) => [name, await repoFiles(sources[name].repo, sources[name].sha)])));
+
+  const everything = await readHelixSource(sources.helix);
+  const helix = { ...everything, languages: everything.languages.filter(reachable) };
+  const resolve = harmonizer(helix.languages);
   const linguist = linguistLookup(await rawText(sources.linguist.repo, sources.linguist.sha, "lib/linguist/languages.yml"));
-  const { table, summary: filetypeSummary } = readFiletypes(filetypeSource);
-  const lookup = { linguist, table };
-  const noneLs = readNoneLs(archives.nonels);
-  const servers = readServers(archives.lspconfig, packages);
+  const { table } = readFiletypes(await rawText(sources.neovim.repo, sources.neovim.sha, "runtime/lua/vim/filetype.lua"));
+  const evidence = [(term) => table.get(term), (term) => linguist.get(String(term).toLowerCase())];
+
+  for (const pkg of packages) {
+    const ids = union([...resolveAll(pkg.languages ?? [], resolve, ...evidence).resolved.values()]);
+    if (ids.length) pkg.filetypes = ids;
+  }
   const formatters = readFormatters(archives.conform, packages);
   const linters = readLinters(archives.lint, packages);
   const debuggers = readDebuggers(archives.dap, packages);
-  for (const id of [...servers.servers, ...debuggers.debuggers].flatMap((entry) => entry.filetypes ?? [])) {
-    if (!table.has(id)) table.set(id, { extensions: new Set(), filenames: new Set() });
-  }
-  const popular = new Set(parse(await rawText(sources.linguist.repo, sources.linguist.sha, "lib/linguist/popular.yml")));
-  filetypeSummary.supplemented_from_linguist = supplementFromLinguist(table, linguist, popular);
-  for (const pkg of packages) {
-    const found = new Set();
-    for (const language of pkg.languages ?? []) for (const type of filetypesFor(language, lookup)) found.add(type);
-    if (found.size) pkg.filetypes = [...found].sort(byText);
-  }
-  const generated = {
-    server: servers.servers,
-    formatter: withLanguages(formatters.formatters, packages, lookup, noneLs.formatting).entries,
-    linter: withLanguages(linters.linters, packages, lookup, noneLs.diagnostics).entries,
-    debugger: debuggers.debuggers,
-  };
-  const missed = new Set([...withLanguages(formatters.formatters, packages, lookup, noneLs.formatting).missed, ...withLanguages(linters.linters, packages, lookup, noneLs.diagnostics).missed]);
+  const servers = serverEntries(helix, packages);
+  const formatterSet = harmonized(formatters.formatters, packages, resolve, evidence);
+  const linterSet = harmonized(linters.linters, packages, resolve, evidence);
+  const debuggerSet = harmonized(debuggers.debuggers, packages, resolve, evidence);
+  const generated = { server: servers, formatter: formatterSet.kept, linter: linterSet.kept, debugger: debuggerSet.kept };
 
   const overrides = loadOverrides();
   const merged = Object.fromEntries(
@@ -145,16 +138,50 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
   );
   const indexLua = archives.lspconfig.get(INDEX_PATH)?.toString("utf8");
   if (!indexLua) throw new Error(`nvim-lspconfig ${sources.lspconfig.sha} has no ${INDEX_PATH}`);
-  const settings = await readSettingsSchemas(indexLua, new Set(merged.server.map((entry) => entry.id)), { known: previousSettingsPins(), repin });
-  merged.server = merged.server.map((entry) => (settings.schemas.has(entry.id) ? { ...entry, settings_schema: settings.schemas.get(entry.id) } : entry));
-  const named = new Set([...merged.server, ...merged.debugger].flatMap((entry) => entry.filetypes ?? []));
-  for (const entry of [...merged.formatter, ...merged.linter]) for (const type of entry.filetypes ?? []) named.add(type);
-  filetypeSummary.named_by_extension = nameByExtension(table, named);
-  const related = relatedFiletypes(table, linguist);
-  const reachable = (id) => {
-    const hit = (type) => table.get(type)?.extensions.size || table.get(type)?.filenames.size;
-    return Boolean(hit(id) || [...(related.get(id) ?? [])].some(hit));
+  const lspconfigOf = new Map(packages.filter((pkg) => pkg.lspconfig).map((pkg) => [pkg.id, pkg.lspconfig]));
+  const wanted = new Set(merged.server.map((entry) => lspconfigOf.get(entry.package)).filter(Boolean));
+  const settings = await readSettingsSchemas(indexLua, wanted, { known: previousSettingsPins(), repin });
+  merged.server = merged.server.map((entry) => {
+    const schema = settings.schemas.get(lspconfigOf.get(entry.package));
+    return schema ? { ...entry, settings_schema: schema } : entry;
+  });
+
+  const helixFiles = await repoFiles(sources.helix.repo, sources.helix.sha);
+  const queryOf = (id) => {
+    const path = `runtime/queries/${id}/highlights.scm`;
+    const bytes = helixFiles.get(path);
+    if (!bytes || !bytes.toString("utf8").trim()) return undefined;
+    const inherits = /^;\s*inherits:\s*(.+)$/m.exec(bytes.toString("utf8"))?.[1].split(",").map((name) => name.trim()).filter(Boolean) ?? [];
+    return { inherits, ref: { url: `https://raw.githubusercontent.com/${sources.helix.repo}/${sources.helix.sha}/${path}`, sha256: sha256(bytes) } };
   };
+  const highlightsOf = (id, seen = new Set()) => {
+    const query = queryOf(id);
+    if (!query || seen.has(id)) return [];
+    seen.add(id);
+    const chain = [...query.inherits.flatMap((parent) => highlightsOf(parent, seen)), query.ref];
+    return chain.filter((ref, index) => chain.findIndex((other) => other.sha256 === ref.sha256) === index);
+  };
+  const serverIds = new Set(merged.server.map((entry) => entry.id));
+  const languageOverrides = readYaml(LANGUAGES_FILE).filetypes ?? {};
+  const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars ?? []).map((entry) => entry.id));
+  const filetypes = helix.languages
+    .map((language) => {
+      const extra = languageOverrides[language.id] ?? {};
+      return compact({
+        id: language.id,
+        language_id: language.language_id,
+        file_types: language.file_types,
+        globs: language.globs,
+        shebangs: language.shebangs,
+        servers: (language.servers ?? []).map((link) => link.id).filter((id) => serverIds.has(id)),
+        highlights: highlightsOf(language.id),
+        grammar: extra.grammar ?? (grammarIds.has(language.grammar) ? language.grammar : undefined),
+        embeds: extra.embeds,
+        markers: extra.markers,
+      });
+    })
+    .sort((a, b) => byText(a.id, b.id));
+  const ids = new Set(filetypes.map((entry) => entry.id));
 
   const bins = new Map(packages.map((pkg) => [pkg.id, Object.keys(pkg.bin ?? {})]));
   const programOf = { server: (entry) => entry.cmd?.[0], formatter: (entry) => entry.command, linter: (entry) => entry.cmd };
@@ -178,7 +205,7 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
   for (const [kind, fields] of Object.entries(required)) {
     merged[kind] = merged[kind].map((entry) => {
       const missing = fields.filter((name) => entry[name] === undefined);
-      if (entry.filetypes?.length && !entry.filetypes.some(reachable)) missing.push("reachable_filetype");
+      if (entry.filetypes?.some((id) => !ids.has(id))) missing.push("filetype");
       if (mismatched.has(`${kind}:${entry.id}`)) missing.push("package_binary");
       if (!missing.length) return entry;
       unresolved.push({ kind, id: entry.id, missing });
@@ -187,26 +214,29 @@ export async function generate(upstreams, { retryMissing = false, repin = false 
   }
   unresolved.sort((a, b) => byText(a.kind, b.kind) || byText(a.id, b.id));
 
-  const header = (pin) => ({ schema_version: SCHEMA_VERSION, upstream: pin });
+  const terms = [...new Set([...formatters.formatters, ...linters.linters, ...debuggers.debuggers].flatMap((entry) => entry.filetypes ?? []))];
+  const harmonization = resolveAll(terms, resolve, ...evidence).unresolved;
+  const upstream = (pin) => ({ schema_version: SCHEMA_VERSION, upstream: pin });
   const files = new Map([
-    ["tools/packages.yaml", dump({ ...header({ repo: mason.repo, tag: mason.tag, sha256: mason.sha256 }), packages })],
-    ["tools/servers.yaml", dump({ ...header(sources.lspconfig), servers: merged.server })],
-    ["tools/formatters.yaml", dump({ ...header(sources.conform), formatters: merged.formatter })],
-    ["tools/linters.yaml", dump({ ...header(sources.lint), linters: merged.linter })],
-    ["tools/debuggers.yaml", dump({ ...header(sources.dap), debuggers: merged.debugger })],
-    ["tools/settings_sources.yaml", dump({ ...header(sources.lspconfig), sources: [...settings.pins].sort(([a], [b]) => byText(a, b)).map(([url, pin]) => ({ url, commit: pin.commit, sha256: pin.sha256 })) })],
-    ["tools/filetypes.yaml", dump({ ...header(sources.neovim), filetypes: filetypeEntries(table, [...named], related, readYaml(LANGUAGES_FILE).filetypes) })],
+    ["tools/packages.yaml", dump({ ...upstream({ repo: mason.repo, tag: mason.tag, sha256: mason.sha256 }), packages })],
+    ["tools/servers.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), servers: merged.server })],
+    ["tools/formatters.yaml", dump({ ...upstream(sources.conform), formatters: merged.formatter })],
+    ["tools/linters.yaml", dump({ ...upstream(sources.lint), linters: merged.linter })],
+    ["tools/debuggers.yaml", dump({ ...upstream(sources.dap), debuggers: merged.debugger })],
+    ["tools/settings_sources.yaml", dump({ ...upstream(sources.lspconfig), sources: [...settings.pins].sort(([a], [b]) => byText(a, b)).map(([url, pin]) => ({ url, commit: pin.commit, sha256: pin.sha256 })) })],
+    ["tools/filetypes.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), filetypes })],
   ]);
   const summary = {
     packages: { ...built.summary, released: released.length },
-    servers: servers.summary,
+    languages: filetypes.length,
+    servers: { generated: servers.length, without_package: servers.filter((entry) => !entry.package).length },
     settings_schemas: { built: settings.schemas.size, skipped: settings.skipped },
     formatters: formatters.summary,
     linters: linters.summary,
     debuggers: debuggers.summary,
-    filetypes: filetypeSummary,
     unresolved: Object.fromEntries(Object.keys(required).map((kind) => [kind, unresolved.filter((entry) => entry.kind === kind).length])),
-    language_misses: [...missed].sort(byText),
+    dropped: { formatters: formatterSet.dropped, linters: linterSet.dropped, debuggers: debuggerSet.dropped },
+    harmonization: { terms: terms.length, unresolved: harmonization },
   };
   return { files, generated, merged, overrides, summary };
 }

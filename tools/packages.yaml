@@ -1,4 +1,4 @@
-schema_version: 2
+schema_version: 3
 upstream:
   repo: mason-org/mason-registry
   tag: 2026-11-28-chief-loan
@@ -194,8 +194,6 @@ packages:
             sha256: 3eebf327cfcc191371d97110aac2131af978314e874af7d82f3963cb4a88c714
         bin:
           aiken: aiken-x86_64-pc-windows-msvc/aiken.exe
-    filetypes:
-      - aiken
   - id: air
     source: github
     coordinate: posit-dev/air
@@ -262,7 +260,6 @@ packages:
           air: air.exe
     filetypes:
       - r
-      - rhelp
   - id: alejandra
     source: cargo
     coordinate: alejandra_cli
@@ -355,6 +352,8 @@ packages:
             sha256: 6a40f33ac248c0604e9448afd6a015a799dbcaa2ddf4ec682ee0dd0d9a54d284
         bin:
           amber-lsp: amber-lsp.exe
+    filetypes:
+      - amber
   - id: angular-language-server
     source: npm
     coordinate: "@angular/language-server"
@@ -430,8 +429,6 @@ packages:
         target: antlersls
     requires:
       - npm
-    filetypes:
-      - antlers
   - id: apex-language-server
     source: github
     coordinate: forcedotcom/salesforcedx-vscode
@@ -451,7 +448,7 @@ packages:
             url: https://github.com/forcedotcom/salesforcedx-vscode/releases/download/v68.14.1/salesforcedx-vscode-apex-68.14.1.vsix
             sha256: 17ef324b104d6511215a51646e757800a0f1e67d808340b5513918a32bdb50e9
     filetypes:
-      - apex
+      - latex
   - id: api-linter
     source: golang
     coordinate: github.com/googleapis/api-linter/v2/cmd/api-linter
@@ -469,7 +466,7 @@ packages:
     requires:
       - go
     filetypes:
-      - proto
+      - protobuf
   - id: arduino-language-server
     source: github
     coordinate: arduino/arduino-language-server
@@ -528,8 +525,6 @@ packages:
             url: https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Windows_32bit.zip
         bin:
           arduino-language-server: arduino-language-server.exe
-    filetypes:
-      - arduino
   - id: asm-lsp
     source: cargo
     coordinate: asm-lsp
@@ -714,21 +709,20 @@ packages:
           ext: .exe
     filetypes:
       - c
+      - c-sharp
       - cpp
-      - cs
       - css
       - dart
       - go
       - html
       - java
       - javascript
-      - javascriptreact
+      - jsx
       - kotlin
       - lua
       - python
       - rust
       - typescript
-      - typescriptreact
   - id: astro-language-server
     source: npm
     coordinate: "@astrojs/language-server"
@@ -792,8 +786,6 @@ packages:
             sha256: 4d968ef664ed0b7ce6b468de2599cab7f6d2b3ff6c91e2c1b7f28d0aa5e6749d
     requires:
       - node
-    filetypes:
-      - autohotkey
   - id: autopep8
     source: pypi
     coordinate: autopep8
@@ -984,8 +976,8 @@ packages:
         bin:
           badness: badness.exe
     filetypes:
-      - bib
-      - tex
+      - bibtex
+      - latex
   - id: bandit
     source: pypi
     coordinate: bandit
@@ -1074,8 +1066,6 @@ packages:
       - npm
     filetypes:
       - bash
-      - sh
-      - zsh
   - id: basics-language-server
     source: npm
     coordinate: basics-language-server
@@ -1132,7 +1122,7 @@ packages:
         bin:
           bazelrc-lsp: bazelrc-lsp-windows.exe
     filetypes:
-      - bazelrc
+      - bash
   - id: beancount-language-server
     source: cargo
     coordinate: beancount-language-server
@@ -1194,8 +1184,6 @@ packages:
       - python3
     filetypes:
       - bash
-      - sh
-      - zsh
   - id: bibtex-tidy
     source: npm
     coordinate: bibtex-tidy
@@ -1213,7 +1201,7 @@ packages:
     requires:
       - npm
     filetypes:
-      - tex
+      - latex
   - id: bicep-lsp
     source: github
     coordinate: Azure/bicep
@@ -1239,7 +1227,6 @@ packages:
       - dotnet
     filetypes:
       - bicep
-      - bicep-params
   - id: biome
     source: npm
     coordinate: "@biomejs/biome"
@@ -1263,12 +1250,8 @@ packages:
       - npm
     filetypes:
       - javascript
-      - javascriptreact
       - json
-      - jsonc
-      - jsonl
       - typescript
-      - typescriptreact
   - id: black
     source: pypi
     coordinate: black
@@ -1424,8 +1407,6 @@ packages:
         target: bsc
     requires:
       - npm
-    filetypes:
-      - brighterscript
   - id: brighterscript-formatter
     source: npm
     coordinate: brighterscript-formatter
@@ -1442,8 +1423,6 @@ packages:
         target: bsfmt
     requires:
       - npm
-    filetypes:
-      - brighterscript
   - id: brunette
     source: pypi
     coordinate: brunette
@@ -1503,8 +1482,6 @@ packages:
         target: bslint
     requires:
       - npm
-    filetypes:
-      - brighterscript
   - id: buf
     source: github
     coordinate: bufbuild/buf
@@ -1574,7 +1551,7 @@ packages:
         bin:
           buf: buf-Windows-arm64.exe
     filetypes:
-      - proto
+      - protobuf
   - id: buildifier
     source: github
     coordinate: bazelbuild/buildtools
@@ -1631,7 +1608,7 @@ packages:
         bin:
           buildifier: buildifier-windows-amd64.exe
     filetypes:
-      - bzl
+      - starlark
   - id: c3-lsp
     source: github
     coordinate: pherrymason/c3-lsp
@@ -1759,8 +1736,6 @@ packages:
         target: format-cds
     requires:
       - npm
-    filetypes:
-      - cds
   - id: cfn-lint
     source: pypi
     coordinate: cfn-lint
@@ -1783,8 +1758,6 @@ packages:
       - python3
     filetypes:
       - json
-      - jsonc
-      - jsonl
       - yaml
   - id: checkmake
     source: github
@@ -1990,14 +1963,11 @@ packages:
       - python3
     filetypes:
       - c
+      - c-sharp
       - cpp
-      - cs
       - java
       - javascript
-      - javascriptreact
       - json
-      - jsonc
-      - jsonl
   - id: clang-tidy
     source: pypi
     coordinate: clang-tidy
@@ -2505,7 +2475,7 @@ packages:
         bin:
           cobol-language-support: extension/server/native/engine.exe
     filetypes:
-      - cobol
+      - python
   - id: codebook
     source: github
     coordinate: blopker/codebook
@@ -2584,7 +2554,6 @@ packages:
       - html
       - java
       - javascript
-      - javascriptreact
       - lua
       - markdown
       - php
@@ -2593,7 +2562,6 @@ packages:
       - rust
       - toml
       - typescript
-      - typescriptreact
   - id: codelldb
     source: github
     coordinate: vadimcn/vscode-lldb
@@ -2710,7 +2678,7 @@ packages:
         bin:
           codeql: codeql/codeql.exe
     filetypes:
-      - ql
+      - codeql
   - id: codespell
     source: pypi
     coordinate: codespell
@@ -2754,7 +2722,7 @@ packages:
     requires:
       - npm
     filetypes:
-      - coffee
+      - c-sharp
   - id: colorgen-nvim
     source: cargo
     coordinate: colorgen-nvim
@@ -2878,8 +2846,6 @@ packages:
         target: coq-lsp
     requires:
       - opam
-    filetypes:
-      - coq
   - id: cortex-debug
     source: openvsx
     coordinate: marus25/cortex-debug
@@ -3021,9 +2987,6 @@ packages:
             url: https://repo1.maven.org/maven2/org/opencds/cqf/cql/ls/cql-ls-service/5.1.0/cql-ls-service-5.1.0.jar
     requires:
       - java
-    filetypes:
-      - cql
-      - cqlang
   - id: cqlls
     source: cargo
     coordinate: cqlls
@@ -3044,9 +3007,6 @@ packages:
         target: cqlls
     requires:
       - cargo
-    filetypes:
-      - cql
-      - cqlang
   - id: crlfmt
     source: golang
     coordinate: github.com/cockroachdb/crlfmt
@@ -3135,7 +3095,7 @@ packages:
     requires:
       - dotnet
     filetypes:
-      - cs
+      - c-sharp
   - id: csharpier
     source: nuget
     coordinate: csharpier
@@ -3153,7 +3113,7 @@ packages:
     requires:
       - dotnet
     filetypes:
-      - cs
+      - c-sharp
   - id: cspell
     source: npm
     coordinate: cspell
@@ -3394,7 +3354,7 @@ packages:
     requires:
       - npm
     filetypes:
-      - cucumber
+      - gherkin
   - id: cue
     source: golang
     coordinate: cuelang.org/go/cmd/cue
@@ -3473,7 +3433,6 @@ packages:
       - python3
     filetypes:
       - jinja
-      - liquid
       - nunjucks
       - twig
   - id: custom-elements-languageserver
@@ -3508,8 +3467,6 @@ packages:
         target: cypher-language-server
     requires:
       - npm
-    filetypes:
-      - cypher
   - id: darker
     source: pypi
     coordinate: darker[black,isort,flynt]
@@ -3761,9 +3718,7 @@ packages:
           deno: deno.exe
     filetypes:
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: detekt
     source: github
     coordinate: detekt/detekt
@@ -3925,7 +3880,7 @@ packages:
     requires:
       - luarocks
     filetypes:
-      - tex
+      - latex
   - id: dingo
     source: golang
     coordinate: github.com/MadAppGang/dingo/cmd/dingo
@@ -4037,9 +3992,7 @@ packages:
       - python3
     filetypes:
       - go
-      - handlebars
       - jinja
-      - mustache
       - nunjucks
       - twig
   - id: docformatter
@@ -4077,6 +4030,8 @@ packages:
         target: docker-compose-langserver
     requires:
       - npm
+    filetypes:
+      - dockerfile
   - id: docker-compose-linter
     source: npm
     coordinate: dclint
@@ -4094,7 +4049,8 @@ packages:
     requires:
       - npm
     filetypes:
-      - yaml.docker-compose
+      - docker-compose
+      - yaml
   - id: docker-language-server
     source: github
     coordinate: docker/docker-language-server
@@ -4174,6 +4130,8 @@ packages:
             sha256: 978df7eec848ca3fff0f7f43e04ae55a8db8c3444e7775d7d108682783fa180f
         bin:
           docker-language-server: docker-language-server-windows-amd64-v0.20.2.exe
+    filetypes:
+      - dockerfile
   - id: dockerfile-language-server
     source: npm
     coordinate: dockerfile-language-server-nodejs
@@ -4191,6 +4149,8 @@ packages:
         target: docker-langserver
     requires:
       - npm
+    filetypes:
+      - dockerfile
   - id: dockerfmt
     source: golang
     coordinate: github.com/reteps/dockerfmt
@@ -4324,8 +4284,6 @@ packages:
             sha256: 771214659b86d2de5c8c5214e6d59484ceb0de8a87037d488ce37d6ca6f6cc1a
         bin:
           dotenv-linter: dotenv-linter.exe
-    filetypes:
-      - env
   - id: dprint
     source: github
     coordinate: dprint/dprint
@@ -4406,6 +4364,8 @@ packages:
           - name: drools-lsp-server-jar-with-dependencies.jar
             url: https://github.com/kiegroup/drools-lsp/releases/download/latest/drools-lsp-server-jar-with-dependencies.jar
             sha256: a11423a29fa77ecd7aabd98bdfa963262ad5dcc7c7cc74077e82c22ee15c020b
+    filetypes:
+      - drools
   - id: duster
     source: composer
     coordinate: tightenco/duster
@@ -4477,8 +4437,6 @@ packages:
             url: https://github.com/glehmann/earthlyls/releases/download/0.5.5/earthlyls-0.5.5-windows-amd64.zip
         bin:
           earthlyls: earthlyls-0.5.5-windows-amd64/earthlyls.exe
-    filetypes:
-      - earthfile
   - id: easy-coding-standard
     source: composer
     coordinate: symplify/easy-coding-standard
@@ -5063,8 +5021,6 @@ packages:
             sha256: efb7bfd5aa1c2643e6f892d627972b4cf00708b62fdaf39420247b47133f1a3b
         bin:
           erg: erg.exe
-    filetypes:
-      - erg
   - id: erg-language-server
     source: github
     coordinate: erg-lang/erg-language-server
@@ -5108,8 +5064,6 @@ packages:
             url: https://github.com/erg-lang/erg-language-server/releases/download/v0.1.12/els-x86_64-pc-windows-msvc.zip
         bin:
           els: els.exe
-    filetypes:
-      - erg
   - id: erlang-debugger
     source: github
     coordinate: erlang-ls/els_dap
@@ -5218,9 +5172,7 @@ packages:
       - npm
     filetypes:
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: eslint_d
     source: npm
     coordinate: eslint_d
@@ -5240,9 +5192,7 @@ packages:
       - npm
     filetypes:
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: eugene
     source: github
     coordinate: kaaveland/eugene
@@ -5477,9 +5427,7 @@ packages:
       - node
     filetypes:
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: fish-lsp
     source: npm
     coordinate: fish-lsp
@@ -5517,8 +5465,6 @@ packages:
       - npm
     filetypes:
       - json
-      - jsonc
-      - jsonl
   - id: flake8
     source: pypi
     coordinate: flake8
@@ -5578,8 +5524,6 @@ packages:
         target: flux-lsp
     requires:
       - cargo
-    filetypes:
-      - flux
   - id: foam-language-server
     source: npm
     coordinate: foam-language-server
@@ -6069,7 +6013,7 @@ packages:
         bin:
           ginko_ls: ginko_ls-x86_64-pc-windows-msvc/bin/ginko_ls.exe
     filetypes:
-      - dts
+      - devicetree
   - id: gitlab-ci-ls
     source: cargo
     coordinate: gitlab-ci-ls
@@ -6288,11 +6232,9 @@ packages:
     requires:
       - npm
     filetypes:
-      - handlebars
+      - glimmer
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: glow
     source: github
     coordinate: charmbracelet/glow
@@ -7080,6 +7022,8 @@ packages:
             url: https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-Windows-x86_64.exe
         bin:
           hadolint: hadolint-Windows-x86_64.exe
+    filetypes:
+      - dockerfile
   - id: haml-lint
     source: gem
     coordinate: haml_lint
@@ -7098,8 +7042,6 @@ packages:
         target: haml-lint
     requires:
       - gem
-    filetypes:
-      - haml
   - id: harper-ls
     source: github
     coordinate: elijah-potter/harper
@@ -7186,21 +7128,19 @@ packages:
           harper-ls: harper-ls.exe
     filetypes:
       - c
+      - c-sharp
       - cpp
-      - cs
       - go
       - java
       - javascript
-      - javascriptreact
+      - latex
       - lua
       - markdown
       - python
       - ruby
       - rust
-      - tex
       - toml
       - typescript
-      - typescriptreact
   - id: haskell-debug-adapter
     source: generic
     coordinate: phoityne/haskell-debug-adapter
@@ -7662,8 +7602,6 @@ packages:
             sha256: e2b7fa22a067bdde85ed4bbf2bb921677ee88c11478768b59f839592f56b4f23
         bin:
           hylo-language-server: hylo-language-server.exe
-    filetypes:
-      - hylo
   - id: hyprls
     source: github
     coordinate: hyprland-community/hyprls
@@ -8263,8 +8201,6 @@ packages:
           jq: jq-windows-amd64.exe
     filetypes:
       - json
-      - jsonc
-      - jsonl
   - id: jq-lsp
     source: golang
     coordinate: github.com/wader/jq-lsp
@@ -8310,9 +8246,7 @@ packages:
           js-debug-adapter: node:js-debug/src/dapDebugServer.js
     filetypes:
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: json-lsp
     source: npm
     coordinate: vscode-langservers-extracted
@@ -8332,8 +8266,6 @@ packages:
       - npm
     filetypes:
       - json
-      - jsonc
-      - jsonl
   - id: json-repair
     source: pypi
     coordinate: json-repair
@@ -8404,6 +8336,8 @@ packages:
             url: https://github.com/ajuvercr/jsonld-lsp/releases/download/v1.0.5/jsonld-language-server-x86_64-pc-windows-msvc.zip
         bin:
           jsonld-language-server: jsonld-language-server.exe
+    filetypes:
+      - json-ld
   - id: jsonlint
     source: npm
     coordinate: jsonlint
@@ -8422,8 +8356,6 @@ packages:
       - npm
     filetypes:
       - json
-      - jsonc
-      - jsonl
   - id: jsonnet-language-server
     source: golang
     coordinate: github.com/grafana/jsonnet-language-server
@@ -8519,7 +8451,6 @@ packages:
       - markdown
       - python
       - r
-      - rhelp
   - id: just-lsp
     source: github
     coordinate: terror/just-lsp
@@ -8884,8 +8815,6 @@ packages:
         target: kls
     requires:
       - npm
-    filetypes:
-      - kscript
   - id: kotlin-debug-adapter
     source: github
     coordinate: fwcd/kotlin-debug-adapter
@@ -9213,8 +9142,6 @@ packages:
         target: kulala-fmt
     requires:
       - npm
-    filetypes:
-      - http
   - id: language-server-bitbake
     source: npm
     coordinate: language-server-bitbake
@@ -9383,7 +9310,7 @@ packages:
         bin:
           latexindent: latexindent.exe
     filetypes:
-      - tex
+      - latex
   - id: lean-language-server
     source: npm
     coordinate: lean-language-server
@@ -9400,8 +9327,6 @@ packages:
         target: lean-language-server
     requires:
       - npm
-    filetypes:
-      - lean3
   - id: lelwel
     source: cargo
     coordinate: lelwel
@@ -9700,10 +9625,10 @@ packages:
           ltex-ls: ltex-ls-16.0.0/bin/ltex-ls
           ltex-cli: ltex-ls-16.0.0/bin/ltex-cli
     filetypes:
+      - latex
       - markdown
+      - nickel
       - rst
-      - tex
-      - text
   - id: ltex-ls-plus
     source: github
     coordinate: ltex-plus/ltex-ls-plus
@@ -9788,10 +9713,10 @@ packages:
           ltex-ls-plus: ltex-ls-plus-19.0.0/bin/ltex-ls-plus
           ltex-cli-plus: ltex-ls-plus-19.0.0/bin/ltex-cli-plus
     filetypes:
+      - latex
       - markdown
+      - nickel
       - rst
-      - tex
-      - text
   - id: lua-language-server
     source: github
     coordinate: LuaLS/lua-language-server
@@ -10050,7 +9975,6 @@ packages:
     filetypes:
       - html
       - javascript
-      - javascriptreact
   - id: m68k-lsp-server
     source: npm
     coordinate: m68k-lsp-server
@@ -10067,8 +9991,6 @@ packages:
         target: m68k-lsp-server
     requires:
       - npm
-    filetypes:
-      - nasm
   - id: markdown-oxide
     source: github
     coordinate: feel-ix-343/markdown-oxide
@@ -10217,8 +10139,6 @@ packages:
         target: marko-language-server
     requires:
       - npm
-    filetypes:
-      - marko
   - id: marksman
     source: github
     coordinate: artempyanykh/marksman
@@ -10435,7 +10355,7 @@ packages:
     requires:
       - npm
     filetypes:
-      - mdx
+      - markdown
   - id: mesonlsp
     source: github
     coordinate: JCWasmx86/mesonlsp
@@ -10612,7 +10532,6 @@ packages:
       - python3
     filetypes:
       - matlab
-      - octave
   - id: misspell
     source: golang
     coordinate: github.com/client9/misspell/cmd/misspell
@@ -10689,8 +10608,6 @@ packages:
         file: dfinity-foundation.vscode-motoko-0.23.0.vsix
     requires:
       - node
-    filetypes:
-      - motoko
   - id: move-analyzer
     source: cargo
     coordinate: move-analyzer
@@ -10861,8 +10778,7 @@ packages:
         bin:
           ms-terraform-lsp: ms-terraform-lsp.exe
     filetypes:
-      - terraform
-      - terraform-vars
+      - hcl
   - id: mutt-language-server
     source: pypi
     coordinate: mutt-language-server
@@ -11031,7 +10947,7 @@ packages:
         bin:
           netcoredbg: netcoredbg/netcoredbg.exe
     filetypes:
-      - cs
+      - c-sharp
       - fsharp
   - id: nextflow-language-server
     source: github
@@ -11056,8 +10972,6 @@ packages:
             sha256: 20326778651c5c5e5f40a570c2275d1f520419941624386a2b1a111f1dfa4b26
     requires:
       - java
-    filetypes:
-      - nextflow
   - id: nextls
     source: github
     coordinate: elixir-tools/next-ls
@@ -11428,7 +11342,7 @@ packages:
         bin:
           nomad: nomad
     filetypes:
-      - nomad
+      - hcl
   - id: nomicfoundation-solidity-language-server
     source: npm
     coordinate: "@nomicfoundation/solidity-language-server"
@@ -11540,8 +11454,6 @@ packages:
       - npm
     filetypes:
       - json
-      - jsonc
-      - jsonl
   - id: ocaml-lsp
     source: opam
     coordinate: ocaml-lsp-server
@@ -11760,7 +11672,7 @@ packages:
     requires:
       - dotnet
     filetypes:
-      - cs
+      - c-sharp
   - id: omnisharp-mono
     source: github
     coordinate: OmniSharp/omnisharp-roslyn
@@ -11818,7 +11730,7 @@ packages:
         bin:
           omnisharp-mono: OmniSharp.exe
     filetypes:
-      - cs
+      - c-sharp
   - id: opa
     source: github
     coordinate: open-policy-agent/opa
@@ -11953,9 +11865,6 @@ packages:
         files:
           - name: abl-lsp.jar
             url: https://github.com/vscode-abl/vscode-abl/releases/download/V1.4.21/abl-lsp.jar
-    filetypes:
-      - apex
-      - gnuplot
   - id: openscad-language-server
     source: cargo
     coordinate: openscad-language-server
@@ -12076,15 +11985,12 @@ packages:
       - graphql
       - html
       - javascript
-      - javascriptreact
       - json
-      - jsonc
-      - jsonl
+      - jsx
       - less
       - markdown
       - scss
       - typescript
-      - typescriptreact
       - vue
       - yaml
   - id: oxlint
@@ -12108,9 +12014,7 @@ packages:
       - npm
     filetypes:
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: palantir-java-format
     source: generic
     coordinate: palantir/palantir-java-format
@@ -12234,6 +12138,7 @@ packages:
     filetypes:
       - markdown
       - quarto
+      - rmarkdown
   - id: pbls
     source: cargo
     coordinate: pbls
@@ -12254,7 +12159,7 @@ packages:
     requires:
       - cargo
     filetypes:
-      - proto
+      - protobuf
   - id: perl-debug-adapter
     source: github
     coordinate: Nihilus118/perl-debug-adapter
@@ -12853,7 +12758,7 @@ packages:
             url: https://github.com/PowerShell/PowerShellEditorServices/releases/download/v4.7.0/PowerShellEditorServices.zip
             sha256: 5084f0326cc88539e9d880b08f6c52ce5be4672bb8ecee8921e35f8895a6b9d7
     filetypes:
-      - ps1
+      - powershell
   - id: prettier
     source: npm
     coordinate: prettier
@@ -12888,15 +12793,12 @@ packages:
       - graphql
       - html
       - javascript
-      - javascriptreact
       - json
-      - jsonc
-      - jsonl
+      - jsx
       - less
       - markdown
       - scss
       - typescript
-      - typescriptreact
       - vue
       - yaml
   - id: prettierd
@@ -12933,15 +12835,12 @@ packages:
       - graphql
       - html
       - javascript
-      - javascriptreact
       - json
-      - jsonc
-      - jsonl
+      - jsx
       - less
       - markdown
       - scss
       - typescript
-      - typescriptreact
       - vue
       - yaml
   - id: pretty-php
@@ -13156,7 +13055,7 @@ packages:
       - python3
     filetypes:
       - markdown
-      - text
+      - nickel
   - id: prosemd-lsp
     source: github
     coordinate: kitten/prosemd-lsp
@@ -13267,7 +13166,7 @@ packages:
           protolint: protolint.exe
           protoc-gen-protolint: protoc-gen-protolint.exe
     filetypes:
-      - proto
+      - protobuf
   - id: protols
     source: github
     coordinate: coder3101/protols
@@ -13324,7 +13223,7 @@ packages:
         bin:
           protols: protols.exe
     filetypes:
-      - proto
+      - protobuf
   - id: psalm
     source: composer
     coordinate: vimeo/psalm
@@ -13992,9 +13891,7 @@ packages:
           quick-lint-js: bin/quick-lint-js.exe
     filetypes:
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: r-languageserver
     source: github
     coordinate: mason-org/r-languageserver
@@ -14027,7 +13924,6 @@ packages:
           r-languageserver: ./bin/r-languageserver.cmd
     filetypes:
       - r
-      - rhelp
   - id: raku-navigator
     source: github
     coordinate: bscan/RakuNavigator
@@ -14053,7 +13949,7 @@ packages:
     requires:
       - node
     filetypes:
-      - raku
+      - perl
   - id: rassumfrassum
     source: pypi
     coordinate: rassumfrassum
@@ -14127,8 +14023,6 @@ packages:
             url: https://github.com/jaredly/reason-language-server/releases/download/1.7.13/rls-windows.zip
         bin:
           reason-language-server: rls-windows/reason-language-server.exe
-    filetypes:
-      - reason
   - id: reformat-gherkin
     source: pypi
     coordinate: reformat-gherkin
@@ -14146,7 +14040,7 @@ packages:
     requires:
       - python3
     filetypes:
-      - cucumber
+      - gherkin
   - id: refurb
     source: pypi
     coordinate: refurb
@@ -14495,8 +14389,6 @@ packages:
             sha256: e8378bdec9fbeaf8f7bae49159a7b43d42050b047375521799984311dcda7078
         bin:
           roc_language_server: roc_nightly-macos_x86_64-2025-09-09-d73ea109/roc_language_server
-    filetypes:
-      - roc
   - id: roslyn-language-server
     source: nuget
     coordinate: roslyn-language-server
@@ -14517,7 +14409,7 @@ packages:
     requires:
       - dotnet
     filetypes:
-      - cs
+      - c-sharp
   - id: rpm_lsp_server
     source: pypi
     coordinate: rpm-spec-language-server
@@ -14535,8 +14427,6 @@ packages:
         target: rpm_lsp_server
     requires:
       - python3
-    filetypes:
-      - spec
   - id: rpmlint
     source: pypi
     coordinate: rpmlint
@@ -14627,6 +14517,8 @@ packages:
             sha256: f6014aff9d192690cad69cd7df2214cc73c86ce9642cf6b74c1ef9b7991c4c4c
         bin:
           rshtml-analyzer: rshtml-analyzer.exe
+    filetypes:
+      - rshtml
   - id: rstcheck
     source: pypi
     coordinate: rstcheck
@@ -15136,9 +15028,8 @@ packages:
     filetypes:
       - html
       - javascript
-      - javascriptreact
+      - jsx
       - typescript
-      - typescriptreact
       - vue
   - id: salt-lint
     source: pypi
@@ -15156,8 +15047,6 @@ packages:
         target: salt-lint
     requires:
       - python3
-    filetypes:
-      - salt
   - id: salt-lsp
     source: pypi
     coordinate: salt-lsp
@@ -15175,8 +15064,6 @@ packages:
         target: salt_lsp_server
     requires:
       - python3
-    filetypes:
-      - salt
   - id: sandbox-runtime
     source: npm
     coordinate: "@anthropic-ai/sandbox-runtime"
@@ -15269,20 +15156,16 @@ packages:
     requires:
       - python3
     filetypes:
-      - cs
+      - c-sharp
       - go
       - java
       - javascript
-      - javascriptreact
       - json
-      - jsonc
-      - jsonl
       - php
       - python
       - ruby
       - scala
       - typescript
-      - typescriptreact
   - id: serve-d
     source: github
     coordinate: Pure-D/serve-d
@@ -15354,7 +15237,7 @@ packages:
     requires:
       - dotnet
     filetypes:
-      - cs
+      - c-sharp
       - fsharp
   - id: shellcheck
     source: github
@@ -15506,8 +15389,6 @@ packages:
           shfmt: shfmt_v3.14.1_windows_amd64.exe
     filetypes:
       - bash
-      - sh
-      - zsh
   - id: shopify-cli
     source: npm
     coordinate: "@shopify/cli"
@@ -15526,8 +15407,6 @@ packages:
         target: shopify
     requires:
       - npm
-    filetypes:
-      - liquid
   - id: shuck
     source: github
     coordinate: ewhauser/shuck
@@ -15598,8 +15477,6 @@ packages:
           shuck: shuck.exe
     filetypes:
       - bash
-      - sh
-      - zsh
   - id: sith-language-server
     source: github
     coordinate: LaBatata101/sith-language-server
@@ -16054,28 +15931,26 @@ packages:
         bin:
           snyk: snyk-win.exe
     filetypes:
-      - apex
+      - c-sharp
       - cpp
-      - cs
       - dart
+      - dockerfile
       - elixir
       - go
       - groovy
+      - hcl
       - helm
       - java
       - javascript
-      - javascriptreact
       - kotlin
+      - latex
       - php
       - python
       - ruby
       - rust
       - scala
       - swift
-      - terraform
-      - terraform-vars
       - typescript
-      - typescriptreact
   - id: snyk-ls
     source: github
     coordinate: snyk/snyk-ls
@@ -16403,21 +16278,19 @@ packages:
       - java
     filetypes:
       - c
+      - c-sharp
       - cpp
-      - cs
       - css
+      - dockerfile
       - go
+      - hcl
       - html
       - java
       - javascript
-      - javascriptreact
+      - nickel
       - php
       - python
-      - terraform
-      - terraform-vars
-      - text
       - typescript
-      - typescriptreact
       - xml
       - yaml
   - id: sorbet
@@ -16490,8 +16363,6 @@ packages:
       - node
     filetypes:
       - json
-      - jsonc
-      - jsonl
       - yaml
   - id: sphinx-lint
     source: pypi
@@ -16553,8 +16424,6 @@ packages:
         target: spyglassmc-language-server
     requires:
       - npm
-    filetypes:
-      - mcfunction
   - id: sql-formatter
     source: npm
     coordinate: sql-formatter
@@ -16789,8 +16658,6 @@ packages:
         target: stan-language-server
     requires:
       - npm
-    filetypes:
-      - stan
   - id: standardjs
     source: npm
     coordinate: standard
@@ -16810,7 +16677,6 @@ packages:
       - npm
     filetypes:
       - javascript
-      - javascriptreact
   - id: standardrb
     source: gem
     coordinate: standard
@@ -17014,7 +16880,6 @@ packages:
     filetypes:
       - css
       - less
-      - sass
       - scss
   - id: stylelint-language-server
     source: npm
@@ -17198,7 +17063,6 @@ packages:
           superhtml: superhtml.exe
     filetypes:
       - html
-      - superhtml
   - id: svelte-language-server
     source: npm
     coordinate: svelte-language-server
@@ -17400,11 +17264,9 @@ packages:
           symfony-lsp: symfony-lsp-v0.24.2-windows-x64/symfony-lsp.exe
     filetypes:
       - javascript
-      - javascriptreact
       - php
       - twig
       - typescript
-      - typescriptreact
       - yaml
   - id: systemd-lsp
     source: github
@@ -17683,7 +17545,7 @@ packages:
         bin:
           tectonic: tectonic.exe
     filetypes:
-      - tex
+      - latex
   - id: templ
     source: github
     coordinate: a-h/templ
@@ -17872,8 +17734,7 @@ packages:
         bin:
           terraform: terraform.exe
     filetypes:
-      - terraform
-      - terraform-vars
+      - hcl
   - id: terraform-ls
     source: generic
     coordinate: hashicorp/terraform-ls
@@ -17962,8 +17823,7 @@ packages:
         bin:
           terraform-ls: terraform-ls.exe
     filetypes:
-      - terraform
-      - terraform-vars
+      - hcl
   - id: terragrunt-ls
     source: github
     coordinate: gruntwork-io/terragrunt-ls
@@ -18092,7 +17952,7 @@ packages:
         bin:
           tex-fmt: tex-fmt.exe
     filetypes:
-      - tex
+      - latex
   - id: texlab
     source: github
     coordinate: latex-lsp/texlab
@@ -18181,7 +18041,7 @@ packages:
         bin:
           texlab: texlab.exe
     filetypes:
-      - tex
+      - latex
   - id: textlint
     source: npm
     coordinate: textlint
@@ -18201,7 +18061,7 @@ packages:
       - npm
     filetypes:
       - markdown
-      - text
+      - nickel
   - id: textlsp
     source: pypi
     coordinate: textLSP
@@ -18222,9 +18082,9 @@ packages:
     requires:
       - python3
     filetypes:
+      - latex
+      - nickel
       - org
-      - tex
-      - text
   - id: tflint
     source: github
     coordinate: terraform-linters/tflint
@@ -18290,8 +18150,7 @@ packages:
         bin:
           tflint: tflint.exe
     filetypes:
-      - terraform
-      - terraform-vars
+      - hcl
   - id: tfsec
     source: github
     coordinate: aquasecurity/tfsec
@@ -18349,8 +18208,7 @@ packages:
         bin:
           tfsec: tfsec-windows-amd64.exe
     filetypes:
-      - terraform
-      - terraform-vars
+      - hcl
   - id: thriftls
     source: github
     coordinate: joyme123/thrift-ls
@@ -18691,7 +18549,7 @@ packages:
         bin:
           tofu-ls: tofu-ls.exe
     filetypes:
-      - opentofu
+      - hcl
   - id: tombi
     source: github
     coordinate: tombi-toml/tombi
@@ -18833,12 +18691,9 @@ packages:
     filetypes:
       - bash
       - json
-      - jsonc
-      - jsonl
       - nickel
       - ocaml
-      - ocamllex
-      - query
+      - ocaml-interface
       - toml
   - id: tree-sitter-cli
     source: github
@@ -18982,23 +18837,21 @@ packages:
           trivy: trivy.exe
     filetypes:
       - c
+      - c-sharp
       - cpp
-      - cs
       - dart
+      - dockerfile
       - elixir
       - go
+      - hcl
       - helm
       - java
       - javascript
-      - javascriptreact
       - php
       - python
       - ruby
       - rust
-      - terraform
-      - terraform-vars
       - typescript
-      - typescriptreact
   - id: trufflehog
     source: github
     coordinate: trufflesecurity/trufflehog
@@ -19078,7 +18931,6 @@ packages:
       - npm
     filetypes:
       - typescript
-      - typescriptreact
   - id: ts_query_ls
     source: github
     coordinate: ribru17/ts_query_ls
@@ -19134,8 +18986,6 @@ packages:
             sha256: 5d1c2b67109fcd25b468526354539e015b199f0ee8b01ddd03e88779441d722f
         bin:
           ts_query_ls: ts_query_ls.exe
-    filetypes:
-      - query
   - id: tsc
     source: npm
     coordinate: typescript
@@ -19160,9 +19010,7 @@ packages:
       - npm
     filetypes:
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: tsp-server
     source: npm
     coordinate: "@typespec/compiler"
@@ -19198,8 +19046,6 @@ packages:
         target: turtle-language-server
     requires:
       - npm
-    filetypes:
-      - turtle
   - id: twig-cs-fixer
     source: composer
     coordinate: vincentlanglet/twig-cs-fixer
@@ -19308,9 +19154,7 @@ packages:
       - npm
     filetypes:
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: typos
     source: github
     coordinate: crate-ci/typos
@@ -19881,9 +19725,9 @@ packages:
         bin:
           vale: vale.exe
     filetypes:
+      - latex
       - markdown
-      - tex
-      - text
+      - nickel
   - id: vale-ls
     source: github
     coordinate: errata-ai/vale-ls
@@ -19942,7 +19786,7 @@ packages:
           vale-ls: vale-ls.exe
     filetypes:
       - markdown
-      - text
+      - nickel
   - id: vectorcode
     source: pypi
     coordinate: VectorCode[lsp,mcp]
@@ -20117,8 +19961,6 @@ packages:
             sha256: c818c6bd31da4410d9279af60fd7d438ca6ab09487e8265d92a19576037c22a4
         bin:
           veryl-ls: veryl-ls.exe
-    filetypes:
-      - veryl
   - id: vespa-language-server
     source: github
     coordinate: vespa-engine/vespa
@@ -20144,9 +19986,6 @@ packages:
           vespa-language-server: vespa-language-server_2.6.2.jar
     requires:
       - java
-    filetypes:
-      - sd
-      - yql
   - id: vetur-vls
     source: npm
     coordinate: vls
@@ -20244,8 +20083,6 @@ packages:
             sha256: ab86074af6ac9d6b719f67aa5ee557601ddc1d675dca4999a3a9d69604f73400
     requires:
       - node
-    filetypes:
-      - visualforce
   - id: vls
     source: github
     coordinate: vlang/vls
@@ -20427,9 +20264,7 @@ packages:
       - npm
     filetypes:
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: vue-language-server
     source: npm
     coordinate: "@vue/language-server"
@@ -20549,8 +20384,6 @@ packages:
             sha256: fce0e26b45e93a594bc36cee66041b3adddfe6daf9ee314f2d5e01953bafee76
         bin:
           wat_server: wat_server.exe
-    filetypes:
-      - wat
   - id: wc-language-server
     source: github
     coordinate: wc-toolkit/wc-language-server
@@ -20614,9 +20447,7 @@ packages:
     filetypes:
       - html
       - javascript
-      - javascriptreact
       - typescript
-      - typescriptreact
   - id: wgsl-analyzer
     source: github
     coordinate: wgsl-analyzer/wgsl-analyzer

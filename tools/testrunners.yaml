@@ -1,4 +1,4 @@
-schema_version: 2
+schema_version: 3
 upstream:
   source: hand maintained in registry
 testrunners:
@@ -13,7 +13,7 @@ testrunners:
       - list
       - --message-format
       - oneline
-    pattern: '^\S+ (?P<name>\S.*)$'
+    pattern: ^\S+ (?P<name>\S.*)$
     coverage:
       path: lcov.info
       format: lcov
@@ -27,7 +27,7 @@ testrunners:
       - test
       - --
       - --list
-    pattern: '^(?P<name>\S+): test$'
+    pattern: "^(?P<name>\\S+): test$"
     coverage:
       path: lcov.info
       format: lcov
@@ -42,7 +42,7 @@ testrunners:
       - -list
       - .*
       - ./...
-    pattern: '^(?P<name>(Test|Benchmark|Example|Fuzz)\w*)$'
+    pattern: ^(?P<name>(Test|Benchmark|Example|Fuzz)\w*)$
     coverage:
       path: coverage.out
       format: go_cover
@@ -58,16 +58,16 @@ testrunners:
       - pytest
       - --collect-only
       - -q
-    pattern: '^(?P<file>[^:\s]+\.py)::(?P<name>\S+)$'
+    pattern: ^(?P<file>[^:\s]+\.py)::(?P<name>\S+)$
     coverage:
       path: coverage.xml
       format: cobertura
   - id: jest
     filetypes:
       - javascript
-      - javascriptreact
+      - jsx
+      - tsx
       - typescript
-      - typescriptreact
     root_markers:
       - jest.config.js
       - jest.config.ts
@@ -76,16 +76,16 @@ testrunners:
     cmd:
       - jest
       - --listTests
-    pattern: '^(?P<file>/\S+)$'
+    pattern: ^(?P<file>/\S+)$
     coverage:
       path: coverage/lcov.info
       format: lcov
   - id: vitest
     filetypes:
       - javascript
-      - javascriptreact
+      - jsx
+      - tsx
       - typescript
-      - typescriptreact
       - vue
     root_markers:
       - vitest.config.ts
@@ -94,7 +94,7 @@ testrunners:
     cmd:
       - vitest
       - list
-    pattern: '^(?P<file>\S+?) > (?P<name>.+)$'
+    pattern: ^(?P<file>\S+?) > (?P<name>.+)$
     coverage:
       path: coverage/lcov.info
       format: lcov
@@ -107,15 +107,15 @@ testrunners:
     cmd:
       - phpunit
       - --list-tests
-    pattern: '^ - (?P<name>\S+)$'
+    pattern: ^ - (?P<name>\S+)$
     coverage:
       path: build/logs/clover.xml
       format: clover
   - id: dotnet-test
     filetypes:
-      - cs
+      - c-sharp
     cmd:
       - dotnet
       - test
       - --list-tests
-    pattern: '^    (?P<name>\S.*)$'
+    pattern: ^    (?P<name>\S.*)$
