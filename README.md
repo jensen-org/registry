@@ -269,6 +269,18 @@ the attributes worth showing (`show`), the types it nests in (`group_parent`) wi
 (`parent_ref`), and whether it is drawn compact. The `tools` bundle merges every file into its `architecture` key as
 `{ schema_version, types }`.
 
+`google.yaml` is generated, never hand edited: `snapshot-google.mjs` reads the `hashicorp/google` provider schema (`tofu providers schema -json`)
+and the provider's `website/docs/r` pages at the pinned tag into `google.input.json`, and `generate-google.mjs` applies the curated
+`google.rules.mjs` (containers, names, roles, compact types) to it. The resource descriptions come from the provider documentation
+(`hashicorp/terraform-provider-google`, MPL-2.0, text in `LICENSES/MPL-2.0.txt`). `node architecture/coverage-google.mjs` fails when the
+snapshot and `google.yaml` disagree on a type or when `google.yaml` is not what the generator writes.
+
+`aws.yaml` is generated the same way: `extract-aws.mjs` reads the resource types registered by `hashicorp/terraform-provider-aws`
+(`internal/service/*/service_package_gen.go`) and their `website/docs/r` pages at a pinned tag into `aws-snapshot.json`, and `generate-aws.mjs`
+applies the curated `aws-rules.mjs` (containers and the attributes that reach them, service names, roles, compact types). The provider is MPL-2.0
+(text in `LICENSES/MPL-2.0.txt`) and the descriptions come from its docs. `node architecture/coverage-aws.mjs` prints the counts and fails when
+the snapshot and `aws.yaml` disagree on a type, a `parent_ref` names an attribute the docs do not list, or `aws.yaml` is not what the generator writes.
+
 ## Plugins
 
 `plugins/sources.yaml` lists the repositories that publish plugins, with the tag prefix of each plugin and its category. `track` reads the newest settled release of each, takes

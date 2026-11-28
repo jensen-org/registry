@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import { ROOT, entryFiles, readYaml } from "../lib.mjs";
+import { awsCoverage } from "./coverage-aws.mjs";
 
 export const architectureCheck = () => {
   const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
@@ -44,4 +45,5 @@ export const architectureFiles = () => entryFiles("architecture").map((path) => 
 
 export function validateArchitecture({ problems }) {
   problems.push(...architectureProblems(architectureFiles()));
+  problems.push(...awsCoverage().problems);
 }
