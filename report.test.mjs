@@ -5,7 +5,6 @@ import { coverage, formatReport, regressions } from "./report.mjs";
 const input = {
   filetypes: [{ id: "rust" }, { id: "cs", grammar: "c_sharp" }, { id: "odd" }],
   grammars: [{ id: "rust", queries: [{ name: "tags" }, { name: "imports" }] }, { id: "c_sharp", queries: [{ name: "tags" }] }],
-  sources: { skip: [{ id: "vim", reason: "x" }] },
   servers: [{ id: "ra", filetypes: ["rust"] }],
   formatters: [{ id: "rustfmt", filetypes: ["rust"] }],
   linters: [],
@@ -19,11 +18,10 @@ test("coverage counts what each filetype has and names what is missing", () => {
   assert.deepEqual(result.withoutGrammar, ["odd"]);
   assert.deepEqual(result.queries, { tags: 2, locals: 0, injections: 0, imports: 1, metrics: 0 });
   assert.deepEqual(result.grammarsWithoutImports, ["c_sharp"]);
-  assert.equal(result.ledger, 1);
 });
 
 test("the report is readable at a glance", () => {
-  assert.match(formatReport(coverage(input)), /filetypes 3, grammars 2, ledger 1/);
+  assert.match(formatReport(coverage(input)), /filetypes 3, grammars 2/);
 });
 
 test("a count that drops below the committed baseline is a regression and a rise is not", () => {

@@ -10,7 +10,6 @@
     "track": "node registry.mjs track",
     "queries": "node registry.mjs queries",
     "discover": "node registry.mjs discover",
-    "seed": "node registry.mjs seed",
     "test": "node --test"
   },
   "dependencies": {
@@ -18,6 +17,7 @@
     "fflate": "0.8.3",
     "luaparse": "0.3.1",
     "p-map": "7.1.1",
+    "semver": "7.8.6",
     "simple-icons": "16.35.0",
     "web-tree-sitter": "0.26.7",
     "yaml": "2.9.1"

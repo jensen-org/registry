@@ -2,17 +2,14 @@ import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import pMap from "p-map";
 import { ROOT, SCHEMA_VERSION, dump, getBytes, github, readYaml, sha256, writeText, schemaHeader } from "../lib.mjs";
-import { canonical, loadParsers, repoPath } from "./discover.mjs";
+import { canonical, repoPath, wantedParsers } from "./discover.mjs";
 import { GENERATED_NAMES, generateQueries } from "./generate.mjs";
 import { queryEntries, queryPath, writeQuery } from "./track.mjs";
 
 export const BUILDABLE_FILE = "grammars/buildable.yaml";
-export const BUILDABLE_REASON = /^no wasm published upstream|^no crates\.io release|has no grammar at|above the \d+ MB/;
 const UPSTREAM_QUERIES = ["tags", "locals", "injections", "imports"];
 const FULL_SHA = /^[0-9a-f]{40}$/;
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-
-export const isBuildable = (skipped) => BUILDABLE_REASON.test(skipped.reason);
 
 export const defaultIo = {
   commit: async (repo, ref) => (await github(`/repos/${repo}/commits/${encodeURIComponent(ref)}`)).sha,
@@ -48,11 +45,11 @@ async function upstreamQueries(repo, revision, location, io) {
   return found;
 }
 
-export async function buildableEntries({ skipped, parsers, previous = new Map(), io = defaultIo, log = console.log }) {
+export async function buildableEntries({ ids, parsers, previous = new Map(), io = defaultIo, log = console.log }) {
   const left = [];
   const entries = await pMap(
-    skipped.filter(isBuildable),
-    async ({ id }) => {
+    ids,
+    async (id) => {
       const nvim = parsers.get(id);
       if (!nvim?.revision) return void left.push(`${id}: nvim-treesitter lists no revision`);
       const parser = canonical(id, nvim);
@@ -81,12 +78,11 @@ export async function buildableEntries({ skipped, parsers, previous = new Map(),
   return grammars;
 }
 
-export async function trackBuildable({ sources, installed, io = defaultIo, log = console.log }) {
-  const parsers = await loadParsers(sources);
+export async function trackBuildable({ parsers, installed, filetypes, io = defaultIo, log = console.log }) {
   const taken = new Set(installed.map((grammar) => grammar.id));
-  const skipped = (sources.skip ?? []).filter((entry) => !taken.has(entry.id));
+  const ids = wantedParsers(parsers, filetypes).map(([name]) => name).filter((id) => !taken.has(id));
   const previous = new Map((existsSync(join(ROOT, BUILDABLE_FILE)) ? (readYaml(BUILDABLE_FILE).grammars ?? []) : []).map((entry) => [entry.id, entry]));
-  const grammars = await buildableEntries({ skipped, parsers, previous, io, log });
+  const grammars = await buildableEntries({ ids, parsers, previous, io, log });
   writeText(BUILDABLE_FILE, schemaHeader("grammars", "buildableFile") + dump({ schema_version: SCHEMA_VERSION, grammars }));
   return grammars;
 }
