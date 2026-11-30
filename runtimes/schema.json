@@ -165,12 +165,6 @@
         "system_prompt_flag": {
           "type": "string"
         },
-        "prompt_flag": {
-          "type": "string"
-        },
-        "positional_prompt": {
-          "type": "boolean"
-        },
         "writable_root_flag": {
           "type": "string"
         },
