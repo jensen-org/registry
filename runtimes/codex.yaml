@@ -36,7 +36,6 @@ launch:
   writable_root_flag: --add-dir
   print_args:
     - exec
-  positional_prompt: true
 transcript:
   format: codex_rollout
   locations:

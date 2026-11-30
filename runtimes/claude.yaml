@@ -48,7 +48,6 @@ launch:
     - --tools
     - ""
   system_prompt_flag: --system-prompt
-  positional_prompt: true
 transcript:
   format: claude_jsonl
   locations:

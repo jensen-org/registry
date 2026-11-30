@@ -16,7 +16,6 @@ export function validateRuntimes({ check, index, problems, same }) {
     if (mcp.via === "command" && !mcp.add?.includes("{bin}")) fail(`${path}: the MCP add command must name {bin}`);
     if (mcp.via === "file" && !mcp.config) fail(`${path}: file MCP must name its config`);
     if (entry.skills.mode === "folder" && !entry.skills.path) fail(`${path}: folder skills must name a path`);
-    if (entry.launch?.positional_prompt && entry.launch?.prompt_flag) fail(`${path}: one interactive prompt style only`);
     const document = entry.launch?.document?.document;
     if (document !== undefined) {
       try {
