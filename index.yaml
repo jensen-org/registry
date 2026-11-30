@@ -1561,6 +1561,9 @@ runtimes:
         - --tools
         - ""
       system_prompt_flag: --system-prompt
+      resume_args:
+        - --resume
+        - '{session}'
     transcript:
       format: claude_jsonl
       locations:
@@ -1680,6 +1683,9 @@ runtimes:
       writable_root_flag: --add-dir
       print_args:
         - exec
+      resume_args:
+        - resume
+        - '{session}'
     transcript:
       format: codex_rollout
       locations:
@@ -1875,6 +1881,9 @@ runtimes:
       writable_root_flag: --include-directories
       print_args:
         - -p
+      resume_args:
+        - --resume
+        - '{session}'
     transcript:
       format: gemini_chat
       locations:
@@ -2114,6 +2123,9 @@ runtimes:
       document:
         variable: OPENCODE_CONFIG_CONTENT
         document: '{"agent":{"ask":{"description":"Ask before editing files or running commands","mode":"primary","permission":{"edit":"ask","bash":"ask"}}}}'
+      resume_args:
+        - --session
+        - '{session}'
     transcript:
       format: opencode_sqlite
       locations:

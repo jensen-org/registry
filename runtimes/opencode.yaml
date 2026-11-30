@@ -38,6 +38,9 @@ launch:
   document:
     variable: OPENCODE_CONFIG_CONTENT
     document: '{"agent":{"ask":{"description":"Ask before editing files or running commands","mode":"primary","permission":{"edit":"ask","bash":"ask"}}}}'
+  resume_args:
+    - --session
+    - '{session}'
 transcript:
   format: opencode_sqlite
   locations:

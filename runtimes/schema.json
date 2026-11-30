@@ -165,6 +165,9 @@
         "system_prompt_flag": {
           "type": "string"
         },
+        "resume_args": {
+          "$ref": "#/$defs/strings"
+        },
         "writable_root_flag": {
           "type": "string"
         },
