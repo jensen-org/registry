@@ -127,6 +127,14 @@ export async function getBytes(url, retry) {
   return Buffer.from(await response.arrayBuffer());
 }
 
+export async function hashUrl(url, retry) {
+  const response = await fetchWithRetry(url, { headers: { "user-agent": "jensen-registry" } }, retry);
+  if (!response.ok) throw await answeredError(url, response);
+  const hash = createHash("sha256");
+  for await (const chunk of response.body) hash.update(chunk);
+  return hash.digest("hex");
+}
+
 const githubHeaders = process.env.GITHUB_TOKEN
   ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: "application/vnd.github+json" }
   : { accept: "application/vnd.github+json" };

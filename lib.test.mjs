@@ -3,7 +3,7 @@ import { afterEach, test } from "node:test";
 import { checksummed, getBytes, getJson } from "./lib.mjs";
 import { requiresOf } from "./tools/generate.mjs";
 import { filetypeEntries } from "./tools/sources/filetype.mjs";
-import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageRequirementProblems, serverPriorityProblems, workspaceServerProblems } from "./tools/validate.mjs";
+import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageDigestProblems, packageRequirementProblems, serverPriorityProblems, workspaceServerProblems } from "./tools/validate.mjs";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -130,4 +130,9 @@ test("a package requires the programs its client and its launchers need", () => 
 
 test("checksums.txt vouches for index.yaml, the contract every registry client reads", () => {
   assert.deepEqual(checksummed(), ["index.yaml"]);
+});
+
+test("an artifact file without a sha256 is a problem", () => {
+  const packages = [{ id: "jdtls", artifacts: [{ files: [{ name: "a", url: "https://x.test/a", sha256: "ab".repeat(32) }, { name: "b", url: "https://x.test/b" }] }] }];
+  assert.deepEqual(packageDigestProblems(packages), ["tools/packages.yaml: jdtls https://x.test/b has no sha256"]);
 });

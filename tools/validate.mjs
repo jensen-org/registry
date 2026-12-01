@@ -78,6 +78,18 @@ export function workspaceServerProblems(servers) {
 
 const RUNTIME_NAME = /^[a-z0-9][a-z0-9._+-]*$/;
 
+export function packageDigestProblems(packages) {
+  const problems = [];
+  for (const pkg of packages) {
+    for (const artifact of pkg.artifacts ?? []) {
+      for (const file of artifact.files ?? []) {
+        if (file.url && !SHA256.test(file.sha256 ?? "")) problems.push(`tools/packages.yaml: ${pkg.id} ${file.url} has no sha256`);
+      }
+    }
+  }
+  return problems;
+}
+
 export function packageRequirementProblems(packages) {
   const problems = [];
   for (const pkg of packages) {
@@ -149,7 +161,7 @@ export function validateOffline({ problems }) {
   const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars ?? []).map((entry) => entry.id));
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
-  problems.push(...serverPriorityProblems(data.servers), ...workspaceServerProblems(data.servers), ...packageRequirementProblems(data.packages));
+  problems.push(...serverPriorityProblems(data.servers), ...workspaceServerProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name] ?? []) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);
