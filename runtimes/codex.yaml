@@ -36,7 +36,9 @@ launch:
   writable_root_flag: --add-dir
   print_args:
     - exec
-  positional_prompt: true
+  resume_args:
+    - resume
+    - '{session}'
 transcript:
   format: codex_rollout
   locations:

@@ -1,0 +1,24 @@
+; generated from node-types.json by registry.mjs
+(block_def) @function
+(elseif) @branch
+(elseif_command) @branch
+(foreach) @loop
+(foreach) @nesting
+(foreach_command) @loop
+(foreach_command) @nesting
+(foreach_loop) @loop
+(foreach_loop) @nesting
+(function_def) @function
+(if) @branch
+(if) @nesting
+(if_command) @branch
+(if_command) @nesting
+(if_condition) @branch
+(if_condition) @nesting
+(macro_def) @function
+(while) @loop
+(while) @nesting
+(while_command) @loop
+(while_command) @nesting
+(while_loop) @loop
+(while_loop) @nesting

@@ -1,0 +1,10 @@
+[
+  "bas: basic, freebasic",
+  "cl: common-lisp, opencl",
+  "fs: forth, fsharp",
+  "inc: pascal, php, sourcepawn",
+  "pl: perl, prolog",
+  "properties: ini, properties",
+  "sc: scala, supercollider",
+  "v: v, verilog"
+]

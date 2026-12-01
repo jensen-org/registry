@@ -1,2 +1,0 @@
-(function_declaration name: (_) @name) @definition.function
-(type_definition name: (_) @name) @definition.type

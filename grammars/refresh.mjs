@@ -1,0 +1,50 @@
+//! Brings the grammars that grammars/sources.yaml pins up to date: newer crate releases of the ones it lists and parsers it does not list yet.
+
+import semver from "semver";
+import { githubCommitLatest } from "../latest.mjs";
+import { CRATES_PAUSE_MS, canonical, pause, release, resolveCrates, wantedParsers } from "./discover.mjs";
+import { adoptUpstreamWasm } from "./upstream.mjs";
+
+const MINIMUM_PARSERS = 100;
+const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+
+export async function latestParsersPin(sources, io = { head: githubCommitLatest }) {
+  return { ...sources, upstream: { ...sources.upstream, sha: await io.head(sources.upstream.repo) } };
+}
+
+export function requireParsers(parsers, upstream) {
+  if (parsers.size < MINIMUM_PARSERS) throw new Error(`${upstream.repo} at ${upstream.sha} lists ${parsers.size} parsers, fewer than the ${MINIMUM_PARSERS} expected, so its parsers file changed shape`);
+}
+
+export async function refreshSources({ sources, parsers, filetypes, lookup = release, resolve = resolveCrates, adopt = adoptUpstreamWasm, pauseMs = CRATES_PAUSE_MS, log = console.log }) {
+  const kept = [];
+  const bumped = [];
+  for (const grammar of sources.grammars) {
+    const nvim = parsers.get(grammar.id);
+    if (!nvim) {
+      kept.push(grammar);
+      continue;
+    }
+    await pause(pauseMs);
+    const latest = await lookup(grammar.crate, canonical(grammar.id, nvim));
+    if (!latest || !semver.gt(latest, grammar.version)) {
+      kept.push(grammar);
+      continue;
+    }
+    const { upstream_wasm: previous, ...bare } = grammar;
+    const { sources: next, adopted } = await adopt({ sources: { ...sources, grammars: [{ ...bare, version: latest }] }, parsers, log });
+    if (adopted.length) {
+      bumped.push(grammar.id);
+      kept.push(next.grammars[0]);
+    } else {
+      kept.push({ ...grammar, upstream_wasm: previous });
+    }
+  }
+  const known = new Set(kept.map((grammar) => grammar.id));
+  const wanted = wantedParsers(parsers, filetypes).filter(([name]) => !known.has(name));
+  const { added } = await resolve(wanted, { known, log, pauseMs });
+  const { sources: withNew } = await adopt({ sources: { ...sources, grammars: added }, parsers, log });
+  const fresh = withNew.grammars.filter((grammar) => grammar.upstream_wasm);
+  log(`${bumped.length} grammars moved to a newer release, ${fresh.length} parsers are installable for the first time`);
+  return { ...sources, grammars: [...kept, ...fresh].sort(byId) };
+}

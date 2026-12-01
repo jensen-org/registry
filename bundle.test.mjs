@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { unzipSync } from "fflate";
 import { RESOURCES, bundleOf, bundleProblems, buildBundles } from "./bundle.mjs";
+import { architectureCheck } from "./architecture/validate.mjs";
 import { sha256, validator } from "./lib.mjs";
 
 test("every top level resource gets one bundle and checksums.txt names each by its sha256", () => {
@@ -33,6 +34,14 @@ test("a bundle unzips to the resource it names and nothing else", () => {
 
 test("the real repository builds without a duplicate id", () => {
   assert.deepEqual(bundleProblems(), []);
+});
+
+test("the tools bundle carries the merged architecture catalog its schema describes", () => {
+  const { architecture } = bundleOf("tools").data;
+  assert.equal(architecture.schema_version, 1);
+  assert.ok(architecture.types.some((entry) => entry.type === "google_container_cluster"));
+  assert.ok(architecture.types.some((entry) => entry.type === "kubernetes_deployment_v1"));
+  assert.deepEqual(architectureCheck()("architectureBundle", architecture, "architecture"), []);
 });
 
 test("the grammars bundle holds the files its schema describes", () => {

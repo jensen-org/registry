@@ -1,9 +1,8 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, checksumsText, dump, loadEntries, readYaml, validator, writeText } from "./lib.mjs";
-import { generateQueries } from "./grammars/generate.mjs";
+import { QUERIES_DIR } from "./grammars/track.mjs";
 import { baselineProblems, formatReport, loadCoverage, writeBaseline } from "./report.mjs";
-import { buildShard, mergeShards, parseShard, resolveGrammars, seedGrammars } from "./grammars/seed.mjs";
 import { trackRuntimes } from "./runtimes/track.mjs";
 import { validateRuntimes } from "./runtimes/validate.mjs";
 import { trackAgents } from "./agents/track.mjs";
@@ -19,7 +18,9 @@ import { validateSkills } from "./skills/validate.mjs";
 import { trackTools } from "./tools/track.mjs";
 import { validateTools } from "./tools/validate.mjs";
 import { validateSandbox } from "./sandbox/validate.mjs";
-import { pluginProblems } from "./plugins/validate.mjs";
+import { validateArchitecture } from "./architecture/validate.mjs";
+import { trackPlugins } from "./plugins/track.mjs";
+import { pluginOnlineProblems, pluginProblems } from "./plugins/validate.mjs";
 import { DIST_DIR, bundleProblems, writeBundles } from "./bundle.mjs";
 
 async function track() {
@@ -36,6 +37,7 @@ async function track() {
     process.exit(1);
   }
   const grammars = await trackGrammars();
+  await trackPlugins();
   await trackTools();
   writeText("index.yaml", dump({ schema_version: SCHEMA_VERSION, skills, mcp, integrations, agents, runtimes }));
   writeText("checksums.txt", checksumsText());
@@ -53,6 +55,7 @@ async function validate(online) {
   const context = { check, index, problems, same, online };
   await validateTools(context);
   validateSandbox(context);
+  validateArchitecture(context);
   await validateGrammars(context);
   problems.push(...baselineProblems(loadCoverage()));
   problems.push(...bundleProblems());
@@ -63,6 +66,7 @@ async function validate(online) {
   validateIntegrations({ ...context, mcpEntries: loadEntries("mcp") });
   if (readFileSync(join(ROOT, "checksums.txt"), "utf8") !== checksumsText()) problems.push("checksums.txt does not match index.yaml, run npm run track");
   problems.push(...pluginProblems());
+  if (online) problems.push(...(await pluginOnlineProblems()));
   if (problems.length) {
     console.error(problems.join("\n"));
     process.exit(1);
@@ -73,20 +77,8 @@ async function validate(online) {
 const [command, flag] = process.argv.slice(2);
 const commands = {
   track,
-  seed: async () => {
-    if (flag === "resolve") await resolveGrammars();
-    else if (flag === "merge") {
-      mergeShards();
-      await generateQueries();
-      await track();
-    } else if (flag?.includes("/")) await buildShard(parseShard(flag));
-    else {
-      await seedGrammars({ only: flag });
-      await track();
-    }
-  },
   queries: async () => {
-    await generateQueries();
+    rmSync(join(ROOT, QUERIES_DIR), { recursive: true, force: true });
     await track();
   },
   report: async () => {
@@ -101,7 +93,7 @@ const commands = {
   },
 };
 if (!commands[command]) {
-  console.error("usage: node registry.mjs track | bundle | seed [id | resolve | index/total | merge] | queries | report [--update] | validate [--online]");
+  console.error("usage: node registry.mjs track | bundle | queries | report [--update] | validate [--online]");
   process.exit(2);
 }
 commands[command]().catch((error) => {

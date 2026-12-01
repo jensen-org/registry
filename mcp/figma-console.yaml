@@ -1,0 +1,18 @@
+id: figma-console
+description: Read and write Figma files through a desktop bridge, including running Plugin API scripts, with your own personal access token.
+provider: Southleft
+license: MIT
+advised: false
+tags:
+  - design
+serves:
+  - figma
+transport: stdio
+package:
+  ecosystem: npm
+  name: figma-console-mcp
+  bin: figma-console-mcp
+env:
+  - name: FIGMA_ACCESS_TOKEN
+    secret: true
+    description: A Figma personal access token.

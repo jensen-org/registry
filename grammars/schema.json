@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jensen-org/jensen-registry/grammars/schema.json",
+  "$id": "https://github.com/jensen-org/registry/grammars/schema.json",
   "title": "Jensen registry grammars",
   "description": "grammars/grammars.yaml, whose wasm is an upstream release asset, and grammars/buildable.yaml, whose grammars a client builds from a pinned commit.",
   "$defs": {
@@ -16,7 +16,8 @@
         "name": { "enum": ["tags", "locals", "injections", "metrics", "imports"] },
         "url": { "$ref": "#/$defs/https" },
         "path": { "type": "string" },
-        "sha256": { "$ref": "#/$defs/sha256" }
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "generated": { "const": true }
       }
     },
     "installable": {

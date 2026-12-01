@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jensen-org/jensen-registry/tools/schema/packages.json",
+  "$id": "https://github.com/jensen-org/registry/tools/schema/packages.json",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "upstream", "packages"],
   "properties": {
-    "schema_version": { "const": 2 },
+    "schema_version": { "const": 3 },
     "upstream": { "type": "object" },
     "packages": { "type": "array", "items": { "$ref": "#/$defs/package" } }
   },

@@ -1,4 +1,3 @@
-(import_statement name: (dotted_name) @import)
-(import_statement name: (aliased_import name: (dotted_name) @import))
-(import_from_statement module_name: (dotted_name) @import)
-(import_from_statement module_name: (relative_import) @import)
+; generated from node-types.json by registry.mjs
+(import_from_statement module_name: (_) @import)
+(import_statement name: (_) @import)

@@ -1,0 +1,14 @@
+id: figma-bridge
+description: Run Plugin API scripts in an open Figma file through a local plugin, so Jensen can write design tokens and frames from notes.
+provider: Hopp
+license: MIT
+advised: false
+tags:
+  - design
+serves:
+  - figma
+transport: stdio
+package:
+  ecosystem: npm
+  name: "@gethopp/figma-mcp-bridge"
+  bin: figma-mcp-bridge

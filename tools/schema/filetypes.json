@@ -1,19 +1,30 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jensen-org/jensen-registry/tools/schema/filetypes.json",
+  "$id": "https://github.com/jensen-org/registry/tools/schema/filetypes.json",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "upstream", "filetypes"],
   "properties": {
-    "schema_version": { "const": 2 },
+    "schema_version": { "const": 3 },
     "upstream": { "type": "object" },
     "filetypes": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id"],
-        "properties": { "id": { "type": "string" }, "related": { "type": "array", "items": { "type": "string" } }, "extensions": { "type": "array", "items": { "type": "string" } }, "filenames": { "type": "array", "items": { "type": "string" } }, "grammar": { "type": "string", "minLength": 1 }, "embeds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }, "markers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } } }
+        "required": ["id", "language_id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "language_id": { "type": "string", "minLength": 1 },
+          "file_types": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "globs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "shebangs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "servers": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "highlights": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["url", "sha256"], "properties": { "url": { "type": "string", "pattern": "^https://raw\\.githubusercontent\\.com/" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } } },
+          "grammar": { "type": "string", "minLength": 1 },
+          "embeds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "markers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+        }
       }
     }
   }

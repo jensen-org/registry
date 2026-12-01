@@ -1,9 +1,12 @@
-schema_version: 2
+schema_version: 3
 mason:
   repo: mason-org/mason-registry
-  tag: 2026-11-27-apt-meter
-  sha256: 3826faa5dabcd652257b04e2fc7c8f936847785e6af7f46bdb210fc64d8a5e5b
+  tag: 2026-11-28-chief-loan
+  sha256: 6f8a13d14986ca45e6c47e3f16167e2e4d570ab6846b4a179f6efcb9f59383e2
 sources:
+  helix:
+    repo: helix-editor/helix
+    sha: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
   lspconfig:
     repo: neovim/nvim-lspconfig
     sha: 76f4cafc49677a34dc8ad8142b773d78ab4a041e
@@ -18,13 +21,10 @@ sources:
     sha: 9a10e096703966335bd5c46c8c875d5b0690dade
   neovim:
     repo: neovim/neovim
-    sha: db2baa8f03cf17fb3b79eac2131a6934ed53c8c5
+    sha: cb48904c49f95dab53579ccee5b6445ea6e58023
   linguist:
     repo: github-linguist/linguist
     sha: f6e9adfc7240b5b1f098bc9d4722cb6b3b210049
-  nonels:
-    repo: nvimtools/none-ls.nvim
-    sha: df7be04d6de5781cc5546168aedbae854987f495
 releases:
   ripgrep:
     repo: BurntSushi/ripgrep

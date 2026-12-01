@@ -1,0 +1,22 @@
+; generated from node-types.json by registry.mjs
+(catch_clause) @branch
+(creation_method_declaration) @function
+(do_statement) @loop
+(do_statement) @nesting
+(elseif_statement) @branch
+(for_statement) @loop
+(for_statement) @nesting
+(foreach_statement) @loop
+(foreach_statement) @nesting
+(if_statement) @branch
+(if_statement) @nesting
+(lambda_expression) @function
+(local_function_declaration) @function
+(method_declaration) @function
+(switch_section) @nesting
+(switch_statement) @nesting
+(ternary_expression) @branch
+(try_statement) @nesting
+(while_statement) @loop
+(while_statement) @nesting
+(with_statement) @nesting

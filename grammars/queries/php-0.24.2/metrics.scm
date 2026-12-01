@@ -1,25 +1,29 @@
-(function_definition) @function
-(method_declaration) @function
+; generated from node-types.json by registry.mjs
 (anonymous_function) @function
 (arrow_function) @function
-(simple_parameter) @parameter
-(variadic_parameter) @parameter
-(property_promotion_parameter) @parameter
-(if_statement) @branch
-(else_if_clause) @branch
+(binary_expression operator: ["&&" "and" "or" "||"]) @boolean
 (case_statement) @branch
 (catch_clause) @branch
 (conditional_expression) @branch
-(match_conditional_expression) @branch
-(for_statement) @loop
-(foreach_statement) @loop
-(while_statement) @loop
 (do_statement) @loop
-(binary_expression operator: ["&&" "||" "and" "or" "??"]) @boolean
-(if_statement) @nesting
-(switch_statement) @nesting
-(catch_clause) @nesting
-(for_statement) @nesting
-(foreach_statement) @nesting
-(while_statement) @nesting
 (do_statement) @nesting
+(else_if_clause) @branch
+(enum_case) @branch
+(for_statement) @loop
+(for_statement) @nesting
+(foreach_statement) @loop
+(foreach_statement) @nesting
+(formal_parameters [(property_promotion_parameter) (simple_parameter) (variadic_parameter)] @parameter)
+(function_definition) @function
+(if_statement) @branch
+(if_statement) @nesting
+(match_condition_list) @nesting
+(match_conditional_expression) @branch
+(match_conditional_expression) @nesting
+(match_default_expression) @nesting
+(match_expression) @nesting
+(method_declaration) @function
+(switch_statement) @nesting
+(try_statement) @nesting
+(while_statement) @loop
+(while_statement) @nesting

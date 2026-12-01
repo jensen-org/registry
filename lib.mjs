@@ -8,9 +8,9 @@ import { parse, stringify } from "yaml";
 export const ROOT = dirname(fileURLToPath(import.meta.url));
 export const SCHEMA_VERSION = 1;
 export const TOOLS_SCHEMA_VERSION = 2;
-export const RAW_BASE = "https://raw.githubusercontent.com/jensen-org/jensen-registry";
+export const RAW_BASE = "https://raw.githubusercontent.com/jensen-org/registry";
 export const REF = process.env.REGISTRY_REF || "main";
-export const SCHEMA_BASE = "https://github.com/jensen-org/jensen-registry";
+export const SCHEMA_BASE = "https://github.com/jensen-org/registry";
 
 export const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
@@ -18,7 +18,7 @@ export const readYaml = (path) => parse(readFileSync(join(ROOT, path), "utf8"));
 
 export const dump = (value) => stringify(value, { lineWidth: 0, sortMapEntries: false });
 
-export const schemaHeader = (resource, def) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/jensen-registry/develop/${resource}/schema.json#/$defs/${def}\n`;
+export const schemaHeader = (resource, def) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/${resource}/schema.json#/$defs/${def}\n`;
 
 export const checksummed = () => ["index.yaml"];
 
@@ -29,7 +29,7 @@ export function checksumsText(files = checksummed()) {
 export const writeText = (path, text) => writeFileSync(join(ROOT, path), text);
 
 export function entryFiles(dir) {
-  if (!existsSync(join(ROOT, dir))) return [];
+  if (!existsSync(join(ROOT, dir))) throw new Error(`${dir} does not exist`);
   return readdirSync(join(ROOT, dir))
     .filter((name) => name.endsWith(".yaml"))
     .sort()
@@ -116,13 +116,13 @@ export async function fetchWithRetry(url, options, { attempts = FETCH_ATTEMPTS, 
 }
 
 export async function getJson(url, headers = {}, retry) {
-  const response = await fetchWithRetry(url, { headers: { "user-agent": "jensen-registry", ...headers } }, retry);
+  const response = await fetchWithRetry(url, { headers: { "user-agent": "registry", ...headers } }, retry);
   if (!response.ok) throw await answeredError(url, response);
   return response.json();
 }
 
 export async function getBytes(url, retry) {
-  const response = await fetchWithRetry(url, { headers: { "user-agent": "jensen-registry" } }, retry);
+  const response = await fetchWithRetry(url, { headers: { "user-agent": "registry" } }, retry);
   if (!response.ok) throw await answeredError(url, response);
   return Buffer.from(await response.arrayBuffer());
 }

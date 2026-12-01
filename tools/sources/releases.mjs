@@ -1,3 +1,4 @@
+import { githubReleaseLatest } from "../../latest.mjs";
 import { github } from "../../lib.mjs";
 import { byText } from "./common.mjs";
 import { releaseDigests } from "./fetch.mjs";
@@ -73,8 +74,8 @@ export async function buildReleasePackages(releases = {}) {
 }
 
 export async function newestRelease(id, pin) {
-  const release = await github(`/repos/${pin.repo}/releases/latest`);
-  if (release.tag_name === pin.tag) return pin;
+  const release = await githubReleaseLatest(pin.repo);
+  if (!release || release.tag_name === pin.tag) return pin;
   const assets = {};
   for (const [target, asset] of Object.entries(pin.assets)) {
     const name = asset.name.replaceAll(pin.tag, release.tag_name);

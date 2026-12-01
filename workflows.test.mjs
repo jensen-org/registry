@@ -23,38 +23,15 @@ test("the scheduled track runs on the branch its pull request targets", () => {
   assert.equal(track.env.REGISTRY_REF, pullRequest.with.base);
 });
 
-test("the track job provides the wasi-sdk before it builds a grammar", () => {
-  const steps = load("track.yml").jobs.track.steps;
-  const install = steps.findIndex((step) => /wasi-sdk-29[\s\S]*bin\/clang/.test(step.run ?? ""));
-  const track = steps.findIndex((step) => step.run === "node registry.mjs track");
-  assert.ok(install >= 0, "no step installs the wasi-sdk");
-  assert.ok(install < track, "the wasi-sdk must be installed before track");
-});
-
 test("validate and track resolve urls against the same branch", () => {
   const validate = load("validate.yml").jobs.validate.steps.find((step) => step.run === "node registry.mjs validate --online");
   const track = load("track.yml").jobs.track.steps.find((step) => step.run === "node registry.mjs track");
   assert.equal(validate.env.REGISTRY_REF, track.env.REGISTRY_REF);
 });
 
-test("the nightly track only re-pins and never discovers new grammars", () => {
+test("the nightly track needs no grammar build toolchain", () => {
   const steps = load("track.yml").jobs.track.steps;
-  assert.ok(!steps.some((step) => /registry\.mjs discover/.test(step.run ?? "")));
-});
-
-test("the seed workflow is manual, resolves once and builds the grammars in parallel shards", () => {
-  const workflow = load("seed.yml");
-  assert.deepEqual(Object.keys(workflow.on), ["workflow_dispatch"]);
-  assert.deepEqual(Object.keys(workflow.jobs), ["resolve", "build", "merge"]);
-  assert.equal(workflow.jobs.build.needs, "resolve");
-  assert.equal(workflow.jobs.merge.needs, "build");
-  assert.equal(workflow.jobs.build.strategy["fail-fast"], false);
-  const steps = workflow.jobs.build.steps;
-  const install = steps.findIndex((step) => /wasi-sdk-29[\s\S]*bin\/clang/.test(step.run ?? ""));
-  const build = steps.findIndex((step) => /registry\.mjs seed \$\{\{ matrix\.shard \}\}\/\d+/.test(step.run ?? ""));
-  assert.ok(install >= 0 && install < build);
-  const total = Number(/\/(\d+)/.exec(steps[build].run)[1]);
-  assert.equal(workflow.jobs.build.strategy.matrix.shard.length, total);
+  assert.ok(!steps.some((step) => /wasi-sdk|tree-sitter-cli/.test(step.run ?? "")));
 });
 
 test("pull requests from outside the organisation are closed and suggestions go through an issue form", () => {
@@ -62,8 +39,12 @@ test("pull requests from outside the organisation are closed and suggestions go 
   assert.deepEqual(Object.keys(workflow.on), ["pull_request_target"]);
   const job = workflow.jobs.close;
   assert.equal(job.steps.some((step) => step.uses?.startsWith("actions/checkout@")), false, "never check out the pull request code");
-  for (const role of ["OWNER", "MEMBER", "COLLABORATOR"]) assert.match(job.if, new RegExp(role));
+  assert.doesNotMatch(job.if, /author_association/, "a private organisation member is not reported as a member, so access is read from the permission API");
   assert.match(job.if, /user\.type != 'Bot'/);
+  const script = job.steps.map((step) => step.run ?? "").join("\n");
+  assert.match(script, /collaborators\/\$AUTHOR\/permission/);
+  assert.match(script, /admin\|maintain\|write\) exit 0/);
+  assert.match(script, /permission=none/, "a failed lookup closes the pull request instead of letting it through");
   const issues = fileURLToPath(new URL("./.github/ISSUE_TEMPLATE/", import.meta.url));
   assert.equal(parse(readFileSync(`${issues}config.yml`, "utf8")).blank_issues_enabled, false);
   assert.ok(parse(readFileSync(`${issues}suggest-an-entry.yml`, "utf8")).body.length > 0);
@@ -79,4 +60,46 @@ test("the release publishes the bundles from develop only, and nothing but the t
   assert.match(publish.run, /dist\/\*/);
   assert.deepEqual(Object.keys(publish.env), ["GH_TOKEN"]);
   assert.ok(!/secrets\./.test(JSON.stringify(workflow)), "the release uses only the workflow token");
+});
+
+test("every action is pinned to a commit with its tag in a comment and no node version is typed", () => {
+  for (const name of readdirSync(folder).filter((file) => /\.ya?ml$/.test(file))) {
+    const text = readFileSync(`${folder}${name}`, "utf8");
+    for (const line of text.split("\n").filter((entry) => /^\s*-?\s*uses:/.test(entry))) {
+      assert.match(line, /uses: [^@\s]+@[0-9a-f]{40} # v?\d/, `${name}: ${line.trim()}`);
+    }
+    assert.doesNotMatch(text, /node-version: \d/, `${name} types a node version`);
+  }
+});
+
+test("dependencies and actions move in their own job, behind the same cooldown, and never next to a project script", () => {
+  const steps = load("deps.yml").jobs.deps.steps;
+  const ncu = steps.findIndex((step) => /ncu --upgrade --cooldown 7/.test(step.run ?? ""));
+  const pinact = steps.findIndex((step) => step.uses?.startsWith("suzuki-shunsuke/pinact-action@"));
+  assert.ok(ncu >= 0 && pinact >= 0);
+  assert.equal(steps[pinact].with.min_age, 7);
+  assert.equal(steps[pinact].with.update, true);
+  assert.ok(!steps.some((step) => /registry\.mjs/.test(step.run ?? "")), "no registry code may run in the deps job");
+  const track = load("track.yml").jobs.track.steps;
+  assert.ok(!track.some((step) => /ncu|pinact/.test(`${step.run ?? ""}${step.uses ?? ""}`)), "the track job never bumps dependencies");
+  assert.match(readFileSync(fileURLToPath(new URL("./.npmrc", import.meta.url)), "utf8"), /^min-release-age=7$/m);
+});
+
+test("validate fails when an action is not pinned", () => {
+  const steps = load("validate.yml").jobs.validate.steps;
+  const pinact = steps.findIndex((step) => step.uses?.startsWith("suzuki-shunsuke/pinact-action@"));
+  assert.ok(pinact >= 0);
+  assert.equal(steps[pinact + 1].run, "git diff --exit-code .github");
+});
+
+test("the track job provides uv before it locks a pypi mcp server", () => {
+  const steps = load("track.yml").jobs.track.steps;
+  const uv = steps.findIndex((step) => step.uses?.startsWith("astral-sh/setup-uv@"));
+  const track = steps.findIndex((step) => step.run === "node registry.mjs track");
+  assert.ok(uv >= 0 && uv < track);
+});
+
+test("the release verifies the immutable release it just published", () => {
+  const run = load("release.yml").jobs.release.steps.find((step) => /gh release create/.test(step.run ?? "")).run;
+  assert.ok(run.indexOf("gh release verify") > run.indexOf("gh release create"));
 });
