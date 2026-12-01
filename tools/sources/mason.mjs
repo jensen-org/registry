@@ -143,16 +143,22 @@ function hashicorpRelease(url) {
 async function digestFor(pkg, file, digests) {
   const release = hashicorpRelease(file.url);
   if (release) return (await digests.hashicorp(release.product, release.version)).get(release.name);
-  if (pkg.source === "github") return (await digests.github(pkg.coordinate, pkg.version)).get(file.name);
-  return undefined;
+  if (pkg.source === "github") {
+    const published = (await digests.github(pkg.coordinate, pkg.version)).get(file.name);
+    if (published) return published;
+  }
+  return (await digests.sidecar(file.url)) ?? (await digests.download(file.url));
 }
+
+const isMutable = (url) => !/\d/.test(new URL(url).pathname);
+
+const GONE = [404, 410];
 
 export async function buildPackages(registry, { digests, known = new Map(), concurrency = 4 }) {
   const misses = [];
   const miss = (message) => misses.push(message);
   const live = registry.filter((pkg) => !pkg.deprecation).sort((a, b) => byText(a.name, b.name));
   const packages = live.map((pkg) => normalizePackage(pkg, { miss }));
-  let unhashed = 0;
   let cursor = 0;
   const worker = async () => {
     while (cursor < packages.length) {
@@ -160,17 +166,21 @@ export async function buildPackages(registry, { digests, known = new Map(), conc
       for (const artifact of pkg.artifacts ?? []) {
         for (const file of artifact.files ?? []) {
           if (!file.url) continue;
-          if (known.has(file.url)) {
-            const recorded = known.get(file.url);
-            if (recorded) file.sha256 = recorded;
-            else unhashed += 1;
+          const recorded = known.get(file.url);
+          if (recorded && !isMutable(file.url)) {
+            file.sha256 = recorded;
             continue;
           }
-          const found = await digestFor(pkg, file, digests);
-          if (found) file.sha256 = found;
-          else unhashed += 1;
+          try {
+            file.sha256 = await digestFor(pkg, file, digests);
+          } catch (error) {
+            if (!GONE.includes(error.status)) throw error;
+            artifact.gone = true;
+            miss(`${pkg.id}: ${file.url} answers ${error.status}, so its artifact is not published`);
+          }
         }
       }
+      if (pkg.artifacts) pkg.artifacts = pkg.artifacts.filter((artifact) => !artifact.gone);
     }
   };
   await Promise.all(Array.from({ length: concurrency }, worker));
@@ -180,7 +190,6 @@ export async function buildPackages(registry, { digests, known = new Map(), conc
       packages: packages.length,
       deprecated: registry.length - live.length,
       build: packages.filter((pkg) => pkg.runs_script).length,
-      unhashed,
       template_misses: misses,
     },
   };

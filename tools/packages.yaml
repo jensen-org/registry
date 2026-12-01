@@ -164,13 +164,6 @@ packages:
         client: path
     artifacts:
       - targets:
-          - darwin_x64
-        files:
-          - name: aiken-x86_64-apple-darwin.tar.gz
-            url: https://github.com/aiken-lang/aiken/releases/download/v1.1.24/aiken-x86_64-apple-darwin.tar.gz
-        bin:
-          aiken: aiken-x86_64-apple-darwin/aiken
-      - targets:
           - darwin_arm64
         files:
           - name: aiken-aarch64-apple-darwin.tar.gz
@@ -488,6 +481,7 @@ packages:
         files:
           - name: arduino-language-server_0.7.7_macOS_64bit.tar.gz
             url: https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_macOS_64bit.tar.gz
+            sha256: c86b838efe247d45d32f585696af9aa114d5527a2cfc52cdcac1845343bc4a3b
         bin:
           arduino-language-server: arduino-language-server
       - targets:
@@ -495,6 +489,7 @@ packages:
         files:
           - name: arduino-language-server_0.7.7_Linux_64bit.tar.gz
             url: https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_64bit.tar.gz
+            sha256: a9586965f951ffe8d2c366fb0206a1fa672bec5f3b38f2a3883fcf3abada6a2e
         bin:
           arduino-language-server: arduino-language-server
       - targets:
@@ -502,6 +497,7 @@ packages:
         files:
           - name: arduino-language-server_0.7.7_Linux_32bit.tar.gz
             url: https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_32bit.tar.gz
+            sha256: 5fa42497b2e962ed31930e415de4c8324df0181431aa7e48bd90a1d62badcb3d
         bin:
           arduino-language-server: arduino-language-server
       - targets:
@@ -509,6 +505,7 @@ packages:
         files:
           - name: arduino-language-server_0.7.7_Linux_ARM64.tar.gz
             url: https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_ARM64.tar.gz
+            sha256: 8da0ae4b94efda24a17d3c3c271ae004cb590f6de634981bfe48e4f506ad60d5
         bin:
           arduino-language-server: arduino-language-server
       - targets:
@@ -516,6 +513,7 @@ packages:
         files:
           - name: arduino-language-server_0.7.7_Windows_64bit.zip
             url: https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Windows_64bit.zip
+            sha256: 1b034b53b13df7e5126eccfae9b6bbfa2b99d72ebdd888812713db8347eebfea
         bin:
           arduino-language-server: arduino-language-server.exe
       - targets:
@@ -523,6 +521,7 @@ packages:
         files:
           - name: arduino-language-server_0.7.7_Windows_32bit.zip
             url: https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Windows_32bit.zip
+            sha256: 7f8cfc44827bad1be9d8794d8e36ef293fdf8cfa192adff0303ae07de001acdc
         bin:
           arduino-language-server: arduino-language-server.exe
   - id: asm-lsp
@@ -565,6 +564,7 @@ packages:
         files:
           - name: asmfmt-OSX_arm64_1.3.2.tar.gz
             url: https://github.com/klauspost/asmfmt/releases/download/v1.3.2/asmfmt-OSX_arm64_1.3.2.tar.gz
+            sha256: cd80b313a33a51026f3ca33ed06521f3d5b59962d4e0efa66738f1529bb5b00b
         bin:
           asmfmt: asmfmt
       - targets:
@@ -572,6 +572,7 @@ packages:
         files:
           - name: asmfmt-OSX_x86_64_1.3.2.tar.gz
             url: https://github.com/klauspost/asmfmt/releases/download/v1.3.2/asmfmt-OSX_x86_64_1.3.2.tar.gz
+            sha256: 8031b7cba7994f1411a67bc98493ae9f98dff4d07afda7b56d34432f69526b6d
         bin:
           asmfmt: asmfmt
       - targets:
@@ -579,6 +580,7 @@ packages:
         files:
           - name: asmfmt-Linux_arm64_1.3.2.tar.gz
             url: https://github.com/klauspost/asmfmt/releases/download/v1.3.2/asmfmt-Linux_arm64_1.3.2.tar.gz
+            sha256: 9c6c793bef40f212068fd0c493d36fcadfd31981f9993a610e89efc95b39169c
         bin:
           asmfmt: asmfmt
       - targets:
@@ -586,6 +588,7 @@ packages:
         files:
           - name: asmfmt-Linux_x86_64_1.3.2.tar.gz
             url: https://github.com/klauspost/asmfmt/releases/download/v1.3.2/asmfmt-Linux_x86_64_1.3.2.tar.gz
+            sha256: 27635405016a9541f0dcd3bfbef5d7c2edd0cd8130930f2dfa7d1d6faea6eabc
         bin:
           asmfmt: asmfmt
       - targets:
@@ -593,6 +596,7 @@ packages:
         files:
           - name: asmfmt-Windows_arm64_1.3.2.zip
             url: https://github.com/klauspost/asmfmt/releases/download/v1.3.2/asmfmt-Windows_arm64_1.3.2.zip
+            sha256: 94743506daaa287b16133cace8324760691173da763d78bb0a00a003ad14e238
         bin:
           asmfmt: asmfmt.exe
       - targets:
@@ -600,6 +604,7 @@ packages:
         files:
           - name: asmfmt-Windows_x86_64_1.3.2.zip
             url: https://github.com/klauspost/asmfmt/releases/download/v1.3.2/asmfmt-Windows_x86_64_1.3.2.zip
+            sha256: 79166cda936582c0841ef55c2105ec1b13ab591b42fbb5535fce074dbab4bf23
         bin:
           asmfmt: asmfmt.exe
     filetypes:
@@ -1039,6 +1044,7 @@ packages:
         files:
           - name: bash-debug-0.3.9.vsix
             url: https://github.com/rogalmic/vscode-bash-debug/releases/download/untagged-438733f35feb8659d939/bash-debug-0.3.9.vsix
+            sha256: 7605265eb3de643f0817d9b1870eec0d36a7de5a0d50628edb59937f1515fabc
     requires:
       - node
     filetypes:
@@ -1290,6 +1296,7 @@ packages:
         files:
           - name: blackd-client_macos
             url: https://github.com/disrupted/blackd-client/releases/download/v0.1.1/blackd-client_macos
+            sha256: 394f681de51419f1e0b8bc6ba94cd8e9495335bf59f22d640721812ec9befb61
         bin:
           blackd-client: blackd-client_macos
       - targets:
@@ -1297,6 +1304,7 @@ packages:
         files:
           - name: blackd-client_linux
             url: https://github.com/disrupted/blackd-client/releases/download/v0.1.1/blackd-client_linux
+            sha256: 89cbfc699d223d7ac7bba04c8642829446ff12fb8cc6444b9f1e5ccc28ae432f
         bin:
           blackd-client: blackd-client_linux
     filetypes:
@@ -1631,6 +1639,7 @@ packages:
         files:
           - name: c3lsp-linux-amd64.tar.gz
             url: https://github.com/pherrymason/c3-lsp/releases/download/v0.4.0/c3lsp-linux-amd64.tar.gz
+            sha256: 3cc35e64c262d990bee69ef85e78a330fdb92cb9ba5c9dbc12411afad4d70b26
         bin:
           c3lsp: server/bin/release/c3lsp
       - targets:
@@ -1638,6 +1647,7 @@ packages:
         files:
           - name: c3lsp-darwin-arm64.zip
             url: https://github.com/pherrymason/c3-lsp/releases/download/v0.4.0/c3lsp-darwin-arm64.zip
+            sha256: dd3f050e50f5a052284d1670bbda6cd283e489b2f2501b72d14348288a4ea041
         bin:
           c3lsp: server/bin/release/c3lsp
       - targets:
@@ -1645,6 +1655,7 @@ packages:
         files:
           - name: c3lsp-windows-amd64.zip
             url: https://github.com/pherrymason/c3-lsp/releases/download/v0.4.0/c3lsp-windows-amd64.zip
+            sha256: d2059652df261ac60088abc1b628139f4d7a582f38ee1d2e1e1dcbff2bb3289c
         bin:
           c3lsp: server/bin/release/c3lsp.exe
     filetypes:
@@ -1690,6 +1701,7 @@ packages:
         files:
           - name: cbfmt_macos-x86_64_v0.2.0.tar.gz
             url: https://github.com/lukas-reineke/cbfmt/releases/download/v0.2.0/cbfmt_macos-x86_64_v0.2.0.tar.gz
+            sha256: 1fc940fffa6a0552db2d55a8580e4263116cabc2471b4e0d8646daca056fc39f
         bin:
           cbfmt: cbfmt_macos-x86_64_v0.2.0/cbfmt
       - targets:
@@ -1697,6 +1709,7 @@ packages:
         files:
           - name: cbfmt_linux-x86_64_v0.2.0.tar.gz
             url: https://github.com/lukas-reineke/cbfmt/releases/download/v0.2.0/cbfmt_linux-x86_64_v0.2.0.tar.gz
+            sha256: fd13693ef6113b1b15d2a09d815dc5dff2906503e8cdb216e68b932d478d1ad2
         bin:
           cbfmt: cbfmt_linux-x86_64_v0.2.0/cbfmt
       - targets:
@@ -1704,6 +1717,7 @@ packages:
         files:
           - name: cbfmt_linux-x86_64-musl_v0.2.0.tar.gz
             url: https://github.com/lukas-reineke/cbfmt/releases/download/v0.2.0/cbfmt_linux-x86_64-musl_v0.2.0.tar.gz
+            sha256: b9d68dc6d3d1bf8a5397b7d7ae5c3fa11224ccabed8b26b92bfbdf7e0c4c6c24
         bin:
           cbfmt: cbfmt_linux-x86_64-musl_v0.2.0/cbfmt
       - targets:
@@ -1711,6 +1725,7 @@ packages:
         files:
           - name: cbfmt_windows-x86_64-msvc_v0.2.0.zip
             url: https://github.com/lukas-reineke/cbfmt/releases/download/v0.2.0/cbfmt_windows-x86_64-msvc_v0.2.0.zip
+            sha256: 2b72c8d8dfdb87150576649fa973db5c8072709ca5309516377503d7132cff67
         bin:
           cbfmt: cbfmt_windows-x86_64-msvc_v0.2.0/cbfmt.exe
     filetypes:
@@ -2059,28 +2074,7 @@ packages:
     bin:
       clarinet:
         client: path
-    artifacts:
-      - targets:
-          - darwin_arm64
-        files:
-          - name: clarinet-darwin-arm64.tar.gz
-            url: https://github.com/hirosystems/clarinet/releases/download/v15.16.0/clarinet-darwin-arm64.tar.gz
-        bin:
-          clarinet: clarinet
-      - targets:
-          - darwin_x64
-        files:
-          - name: clarinet-darwin-x64.tar.gz
-            url: https://github.com/hirosystems/clarinet/releases/download/v15.16.0/clarinet-darwin-x64.tar.gz
-        bin:
-          clarinet: clarinet
-      - targets:
-          - linux_x64
-        files:
-          - name: clarinet-linux-x64-glibc.tar.gz
-            url: https://github.com/hirosystems/clarinet/releases/download/v15.16.0/clarinet-linux-x64-glibc.tar.gz
-        bin:
-          clarinet: clarinet
+    artifacts: []
     filetypes:
       - clarity
   - id: claude-agent-acp
@@ -2980,11 +2974,7 @@ packages:
         target: cql-ls-service.jar
     share:
       cql/cql-ls-service.jar: cql-ls-service.jar
-    artifacts:
-      - targets: []
-        files:
-          - name: cql-ls-service.jar
-            url: https://repo1.maven.org/maven2/org/opencds/cqf/cql/ls/cql-ls-service/5.1.0/cql-ls-service-5.1.0.jar
+    artifacts: []
     requires:
       - java
   - id: cqlls
@@ -3060,13 +3050,6 @@ packages:
             sha256: 23ca9e34adecc75cb0d063c2c07072ed214fe35e1bc7c7046dca914d8c9ccafc
         bin:
           crystalline: crystalline_arm64-apple-darwin
-      - targets:
-          - darwin_x64
-        files:
-          - name: crystalline_x86_64-apple-darwin.gz
-            url: https://github.com/elbywan/crystalline/releases/download/v0.20.0/crystalline_x86_64-apple-darwin.gz
-        bin:
-          crystalline: crystalline_x86_64-apple-darwin
       - targets:
           - linux_x64
         files:
@@ -3535,6 +3518,7 @@ packages:
         files:
           - name: dbt.tar.gz
             url: https://public.cdn.getdbt.com/fs/cli/fs-v2.0.11-aarch64-apple-darwin.tar.gz
+            sha256: 99838a3a20b4ad688c8fce5fb557ca1c0126749e4c50ab294cfc2988b6e52f1b
         bin:
           dbt: dbt
       - targets:
@@ -3542,6 +3526,7 @@ packages:
         files:
           - name: dbt.tar.gz
             url: https://public.cdn.getdbt.com/fs/cli/fs-v2.0.11-x86_64-apple-darwin.tar.gz
+            sha256: f0b49a56b54686d56f2160ef76ec78bd60a21d9f60fe7fa2e43a298d4f4ba7f7
         bin:
           dbt: dbt
       - targets:
@@ -3549,6 +3534,7 @@ packages:
         files:
           - name: dbt.tar.gz
             url: https://public.cdn.getdbt.com/fs/cli/fs-v2.0.11-aarch64-unknown-linux-gnu.tar.gz
+            sha256: 5fea14ea629f3232a793847d20f3ba76b15ff05b26c3bad75e2ea01108d626ec
         bin:
           dbt: dbt
       - targets:
@@ -3556,6 +3542,7 @@ packages:
         files:
           - name: dbt.tar.gz
             url: https://public.cdn.getdbt.com/fs/cli/fs-v2.0.11-x86_64-unknown-linux-gnu.tar.gz
+            sha256: 773c6c195e0928c42cdd18be125aa42a837ed4f14c69dff70cd25e65c4018556
         bin:
           dbt: dbt
       - targets:
@@ -3563,6 +3550,7 @@ packages:
         files:
           - name: dbt.zip
             url: https://public.cdn.getdbt.com/fs/cli/fs-v2.0.11-x86_64-pc-windows-msvc.zip
+            sha256: 48a4bdba30b84716313e1cc8298643484a3daa3d5f16bf7e941fb0b9e1fb0572
         bin:
           dbt: dbt.exe
     filetypes:
@@ -3738,6 +3726,7 @@ packages:
         files:
           - name: detekt-cli-1.23.8.zip
             url: https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8.zip
+            sha256: ff9f9258879ff2ec4349114740221498afec46a85cf6302c9f80b06eb4429501
         bin:
           detekt: detekt-cli-1.23.8/bin/detekt-cli
       - targets:
@@ -3745,6 +3734,7 @@ packages:
         files:
           - name: detekt-cli-1.23.8.zip
             url: https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8.zip
+            sha256: ff9f9258879ff2ec4349114740221498afec46a85cf6302c9f80b06eb4429501
         bin:
           detekt: detekt-cli-1.23.8/bin/detekt-cli.bat
     filetypes:
@@ -3830,6 +3820,7 @@ packages:
         files:
           - name: dhall-lsp-server-1.1.4-x86_64-darwin.tar.bz2
             url: https://github.com/dhall-lang/dhall-haskell/releases/download/1.42.2/dhall-lsp-server-1.1.4-x86_64-darwin.tar.bz2
+            sha256: d1d8d7bc1b6029f23f24584ed9875dfc925f6a9a0c57cafbeca5a1bf0f6bb5fa
         bin:
           dhall-lsp-server: bin/dhall-lsp-server
       - targets:
@@ -3837,6 +3828,7 @@ packages:
         files:
           - name: dhall-lsp-server-1.1.4-x86_64-Linux.tar.bz2
             url: https://github.com/dhall-lang/dhall-haskell/releases/download/1.42.2/dhall-lsp-server-1.1.4-x86_64-Linux.tar.bz2
+            sha256: df994e724492ab978db9c329d8b5612623040d06179c18a84f0bfe9c269a2c06
         bin:
           dhall-lsp-server: bin/dhall-lsp-server
       - targets:
@@ -3844,6 +3836,7 @@ packages:
         files:
           - name: dhall-lsp-server-1.1.4-x86_64-windows.zip
             url: https://github.com/dhall-lang/dhall-haskell/releases/download/1.42.2/dhall-lsp-server-1.1.4-x86_64-windows.zip
+            sha256: 9f2e67b66f3cec074035b833918c16729fdc773912a8fe6a17b7e34580f7bf94
         bin:
           dhall-lsp-server: bin/dhall-lsp-server.exe
     filetypes:
@@ -4407,6 +4400,7 @@ packages:
         files:
           - name: earthlyls-0.5.5-linux-amd64.tar.gz
             url: https://github.com/glehmann/earthlyls/releases/download/0.5.5/earthlyls-0.5.5-linux-amd64.tar.gz
+            sha256: 48f32e25b9611adf452d25ec8c83f200dc0fa9eab1f35251493ab61825a240bd
         bin:
           earthlyls: earthlyls-0.5.5-linux-amd64/earthlyls
       - targets:
@@ -4414,6 +4408,7 @@ packages:
         files:
           - name: earthlyls-0.5.5-linux-arm64.tar.gz
             url: https://github.com/glehmann/earthlyls/releases/download/0.5.5/earthlyls-0.5.5-linux-arm64.tar.gz
+            sha256: 1014f27649c49cb5b03158d19e0131f54e9ec473c708350aa3e5f2201330fd17
         bin:
           earthlyls: earthlyls-0.5.5-linux-arm64/earthlyls
       - targets:
@@ -4421,6 +4416,7 @@ packages:
         files:
           - name: earthlyls-0.5.5-macos-amd64.tar.gz
             url: https://github.com/glehmann/earthlyls/releases/download/0.5.5/earthlyls-0.5.5-macos-amd64.tar.gz
+            sha256: ed8fc4ecaa3224c97d39e686e02b57dff983b5e48cd1ac915ac91f1ad006d50d
         bin:
           earthlyls: earthlyls-0.5.5-macos-amd64/earthlyls
       - targets:
@@ -4428,6 +4424,7 @@ packages:
         files:
           - name: earthlyls-0.5.5-macos-arm64.tar.gz
             url: https://github.com/glehmann/earthlyls/releases/download/0.5.5/earthlyls-0.5.5-macos-arm64.tar.gz
+            sha256: 3d83afc8fb819fab2f5f6b7d20646cc50cbe8f5d53984933fd9f8fb96d223f0c
         bin:
           earthlyls: earthlyls-0.5.5-macos-arm64/earthlyls
       - targets:
@@ -4435,6 +4432,7 @@ packages:
         files:
           - name: earthlyls-0.5.5-windows-amd64.zip
             url: https://github.com/glehmann/earthlyls/releases/download/0.5.5/earthlyls-0.5.5-windows-amd64.zip
+            sha256: c8cca7661d6f4ca27ece6d4c26c73a99a0ae89b6bcfb1dbeabbd2dece9545d30
         bin:
           earthlyls: earthlyls-0.5.5-windows-amd64/earthlyls.exe
   - id: easy-coding-standard
@@ -4470,21 +4468,7 @@ packages:
     bin:
       edb:
         client: path
-    artifacts:
-      - targets:
-          - darwin
-        files:
-          - name: edb-macos-latest-otp-27.tar.gz
-            url: https://github.com/WhatsApp/edb/releases/download/1.0.0/edb-macos-latest-otp-27.tar.gz
-        bin:
-          edb: edb
-      - targets:
-          - linux
-        files:
-          - name: edb-ubuntu-22.04-otp-27.tar.gz
-            url: https://github.com/WhatsApp/edb/releases/download/1.0.0/edb-ubuntu-22.04-otp-27.tar.gz
-        bin:
-          edb: edb
+    artifacts: []
     filetypes:
       - elixir
       - erlang
@@ -5041,6 +5025,7 @@ packages:
         files:
           - name: els-x86_64-apple-darwin.tar.gz
             url: https://github.com/erg-lang/erg-language-server/releases/download/v0.1.12/els-x86_64-apple-darwin.tar.gz
+            sha256: fc2028a06246b64cc88b3d2badf14963ae2f1d937c773924c638ec0388aae0be
         bin:
           els: els
       - targets:
@@ -5048,6 +5033,7 @@ packages:
         files:
           - name: els-aarch64-apple-darwin.tar.gz
             url: https://github.com/erg-lang/erg-language-server/releases/download/v0.1.12/els-aarch64-apple-darwin.tar.gz
+            sha256: 87292a6fa34a0a3a4e516e59e3aed1e1c5d81c69903500af61382db8734f9bd0
         bin:
           els: els
       - targets:
@@ -5055,6 +5041,7 @@ packages:
         files:
           - name: els-x86_64-unknown-linux-gnu.tar.gz
             url: https://github.com/erg-lang/erg-language-server/releases/download/v0.1.12/els-x86_64-unknown-linux-gnu.tar.gz
+            sha256: 756b08c93832131b6034a85ffa3d7fe0bb088dbf4498525573e7cdebd1f4cc0f
         bin:
           els: els
       - targets:
@@ -5062,6 +5049,7 @@ packages:
         files:
           - name: els-x86_64-pc-windows-msvc.zip
             url: https://github.com/erg-lang/erg-language-server/releases/download/v0.1.12/els-x86_64-pc-windows-msvc.zip
+            sha256: 31b5b6d59a3031a606d3f0df31079a475b8afbf2501100c3df06d80884d44c21
         bin:
           els: els.exe
   - id: erlang-debugger
@@ -5678,22 +5666,7 @@ packages:
     bin:
       fourmolu:
         client: path
-    artifacts:
-      - targets:
-          - darwin_x64
-          - darwin_arm64
-        files:
-          - name: fourmolu-0.21.0.0-osx-x86_64
-            url: https://github.com/fourmolu/fourmolu/releases/download/v0.21.0.0/fourmolu-0.21.0.0-osx-x86_64
-        bin:
-          fourmolu: fourmolu-0.21.0.0-osx-x86_64
-      - targets:
-          - linux_x64_gnu
-        files:
-          - name: fourmolu-0.21.0.0-linux-x86_64
-            url: https://github.com/fourmolu/fourmolu/releases/download/v0.21.0.0/fourmolu-0.21.0.0-linux-x86_64
-        bin:
-          fourmolu: fourmolu-0.21.0.0-linux-x86_64
+    artifacts: []
     filetypes:
       - haskell
   - id: fprettify
@@ -5996,6 +5969,7 @@ packages:
         files:
           - name: ginko_ls-aarch64-apple-darwin.zip
             url: https://github.com/Schottkyc137/ginko/releases/download/v0.0.8/ginko_ls-aarch64-apple-darwin.zip
+            sha256: 6fa70e1be22201a3b3ec37e203b4fe0ac660f82973d60e764fd44e861d56ab0a
         bin:
           ginko_ls: ginko_ls-aarch64-apple-darwin/bin/ginko_ls
       - targets:
@@ -6003,6 +5977,7 @@ packages:
         files:
           - name: ginko_ls-x86_64-unknown-linux-gnu.zip
             url: https://github.com/Schottkyc137/ginko/releases/download/v0.0.8/ginko_ls-x86_64-unknown-linux-gnu.zip
+            sha256: d1544befe65b247f11e3e73fc9baa1a087115d3512a4be441e890e8e67fd020c
         bin:
           ginko_ls: ginko_ls-x86_64-unknown-linux-gnu/bin/ginko_ls
       - targets:
@@ -6010,6 +5985,7 @@ packages:
         files:
           - name: ginko_ls-x86_64-pc-windows-msvc.zip
             url: https://github.com/Schottkyc137/ginko/releases/download/v0.0.8/ginko_ls-x86_64-pc-windows-msvc.zip
+            sha256: 1bd0029ba32d853d0fa1edf90cb539d4fe85c0613e8b66671b02e784b3556066
         bin:
           ginko_ls: ginko_ls-x86_64-pc-windows-msvc/bin/ginko_ls.exe
     filetypes:
@@ -6078,13 +6054,6 @@ packages:
         bin:
           gitleaks: gitleaks
       - targets:
-          - linux_armv7l
-        files:
-          - name: gitleaks_8.30.1_linux_amrv7.tar.gz
-            url: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_amrv7.tar.gz
-        bin:
-          gitleaks: gitleaks
-      - targets:
           - linux_x86
         files:
           - name: gitleaks_8.30.1_linux_x32.tar.gz
@@ -6098,20 +6067,6 @@ packages:
           - name: gitleaks_8.30.1_linux_x64.tar.gz
             url: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
             sha256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-        bin:
-          gitleaks: gitleaks
-      - targets:
-          - win_armv6l
-        files:
-          - name: gitleaks_8.30.1_windows_armv6.zip
-            url: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_armv6.zip
-        bin:
-          gitleaks: gitleaks
-      - targets:
-          - win_armv7l
-        files:
-          - name: gitleaks_8.30.1_windows_armv7.zip
-            url: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_armv7.zip
         bin:
           gitleaks: gitleaks
       - targets:
@@ -6680,20 +6635,6 @@ packages:
         bin:
           golangci-lint: golangci-lint-2.15.0-darwin-arm64/golangci-lint
       - targets:
-          - win_armv6l
-        files:
-          - name: golangci-lint-2.15.0-windows-armv6.zip
-            url: https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-windows-armv6.zip
-        bin:
-          golangci-lint: golangci-lint-2.15.0-windows-armv6/golangci-lint.exe
-      - targets:
-          - win_armv7l
-        files:
-          - name: golangci-lint-2.15.0-windows-armv7.zip
-            url: https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-windows-armv7.zip
-        bin:
-          golangci-lint: golangci-lint-2.15.0-windows-armv7/golangci-lint.exe
-      - targets:
           - win_arm64
         files:
           - name: golangci-lint-2.15.0-windows-arm64.zip
@@ -7006,6 +6947,7 @@ packages:
         files:
           - name: hadolint-Linux-x86_64
             url: https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-Linux-x86_64
+            sha256: c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507
         bin:
           hadolint: hadolint-Linux-x86_64
       - targets:
@@ -7013,6 +6955,7 @@ packages:
         files:
           - name: hadolint-Linux-arm64
             url: https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-Linux-arm64
+            sha256: f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d
         bin:
           hadolint: hadolint-Linux-arm64
       - targets:
@@ -7020,6 +6963,7 @@ packages:
         files:
           - name: hadolint-Windows-x86_64.exe
             url: https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-Windows-x86_64.exe
+            sha256: 01d927294962b5387f9ead4f18679158452be4f17c765ad0bdffe5264b9c7b0a
         bin:
           hadolint: hadolint-Windows-x86_64.exe
     filetypes:
@@ -7406,6 +7350,7 @@ packages:
         files:
           - name: hlint-3.8-x86_64-osx.tar.gz
             url: https://github.com/ndmitchell/hlint/releases/download/v3.8/hlint-3.8-x86_64-osx.tar.gz
+            sha256: efdae71b010dc1e99eaa8554371d431d7a09b24acbca01ff734f3a0c0b151561
         bin:
           hlint: hlint-3.8/hlint
       - targets:
@@ -7413,6 +7358,7 @@ packages:
         files:
           - name: hlint-3.8-x86_64-linux.tar.gz
             url: https://github.com/ndmitchell/hlint/releases/download/v3.8/hlint-3.8-x86_64-linux.tar.gz
+            sha256: 882363872064c70801858b4e9fa17468531fc30b91ed5b8d260eb48fc90b3e61
         bin:
           hlint: hlint-3.8/hlint
       - targets:
@@ -7420,6 +7366,7 @@ packages:
         files:
           - name: hlint-3.8-x86_64-windows.zip
             url: https://github.com/ndmitchell/hlint/releases/download/v3.8/hlint-3.8-x86_64-windows.zip
+            sha256: b77cc519f734a3b556fd88d97fb581f3eeb3a520e418a3ecd1db256d94c9c9a4
         bin:
           hlint: hlint-3.8/hlint.exe
     filetypes:
@@ -7844,6 +7791,7 @@ packages:
         files:
           - name: jayvee.vsix
             url: https://github.com/jvalue/jayvee/releases/download/v0.5.0-alpha/jayvee.vsix
+            sha256: 4fa9191279d3c882a10cb72f29f35c729008b3eb30fb6cb7f9b0ea45f7e07d08
     requires:
       - node
   - id: jdtls
@@ -7872,8 +7820,10 @@ packages:
         files:
           - name: jdtls.tar.gz
             url: https://download.eclipse.org/jdtls/snapshots/jdt-language-server-1.63.0-202610191322.tar.gz
+            sha256: b1f2abe0b3cccb462cf64fb4a5587c7d09df60cf8be7748b152cbd89d018bdc4
           - name: lombok.jar
             url: https://projectlombok.org/downloads/lombok.jar
+            sha256: 85477a4655ebb2c074a9099cfb749be454449fee564d4282610df1b85f7c508b
         extra:
           config: config_mac/
       - targets:
@@ -7881,8 +7831,10 @@ packages:
         files:
           - name: jdtls.tar.gz
             url: https://download.eclipse.org/jdtls/snapshots/jdt-language-server-1.63.0-202610191322.tar.gz
+            sha256: b1f2abe0b3cccb462cf64fb4a5587c7d09df60cf8be7748b152cbd89d018bdc4
           - name: lombok.jar
             url: https://projectlombok.org/downloads/lombok.jar
+            sha256: 85477a4655ebb2c074a9099cfb749be454449fee564d4282610df1b85f7c508b
         extra:
           config: config_linux/
       - targets:
@@ -7890,8 +7842,10 @@ packages:
         files:
           - name: jdtls.tar.gz
             url: https://download.eclipse.org/jdtls/snapshots/jdt-language-server-1.63.0-202610191322.tar.gz
+            sha256: b1f2abe0b3cccb462cf64fb4a5587c7d09df60cf8be7748b152cbd89d018bdc4
           - name: lombok.jar
             url: https://projectlombok.org/downloads/lombok.jar
+            sha256: 85477a4655ebb2c074a9099cfb749be454449fee564d4282610df1b85f7c508b
         extra:
           config: config_win/
     requires:
@@ -8155,6 +8109,7 @@ packages:
         files:
           - name: jq-macos-amd64
             url: https://github.com/stedolan/jq/releases/download/jq-1.7/jq-macos-amd64
+            sha256: 4b4568fb5c6cbb8f1a8f640ff601c6d2bbecf9fa8f2cf796c7482e7054a01c41
         bin:
           jq: jq-macos-amd64
       - targets:
@@ -8162,6 +8117,7 @@ packages:
         files:
           - name: jq-macos-arm64
             url: https://github.com/stedolan/jq/releases/download/jq-1.7/jq-macos-arm64
+            sha256: b8d313fd4f3bd8a0b338b9ddd1c006fccf9312dc609a20d2d6e4bad964aa99f9
         bin:
           jq: jq-macos-arm64
       - targets:
@@ -8169,6 +8125,7 @@ packages:
         files:
           - name: jq-linux-i386
             url: https://github.com/stedolan/jq/releases/download/jq-1.7/jq-linux-i386
+            sha256: 6e8f12833541c5cff94c556d72c12585821fb68bcf09acef56c854d107fd5a6e
         bin:
           jq: jq-linux-i386
       - targets:
@@ -8176,6 +8133,7 @@ packages:
         files:
           - name: jq-linux-amd64
             url: https://github.com/stedolan/jq/releases/download/jq-1.7/jq-linux-amd64
+            sha256: 2f312b9587b1c1eddf3a53f9a0b7d276b9b7b94576c85bda22808ca950569716
         bin:
           jq: jq-linux-amd64
       - targets:
@@ -8183,6 +8141,7 @@ packages:
         files:
           - name: jq-linux-arm64
             url: https://github.com/stedolan/jq/releases/download/jq-1.7/jq-linux-arm64
+            sha256: ab57ee39075db4a23f899d396ecef3c6e58f6aada35bfee472468210bd126940
         bin:
           jq: jq-linux-arm64
       - targets:
@@ -8190,6 +8149,7 @@ packages:
         files:
           - name: jq-windows-i386.exe
             url: https://github.com/stedolan/jq/releases/download/jq-1.7/jq-windows-i386.exe
+            sha256: 9500d0300e28a930ab3430a101ca940038b8e82ca441f5c9a1fddaa9d1b770df
         bin:
           jq: jq-windows-i386.exe
       - targets:
@@ -8197,6 +8157,7 @@ packages:
         files:
           - name: jq-windows-amd64.exe
             url: https://github.com/stedolan/jq/releases/download/jq-1.7/jq-windows-amd64.exe
+            sha256: 2e9cc54d0a5d098e2007decec1dbb3c555ca2f5aabded7aec907fe0ffe401aab
         bin:
           jq: jq-windows-amd64.exe
     filetypes:
@@ -8320,6 +8281,7 @@ packages:
         files:
           - name: jsonld-language-server-x86_64-apple-darwin.tar.gz
             url: https://github.com/ajuvercr/jsonld-lsp/releases/download/v1.0.5/jsonld-language-server-x86_64-apple-darwin.tar.gz
+            sha256: e0082778235a55e118dd4c349c1bb1aa8814bdb202a9ce13a05878ca06530ac3
         bin:
           jsonld-language-server: jsonld-language-server
       - targets:
@@ -8327,6 +8289,7 @@ packages:
         files:
           - name: jsonld-language-server-x86_64-unknown-linux-gnu.tar.gz
             url: https://github.com/ajuvercr/jsonld-lsp/releases/download/v1.0.5/jsonld-language-server-x86_64-unknown-linux-gnu.tar.gz
+            sha256: d1a6ea1878583be9e7a84359dcaf15fec5454eba41799c6bf36374c2bbec2d8b
         bin:
           jsonld-language-server: jsonld-language-server
       - targets:
@@ -8334,6 +8297,7 @@ packages:
         files:
           - name: jsonld-language-server-x86_64-pc-windows-msvc.zip
             url: https://github.com/ajuvercr/jsonld-lsp/releases/download/v1.0.5/jsonld-language-server-x86_64-pc-windows-msvc.zip
+            sha256: 42340ca9d928c29b487cb7e0a7d28942121994c869f8b657af37b942893a09b7
         bin:
           jsonld-language-server: jsonld-language-server.exe
     filetypes:
@@ -8630,39 +8594,7 @@ packages:
         client: path
       kcl-language-server:
         client: path
-    artifacts:
-      - targets:
-          - darwin_x64
-        files:
-          - name: kclvm-v0.13.3-darwin-amd64.tar.gz
-            url: https://github.com/kcl-lang/kcl/releases/download/v0.13.3/kclvm-v0.13.3-darwin-amd64.tar.gz
-        bin:
-          kcl: exec:kclvm/bin/kclvm_cli
-          kcl-language-server: exec:kclvm/bin/kcl-language-server
-      - targets:
-          - darwin_arm64
-        files:
-          - name: kclvm-v0.13.3-darwin-arm64.tar.gz
-            url: https://github.com/kcl-lang/kcl/releases/download/v0.13.3/kclvm-v0.13.3-darwin-arm64.tar.gz
-        bin:
-          kcl: exec:kclvm/bin/kclvm_cli
-          kcl-language-server: exec:kclvm/bin/kcl-language-server
-      - targets:
-          - linux_x64_gnu
-        files:
-          - name: kclvm-v0.13.3-linux-amd64.tar.gz
-            url: https://github.com/kcl-lang/kcl/releases/download/v0.13.3/kclvm-v0.13.3-linux-amd64.tar.gz
-        bin:
-          kcl: exec:kclvm/bin/kclvm_cli
-          kcl-language-server: exec:kclvm/bin/kcl-language-server
-      - targets:
-          - win_x64
-        files:
-          - name: kclvm-v0.13.3-windows.zip
-            url: https://github.com/kcl-lang/kcl/releases/download/v0.13.3/kclvm-v0.13.3-windows.zip
-        bin:
-          kcl: bin/kclvm_cli.exe
-          kcl-language-server: bin/kcl-language-server.exe
+    artifacts: []
     filetypes:
       - kcl
   - id: kdlfmt
@@ -8837,6 +8769,7 @@ packages:
         files:
           - name: adapter.zip
             url: https://github.com/fwcd/kotlin-debug-adapter/releases/download/0.4.4/adapter.zip
+            sha256: 3874cbaded0fdb8229a381167895b0a6caf88b7adffabc690fcf5a6fb65d11b6
         bin:
           kotlin-debug-adapter: adapter/bin/kotlin-debug-adapter
       - targets:
@@ -8845,6 +8778,7 @@ packages:
         files:
           - name: adapter.zip
             url: https://github.com/fwcd/kotlin-debug-adapter/releases/download/0.4.4/adapter.zip
+            sha256: 3874cbaded0fdb8229a381167895b0a6caf88b7adffabc690fcf5a6fb65d11b6
         bin:
           kotlin-debug-adapter: adapter/bin/kotlin-debug-adapter.bat
     filetypes:
@@ -8869,6 +8803,7 @@ packages:
         files:
           - name: server.zip
             url: https://github.com/fwcd/kotlin-language-server/releases/download/1.3.13/server.zip
+            sha256: 4fe7d71d087b307c7869036171bd9d8c6a4284cd7c25b89098b0a24eb2d9b6d2
         bin:
           kotlin-language-server: server/bin/kotlin-language-server
       - targets:
@@ -8876,6 +8811,7 @@ packages:
         files:
           - name: server.zip
             url: https://github.com/fwcd/kotlin-language-server/releases/download/1.3.13/server.zip
+            sha256: 4fe7d71d087b307c7869036171bd9d8c6a4284cd7c25b89098b0a24eb2d9b6d2
         bin:
           kotlin-language-server: server/bin/kotlin-language-server.bat
     filetypes:
@@ -8900,6 +8836,7 @@ packages:
         files:
           - name: kotlin-lsp.zip
             url: https://download.jetbrains.com/language-server/kotlin-server/271.2085.0/kotlin-server-271.2085.0.sit
+            sha256: 68457ab1825331e3eac85191b7c32737cbd8993867f5a9c50dfe012c5509e8f7
         bin:
           intellij-server: kotlin-server-271.2085.0/bin/intellij-server
       - targets:
@@ -8907,6 +8844,7 @@ packages:
         files:
           - name: kotlin-lsp.zip
             url: https://download.jetbrains.com/language-server/kotlin-server/271.2085.0/kotlin-server-271.2085.0-aarch64.sit
+            sha256: 2d22388f58be6f4dfa7a8f18c1e231871164dcacc16e407559029d7232816b4a
         bin:
           intellij-server: kotlin-server-271.2085.0/bin/intellij-server
       - targets:
@@ -8914,6 +8852,7 @@ packages:
         files:
           - name: kotlin-lsp.tar.gz
             url: https://download.jetbrains.com/language-server/kotlin-server/271.2085.0/kotlin-server-271.2085.0.tar.gz
+            sha256: e398e799027f41749ea33faa57470307d13d40f910961858c7e30adbd778ae08
         bin:
           intellij-server: kotlin-server-271.2085.0/bin/intellij-server
       - targets:
@@ -8921,6 +8860,7 @@ packages:
         files:
           - name: kotlin-lsp.tar.gz
             url: https://download.jetbrains.com/language-server/kotlin-server/271.2085.0/kotlin-server-271.2085.0-aarch64.tar.gz
+            sha256: 877aee612a17dab48144466282a6414ec58ab428a10b97c7e13edd9b6b3dc96e
         bin:
           intellij-server: kotlin-server-271.2085.0/bin/intellij-server
       - targets:
@@ -8928,6 +8868,7 @@ packages:
         files:
           - name: kotlin-lsp.zip
             url: https://download.jetbrains.com/language-server/kotlin-server/271.2085.0/kotlin-server-271.2085.0.win.zip
+            sha256: da210a7d84a06f855b8b7b04c5bd54936d270e79f3ea13a9c6ddc2f1046b2a98
         bin:
           intellij-server: bin/intellij-server.exe
       - targets:
@@ -8935,6 +8876,7 @@ packages:
         files:
           - name: kotlin-lsp.zip
             url: https://download.jetbrains.com/language-server/kotlin-server/271.2085.0/kotlin-server-271.2085.0-aarch64.win.zip
+            sha256: 7cce2ebb1a28e2500e2093015f9f862f39c99c2a626073272604c57bb57ec23b
         bin:
           intellij-server: bin/intellij-server.exe
     filetypes:
@@ -9425,6 +9367,7 @@ packages:
         files:
           - name: lemmy-help-x86_64-apple-darwin.tar.gz
             url: https://github.com/numToStr/lemmy-help/releases/download/v0.11.0/lemmy-help-x86_64-apple-darwin.tar.gz
+            sha256: bb9898832f10ab8219781e4c86d52d4b51ac5f30cc8a59d07feb74c7ede17550
         bin:
           lemmy-help: lemmy-help
       - targets:
@@ -9432,6 +9375,7 @@ packages:
         files:
           - name: lemmy-help-x86_64-unknown-linux-gnu.tar.gz
             url: https://github.com/numToStr/lemmy-help/releases/download/v0.11.0/lemmy-help-x86_64-unknown-linux-gnu.tar.gz
+            sha256: 198bfac997957fa9a6b035f6bf9d6bae227bb3f301d216f0ccbc78643d8cda09
         bin:
           lemmy-help: lemmy-help
       - targets:
@@ -9439,6 +9383,7 @@ packages:
         files:
           - name: lemmy-help-x86_64-unknown-linux-musl.tar.gz
             url: https://github.com/numToStr/lemmy-help/releases/download/v0.11.0/lemmy-help-x86_64-unknown-linux-musl.tar.gz
+            sha256: bc2021625f6c191eda7ef5f7c5ba034383011657d8ccbf09d2ae2cd49e3a5b7f
         bin:
           lemmy-help: lemmy-help
       - targets:
@@ -9446,6 +9391,7 @@ packages:
         files:
           - name: lemmy-help-aarch64-unknown-linux-gnu.tar.gz
             url: https://github.com/numToStr/lemmy-help/releases/download/v0.11.0/lemmy-help-aarch64-unknown-linux-gnu.tar.gz
+            sha256: 8c950082cd06b24200e094ac644a56d64931be600c98407533495ce9dda65390
         bin:
           lemmy-help: lemmy-help
       - targets:
@@ -9453,6 +9399,7 @@ packages:
         files:
           - name: lemmy-help-aarch64-unknown-linux-musl.tar.gz
             url: https://github.com/numToStr/lemmy-help/releases/download/v0.11.0/lemmy-help-aarch64-unknown-linux-musl.tar.gz
+            sha256: 6dfff60f5dccb67bc17838241be880227bf02ec4c32793516dff8ffee3b29e4d
         bin:
           lemmy-help: lemmy-help
       - targets:
@@ -9460,6 +9407,7 @@ packages:
         files:
           - name: lemmy-help-x86_64-pc-windows-msvc.zip
             url: https://github.com/numToStr/lemmy-help/releases/download/v0.11.0/lemmy-help-x86_64-pc-windows-msvc.zip
+            sha256: 0e745b411687567b12ff4ee8c99471608404b6bccf9d64fe1311c15941e4d82a
         bin:
           lemmy-help: lemmy-help.exe
     filetypes:
@@ -9497,6 +9445,7 @@ packages:
           - name: lexical-v0.7.3.zip
             url: https://github.com/lexical-lsp/lexical/releases/download/v0.7.3/lexical-v0.7.3.zip
             dest: libexec/
+            sha256: 17aef3289bbf10d025283eff0fb351ecac7b2e17b51bb92f7e799cbec9e932a3
         bin:
           lexical: exec:libexec/lexical/bin/start_lexical.sh
     filetypes:
@@ -9518,6 +9467,7 @@ packages:
         files:
           - name: llm-ls-x86_64-apple-darwin.gz
             url: https://github.com/huggingface/llm-ls/releases/download/0.5.3/llm-ls-x86_64-apple-darwin.gz
+            sha256: f98d6a295d79ae626a412e55ce48695419264fa1177c5a8c67fe8ec52352b981
         bin:
           llm-ls: llm-ls-x86_64-apple-darwin
       - targets:
@@ -9525,6 +9475,7 @@ packages:
         files:
           - name: llm-ls-aarch64-apple-darwin.gz
             url: https://github.com/huggingface/llm-ls/releases/download/0.5.3/llm-ls-aarch64-apple-darwin.gz
+            sha256: 9ada399fc0433507980b6b46498f7dde7c7fef794f651ae1d984bd614d412d06
         bin:
           llm-ls: llm-ls-aarch64-apple-darwin
       - targets:
@@ -9532,6 +9483,7 @@ packages:
         files:
           - name: llm-ls-x86_64-unknown-linux-musl.gz
             url: https://github.com/huggingface/llm-ls/releases/download/0.5.3/llm-ls-x86_64-unknown-linux-musl.gz
+            sha256: c21231cfceb5d1b11a1a9d42c9292b0a612a28b86d1ba1194f13491269420d9e
         bin:
           llm-ls: llm-ls-x86_64-unknown-linux-musl
       - targets:
@@ -9539,6 +9491,7 @@ packages:
         files:
           - name: llm-ls-aarch64-unknown-linux-gnu.gz
             url: https://github.com/huggingface/llm-ls/releases/download/0.5.3/llm-ls-aarch64-unknown-linux-gnu.gz
+            sha256: c6544318988f6d69134e76073dc4eadeb624fa4dfaf7d1c1fdc3cfd82f73cda2
         bin:
           llm-ls: llm-ls-aarch64-unknown-linux-gnu
       - targets:
@@ -9546,6 +9499,7 @@ packages:
         files:
           - name: llm-ls-x86_64-unknown-linux-gnu.gz
             url: https://github.com/huggingface/llm-ls/releases/download/0.5.3/llm-ls-x86_64-unknown-linux-gnu.gz
+            sha256: aff26ba9c5cf7ddc39b2fc8109fb3a13619347cebc60adbe8f3474a0ccebb44b
         bin:
           llm-ls: llm-ls-x86_64-unknown-linux-gnu
       - targets:
@@ -9553,6 +9507,7 @@ packages:
         files:
           - name: llm-ls-x86_64-pc-windows-msvc.zip
             url: https://github.com/huggingface/llm-ls/releases/download/0.5.3/llm-ls-x86_64-pc-windows-msvc.zip
+            sha256: a9725945c30d1d2ff36f277cb2aeeecd4b296733c0bd9af619a42ab06198b812
         bin:
           llm-ls: llm-ls.exe
       - targets:
@@ -9560,6 +9515,7 @@ packages:
         files:
           - name: llm-ls-i686-pc-windows-msvc.zip
             url: https://github.com/huggingface/llm-ls/releases/download/0.5.3/llm-ls-i686-pc-windows-msvc.zip
+            sha256: 61d5b60c28ea91eb16968d4e61109235e88ff65246527b46aab51c0f2f6ce9d8
         bin:
           llm-ls: llm-ls.exe
   - id: local-lua-debugger-vscode
@@ -9605,6 +9561,7 @@ packages:
         files:
           - name: ltex-ls-16.0.0-mac-x64.tar.gz
             url: https://github.com/valentjn/ltex-ls/releases/download/16.0.0/ltex-ls-16.0.0-mac-x64.tar.gz
+            sha256: d4b3f57b414489c21fefdf260e1cc4656888e9b1c01d8a976fbcf68cef892cbd
         bin:
           ltex-ls: ltex-ls-16.0.0/bin/ltex-ls
           ltex-cli: ltex-ls-16.0.0/bin/ltex-cli
@@ -9613,6 +9570,7 @@ packages:
         files:
           - name: ltex-ls-16.0.0-windows-x64.zip
             url: https://github.com/valentjn/ltex-ls/releases/download/16.0.0/ltex-ls-16.0.0-windows-x64.zip
+            sha256: 72ad3f105a968690ce72c010408608f12aff5dec6f2f3efc43c66499b9c499ce
         bin:
           ltex-ls: ltex-ls-16.0.0/bin/ltex-ls.bat
           ltex-cli: ltex-ls-16.0.0/bin/ltex-cli.bat
@@ -9621,6 +9579,7 @@ packages:
         files:
           - name: ltex-ls-16.0.0.tar.gz
             url: https://github.com/valentjn/ltex-ls/releases/download/16.0.0/ltex-ls-16.0.0.tar.gz
+            sha256: 956d537d3724aa10a686372f76e21263da8074a3ccff47286f16c8ac2ab92644
         bin:
           ltex-ls: ltex-ls-16.0.0/bin/ltex-ls
           ltex-cli: ltex-ls-16.0.0/bin/ltex-cli
@@ -10912,15 +10871,6 @@ packages:
         client: path
     artifacts:
       - targets:
-          - darwin_arm64
-          - darwin_x64
-        files:
-          - name: netcoredbg-osx-amd64.tar.gz
-            url: https://github.com/Samsung/netcoredbg/releases/download/3.2.0-1092/netcoredbg-osx-amd64.tar.gz
-            dest: libexec/
-        bin:
-          netcoredbg: exec:libexec/netcoredbg/netcoredbg
-      - targets:
           - linux_arm64_gnu
         files:
           - name: netcoredbg-linux-arm64.tar.gz
@@ -11158,13 +11108,6 @@ packages:
           - name: nimlangserver-linux-arm64.tar.gz
             url: https://github.com/nim-lang/langserver/releases/download/v1.18.0/nimlangserver-linux-arm64.tar.gz
             sha256: 530ac9a82644beb3454eeb23131ac72a3082f55dc48c9d72da3dc6efa6eb8048
-        bin:
-          nimlangserver: nimlangserver
-      - targets:
-          - linux_x86
-        files:
-          - name: nimlangserver-linux-i686.tar.gz
-            url: https://github.com/nim-lang/langserver/releases/download/v1.18.0/nimlangserver-linux-i686.tar.gz
         bin:
           nimlangserver: nimlangserver
       - targets:
@@ -11632,43 +11575,7 @@ packages:
       OmniSharp:
         client: dotnet
         target: libexec/OmniSharp.dll
-    artifacts:
-      - targets:
-          - darwin_x64
-        files:
-          - name: omnisharp-osx-x64-net6.0.zip
-            url: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-osx-x64-net6.0.zip
-            dest: libexec/
-      - targets:
-          - darwin_arm64
-        files:
-          - name: omnisharp-osx-arm64-net6.0.zip
-            url: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-osx-arm64-net6.0.zip
-            dest: libexec/
-      - targets:
-          - linux_x64
-        files:
-          - name: omnisharp-linux-x64-net6.0.zip
-            url: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-linux-x64-net6.0.zip
-            dest: libexec/
-      - targets:
-          - linux_arm64
-        files:
-          - name: omnisharp-linux-arm64-net6.0.zip
-            url: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-linux-arm64-net6.0.zip
-            dest: libexec/
-      - targets:
-          - win_x64
-        files:
-          - name: omnisharp-win-x64-net6.0.zip
-            url: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-win-x64-net6.0.zip
-            dest: libexec/
-      - targets:
-          - win_arm64
-        files:
-          - name: omnisharp-win-arm64-net6.0.zip
-            url: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-win-arm64-net6.0.zip
-            dest: libexec/
+    artifacts: []
     requires:
       - dotnet
     filetypes:
@@ -11691,26 +11598,11 @@ packages:
         client: path
     artifacts:
       - targets:
-          - darwin_arm64
-          - darwin_x64
-        files:
-          - name: omnisharp-osx.tar.gz
-            url: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-osx.tar.gz
-        bin:
-          omnisharp-mono: exec:run
-      - targets:
           - linux_x64
         files:
           - name: omnisharp-linux-x64.tar.gz
             url: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-linux-x64.tar.gz
             sha256: 0e756249cdc61950aabd50c9a74fb97d6aa77a05e4d76f26589caf96c639c013
-        bin:
-          omnisharp-mono: exec:run
-      - targets:
-          - linux_x86
-        files:
-          - name: omnisharp-linux-x86.tar.gz
-            url: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-linux-x86.tar.gz
         bin:
           omnisharp-mono: exec:run
       - targets:
@@ -11865,6 +11757,7 @@ packages:
         files:
           - name: abl-lsp.jar
             url: https://github.com/vscode-abl/vscode-abl/releases/download/V1.4.21/abl-lsp.jar
+            sha256: 5794e3b0f945c223f797978115fe9abccc27db268cb496b12c427e359ca243de
   - id: openscad-language-server
     source: cargo
     coordinate: openscad-language-server
@@ -12034,6 +11927,7 @@ packages:
         files:
           - name: palantir-java-format
             url: https://repo1.maven.org/maven2/com/palantir/javaformat/palantir-java-format-native/2.102.0/palantir-java-format-native-2.102.0-nativeImage-macos_aarch64.bin
+            sha256: 24a984105fe95594bbb360b7799ada7db13dddeb9fce69640df471061040b5a4
         bin:
           palantir-java-format: palantir-java-format
       - targets:
@@ -12041,6 +11935,7 @@ packages:
         files:
           - name: palantir-java-format
             url: https://repo1.maven.org/maven2/com/palantir/javaformat/palantir-java-format-native/2.102.0/palantir-java-format-native-2.102.0-nativeImage-linux-glibc_aarch64.bin
+            sha256: 1bfa7a0a983237c539dfcf4078f28468696059b5a2049fcb20181009aa44bf2d
         bin:
           palantir-java-format: palantir-java-format
       - targets:
@@ -12048,6 +11943,7 @@ packages:
         files:
           - name: palantir-java-format
             url: https://repo1.maven.org/maven2/com/palantir/javaformat/palantir-java-format-native/2.102.0/palantir-java-format-native-2.102.0-nativeImage-linux-glibc_x86-64.bin
+            sha256: 0e8e4d55b6d7cd4803279437c364463cff117f136a7750e78f295a7570e54450
         bin:
           palantir-java-format: palantir-java-format
     filetypes:
@@ -13077,6 +12973,7 @@ packages:
         files:
           - name: prosemd-lsp-macos
             url: https://github.com/kitten/prosemd-lsp/releases/download/v0.1.0/prosemd-lsp-macos
+            sha256: b331b844fe62165c72cee9f71d66f2c9b13ac6de5089e53c2c65d6357187e22f
         bin:
           prosemd-lsp: prosemd-lsp-macos
       - targets:
@@ -13084,6 +12981,7 @@ packages:
         files:
           - name: prosemd-lsp-linux
             url: https://github.com/kitten/prosemd-lsp/releases/download/v0.1.0/prosemd-lsp-linux
+            sha256: 50c99d94857c698c9b91684fd003c5377701dd561c4901d194b96f21aa620fe3
         bin:
           prosemd-lsp: prosemd-lsp-linux
       - targets:
@@ -13091,6 +12989,7 @@ packages:
         files:
           - name: prosemd-lsp-windows.exe
             url: https://github.com/kitten/prosemd-lsp/releases/download/v0.1.0/prosemd-lsp-windows.exe
+            sha256: 594a20082ffd1059277b3c8bf1637d3fefa1ae0582497718fb1e176bd63d6788
         bin:
           prosemd-lsp: prosemd-lsp-windows.exe
     filetypes:
@@ -13274,6 +13173,7 @@ packages:
         files:
           - name: pug-lsp_darwin_all.zip
             url: https://github.com/opa-oz/pug-lsp/releases/download/v0.1.0/pug-lsp_darwin_all.zip
+            sha256: 31df01c3c10868b470e4d27962ec2d2673e23e589ac61c3e6e64b4da458a8ea8
         bin:
           pug-lsp: pug-lsp
       - targets:
@@ -13281,6 +13181,7 @@ packages:
         files:
           - name: pug-lsp_darwin_all.zip
             url: https://github.com/opa-oz/pug-lsp/releases/download/v0.1.0/pug-lsp_darwin_all.zip
+            sha256: 31df01c3c10868b470e4d27962ec2d2673e23e589ac61c3e6e64b4da458a8ea8
         bin:
           pug-lsp: pug-lsp
       - targets:
@@ -13288,6 +13189,7 @@ packages:
         files:
           - name: pug-lsp_linux_arm64.zip
             url: https://github.com/opa-oz/pug-lsp/releases/download/v0.1.0/pug-lsp_linux_arm64.zip
+            sha256: 575caeefef1f5d7607ebaa3ee7abb41ea0d6762baba56c6f35c8616981598c0e
         bin:
           pug-lsp: pug-lsp
       - targets:
@@ -13295,6 +13197,7 @@ packages:
         files:
           - name: pug-lsp_linux_amd64.zip
             url: https://github.com/opa-oz/pug-lsp/releases/download/v0.1.0/pug-lsp_linux_amd64.zip
+            sha256: 21adecf534e3cd0471c879449936dfb546da186ab942d911ac9e7a1f6e086f90
         bin:
           pug-lsp: pug-lsp
       - targets:
@@ -13302,6 +13205,7 @@ packages:
         files:
           - name: pug-lsp_windows_amd64.zip
             url: https://github.com/opa-oz/pug-lsp/releases/download/v0.1.0/pug-lsp_windows_amd64.zip
+            sha256: 219dc1745ed1cc93c65f8e0915ba7ee5b13f72d9dab3efe294bb48a9f98726c2
         bin:
           pug-lsp: pug-lsp.exe
     filetypes:
@@ -13331,6 +13235,7 @@ packages:
           - name: puppet_editor_services_v2.0.4.zip
             url: https://github.com/puppetlabs/puppet-editor-services/releases/download/v2.0.4/puppet_editor_services_v2.0.4.zip
             dest: libexec/
+            sha256: 897ffe47974ca6414f8b66480b6bb86f8b133fc5d8230431a78d8895c28d1981
     requires:
       - ruby
     filetypes:
@@ -13510,6 +13415,7 @@ packages:
         files:
           - name: pylyzer-aarch64-apple-darwin.tar.gz
             url: https://github.com/mtshiba/pylyzer/releases/download/v0.0.82/pylyzer-aarch64-apple-darwin.tar.gz
+            sha256: e5834c9161fd30c29d11965c5a10dcfc23197c0aadee4845496c18cb9fc0ff0b
         bin:
           pylyzer: pylyzer
       - targets:
@@ -13517,6 +13423,7 @@ packages:
         files:
           - name: pylyzer-x86_64-apple-darwin.tar.gz
             url: https://github.com/mtshiba/pylyzer/releases/download/v0.0.82/pylyzer-x86_64-apple-darwin.tar.gz
+            sha256: 6686fd9acc2dfc9aa5fcc868ad654d7a4634ddb996be0898794a53d5e75fbdb4
         bin:
           pylyzer: pylyzer
       - targets:
@@ -13524,6 +13431,7 @@ packages:
         files:
           - name: pylyzer-armv7-unknown-linux-gnueabihf.tar.gz
             url: https://github.com/mtshiba/pylyzer/releases/download/v0.0.82/pylyzer-armv7-unknown-linux-gnueabihf.tar.gz
+            sha256: 56eb2424747bec1b339a5a010acf5ac014da6f947669f5e2f7ecedd9c612ffa4
         bin:
           pylyzer: pylyzer
       - targets:
@@ -13531,6 +13439,7 @@ packages:
         files:
           - name: pylyzer-x86_64-unknown-linux-gnu.tar.gz
             url: https://github.com/mtshiba/pylyzer/releases/download/v0.0.82/pylyzer-x86_64-unknown-linux-gnu.tar.gz
+            sha256: 5e328a69a1b0dad8b72b6fcac7b10cd3fafe1d8d9a72d92addefbd96344ca494
         bin:
           pylyzer: pylyzer
       - targets:
@@ -13538,6 +13447,7 @@ packages:
         files:
           - name: pylyzer-aarch64-unknown-linux-gnu.tar.gz
             url: https://github.com/mtshiba/pylyzer/releases/download/v0.0.82/pylyzer-aarch64-unknown-linux-gnu.tar.gz
+            sha256: 6e1a624547b8efd3c8290f034aea98eb6ab869cf9b96cb12bc19b58e6e42629c
         bin:
           pylyzer: pylyzer
       - targets:
@@ -13545,6 +13455,7 @@ packages:
         files:
           - name: pylyzer-x86_64-pc-windows-msvc.zip
             url: https://github.com/mtshiba/pylyzer/releases/download/v0.0.82/pylyzer-x86_64-pc-windows-msvc.zip
+            sha256: a10027232be81786dfb427499182279cac023700134fc1eea885425a4f829957
         bin:
           pylyzer: pylyzer.exe
     filetypes:
@@ -13828,6 +13739,7 @@ packages:
         files:
           - name: macos.tar.gz
             url: https://c.quick-lint-js.com/releases/3.2.0/manual/macos.tar.gz
+            sha256: 32b5403531da8a4a50d06f6039ebe712d558a23424e0ac5a88d0241c81c1737f
         bin:
           quick-lint-js: quick-lint-js/bin/quick-lint-js
         extra:
@@ -13837,6 +13749,7 @@ packages:
         files:
           - name: macos-aarch64.tar.gz
             url: https://c.quick-lint-js.com/releases/3.2.0/manual/macos-aarch64.tar.gz
+            sha256: bad43995ce49e997bed7e9c5e8196731f247c02db5672839d461bdd40f48bfdc
         bin:
           quick-lint-js: quick-lint-js/bin/quick-lint-js
         extra:
@@ -13846,6 +13759,7 @@ packages:
         files:
           - name: linux.tar.gz
             url: https://c.quick-lint-js.com/releases/3.2.0/manual/linux.tar.gz
+            sha256: 449c05de1bbe5026adfabf82ac2a7f9d382e67f44a63624905fa9ae4ee2b48ae
         bin:
           quick-lint-js: quick-lint-js/bin/quick-lint-js
         extra:
@@ -13855,6 +13769,7 @@ packages:
         files:
           - name: linux-aarch64.tar.gz
             url: https://c.quick-lint-js.com/releases/3.2.0/manual/linux-aarch64.tar.gz
+            sha256: d20b70570c45bdfa5ac703491a56e64a483cff871c539adf6eb58a3fe66473c1
         bin:
           quick-lint-js: quick-lint-js/bin/quick-lint-js
         extra:
@@ -13864,6 +13779,7 @@ packages:
         files:
           - name: linux-armhf.tar.gz
             url: https://c.quick-lint-js.com/releases/3.2.0/manual/linux-armhf.tar.gz
+            sha256: e29b77cefdbd54ca38a34ec8032ae61a9336a4e0b8b4ab48145760e0ed7c6979
         bin:
           quick-lint-js: quick-lint-js/bin/quick-lint-js
         extra:
@@ -13873,6 +13789,7 @@ packages:
         files:
           - name: windows.zip
             url: https://c.quick-lint-js.com/releases/3.2.0/manual/windows.zip
+            sha256: aaf429fb9de9135b7f5f78e113fca6c6806617ec0015e107c97cfc1e062e7e87
         bin:
           quick-lint-js: bin/quick-lint-js.exe
       - targets:
@@ -13880,6 +13797,7 @@ packages:
         files:
           - name: windows-arm64.zip
             url: https://c.quick-lint-js.com/releases/3.2.0/manual/windows-arm64.zip
+            sha256: a31a10e6c983337a314d5ba8705a19d8cb5d206a061bc23d26e72713e8cf3474
         bin:
           quick-lint-js: bin/quick-lint-js.exe
       - targets:
@@ -13887,6 +13805,7 @@ packages:
         files:
           - name: windows-arm.zip
             url: https://c.quick-lint-js.com/releases/3.2.0/manual/windows-arm.zip
+            sha256: b01c3155a9391cad31bff6960d783e964cface53ac390651d03b5939d4ffd555
         bin:
           quick-lint-js: bin/quick-lint-js.exe
     filetypes:
@@ -14007,6 +13926,7 @@ packages:
         files:
           - name: rls-macos.zip
             url: https://github.com/jaredly/reason-language-server/releases/download/1.7.13/rls-macos.zip
+            sha256: e51583016585980a7aee5c7680f5f70d5844b2436073235fba0c03ea59b0f88c
         bin:
           reason-language-server: rls-macos/reason-language-server
       - targets:
@@ -14014,6 +13934,7 @@ packages:
         files:
           - name: rls-linux.zip
             url: https://github.com/jaredly/reason-language-server/releases/download/1.7.13/rls-linux.zip
+            sha256: b5960cf3a23e866da1735c0f46cf10b6f2a1fe4674a0d481c52542ca2c68ddbc
         bin:
           reason-language-server: rls-linux/reason-language-server
       - targets:
@@ -14021,6 +13942,7 @@ packages:
         files:
           - name: rls-windows.zip
             url: https://github.com/jaredly/reason-language-server/releases/download/1.7.13/rls-windows.zip
+            sha256: 27125b7a5841df065b3a185b4ab751ce0af2560f151f452a8c22cd9599cd2535
         bin:
           reason-language-server: rls-windows/reason-language-server.exe
   - id: reformat-gherkin
@@ -14916,42 +14838,7 @@ packages:
     bin:
       rust-glancer:
         client: path
-    artifacts:
-      - targets:
-          - linux_x64_gnu
-        files:
-          - name: rust-glancer-0.2.0-x86_64-unknown-linux-gnu.tar.gz
-            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-x86_64-unknown-linux-gnu.tar.gz
-        bin:
-          rust-glancer: rust-glancer
-      - targets:
-          - linux_arm64_gnu
-        files:
-          - name: rust-glancer-0.2.0-aarch64-unknown-linux-gnu.tar.gz
-            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-aarch64-unknown-linux-gnu.tar.gz
-        bin:
-          rust-glancer: rust-glancer
-      - targets:
-          - darwin_x64
-        files:
-          - name: rust-glancer-0.2.0-x86_64-apple-darwin.tar.gz
-            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-x86_64-apple-darwin.tar.gz
-        bin:
-          rust-glancer: rust-glancer
-      - targets:
-          - darwin_arm64
-        files:
-          - name: rust-glancer-0.2.0-aarch64-apple-darwin.tar.gz
-            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-aarch64-apple-darwin.tar.gz
-        bin:
-          rust-glancer: rust-glancer
-      - targets:
-          - win_x64
-        files:
-          - name: rust-glancer-0.2.0-x86_64-pc-windows-msvc.tar.gz
-            url: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-x86_64-pc-windows-msvc.tar.gz
-        bin:
-          rust-glancer: rust-glancer.exe
+    artifacts: []
     filetypes:
       - rust
   - id: rust_hdl
@@ -15496,6 +15383,7 @@ packages:
         files:
           - name: sith-lsp-aarch64-apple-darwin.tar.gz
             url: https://github.com/LaBatata101/sith-language-server/releases/download/v0.2.2-alpha/sith-lsp-aarch64-apple-darwin.tar.gz
+            sha256: d92841befcb9d7f555917833e3384623b4e2e277e82f4fe0e90d3a7b30595ba7
         bin:
           sith-lsp: sith-lsp-aarch64-apple-darwin/sith-lsp
       - targets:
@@ -15503,6 +15391,7 @@ packages:
         files:
           - name: sith-lsp-x86_64-apple-darwin.tar.gz
             url: https://github.com/LaBatata101/sith-language-server/releases/download/v0.2.2-alpha/sith-lsp-x86_64-apple-darwin.tar.gz
+            sha256: 3ebc8632d5dcb7c86bea0e42e58e32cf5c932de8416a9ce0a0c207b5b7e06b4e
         bin:
           sith-lsp: sith-lsp-x86_64-apple-darwin/sith-lsp
       - targets:
@@ -15510,6 +15399,7 @@ packages:
         files:
           - name: sith-lsp-aarch64-unknown-linux-gnu.tar.gz
             url: https://github.com/LaBatata101/sith-language-server/releases/download/v0.2.2-alpha/sith-lsp-aarch64-unknown-linux-gnu.tar.gz
+            sha256: 994cc8a7ea87e83e9433d678f07440006737113cfe5abeb8214f13b9cbe44bdd
         bin:
           sith-lsp: sith-lsp-aarch64-unknown-linux-gnu/sith-lsp
       - targets:
@@ -15517,6 +15407,7 @@ packages:
         files:
           - name: sith-lsp-aarch64-unknown-linux-musl.tar.gz
             url: https://github.com/LaBatata101/sith-language-server/releases/download/v0.2.2-alpha/sith-lsp-aarch64-unknown-linux-musl.tar.gz
+            sha256: d349aa7941a086338a4f56cb83bae3d341ddfa04ab529355605794cd10f44ba3
         bin:
           sith-lsp: sith-lsp-aarch64-unknown-linux-musl/sith-lsp
       - targets:
@@ -15524,6 +15415,7 @@ packages:
         files:
           - name: sith-lsp-x86_64-unknown-linux-gnu.tar.gz
             url: https://github.com/LaBatata101/sith-language-server/releases/download/v0.2.2-alpha/sith-lsp-x86_64-unknown-linux-gnu.tar.gz
+            sha256: 596f01edfde39a10cfa887e79c4c699877b65fdcaf125f53506e53d40266f300
         bin:
           sith-lsp: sith-lsp-x86_64-unknown-linux-gnu/sith-lsp
       - targets:
@@ -15531,6 +15423,7 @@ packages:
         files:
           - name: sith-lsp-x86_64-unknown-linux-musl.tar.gz
             url: https://github.com/LaBatata101/sith-language-server/releases/download/v0.2.2-alpha/sith-lsp-x86_64-unknown-linux-musl.tar.gz
+            sha256: 9b39606ac5d527ac08eb4346b9c01b0d982115d0f97d41aec82f8f93831e1c30
         bin:
           sith-lsp: sith-lsp-x86_64-unknown-linux-musl/sith-lsp
       - targets:
@@ -15538,6 +15431,7 @@ packages:
         files:
           - name: sith-lsp-x86_64-pc-windows-msvc.zip
             url: https://github.com/LaBatata101/sith-language-server/releases/download/v0.2.2-alpha/sith-lsp-x86_64-pc-windows-msvc.zip
+            sha256: 7c77deaa4ca53a94b0fbab49748f3a33b85d145e800aea0b26864739e87efc36
         bin:
           sith-lsp: sith-lsp.exe
       - targets:
@@ -15545,6 +15439,7 @@ packages:
         files:
           - name: sith-lsp-aarch64-pc-windows-msvc.zip
             url: https://github.com/LaBatata101/sith-language-server/releases/download/v0.2.2-alpha/sith-lsp-aarch64-pc-windows-msvc.zip
+            sha256: c6f79ff8da398d3d4404a4520b35151e91fe983c542724173ac06408ae661ac4
         bin:
           sith-lsp: sith-lsp.exe
     filetypes:
@@ -15695,6 +15590,7 @@ packages:
         files:
           - name: sleek-linux-x86_64
             url: https://github.com/nrempel/sleek/releases/download/v0.5.0/sleek-linux-x86_64
+            sha256: 142433614563a2857c5fe26f97fb90e154ac43daebc9e12490eab4bcbee10dab
         bin:
           sleek: sleek-linux-x86_64
       - targets:
@@ -15702,6 +15598,7 @@ packages:
         files:
           - name: sleek-macos-x86_64
             url: https://github.com/nrempel/sleek/releases/download/v0.5.0/sleek-macos-x86_64
+            sha256: 4e5831f25ae56ce8d8a50e62a5e0083d044fccb8ea832193e3cbb7c5d5d135d7
         bin:
           sleek: sleek-macos-x86_64
       - targets:
@@ -15709,6 +15606,7 @@ packages:
         files:
           - name: sleek-macos-aarch64
             url: https://github.com/nrempel/sleek/releases/download/v0.5.0/sleek-macos-aarch64
+            sha256: 4be5e632574a79463cfa6141b5542f6646b61fe03874523df0d69884e307b60c
         bin:
           sleek: sleek-macos-aarch64
       - targets:
@@ -15716,6 +15614,7 @@ packages:
         files:
           - name: sleek-windows-x86_64.exe
             url: https://github.com/nrempel/sleek/releases/download/v0.5.0/sleek-windows-x86_64.exe
+            sha256: dacadc29af24fed027bc2fc57658ccf3eddef118241e35bf26196d60731518b1
         bin:
           sleek: sleek-windows-x86_64.exe
     filetypes:
@@ -15974,6 +15873,7 @@ packages:
         files:
           - name: snyk-ls_20250325.145416_darwin_amd64
             url: https://github.com/snyk/snyk-ls/releases/download/v20250325.145416/snyk-ls_20250325.145416_darwin_amd64
+            sha256: 79224e90f828845e8f9ad680b4925d404c24fe620cafcbf6811b734c650d25ae
         bin:
           snyk-ls: snyk-ls_20250325.145416_darwin_amd64
       - targets:
@@ -15981,6 +15881,7 @@ packages:
         files:
           - name: snyk-ls_20250325.145416_darwin_arm64
             url: https://github.com/snyk/snyk-ls/releases/download/v20250325.145416/snyk-ls_20250325.145416_darwin_arm64
+            sha256: 66a68ffd2986613dec99b6aed44a93a4c3542c1cd04db004a9c8d3735296498a
         bin:
           snyk-ls: snyk-ls_20250325.145416_darwin_arm64
       - targets:
@@ -15988,6 +15889,7 @@ packages:
         files:
           - name: snyk-ls_20250325.145416_linux_amd64
             url: https://github.com/snyk/snyk-ls/releases/download/v20250325.145416/snyk-ls_20250325.145416_linux_amd64
+            sha256: bf9ae66c8a5c4a1d6a19027cbb28a8638071b745017448b431df9e445c521dc9
         bin:
           snyk-ls: snyk-ls_20250325.145416_linux_amd64
       - targets:
@@ -15995,6 +15897,7 @@ packages:
         files:
           - name: snyk-ls_20250325.145416_linux_386
             url: https://github.com/snyk/snyk-ls/releases/download/v20250325.145416/snyk-ls_20250325.145416_linux_386
+            sha256: a6752774e14dc06444590ec26cddc6ca2de2e7af66ab31edfe6551c866cd50e4
         bin:
           snyk-ls: snyk-ls_20250325.145416_linux_386
       - targets:
@@ -16002,6 +15905,7 @@ packages:
         files:
           - name: snyk-ls_20250325.145416_linux_arm64
             url: https://github.com/snyk/snyk-ls/releases/download/v20250325.145416/snyk-ls_20250325.145416_linux_arm64
+            sha256: 2a8a44f49cb788a7b77069989f9c6698045dc1d65c9b7b36bd757f8df7ffc4be
         bin:
           snyk-ls: snyk-ls_20250325.145416_linux_arm64
       - targets:
@@ -16009,6 +15913,7 @@ packages:
         files:
           - name: snyk-ls_20250325.145416_windows_386.exe
             url: https://github.com/snyk/snyk-ls/releases/download/v20250325.145416/snyk-ls_20250325.145416_windows_386.exe
+            sha256: 2bc5cc194da6b41b3ab767ef0d5f6dd437b6a4628b3d9d2a12c2f711bbf76348
         bin:
           snyk-ls: snyk-ls_20250325.145416_windows_386.exe
       - targets:
@@ -16016,6 +15921,7 @@ packages:
         files:
           - name: snyk-ls_20250325.145416_windows_amd64.exe
             url: https://github.com/snyk/snyk-ls/releases/download/v20250325.145416/snyk-ls_20250325.145416_windows_amd64.exe
+            sha256: 7b16ab5d53845612dbea2275e7022e48da6fdf12e2ce84377314d9ad656b7e24
         bin:
           snyk-ls: snyk-ls_20250325.145416_windows_amd64.exe
   - id: solang
@@ -16034,20 +15940,6 @@ packages:
       solang:
         client: path
     artifacts:
-      - targets:
-          - darwin_x64
-        files:
-          - name: solang-mac-intel
-            url: https://github.com/hyperledger-labs/solang/releases/download/v0.4.0/solang-mac-intel
-        bin:
-          solang: solang-mac-intel
-      - targets:
-          - darwin_arm64
-        files:
-          - name: solang-mac-arm
-            url: https://github.com/hyperledger-labs/solang/releases/download/v0.4.0/solang-mac-arm
-        bin:
-          solang: solang-mac-arm
       - targets:
           - linux_arm64
         files:
@@ -16093,26 +15985,31 @@ packages:
         files:
           - name: llvm15.0-mac-intel.tar.xz
             url: https://github.com/hyperledger/solang-llvm/releases/download/llvm15-0/llvm15.0-mac-intel.tar.xz
+            sha256: 616502022f9b069a8cace6f11c2876965212c4c8528a310a1c86f0112bbe7833
       - targets:
           - darwin_arm64
         files:
           - name: llvm15.0-mac-arm.tar.xz
             url: https://github.com/hyperledger/solang-llvm/releases/download/llvm15-0/llvm15.0-mac-arm.tar.xz
+            sha256: f58aabe34ca445d881a16bf520a0e9278b84e4478babf1a00bd99eaf676df052
       - targets:
           - linux_arm64
         files:
           - name: llvm15.0-linux-arm64.tar.xz
             url: https://github.com/hyperledger/solang-llvm/releases/download/llvm15-0/llvm15.0-linux-arm64.tar.xz
+            sha256: 5ddac17edf3c4901dccc0df396a8de101aa9e041e3ef27ccf8290e9649e90a6d
       - targets:
           - linux_x64
         files:
           - name: llvm15.0-linux-x86-64.tar.xz
             url: https://github.com/hyperledger/solang-llvm/releases/download/llvm15-0/llvm15.0-linux-x86-64.tar.xz
+            sha256: 305482280492c031f352c5d576896072e7cef96292bcbecf8973019c6f5ad0fd
       - targets:
           - win_x64
         files:
           - name: llvm15.0-win.zip
             url: https://github.com/hyperledger/solang-llvm/releases/download/llvm15-0/llvm15.0-win.zip
+            sha256: 6e482c62b81467c76533697b54b047efa88a9412c19bf8e3a4640f806ee763c1
     filetypes:
       - solidity
   - id: solargraph
@@ -16403,6 +16300,7 @@ packages:
         files:
           - name: spring-javaformat.vsix
             url: https://repo1.maven.org/maven2/io/spring/javaformat/spring-javaformat-vscode-extension/0.0.48/spring-javaformat-vscode-extension-0.0.48.vsix
+            sha256: cb04900c5a1daf60c1dda62cff78eb4eacf968e75c0cd5472781114da1b1bb96
     requires:
       - java
     filetypes:
@@ -16917,6 +16815,7 @@ packages:
         files:
           - name: stylish-haskell-v0.15.1.0-darwin-arm64.zip
             url: https://github.com/haskell/stylish-haskell/releases/download/v0.15.1.0/stylish-haskell-v0.15.1.0-darwin-arm64.zip
+            sha256: b709a6a719c978b91c170875c0a188d55e6dd43fc3ea8d025a7fc0903db016de
         bin:
           stylish-haskell: stylish-haskell-v0.15.1.0-darwin-arm64/stylish-haskell
       - targets:
@@ -16924,6 +16823,7 @@ packages:
         files:
           - name: stylish-haskell-v0.15.1.0-linux-x86_64.tar.gz
             url: https://github.com/haskell/stylish-haskell/releases/download/v0.15.1.0/stylish-haskell-v0.15.1.0-linux-x86_64.tar.gz
+            sha256: 40b51887f0ed35dc4b98288ab517888b5aa0cf1d2fa8b4782f11ea140e74e9aa
         bin:
           stylish-haskell: stylish-haskell-v0.15.1.0-linux-x86_64/stylish-haskell
     filetypes:
@@ -17232,13 +17132,6 @@ packages:
         bin:
           symfony-lsp: exec:symfony-lsp-v0.24.2-macos-arm64/symfony-lsp
       - targets:
-          - darwin_x64
-        files:
-          - name: symfony-lsp-v0.24.2-macos-x64.tar.gz
-            url: https://github.com/symfony/language-tools/releases/download/v0.24.2/symfony-lsp-v0.24.2-macos-x64.tar.gz
-        bin:
-          symfony-lsp: exec:symfony-lsp-v0.24.2-macos-x64/symfony-lsp
-      - targets:
           - linux_arm64
         files:
           - name: symfony-lsp-v0.24.2-linux-arm64.tar.gz
@@ -17389,6 +17282,7 @@ packages:
         files:
           - name: taplo-darwin-aarch64.gz
             url: https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-darwin-aarch64.gz
+            sha256: 713734314c3e71894b9e77513c5349835eefbd52908445a0d73b0c7dc469347d
         bin:
           taplo: taplo-darwin-aarch64
       - targets:
@@ -17396,6 +17290,7 @@ packages:
         files:
           - name: taplo-darwin-x86_64.gz
             url: https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-darwin-x86_64.gz
+            sha256: 898122cde3a0b1cd1cbc2d52d3624f23338218c91b5ddb71518236a4c2c10ef2
         bin:
           taplo: taplo-darwin-x86_64
       - targets:
@@ -17403,6 +17298,7 @@ packages:
         files:
           - name: taplo-linux-x86_64.gz
             url: https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-x86_64.gz
+            sha256: 8fe196b894ccf9072f98d4e1013a180306e17d244830b03986ee5e8eabeb6156
         bin:
           taplo: taplo-linux-x86_64
       - targets:
@@ -17410,6 +17306,7 @@ packages:
         files:
           - name: taplo-linux-x86.gz
             url: https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-x86.gz
+            sha256: 0697de769829a060a61f36ad234f6a10f757b3be12ba2b45e3c9bfec2831f05b
         bin:
           taplo: taplo-linux-x86
       - targets:
@@ -17417,6 +17314,7 @@ packages:
         files:
           - name: taplo-linux-aarch64.gz
             url: https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-aarch64.gz
+            sha256: 033681d01eec8376c3fd38fa3703c79316f5e14bb013d859943b60a07bccdcc3
         bin:
           taplo: taplo-linux-aarch64
       - targets:
@@ -17424,6 +17322,7 @@ packages:
         files:
           - name: taplo-linux-armv7.gz
             url: https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-armv7.gz
+            sha256: 6b728896afe2573522f38b8e668b1ff40eb5928fd9d6d0c253ecae508274d417
         bin:
           taplo: taplo-linux-armv7
       - targets:
@@ -17431,6 +17330,7 @@ packages:
         files:
           - name: taplo-windows-x86_64.zip
             url: https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-windows-x86_64.zip
+            sha256: 1615eed140039bd58e7089109883b1c434de5d6de8f64a993e6e8c80ca57bdf9
         bin:
           taplo: taplo.exe
       - targets:
@@ -17438,6 +17338,7 @@ packages:
         files:
           - name: taplo-windows-x86.zip
             url: https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-windows-x86.zip
+            sha256: b825701daab10dcfc0251e6d668cd1a9c0e351e7f6762dd20844c3f3f3553aa0
         bin:
           taplo: taplo.exe
     filetypes:
@@ -17507,6 +17408,7 @@ packages:
         files:
           - name: tectonic-0.15.0-x86_64-apple-darwin.tar.gz
             url: https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic@0.15.0/tectonic-0.15.0-x86_64-apple-darwin.tar.gz
+            sha256: dd42576eaa4c0df58c243dd78b7b864d9deb405ffdfcdadd1b79a31faceab747
         bin:
           tectonic: tectonic
       - targets:
@@ -17514,6 +17416,7 @@ packages:
         files:
           - name: tectonic-0.15.0-aarch64-apple-darwin.tar.gz
             url: https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic@0.15.0/tectonic-0.15.0-aarch64-apple-darwin.tar.gz
+            sha256: 24bd46566fa30d41101848405e9cbc4645edb92d8f857c9d21262174fb70cd33
         bin:
           tectonic: tectonic
       - targets:
@@ -17521,6 +17424,7 @@ packages:
         files:
           - name: tectonic-0.15.0-x86_64-unknown-linux-gnu.tar.gz
             url: https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic@0.15.0/tectonic-0.15.0-x86_64-unknown-linux-gnu.tar.gz
+            sha256: 875fbbc9ab48560d7776088c608e0beee49197b57ab4a2f6c5385b2c661c842f
         bin:
           tectonic: tectonic
       - targets:
@@ -17528,6 +17432,7 @@ packages:
         files:
           - name: tectonic-0.15.0-x86_64-unknown-linux-musl.tar.gz
             url: https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic@0.15.0/tectonic-0.15.0-x86_64-unknown-linux-musl.tar.gz
+            sha256: dfb82876f2986862996e564fa507a9e576e0c1e3bee63c2c1bd677c2543e6407
         bin:
           tectonic: tectonic
       - targets:
@@ -17535,6 +17440,7 @@ packages:
         files:
           - name: tectonic-0.15.0-arm-unknown-linux-musleabihf.tar.gz
             url: https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic@0.15.0/tectonic-0.15.0-arm-unknown-linux-musleabihf.tar.gz
+            sha256: c6cf11ba07ac72873e8fff1578ac0d0d08e442e3c45663546b8782a865314fff
         bin:
           tectonic: tectonic
       - targets:
@@ -17542,6 +17448,7 @@ packages:
         files:
           - name: tectonic-0.15.0-x86_64-pc-windows-msvc.zip
             url: https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic@0.15.0/tectonic-0.15.0-x86_64-pc-windows-msvc.zip
+            sha256: 1d6bb76f049c8a3774f6e9d66e4b04e1a8c3dcb37527b6b41b7e894328e7bf29
         bin:
           tectonic: tectonic.exe
     filetypes:
@@ -18170,6 +18077,7 @@ packages:
         files:
           - name: tfsec-darwin-amd64
             url: https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-darwin-amd64
+            sha256: 99e5a17e6b3cff458998f252212064c3bb156a9d3fb67760d12ff26e46ea2e1a
         bin:
           tfsec: tfsec-darwin-amd64
       - targets:
@@ -18177,6 +18085,7 @@ packages:
         files:
           - name: tfsec-darwin-arm64
             url: https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-darwin-arm64
+            sha256: 0dd7148fea0d42447e90863e1a0f9e69a4147ed0c9df36621535ca0326b09daf
         bin:
           tfsec: tfsec-darwin-arm64
       - targets:
@@ -18184,6 +18093,7 @@ packages:
         files:
           - name: tfsec-linux-amd64
             url: https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64
+            sha256: a32d0799bbefababaa4fcd814da9f4d251cd932789590b99d1d5fcb89ace6f68
         bin:
           tfsec: tfsec-linux-amd64
       - targets:
@@ -18191,6 +18101,7 @@ packages:
         files:
           - name: tfsec-linux-arm64
             url: https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-arm64
+            sha256: 7b872b0e8f398abebc21ab78f6c0535029ff649f0d18f0f3454a01bece3006a2
         bin:
           tfsec: tfsec-linux-arm64
       - targets:
@@ -18198,6 +18109,7 @@ packages:
         files:
           - name: tfsec-windows-arm64.exe
             url: https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-windows-arm64.exe
+            sha256: ee7ae02f49ef23e60ce15d557fb476deeb1f130c50608c43396bf9aa2ce6132b
         bin:
           tfsec: tfsec-windows-arm64.exe
       - targets:
@@ -18205,6 +18117,7 @@ packages:
         files:
           - name: tfsec-windows-amd64.exe
             url: https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-windows-amd64.exe
+            sha256: c177de9da7f75965fdd7b7785ad7d668dfec36b28e6f6b5d62c84a4dfa6374b5
         bin:
           tfsec: tfsec-windows-amd64.exe
     filetypes:
@@ -18407,13 +18320,6 @@ packages:
             sha256: e85e7eafdc5436638a98c71d88a77f08942de3cc261ec0bcca2672ff85cc8655
         bin:
           tinymist: tinymist-linux-arm64
-      - targets:
-          - linux_arm64_musl
-        files:
-          - name: tinymist-alpine-arm64
-            url: https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.12/tinymist-alpine-arm64
-        bin:
-          tinymist: tinymist-alpine-arm64
       - targets:
           - darwin_x64
         files:
@@ -18833,6 +18739,7 @@ packages:
         files:
           - name: trivy_0.76.2_Windows-64bit.zip
             url: https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Windows-64bit.zip
+            sha256: 691f737a7e5566a673c3a74dab9160552ec32101e953b659e5c77443d16dddb6
         bin:
           trivy: trivy.exe
     filetypes:
@@ -19085,6 +18992,7 @@ packages:
         files:
           - name: twigcs.phar
             url: https://github.com/friendsoftwig/twigcs/releases/download/6.5.0/twigcs.phar
+            sha256: 8f2871b40af670dea97c01b28b77233648957d6189366de9771f13f6abd1b44e
     requires:
       - php
     filetypes:
@@ -19529,6 +19437,7 @@ packages:
         files:
           - name: v-analyzer-darwin-arm64.zip
             url: https://github.com/vlang/v-analyzer/releases/download/0.0.6/v-analyzer-darwin-arm64.zip
+            sha256: 9c3cefe647880b5c1db198898d532a3d69253775992e35f4d5279b3c53a59cc4
         bin:
           v-analyzer: v-analyzer
       - targets:
@@ -19536,6 +19445,7 @@ packages:
         files:
           - name: v-analyzer-darwin-x86_64.zip
             url: https://github.com/vlang/v-analyzer/releases/download/0.0.6/v-analyzer-darwin-x86_64.zip
+            sha256: 0481eace48ff34808bc3adf94fe7128065c9d960be35bdf8afe280b9da689136
         bin:
           v-analyzer: v-analyzer
       - targets:
@@ -19543,6 +19453,7 @@ packages:
         files:
           - name: v-analyzer-linux-x86_64.zip
             url: https://github.com/vlang/v-analyzer/releases/download/0.0.6/v-analyzer-linux-x86_64.zip
+            sha256: bc0a2af95005f83279595553591ff146232dc5f59727709263687577cd6f2514
         bin:
           v-analyzer: v-analyzer
       - targets:
@@ -19550,6 +19461,7 @@ packages:
         files:
           - name: v-analyzer-windows-x86_64.zip
             url: https://github.com/vlang/v-analyzer/releases/download/0.0.6/v-analyzer-windows-x86_64.zip
+            sha256: c0d77cbe6581be0313f99e0c5e4eac3a9675d30cb1a87f04fa6ad6f42692526c
         bin:
           v-analyzer: v-analyzer.exe
     filetypes:
@@ -20097,29 +20009,7 @@ packages:
     bin:
       vls:
         client: path
-    artifacts:
-      - targets:
-          - darwin_x64
-          - darwin_arm64
-        files:
-          - name: vls_macos_x64
-            url: https://github.com/vlang/vls/releases/download/latest/vls_macos_x64
-        bin:
-          vls: vls_macos_x64
-      - targets:
-          - linux_x64
-        files:
-          - name: vls_linux_x64
-            url: https://github.com/vlang/vls/releases/download/latest/vls_linux_x64
-        bin:
-          vls: vls_linux_x64
-      - targets:
-          - win_x64
-        files:
-          - name: vls_windows_x64.exe
-            url: https://github.com/vlang/vls/releases/download/latest/vls_windows_x64.exe
-        bin:
-          vls: vls_windows_x64.exe
+    artifacts: []
     filetypes:
       - v
   - id: vscode-home-assistant
@@ -20549,6 +20439,7 @@ packages:
         files:
           - name: woke-0.19.0-darwin-arm64.tar.gz
             url: https://github.com/get-woke/woke/releases/download/v0.19.0/woke-0.19.0-darwin-arm64.tar.gz
+            sha256: d06dc0e625c813568e01d71745b362a9f53b38f59ca2046dfb4bef9f68486562
         bin:
           woke: woke-0.19.0-darwin-arm64/woke
       - targets:
@@ -20556,6 +20447,7 @@ packages:
         files:
           - name: woke-0.19.0-darwin-amd64.tar.gz
             url: https://github.com/get-woke/woke/releases/download/v0.19.0/woke-0.19.0-darwin-amd64.tar.gz
+            sha256: 013d71cc8a49ec464c8df458167f914a4913af66187d5a1999d1693dc3639bd1
         bin:
           woke: woke-0.19.0-darwin-amd64/woke
       - targets:
@@ -20563,6 +20455,7 @@ packages:
         files:
           - name: woke-0.19.0-linux-arm64.tar.gz
             url: https://github.com/get-woke/woke/releases/download/v0.19.0/woke-0.19.0-linux-arm64.tar.gz
+            sha256: b0981727ec24a34741184560e344416dd530dad0d802e96fa5675fe40557e57d
         bin:
           woke: woke-0.19.0-linux-arm64/woke
       - targets:
@@ -20570,6 +20463,7 @@ packages:
         files:
           - name: woke-0.19.0-linux-amd64.tar.gz
             url: https://github.com/get-woke/woke/releases/download/v0.19.0/woke-0.19.0-linux-amd64.tar.gz
+            sha256: db5ed0906c81323a8c478cc57e00301dbf184db7a0293d70ba9f4729b6169d8c
         bin:
           woke: woke-0.19.0-linux-amd64/woke
       - targets:
@@ -20577,6 +20471,7 @@ packages:
         files:
           - name: woke-0.19.0-linux-386.tar.gz
             url: https://github.com/get-woke/woke/releases/download/v0.19.0/woke-0.19.0-linux-386.tar.gz
+            sha256: e5ee4e822e18110f70b67be492b41289622dd02b15f4792f73c114b13d36e9db
         bin:
           woke: woke-0.19.0-linux-386/woke
       - targets:
@@ -20584,6 +20479,7 @@ packages:
         files:
           - name: woke-0.19.0-windows-arm64.zip
             url: https://github.com/get-woke/woke/releases/download/v0.19.0/woke-0.19.0-windows-arm64.zip
+            sha256: 95df0ca0d99e44c1617322c3c8bb2f7a7ccfe0e602c147bd39e70fd55537be98
         bin:
           woke: woke-0.19.0-windows-arm64/woke.exe
       - targets:
@@ -20591,6 +20487,7 @@ packages:
         files:
           - name: woke-0.19.0-windows-amd64.zip
             url: https://github.com/get-woke/woke/releases/download/v0.19.0/woke-0.19.0-windows-amd64.zip
+            sha256: 8255cb9c1dee8710da5c388ec09b670b2dedc1f4fd6ebabda38acc6c45bfcfb3
         bin:
           woke: woke-0.19.0-windows-amd64/woke.exe
       - targets:
@@ -20598,6 +20495,7 @@ packages:
         files:
           - name: woke-0.19.0-windows-386.zip
             url: https://github.com/get-woke/woke/releases/download/v0.19.0/woke-0.19.0-windows-386.zip
+            sha256: 6712fcb8427d3ffb4ca2fc0dbd5ed0dcb5a6c6f05d7cb1b17c7056c69642443c
         bin:
           woke: woke-0.19.0-windows-386/woke.exe
   - id: write-good
@@ -20991,13 +20889,6 @@ packages:
         bin:
           yq: yq_openbsd_amd64
       - targets:
-          - linux_arm64_openbsd
-        files:
-          - name: yq_openbsd_arm64.tar.gz
-            url: https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_openbsd_arm64.tar.gz
-        bin:
-          yq: yq_openbsd_arm64
-      - targets:
           - linux_x86_openbsd
         files:
           - name: yq_openbsd_386.tar.gz
@@ -21285,6 +21176,7 @@ packages:
         files:
           - name: zprintma-1.3.0
             url: https://github.com/kkinnear/zprint/releases/download/1.3.0/zprintma-1.3.0
+            sha256: c2bf0161fbb182759b7f1e6e89d6b0ef50cbcacd5e6f990c8b5c4886f361efd3
         bin:
           zprint: zprintma-1.3.0
       - targets:
@@ -21292,6 +21184,7 @@ packages:
         files:
           - name: zprintm-1.3.0
             url: https://github.com/kkinnear/zprint/releases/download/1.3.0/zprintm-1.3.0
+            sha256: 9e1301b25a84126e556eda16f2f4bf626c1a2032e7ab33902b1b30bccd963417
         bin:
           zprint: zprintm-1.3.0
       - targets:
@@ -21299,6 +21192,7 @@ packages:
         files:
           - name: zprintl-1.3.0
             url: https://github.com/kkinnear/zprint/releases/download/1.3.0/zprintl-1.3.0
+            sha256: 3447ad2fe18847d884a1555e8384763c461b55b8959063a7454d68e76fe2071e
         bin:
           zprint: zprintl-1.3.0
     filetypes:

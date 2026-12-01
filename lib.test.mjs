@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { checksummed, entryFiles, getBytes, getJson } from "./lib.mjs";
 import { requiresOf } from "./tools/generate.mjs";
-import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageRequirementProblems, workspaceServerProblems } from "./tools/validate.mjs";
+import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageDigestProblems, packageRequirementProblems, workspaceServerProblems } from "./tools/validate.mjs";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -112,4 +112,9 @@ test("entryFiles throws for a directory that does not exist", () => {
 
 test("checksums.txt vouches for index.yaml, the contract every registry client reads", () => {
   assert.deepEqual(checksummed(), ["index.yaml"]);
+});
+
+test("an artifact file without a sha256 is a problem", () => {
+  const packages = [{ id: "jdtls", artifacts: [{ files: [{ name: "a", url: "https://x.test/a", sha256: "ab".repeat(32) }, { name: "b", url: "https://x.test/b" }] }] }];
+  assert.deepEqual(packageDigestProblems(packages), ["tools/packages.yaml: jdtls https://x.test/b has no sha256"]);
 });
