@@ -7,12 +7,6 @@ tags:
   - design
 serves:
   - figma
-design_bridge:
-  script:
-    tool: figma_execute
-    code: code
-  status:
-    tool: figma_get_status
 transport: stdio
 package:
   ecosystem: npm

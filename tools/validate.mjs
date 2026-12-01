@@ -94,21 +94,19 @@ export function workspaceServerProblems(servers) {
   return problems;
 }
 
-const CHECKSUM_HOSTS = ["https://releases.hashicorp.com/"];
+const RUNTIME_NAME =/^[a-z0-9][a-z0-9._+-]*$/;
 
-export function checksumProblems(packages) {
+export function packageDigestProblems(packages) {
   const problems = [];
   for (const pkg of packages) {
     for (const artifact of pkg.artifacts ?? []) {
       for (const file of artifact.files ?? []) {
-        if (file.url && !file.sha256 && CHECKSUM_HOSTS.some((host) => file.url.startsWith(host))) problems.push(`tools/packages.yaml: ${pkg.id} downloads ${file.url} from a host that publishes checksums and records none`);
+        if (file.url && !SHA256.test(file.sha256 ?? "")) problems.push(`tools/packages.yaml: ${pkg.id} ${file.url} has no sha256`);
       }
     }
   }
   return problems;
 }
-
-const RUNTIME_NAME =/^[a-z0-9][a-z0-9._+-]*$/;
 
 export function packageRequirementProblems(packages) {
   const problems = [];
@@ -184,7 +182,7 @@ export function validateOffline({ problems }) {
   problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
-  problems.push(...workspaceServerProblems(data.servers), ...packageRequirementProblems(data.packages), ...checksumProblems(data.packages));
+  problems.push(...workspaceServerProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name] ?? []) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);

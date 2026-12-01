@@ -58,6 +58,8 @@ const run = () =>
     digests: {
       github: async () => new Map([["rust-analyzer-x86_64-unknown-linux-gnu.gz", "ab".repeat(32)]]),
       hashicorp: async () => new Map([["terraform-ls_0.39.1_linux_amd64.zip", "cd".repeat(32)]]),
+      sidecar: async (url) => (url.endsWith(".tar.gz") ? "ef".repeat(32) : undefined),
+      download: async () => "12".repeat(32),
     },
   });
 
@@ -117,4 +119,29 @@ test("templates cover the filters Mason uses and refuse the rest", () => {
   assert.equal(resolveString('x{{ take_if_not(is_platform("win"), ".py") }}', context), "x");
   assert.equal(resolveString('x{{ take_if_not(is_platform("win"), ".py") }}', { ...context, __targets: ["linux_x64"] }), "x.py");
   assert.throws(() => resolveString("{{ version | shout }}", context));
+});
+
+test("a url with no publisher digest takes its sidecar, then a pin of the downloaded bytes", async () => {
+  const { packages } = await run();
+  const files = packages.find((entry) => entry.id === "jdtls").artifacts[0].files;
+  assert.equal(files[0].sha256, "ef".repeat(32));
+  assert.equal(packages.find((entry) => entry.id === "debugpy").artifacts, undefined);
+});
+
+test("a recorded digest is kept for a versioned url and re-read for an unversioned one", async () => {
+  const known = new Map([
+    ["https://example.test/jdt-1.62.0.tar.gz", "99".repeat(32)],
+    ["https://example.test/latest/tool.jar", "88".repeat(32)],
+  ]);
+  const withLatest = [
+    {
+      name: "tool",
+      source: { id: "pkg:generic/x/tool@1.0.0", download: [{ target: "linux", files: { "tool.jar": "https://example.test/latest/tool.jar" } }] },
+      bin: { tool: "path:tool" },
+    },
+    registry[3],
+  ];
+  const { packages } = await buildPackages(withLatest, { digests: { sidecar: async () => undefined, download: async () => "12".repeat(32) }, known });
+  assert.equal(packages.find((entry) => entry.id === "jdtls").artifacts[0].files[0].sha256, "99".repeat(32));
+  assert.equal(packages.find((entry) => entry.id === "tool").artifacts[0].files[0].sha256, "12".repeat(32));
 });

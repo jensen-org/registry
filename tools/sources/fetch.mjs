@@ -1,5 +1,5 @@
 import { gunzipSync, unzipSync } from "fflate";
-import { getBytes, github, sha256 } from "../../lib.mjs";
+import { getBytes, github, hashUrl, sha256 } from "../../lib.mjs";
 
 const memo = new Map();
 const once = (key, make) => {
@@ -96,3 +96,18 @@ export const hashicorpDigests = (product, version) =>
       throw error;
     }
   });
+
+const SIDECAR_DIGEST = /^[0-9a-f]{64}\b/i;
+
+export const sidecarDigest = (url) =>
+  once(`sidecar:${url}`, async () => {
+    try {
+      const text = (await getBytes(`${url}.sha256`)).toString("utf8").trim();
+      return SIDECAR_DIGEST.test(text) ? text.slice(0, 64).toLowerCase() : undefined;
+    } catch (error) {
+      if ([403, 404].includes(error.status)) return undefined;
+      throw error;
+    }
+  });
+
+export const downloadDigest = (url) => once(`download:${url}`, () => hashUrl(url));

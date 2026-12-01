@@ -5,7 +5,7 @@ import { harmonizer, reachable, resolveAll } from "./harmonize.mjs";
 import { readFormatters } from "./sources/conform.mjs";
 import { bySource, byText, compact, packageForBin } from "./sources/common.mjs";
 import { readDebuggers } from "./sources/dap.mjs";
-import { hashicorpDigests, masonRegistry, rawText, releaseDigests, repoFiles } from "./sources/fetch.mjs";
+import { downloadDigest, hashicorpDigests, masonRegistry, rawText, releaseDigests, repoFiles, sidecarDigest } from "./sources/fetch.mjs";
 import { readFiletypes } from "./sources/filetype.mjs";
 import { readHelixSource } from "./sources/helix.mjs";
 import { readLinters } from "./sources/lint.mjs";
@@ -45,11 +45,11 @@ export function requiresOf(pkg, programs) {
 
 const clientPrograms = () => new Map(entryFiles("clients").map((path) => readYaml(path)).map((client) => [client.id, client.requires?.program]));
 
-const previousDigests = (retryMissing) => {
+const previousDigests = () => {
   const known = new Map();
   if (!existsSync(join(ROOT, "tools/packages.yaml"))) return known;
   for (const pkg of readYaml("tools/packages.yaml").packages ?? []) {
-    for (const artifact of pkg.artifacts ?? []) for (const file of artifact.files ?? []) if (file.url && (file.sha256 || !retryMissing)) known.set(file.url, file.sha256 ?? null);
+    for (const artifact of pkg.artifacts ?? []) for (const file of artifact.files ?? []) if (file.url && file.sha256) known.set(file.url, file.sha256);
   }
   return known;
 };
@@ -96,12 +96,12 @@ export function harmonized(entries, packages, resolve, evidence) {
   return { kept, dropped };
 }
 
-export async function generate(upstreams, { retryMissing = false, repin = false } = {}) {
+export async function generate(upstreams, { repin = false } = {}) {
   const { mason, sources } = upstreams;
   const registry = await masonRegistry(mason);
   const built = await buildPackages(registry, {
-    digests: { github: releaseDigests, hashicorp: hashicorpDigests },
-    known: previousDigests(retryMissing),
+    digests: { github: releaseDigests, hashicorp: hashicorpDigests, sidecar: sidecarDigest, download: downloadDigest },
+    known: previousDigests(),
   });
   const programs = clientPrograms();
   const released = [...(await buildReleasePackages(upstreams.releases)), ...(await buildNpmPackages(upstreams.npm))];
