@@ -45,6 +45,9 @@ launch:
   writable_root_flag: --include-directories
   print_args:
     - -p
+  resume_args:
+    - --resume
+    - '{session}'
 transcript:
   format: gemini_chat
   locations:

@@ -48,6 +48,9 @@ launch:
     - --tools
     - ""
   system_prompt_flag: --system-prompt
+  resume_args:
+    - --resume
+    - '{session}'
 transcript:
   format: claude_jsonl
   locations:
