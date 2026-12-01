@@ -216,7 +216,7 @@ grammars:
       - name: imports
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cairo-6238f609bea233040fe927858156dee5515a0745/imports.scm
         path: grammars/queries/cairo-6238f609bea233040fe927858156dee5515a0745/imports.scm
-        sha256: aeafb4d0d560ae6a44742404c61f0d8d568c3f56949c75308611d706f18d0804
+        sha256: 32016731b5d45484495ac7e3e51ffa05674af9fefdbc818da4a70307fd3282aa
         generated: true
   - id: capnp
     version: 7b0883c03e5edd34ef7bcf703194204299d7099f
