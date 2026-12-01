@@ -651,7 +651,7 @@ grammars:
       - name: imports
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/rust-0.24.2/imports.scm
         path: grammars/queries/rust-0.24.2/imports.scm
-        sha256: a11b69a519d8ff208d60141ff6cfd9d1adf570bc2f95a75a6261accbf7ea7758
+        sha256: 8f34faa44ece5edd4d2257b44f2e1d4e84ddbce2a4d1b118a8b5c3c8e18bd30e
         generated: true
   - id: scala
     version: 0.26.2

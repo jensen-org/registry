@@ -19,7 +19,8 @@ const PATH_CHILD = /identifier|path|name|string|module|package/;
 const PARAMETER_LIST = /(^|_)(parameters|parameter_list|params)$/;
 const BODY_CHILD = /(^|_)(body|block)$/;
 const IMPORT_TYPE = /^(namespace_)?(import|include|use|require|using|load|source|extern_crate|preproc_include)(_(from|statement|declaration|directive|clause|item|spec|specifier|command|stmt))*$/;
-const IMPORT_FIELDS = ["source", "path", "module_name", "module", "name", "argument", "library", "file"];
+const MODULE_DECLARATION = /^mod(ule)?_item$/;
+const IMPORT_FIELDS =["source", "path", "module_name", "module", "name", "argument", "library", "file"];
 
 const FUNCTION_TOKENS = new Set(["function", "method", "lambda", "closure", "procedure", "subroutine", "def", "func", "fn", "arrow"]);
 const PARAMETER_FIELDS = ["parameters", "parameter", "params", "formal_parameters"];
@@ -70,6 +71,10 @@ export function generateImports(nodeTypes) {
   const { childTypes } = expander(nodeTypes);
   const rules = [];
   for (const node of concreteNamed(nodeTypes)) {
+    if (MODULE_DECLARATION.test(node.type) && hasField(node, "name") && node.fields.body?.required === false) {
+      rules.push(`(${node.type} name: (_) @import !body)`);
+      continue;
+    }
     if (!IMPORT_TYPE.test(node.type)) continue;
     const field = IMPORT_FIELDS.find((candidate) => hasField(node, candidate));
     if (field) rules.push(`(${node.type} ${field}: (_) @import)`);

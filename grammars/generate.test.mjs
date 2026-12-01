@@ -40,6 +40,15 @@ test("an import node captures the field that names what is imported, a C include
   assert.doesNotMatch(text, /\(import /);
 });
 
+test("a module declaration without a body is an import, one with a body is not", () => {
+  const found = generateImports([
+    { type: "mod_item", named: true, fields: { name: { required: true }, body: { required: false } } },
+    { type: "module_item", named: true, fields: { name: { required: true }, body: { required: true } } },
+  ]);
+  assert.match(found, /\(mod_item name: \(_\) @import !body\)/);
+  assert.doesNotMatch(found, /module_item/);
+});
+
 const fieldless = [
   { type: "function_declaration", named: true, children: { types: [{ type: "simple_identifier", named: true }, { type: "function_value_parameters", named: true }, { type: "function_body", named: true }] } },
   { type: "function_value_parameters", named: true, children: { types: [{ type: "parameter", named: true }] } },
