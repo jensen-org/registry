@@ -1,0 +1,9 @@
+id: model-check-design
+repo: dmoka/skills
+path: skills/model-check-design
+ref: main
+provider: Daniel Moka
+advised: true
+tags:
+  - testing
+  - verification

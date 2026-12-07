@@ -1,0 +1,9 @@
+id: property-testing
+repo: dmoka/skills
+path: skills/property-testing
+ref: main
+provider: Daniel Moka
+advised: true
+tags:
+  - testing
+  - verification
