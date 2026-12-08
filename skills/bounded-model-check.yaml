@@ -1,0 +1,9 @@
+id: bounded-model-check
+repo: dmoka/skills
+path: skills/bounded-model-check
+ref: main
+provider: Daniel Moka
+advised: true
+tags:
+  - testing
+  - verification

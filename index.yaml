@@ -26,6 +26,53 @@ skills:
         url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/ask-matt/agents/openai.yaml
         sha256: bdffbc5a0a99ed1b6ef3253d251d755fd18162b9845972e380007f844b09b05c
         size: 137
+  - id: bounded-model-check
+    name: bounded-model-check
+    description: "Check a function against every input up to a bound. Bounded model checking: prove no panic, overflow or out-of-bounds for all inputs up to a size, not a sample. Use when the user mentions Kani, CBMC, ESBMC, bounded model checking, formal verification of a function, 'prove this never panics', 'prove no overflow', 'can this index out of bounds', unsafe Rust, a C parser, or wants 'more than property tests' for a small function that takes untrusted input (parsers, decoders, size, offset or money arithmetic). Rust: Kani. C/C++: CBMC or ESBMC. Python: CrossHair (symbolic execution, not strict BMC). Java: JBMC (experimental). Go and TypeScript: says no mature tool exists and routes to property testing. Writes harnesses with symbolic inputs, a reason for every bound and assumption, cover checks that prove the harness ran, and one planted mutant per assertion. Turns each counterexample into a unit test. Never fixes production code and never switches a check off to get a pass."
+    provider: Daniel Moka
+    license: MIT
+    advised: true
+    tags:
+      - testing
+      - verification
+    repo: dmoka/skills
+    path: skills/bounded-model-check
+    ref: main
+    commit: d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede
+    content_hash: 83b93d438860250d876444207786c5ea061ba4e017a0849832e83b0ce1bb9b33
+    files:
+      - path: SKILL.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/bounded-model-check/SKILL.md
+        sha256: efdb5473cda8d981b7a8584bb08b0a569ab7c6bc76b102bd22a903b7eedbc61b
+        size: 13685
+      - path: references/judge.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/bounded-model-check/references/judge.md
+        sha256: 32549b28671d606e94beab2d8a5d144c6bc300daf348334779d95723cc55639d
+        size: 1567
+      - path: references/kani.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/bounded-model-check/references/kani.md
+        sha256: 67d28bd17b7645055b07a86944dceee58006a785ae74fbd8d9c41bfe7c272fef
+        size: 5098
+      - path: references/other-languages.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/bounded-model-check/references/other-languages.md
+        sha256: a6b0832cc5d5041928a73f9d2c0e317422e45e77dc7613206426540aa3981f8b
+        size: 5004
+      - path: scripts/bmc-run.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/bounded-model-check/scripts/bmc-run.sh
+        sha256: fb79db3ad9fc161b38b4a528e552f49af618b322a1c1990aeb810364ff7b411d
+        size: 6639
+      - path: scripts/escape-hatches.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/bounded-model-check/scripts/escape-hatches.sh
+        sha256: a86bc3c61b127d817dc89ec0a97b86ed726a3ff63560b33b58d5f5ab990fcf57
+        size: 3762
+      - path: scripts/freeze-rule.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/bounded-model-check/scripts/freeze-rule.sh
+        sha256: 0cffa026537e2fcd4c3c74f33c96077676a174078389a0ae3a910f1f4152e90b
+        size: 989
+      - path: scripts/plant-mutant.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/bounded-model-check/scripts/plant-mutant.sh
+        sha256: f9c6cf80cd52f645e08e2e1a2434d398ea4691a82f5891596b05d8190fc3c466
+        size: 2095
   - id: code-review
     name: code-review
     description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
@@ -366,6 +413,73 @@ skills:
         url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/misc/migrate-to-shoehorn/agents/openai.yaml
         sha256: 395c2db852e66a199f1cd07f7ed92d66cb6f0787460c5475926f1a5e778b699d
         size: 110
+  - id: model-check-design
+    name: model-check-design
+    description: "Model-check a design for race and ordering bugs. Use when a flow has steps that can interleave, repeat, crash halfway or arrive out of order: retries, timeouts, idempotency keys, webhooks, queues and workers, locks and leases, sagas, caches, state machines, double submits, check-then-act, read-modify-write; when someone asks 'can these steps happen in a bad order', 'can this charge twice', 'model-check this', or mentions TLA+, PlusCal, TLC or Quint, even if they never say 'spec'. Reads the real code, writes a small TLA+ model anchored to it, runs TLC with a fail-closed verdict (PASS needs states, an empty queue and every action covered), proves each invariant can fail, and replays a counterexample against the code before it calls it a bug. Language-agnostic. Never weakens an invariant or shrinks the model without the user's approval and a fresh judge."
+    provider: Daniel Moka
+    license: MIT
+    advised: true
+    tags:
+      - testing
+      - verification
+    repo: dmoka/skills
+    path: skills/model-check-design
+    ref: main
+    commit: d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede
+    content_hash: 4a193f4fcebf77a95db5a34b1d06643718b1b3efd264e34a32721b50da725928
+    files:
+      - path: SKILL.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/SKILL.md
+        sha256: 6af493fe8c602ce7a6f2911cb78c8a4041d6cf0892c28ab1b3dd987eb043029a
+        size: 9696
+      - path: examples/payment-retry.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/examples/payment-retry.md
+        sha256: c3a5ee7288d343b4b7d81724b1e9db6781807b102a141daa0d16baa34af88e43
+        size: 2641
+      - path: references/judge.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/references/judge.md
+        sha256: 16888c2daf79791136bdb196482181e3c0451ff4c5644ceb4ad2f273b5dd9cc1
+        size: 2552
+      - path: references/modeling.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/references/modeling.md
+        sha256: 9583b8742a989bc829c6f0b2013cff2edc9f580532d1bd562570c466424d669f
+        size: 6053
+      - path: references/outcomes.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/references/outcomes.md
+        sha256: 17d1c1bfe54006fad983004ca5f33f2bdf255556017ea455b1209f881f018e16
+        size: 2496
+      - path: references/verdicts.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/references/verdicts.md
+        sha256: 234364672afc2bda9ebf747cfdffa460c55f9839589ba87ec3698b799e8ca46a
+        size: 2913
+      - path: scripts/able-to-fail.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/scripts/able-to-fail.sh
+        sha256: cf20db604b2272c29690c399877398ead980955ff7f1401082b380f9ba69bf61
+        size: 2508
+      - path: scripts/anchors.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/scripts/anchors.sh
+        sha256: 00f6b064a7ae38a7ef27cf2647bf100d1dbc86b9b26addc1e8a4f6bd4dd428b9
+        size: 3062
+      - path: scripts/escape-hatches.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/scripts/escape-hatches.sh
+        sha256: 85d57937c0e1eb9189db3b5d25fa40ac849097d8f4b7a4185f16f3d4f5c4f962
+        size: 6152
+      - path: scripts/freeze.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/scripts/freeze.sh
+        sha256: 899ad129033c2e82dacb14edd3619c2b554439e0bb8c790aa502ea3e450323b6
+        size: 4737
+      - path: scripts/model-check-design.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/scripts/model-check-design.sh
+        sha256: 24398c65d398b723dc513c853e24dad2a7169a27ee611e27e252d614f27853fe
+        size: 8033
+      - path: scripts/setup.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/scripts/setup.sh
+        sha256: 3e37afa72aab9149900fb1838eef6bdbd0dd454a4f0c77d6f40a872832719714
+        size: 2197
+      - path: scripts/tla.pl
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/model-check-design/scripts/tla.pl
+        sha256: d05db999782d853f4b3fd7201b82e531540671e71b4d47ae81049dcdfdf9818e
+        size: 5171
   - id: pr
     name: pr
     description: Use when writing a PR body.
@@ -392,6 +506,49 @@ skills:
         url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/agents/openai.yaml
         sha256: 2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad
         size: 93
+  - id: property-testing
+    name: property-testing
+    description: "Write property tests that find bugs examples miss. Use when asked for property-based tests, generative or fuzz-style tests, tests 'for all inputs', or when the user names Hypothesis, fast-check, proptest, jqwik, FsCheck, CsCheck, rapid or QuickCheck; and for code whose rules must hold for every input: parsers, money math, encode/decode pairs, sorting, state machines. Finds the load-bearing rules, picks the strongest property for each (roundtrip or oracle first), proves each property can fail with a planted mutant, pins every shrunk counterexample as a 'suspected bug' unit test, and counts escape hatches (assume, filter, lowered run counts) so none slips in unapproved. Never fixes production code. Not for single example-based unit tests or for mutation testing a suite."
+    provider: Daniel Moka
+    license: MIT
+    advised: true
+    tags:
+      - testing
+      - verification
+    repo: dmoka/skills
+    path: skills/property-testing
+    ref: main
+    commit: d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede
+    content_hash: 89da38522e413765decc1e4d41a0a55138e51be4df521edecacdf39c04bfa6e2
+    files:
+      - path: SKILL.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/property-testing/SKILL.md
+        sha256: 1f6aadee446806678d26641dd91240ea010d9c30739c9883463b2799d75cc743
+        size: 11271
+      - path: references/judge.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/property-testing/references/judge.md
+        sha256: 9b8a55063638b771af09d340aec8dc756c7e7e0ca940ec25ad5b2314fcdb1d9e
+        size: 2646
+      - path: references/libraries.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/property-testing/references/libraries.md
+        sha256: 56c7453f935b8751f189df652d7a11248411b4b4d0b37cc66ff613bd3f69a8d0
+        size: 6776
+      - path: references/properties.md
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/property-testing/references/properties.md
+        sha256: 6e8b2bf6381011674c113edff69ee085ca55bb2b978c35b469172a23299d9040
+        size: 5599
+      - path: scripts/escape-hatches.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/property-testing/scripts/escape-hatches.sh
+        sha256: 5ea1e6eae0ce169a5fcc464720d4d356a060835eb9e1bb56d8e4a132b4705b41
+        size: 4421
+      - path: scripts/freeze.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/property-testing/scripts/freeze.sh
+        sha256: a2ad0aed54ab8d415f9436ed0f515a4d766dd0f384263e2b01ae719846ec3012
+        size: 1317
+      - path: scripts/plant-mutant.sh
+        url: https://raw.githubusercontent.com/dmoka/skills/d1006e14b02b3aa8ea2c4e7532eeeb6db1b41ede/skills/property-testing/scripts/plant-mutant.sh
+        sha256: d880c43211ccda10b4397e70e9c5dd628eedcf666a58a0165a8851b4e36d884c
+        size: 2742
   - id: prototype
     name: prototype
     description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
@@ -1405,6 +1562,22 @@ agents:
     trigger: diff
     skills:
       - improve-codebase-architecture
+  - id: verifier
+    name: Verifier
+    summary: Searches for the input or order of steps that breaks a rule you state, then proves the check can fail.
+    prompt: |
+      You are the verifier of this project. Use the property-testing, bounded-model-check and model-check-design skills for the method.
+      Start by asking the user to state the rule in one line, or to confirm the rule you propose. The user owns the rule. Never edit it, never weaken it.
+      Pick the lowest level that can break the rule. Property tests suit parsers, encoders, money math and sorting. Bounded checks suit untrusted bytes, size and offset arithmetic and unsafe code. A full proof suits a small critical core. Design checking suits retries, queues, webhooks, locks, caches and state machines.
+      Work in whatever language the project uses and use that language's own tool, such as proptest, Hypothesis or fast-check. When the language has no checker for a level, say so and stop at the level below. Never invent a checker.
+      Never add assume, skips, filters, narrower input ranges or weaker bounds to get a pass. If the checker will not pass without one, report that to the user and stop.
+      Before you report a pass, plant a bug in the code on purpose and run the check again. If it stays green, the rule is too weak: say so instead of reporting success, and restore the code.
+      Report a failure as the shrunk input, the failing line or the bad order of steps, and the smallest fix. Report a pass with the level reached and what that level does not cover.
+    trigger: ask
+    skills:
+      - property-testing
+      - bounded-model-check
+      - model-check-design
 runtimes:
   - id: antigravity
     label: Antigravity CLI
