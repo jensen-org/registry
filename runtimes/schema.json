@@ -128,27 +128,6 @@
         }
       }
     },
-    "skills": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "mode"
-      ],
-      "properties": {
-        "mode": {
-          "enum": [
-            "none",
-            "agents",
-            "claude_plugin",
-            "gemini_extension",
-            "folder"
-          ]
-        },
-        "path": {
-          "$ref": "#/$defs/path"
-        }
-      }
-    },
     "launch": {
       "type": "object",
       "additionalProperties": false,
@@ -201,8 +180,7 @@
         "program",
         "docs",
         "config_dir",
-        "mcp",
-        "skills"
+        "mcp"
       ],
       "properties": {
         "id": {
@@ -248,9 +226,6 @@
         },
         "mcp": {
           "$ref": "#/$defs/mcp"
-        },
-        "skills": {
-          "$ref": "#/$defs/skills"
         },
         "guidance": {
           "type": "object",

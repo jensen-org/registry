@@ -16,8 +16,6 @@ acp:
     docs_url: https://antigravity.google/docs/install
 mcp:
   via: session
-skills:
-  mode: agents
 launch:
   writable_root_flag: --include-directories
   print_args:

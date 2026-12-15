@@ -35,8 +35,6 @@ mcp:
     - --scope
     - user
   config: .gemini/settings.json
-skills:
-  mode: gemini_extension
 guidance:
   file: JENSEN.md
   include: GEMINI.md

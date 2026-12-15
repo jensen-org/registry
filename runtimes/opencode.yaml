@@ -29,8 +29,6 @@ acp:
     docs_url: https://opencode.ai/docs
 mcp:
   via: session
-skills:
-  mode: agents
 launch:
   writable_root_flag: --add-dir
   print_args:

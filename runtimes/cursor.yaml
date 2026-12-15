@@ -18,8 +18,6 @@ acp:
     docs_url: https://cursor.com/docs/cli/overview
 mcp:
   via: session
-skills:
-  mode: none
 launch:
   print_args:
     - -p

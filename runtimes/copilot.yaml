@@ -16,8 +16,6 @@ acp:
     docs_url: https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli
 mcp:
   via: session
-skills:
-  mode: none
 launch:
   print_args:
     - -p

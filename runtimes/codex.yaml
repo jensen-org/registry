@@ -27,8 +27,6 @@ mcp:
     - .
   config: .codex/config.toml
   format: toml
-skills:
-  mode: agents
 guidance:
   file: AGENTS.md
 hooks: codex
