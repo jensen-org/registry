@@ -16,8 +16,6 @@ acp:
     docs_url: https://goose-docs.ai/docs/getting-started/installation
 mcp:
   via: session
-skills:
-  mode: none
 launch:
   print_args:
     - run

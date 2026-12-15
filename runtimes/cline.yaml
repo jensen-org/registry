@@ -20,5 +20,3 @@ acp:
     docs_url: https://cline.bot/cli
 mcp:
   via: session
-skills:
-  mode: none

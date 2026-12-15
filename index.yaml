@@ -1597,8 +1597,6 @@ runtimes:
         docs_url: https://antigravity.google/docs/install
     mcp:
       via: session
-    skills:
-      mode: agents
     launch:
       writable_root_flag: --include-directories
       print_args:
@@ -1643,8 +1641,6 @@ runtimes:
         docs_url: https://www.augmentcode.com/
     mcp:
       via: session
-    skills:
-      mode: none
   - id: bob
     label: Bob
     tier: 2
@@ -1667,8 +1663,6 @@ runtimes:
         docs_url: https://bob.ibm.com
     mcp:
       via: session
-    skills:
-      mode: none
   - id: claude
     label: Claude Code
     tier: 1
@@ -1704,8 +1698,6 @@ runtimes:
         - .
       config: .claude.json
       project: .mcp.json
-    skills:
-      mode: claude_plugin
     guidance:
       file: JENSEN.md
       include: CLAUDE.md
@@ -1801,8 +1793,6 @@ runtimes:
         docs_url: https://cline.bot/cli
     mcp:
       via: session
-    skills:
-      mode: none
   - id: codex
     label: Codex
     tier: 1
@@ -1832,8 +1822,6 @@ runtimes:
         - .
       config: .codex/config.toml
       format: toml
-    skills:
-      mode: agents
     guidance:
       file: AGENTS.md
     hooks: codex
@@ -1905,8 +1893,6 @@ runtimes:
         docs_url: https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli
     mcp:
       via: session
-    skills:
-      mode: none
     launch:
       print_args:
         - -p
@@ -1948,8 +1934,6 @@ runtimes:
         docs_url: https://cursor.com/docs/cli/overview
     mcp:
       via: session
-    skills:
-      mode: none
     launch:
       print_args:
         - -p
@@ -1990,8 +1974,6 @@ runtimes:
         docs_url: https://docs.devin.ai/cli
     mcp:
       via: session
-    skills:
-      mode: none
   - id: gemini
     label: Gemini CLI
     tier: 1
@@ -2029,8 +2011,6 @@ runtimes:
         - --scope
         - user
       config: .gemini/settings.json
-    skills:
-      mode: gemini_extension
     guidance:
       file: JENSEN.md
       include: GEMINI.md
@@ -2111,8 +2091,6 @@ runtimes:
         docs_url: https://goose-docs.ai/docs/getting-started/installation
     mcp:
       via: session
-    skills:
-      mode: none
     launch:
       print_args:
         - run
@@ -2166,8 +2144,6 @@ runtimes:
         docs_url: https://hermes-agent.nousresearch.com/docs/user-guide/features/acp
     mcp:
       via: session
-    skills:
-      mode: none
     launch:
       writable_root_flag: --add-dir
       print_args:
@@ -2218,8 +2194,6 @@ runtimes:
         docs_url: https://kilo.ai/
     mcp:
       via: session
-    skills:
-      mode: none
   - id: kiro
     label: Kiro CLI
     tier: 2
@@ -2239,8 +2213,6 @@ runtimes:
         docs_url: https://kiro.dev/docs/cli/acp/
     mcp:
       via: session
-    skills:
-      mode: none
   - id: opencode
     label: OpenCode
     tier: 1
@@ -2272,8 +2244,6 @@ runtimes:
         docs_url: https://opencode.ai/docs
     mcp:
       via: session
-    skills:
-      mode: agents
     launch:
       writable_root_flag: --add-dir
       print_args:
@@ -2375,8 +2345,6 @@ runtimes:
         docs_url: https://github.com/svkozak/pi-acp
     mcp:
       via: session
-    skills:
-      mode: none
     launch:
       print_args:
         - -p
@@ -2425,5 +2393,3 @@ runtimes:
         docs_url: https://qwenlm.github.io/qwen-code-docs/en/users/overview
     mcp:
       via: session
-    skills:
-      mode: none

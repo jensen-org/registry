@@ -17,8 +17,6 @@ acp:
     docs_url: https://github.com/svkozak/pi-acp
 mcp:
   via: session
-skills:
-  mode: none
 launch:
   print_args:
     - -p

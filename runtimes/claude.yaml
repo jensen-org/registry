@@ -33,8 +33,6 @@ mcp:
     - .
   config: .claude.json
   project: .mcp.json
-skills:
-  mode: claude_plugin
 guidance:
   file: JENSEN.md
   include: CLAUDE.md

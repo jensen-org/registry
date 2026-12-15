@@ -17,5 +17,3 @@ acp:
     docs_url: https://kiro.dev/docs/cli/acp/
 mcp:
   via: session
-skills:
-  mode: none

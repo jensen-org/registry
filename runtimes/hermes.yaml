@@ -20,8 +20,6 @@ acp:
     docs_url: https://hermes-agent.nousresearch.com/docs/user-guide/features/acp
 mcp:
   via: session
-skills:
-  mode: none
 launch:
   writable_root_flag: --add-dir
   print_args:

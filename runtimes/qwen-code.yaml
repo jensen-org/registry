@@ -20,5 +20,3 @@ acp:
     docs_url: https://qwenlm.github.io/qwen-code-docs/en/users/overview
 mcp:
   via: session
-skills:
-  mode: none

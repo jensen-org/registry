@@ -17,5 +17,3 @@ acp:
     docs_url: https://docs.devin.ai/cli
 mcp:
   via: session
-skills:
-  mode: none
