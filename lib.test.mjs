@@ -68,22 +68,20 @@ test("a server that is not offered without a marker needs a root marker", () => 
   assert.deepEqual(rootProblems(servers), ["tools/servers.yaml: a has when_none not-offered and lists no root marker"]);
 });
 
-test("an override may set the root upstream already sets, but not another field upstream already sets", () => {
-  const generated = { server: [server("a", ["x"], { cmd: ["a"], root: { markers: [".git"] } })] };
-  const overrides = {
-    server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { root: { markers: ["*.hxml", ".git"] }, cmd: ["b"] } }]]),
-  };
+test("an override may not set a field upstream already sets", () => {
+  const generated = { server: [server("a", ["x"], { cmd: ["a"] })] };
+  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { cmd: ["b"], roles: ["r"] } }]]) };
   const problems = [];
-  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["cmd", "root"]) } });
+  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["cmd", "roles"]) } });
   assert.deepEqual(problems, ["tools/overrides/server/a.yaml: cmd is already provided by upstream"]);
 });
 
-test("an override that repeats the generated root markers is still reported", () => {
-  const generated = { server: [server("a", ["x"], { root: { markers: [".git"] } })] };
-  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { root: { markers: [".git"] } } }]]) };
+test("an override that repeats a generated value is reported", () => {
+  const generated = { server: [server("a", ["x"], { roles: ["r"] })] };
+  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { roles: ["r"] } }]]) };
   const problems = [];
-  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["root"]) } });
-  assert.deepEqual(problems, ["tools/overrides/server/a.yaml: root.markers repeats the generated value"]);
+  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["roles"]) } });
+  assert.deepEqual(problems, ["tools/overrides/server/a.yaml: roles repeats the generated value"]);
 });
 
 test("package requirements are unique lowercase program tokens", () => {

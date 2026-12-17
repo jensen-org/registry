@@ -7,7 +7,13 @@ import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
 import { HELIX_LICENSE, HELIX_OUTPUTS, KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
 
-const POLICY = new Set(["config", "priority", "root", "remedies", "filetypes", "roles", "peers", "interpreter"]);
+export const HAND_FIELDS = {
+  server: ["init_options", "roles", "peers", "interpreter"],
+  formatter: ["config", "remedies"],
+  linter: ["config", "remedies", "parser", "args", "stdin", "stream", "append_file", "ignore_exitcode"],
+  debugger: [],
+};
+const POLICY = new Set(["config", "remedies", "roles", "peers", "interpreter", "init_options"]);
 const WITH_PARSER = new Set(["args", "stdin", "stream", "append_file", "ignore_exitcode"]);
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
 const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints" };
@@ -240,8 +246,7 @@ export function validateOffline({ problems }) {
     if (!/\(\?P<(file|name)>/.test(entry.pattern)) problems.push(`tools/testrunners.yaml: ${entry.id} has a pattern that names neither a file nor a name group`);
   }
   validateClients({ problems, packages: data.packages });
-  const allowed = {};
-  for (const [kind, plural] of Object.entries(KINDS)) allowed[kind] = new Set(Object.keys(schemaOf(plural).$defs.entry.properties));
+  const allowed = Object.fromEntries(Object.entries(HAND_FIELDS).map(([kind, fields]) => [kind, new Set(fields)]));
   return { data, allowed };
 }
 

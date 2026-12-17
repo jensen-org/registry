@@ -1,0 +1,596 @@
+schema_version: 3
+sources:
+  mason:
+    repo: mason-org/mason-registry
+    tag: 2026-11-28-chief-loan
+  helix:
+    repo: helix-editor/helix
+    sha: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+  lspconfig:
+    repo: neovim/nvim-lspconfig
+    sha: 76f4cafc49677a34dc8ad8142b773d78ab4a041e
+  conform:
+    repo: stevearc/conform.nvim
+    sha: 016802de402556da54c36bd7359b441266b01cdd
+  lint:
+    repo: mfussenegger/nvim-lint
+    sha: 6bf29b9dbdad60b38b489b23309c22ba6d4c915a
+  dap:
+    repo: jay-babu/mason-nvim-dap.nvim
+    sha: 9a10e096703966335bd5c46c8c875d5b0690dade
+  linguist:
+    repo: github-linguist/linguist
+    sha: f6e9adfc7240b5b1f098bc9d4722cb6b3b210049
+entries:
+  server:
+    jedi:
+      interpreter: hand
+      root: helix
+      priority: helix language-servers order
+    pylsp:
+      interpreter: hand
+      root: helix
+      priority: helix language-servers order
+    rust-analyzer:
+      init_options: hand
+      root: helix
+      priority: helix language-servers order
+    ty:
+      interpreter: hand
+      root: helix
+      priority: helix language-servers order
+    typescript-language-server:
+      roles: hand
+      root: helix
+      priority: helix language-servers order
+    vuels:
+      peers: hand
+      root: helix
+      priority: helix language-servers order
+    actions-language-server:
+      priority: helix language-servers order
+    ada-gpr-language-server:
+      root: helix
+      priority: helix language-servers order
+    ada-language-server:
+      root: helix
+      priority: helix language-servers order
+    amber-lsp:
+      priority: helix language-servers order
+    ameba-ls:
+      root: helix
+      priority: helix language-servers order
+    ansible-language-server:
+      root: lspconfig
+      priority: helix language-servers order
+    asm-lsp:
+      root: lspconfig
+      priority: helix language-servers order
+    astro-ls:
+      root: lspconfig
+      priority: helix language-servers order
+    awk-language-server:
+      priority: helix language-servers order
+    bash-language-server:
+      root: lspconfig
+      priority: helix language-servers order
+    bass:
+      priority: helix language-servers order
+    beancount-language-server:
+      root: lspconfig
+      priority: helix language-servers order
+    bicep-langserver:
+      priority: helix language-servers order
+    bitbake-language-server:
+      priority: helix language-servers order
+    blueprint-compiler:
+      priority: helix language-servers order
+    buck2:
+      priority: helix language-servers order
+    buf:
+      root: lspconfig
+      priority: helix language-servers order
+    c3-lsp:
+      root: helix
+      priority: helix language-servers order
+    cairo-language-server:
+      root: lspconfig
+      priority: helix language-servers order
+    circom-lsp:
+      root: helix
+      priority: helix language-servers order
+    cl-lsp:
+      priority: helix language-servers order
+    clangd:
+      root: lspconfig
+      priority: helix language-servers order
+    clarinet:
+      root: helix
+      priority: helix language-servers order
+    clojure-lsp:
+      root: helix
+      priority: helix language-servers order
+    cmake-language-server:
+      root: lspconfig
+      priority: helix language-servers order
+    codeql:
+      priority: helix language-servers order
+    commit-lsp:
+      priority: helix language-servers order
+    crystalline:
+      root: helix
+      priority: helix language-servers order
+    cs:
+      root: helix
+      priority: helix language-servers order
+    csharp-ls:
+      root: helix
+      priority: helix language-servers order
+    cuelsp:
+      root: helix
+      priority: helix language-servers order
+    dart:
+      root: helix
+      priority: helix language-servers order
+    debian-lsp:
+      priority: helix language-servers order
+    dhall-lsp-server:
+      root: lspconfig
+      priority: helix language-servers order
+    docker-compose-langserver:
+      root: helix
+      priority: helix language-servers order
+    docker-langserver:
+      root: helix
+      priority: helix language-servers order
+    docker-language-server:
+      root: helix
+      priority: helix language-servers order
+    dot-language-server:
+      root: lspconfig
+      priority: helix language-servers order
+    drools-lsp:
+      root: helix
+      priority: helix language-servers order
+    dts-lsp:
+      priority: helix language-servers order
+    earthlyls:
+      root: helix
+      priority: helix language-servers order
+    ebnfer:
+      priority: helix language-servers order
+    eiffel-language-server:
+      priority: helix language-servers order
+    elixir-ls:
+      root: helix
+      priority: helix language-servers order
+    elm-language-server:
+      root: helix
+      priority: helix language-servers order
+    elp:
+      root: helix
+      priority: helix language-servers order
+    elvish:
+      priority: helix language-servers order
+    ember-language-server:
+      root: helix
+      priority: helix language-servers order
+    erlang-ls:
+      root: helix
+      priority: helix language-servers order
+    expert:
+      root: helix
+      priority: helix language-servers order
+    fennel-ls:
+      priority: helix language-servers order
+    fish-lsp:
+      root: lspconfig
+      priority: helix language-servers order
+    forc:
+      root: helix
+      priority: helix language-servers order
+    forth-lsp:
+      priority: helix language-servers order
+    fortls:
+      root: helix
+      priority: helix language-servers order
+    fsharp-ls:
+      root: helix
+      priority: helix language-servers order
+    ghostty-ls:
+      priority: helix language-servers order
+    gitlab-ci-ls:
+      priority: helix language-servers order
+    gleam:
+      root: helix
+      priority: helix language-servers order
+    glsl_analyzer:
+      root: lspconfig
+      priority: helix language-servers order
+    glsld:
+      priority: helix language-servers order
+    godot:
+      root: helix
+      priority: helix language-servers order
+    golangci-lint-lsp:
+      root: helix
+      priority: helix language-servers order
+    gopls:
+      root: helix
+      priority: helix language-servers order
+    graphql-language-service:
+      priority: helix language-servers order
+    hare-lsp:
+      priority: helix language-servers order
+    haskell-language-server:
+      root: helix
+      priority: helix language-servers order
+    hdls:
+      priority: helix language-servers order
+    helm_ls:
+      root: helix
+      priority: helix language-servers order
+    hyprls:
+      root: helix
+      priority: helix language-servers order
+    hyuga:
+      root: helix
+      priority: helix language-servers order
+    idris2-lsp:
+      priority: helix language-servers order
+    intelephense:
+      root: helix
+      priority: helix language-servers order
+    jdtls:
+      root: helix
+      priority: helix language-servers order
+    jq-lsp:
+      root: lspconfig
+      priority: helix language-servers order
+    jsonnet-language-server:
+      root: helix
+      priority: helix language-servers order
+    julia:
+      root: helix
+      priority: helix language-servers order
+    just-lsp:
+      root: lspconfig
+      priority: helix language-servers order
+    kcl-lsp:
+      root: lspconfig
+      priority: helix language-servers order
+    koka:
+      priority: helix language-servers order
+    kotlin-language-server:
+      root: helix
+      priority: helix language-servers order
+    koto-ls:
+      priority: helix language-servers order
+    lean:
+      root: helix
+      priority: helix language-servers order
+    lua-language-server:
+      root: helix
+      priority: helix language-servers order
+    luau:
+      root: helix
+      priority: helix language-servers order
+    markdoc-ls:
+      priority: helix language-servers order
+    markdown-oxide:
+      root: helix
+      priority: helix language-servers order
+    marksman:
+      root: helix
+      priority: helix language-servers order
+    mesonlsp:
+      priority: helix language-servers order
+    metals:
+      root: helix
+      priority: helix language-servers order
+    millet:
+      root: helix
+      priority: helix language-servers order
+    mint:
+      priority: helix language-servers order
+    mm-lsp-server:
+      root: helix
+      priority: helix language-servers order
+    mojo-lsp-server:
+      root: helix
+      priority: helix language-servers order
+    moonbit-lsp:
+      root: helix
+      priority: helix language-servers order
+    neocmakelsp:
+      root: lspconfig
+      priority: helix language-servers order
+    nginx-language-server:
+      root: helix
+      priority: helix language-servers order
+    nil:
+      root: lspconfig
+      priority: helix language-servers order
+    nimlangserver:
+      priority: helix language-servers order
+    nixd:
+      priority: helix language-servers order
+    nls:
+      root: lspconfig
+      priority: helix language-servers order
+    nu-lint:
+      priority: helix language-servers order
+    nu-lsp:
+      priority: helix language-servers order
+    ocamllsp:
+      priority: helix language-servers order
+    ols:
+      root: helix
+      priority: helix language-servers order
+    omnisharp:
+      root: helix
+      priority: helix language-servers order
+    openscad-lsp:
+      root: lspconfig
+      priority: helix language-servers order
+    pasls:
+      priority: helix language-servers order
+    pbkit:
+      priority: helix language-servers order
+    perlnavigator:
+      root: lspconfig
+      priority: helix language-servers order
+    pest-language-server:
+      root: lspconfig
+      priority: helix language-servers order
+    pkl-lsp:
+      priority: helix language-servers order
+    pony-lsp:
+      root: helix
+      priority: helix language-servers order
+    prisma-language-server:
+      root: helix
+      priority: helix language-servers order
+    protols:
+      root: lspconfig
+      priority: helix language-servers order
+    puppet-languageserver:
+      root: lspconfig
+      priority: helix language-servers order
+    purescript-language-server:
+      root: helix
+      priority: helix language-servers order
+    qmlls:
+      root: lspconfig
+      priority: helix language-servers order
+    quint-language-server:
+      priority: helix language-servers order
+    r:
+      priority: helix language-servers order
+    racket:
+      priority: helix language-servers order
+    regols:
+      priority: helix language-servers order
+    rescript-language-server:
+      root: helix
+      priority: helix language-servers order
+    ripple-lsp:
+      root: helix
+      priority: helix language-servers order
+    robotcode:
+      root: lspconfig
+      priority: helix language-servers order
+    robotframework_ls:
+      root: lspconfig
+      priority: helix language-servers order
+    ron-lsp:
+      root: helix
+      priority: helix language-servers order
+    roslyn-language-server:
+      root: helix
+      priority: helix language-servers order
+    rshtml-analyzer:
+      root: helix
+      priority: helix language-servers order
+    ruby-lsp:
+      root: lspconfig
+      priority: helix language-servers order
+    ruff:
+      root: helix
+      priority: helix language-servers order
+    rumdl:
+      root: helix
+      priority: helix language-servers order
+    serve-d:
+      root: lspconfig
+      priority: helix language-servers order
+    slangd:
+      root: lspconfig
+      priority: helix language-servers order
+    slint-lsp:
+      root: lspconfig
+      priority: helix language-servers order
+    smalisp:
+      priority: helix language-servers order
+    solargraph:
+      root: lspconfig
+      priority: helix language-servers order
+    solc:
+      priority: helix language-servers order
+    sourcekit-lsp:
+      root: helix
+      priority: helix language-servers order
+    sourcepawn-studio:
+      priority: helix language-servers order
+    spade-language-server:
+      root: helix
+      priority: helix language-servers order
+    starpls:
+      root: lspconfig
+      priority: helix language-servers order
+    styx:
+      priority: helix language-servers order
+    superhtml:
+      root: helix
+      priority: helix language-servers order
+    svelteserver:
+      priority: helix language-servers order
+    svlangserver:
+      root: lspconfig
+      priority: helix language-servers order
+    swipl:
+      priority: helix language-servers order
+    systemd-lsp:
+      priority: helix language-servers order
+    taplo:
+      root: lspconfig
+      priority: helix language-servers order
+    teal-language-server:
+      root: helix
+      priority: helix language-servers order
+    templ:
+      root: helix
+      priority: helix language-servers order
+    termux-language-server:
+      priority: helix language-servers order
+    terraform-ls:
+      root: lspconfig
+      priority: helix language-servers order
+    texlab:
+      root: lspconfig
+      priority: helix language-servers order
+    tilt:
+      root: lspconfig
+      priority: helix language-servers order
+    tinymist:
+      root: lspconfig
+      priority: helix language-servers order
+    tombi:
+      root: lspconfig
+      priority: helix language-servers order
+    ts_query_ls:
+      root: lspconfig
+      priority: helix language-servers order
+    typespec:
+      root: helix
+      priority: helix language-servers order
+    vala-language-server:
+      priority: helix language-servers order
+    varlink-language-server:
+      priority: helix language-servers order
+    verible-verilog-ls:
+      root: lspconfig
+      priority: helix language-servers order
+    vhdl_ls:
+      root: lspconfig
+      priority: helix language-servers order
+    vlang-language-server:
+      root: helix
+      priority: helix language-servers order
+    vscode-css-language-server:
+      root: lspconfig
+      priority: helix language-servers order
+    vscode-eslint-language-server:
+      root: helix
+      priority: helix language-servers order
+    vscode-html-language-server:
+      root: helix
+      priority: helix language-servers order
+    vscode-json-language-server:
+      root: lspconfig
+      priority: helix language-servers order
+    wasm-language-tools:
+      priority: helix language-servers order
+    wgsl-analyzer:
+      root: lspconfig
+      priority: helix language-servers order
+    wikitext-lsp:
+      priority: helix language-servers order
+    yaml-language-server:
+      root: helix
+      priority: helix language-servers order
+    yls:
+      priority: helix language-servers order
+    zizmor:
+      priority: helix language-servers order
+    zls:
+      root: helix
+      priority: helix language-servers order
+    zuban:
+      root: helix
+      priority: helix language-servers order
+  formatter:
+    biome:
+      config: hand
+      remedies: hand
+    clang-format:
+      config: hand
+    prettier:
+      config: hand
+    rubocop:
+      config: hand
+    ruff_format:
+      config: hand
+    shfmt:
+      config: hand
+    stylua:
+      config: hand
+    taplo:
+      config: hand
+    yamlfmt:
+      config: hand
+  linter:
+    biomejs:
+      config: hand
+      remedies: hand
+      parser: hand
+      args: hand
+    clangtidy:
+      config: hand
+    eslint_d:
+      config: hand
+      parser: hand
+    golangcilint:
+      config: hand
+      parser: hand
+      args: hand
+    hadolint:
+      config: hand
+      parser: hand
+    luacheck:
+      config: hand
+    markdownlint:
+      config: hand
+    mypy:
+      config: hand
+    oxlint:
+      config: hand
+    rubocop:
+      config: hand
+      parser: hand
+    ruff:
+      config: hand
+      parser: hand
+      args: hand
+    shellcheck:
+      config: hand
+      parser: hand
+      args: hand
+    standardjs:
+      config: hand
+    ts-standard:
+      config: hand
+    twig-cs-fixer:
+      config: hand
+    yamllint:
+      config: hand
+  debugger: {}
+  filetype:
+    c-sharp:
+      grammar: registry grammar sharing the repository of Helix grammar c-sharp
+    ocaml-interface:
+      grammar: registry grammar sharing the repository of Helix grammar ocaml-interface
+    svelte:
+      embeds: hand
+    vue:
+      embeds: hand

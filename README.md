@@ -15,7 +15,7 @@ There are eleven folders. Each holds its entries, the assets generated from them
 
 | Folder | Entries | Assets | Code |
 |---|---|---|---|
-| `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `overrides/<kind>/<id>.yaml` (policy upstream cannot say) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
+| `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `overrides/<kind>/<id>.yaml` (only the gaps listed in `provenance.yaml`) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
 | `clients/` | `<id>.yaml`: how to install a package of one type, or launch a binary through one runtime | | `schema.json`, `validate.mjs` |
 | `grammars/` | `sources.yaml`: the grammars `track` resolved from crates.io and the nvim-treesitter commit it read | `grammars.yaml` and `buildable.yaml` (generated), `queries/` | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `upstream.mjs`, `buildable.mjs`, `generate.mjs`, `validate.mjs` |
 | `skills/` | `<id>.yaml`: the repo, path and ref a skill tracks | | `schema.json`, `track.mjs`, `validate.mjs` |
@@ -73,7 +73,7 @@ Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`R
 
 ## Tools
 
-Only the overrides, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
+Only the gap overrides, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
 at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime and no download of any
 tool, and writes generic YAML. Every file has `schema_version: 3`, an `upstream` block naming the pin it
 was generated from (`source: hand maintained in registry` for the two hand written catalogs), and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
@@ -88,11 +88,13 @@ same bytes.
 | `formatters.yaml` | conform.nvim | `command`, `args`, `range_args`, `stdin`, `cwd_markers`, `require_cwd`, `exit_codes`, `env`, joined to the package that ships `command` |
 | `linters.yaml` | nvim-lint | `cmd`, `args`, `stdin`, `append_file`, `stream`, `ignore_exitcode`, `env`, and `parser` |
 | `debuggers.yaml` | mason-nvim-dap | the adapter (`bin` names a package binary), its `filetypes` and its `configurations` |
-| `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, its `grammar`, its `highlights` (Helix's `runtime/queries/<id>/highlights.scm`, with inherited queries followed), and the `markers` and `embeds` from the overrides |
+| `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, its `grammar`, its `highlights` (Helix's `runtime/queries/<id>/highlights.scm`, with inherited queries followed), and its `markers` (Helix `roots` that are plain file names). `embeds` is a gap override |
 | `entrypoints.yaml` | hand maintained in registry | a project manifest (`manifest`, `format`, `declarations` of entry points by `selector`, and the `implicit` paths a toolchain assumes) |
 | `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
 
-Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `tools/overrides/filetypes.yaml` adds `markers`, `grammar` and `embeds` by language id.
+Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `grammar` is the Helix grammar name when the registry ships a grammar with that id, otherwise the registry grammar built from the same repository as the Helix grammar (`c-sharp` is `c_sharp`). A language with no such grammar has none and the generation report lists it. `tools/overrides/filetypes.yaml` only adds `embeds`.
+
+`tools/provenance.yaml` is generated and says, for each entry, where a field did not come from the file's primary upstream: `root` from Helix `roots` or nvim-lspconfig `root_markers`, `priority` from Helix's `language-servers` order, `grammar` found by repository, and `hand` for every field an override supplies.
 Every other source names languages its own way, so `tools/harmonize.mjs` resolves each name to one Helix language: an exact name, then Helix's `language-id` (the LSP id), then Helix's own
 `injection-regex`, then a file type that only one Helix language claims, then the file types the name claims in GitHub Linguist against the file types Helix assigns.
 A name that resolves to nothing or to several languages is left out, and the generation report lists it. A formatter, linter or debugger takes its
@@ -113,17 +115,16 @@ All four are optional and say nothing a client may not ignore.
   depth, so a stray `.rb` file in a repository without a `Gemfile` does not bring Ruby tooling. A
   filetype without `markers` counts whenever it has files. `validate` rejects a marker on a filetype
   `filetypes.yaml` does not list and an empty marker.
-- `servers[].root` and `testrunners[].root`: where the tool's root is, one block with three keys.
+- `servers[].root` and `testrunners[].root`: where the tool's root is, one block with three keys. A server takes Helix `roots` (`topmost`), or when Helix has none the nvim-lspconfig `root_markers` (`nearest`, as `vim.fs.root` finds them), and `workspace_required` there becomes `not-offered`.
   `markers` are file or folder names, any one counts. `pick` is `topmost` (the default, as in Helix) or
   `nearest`, searched from the file up to the project folder. `when_none` says what a client does when no
   marker is found: `project-folder` (the default, the project folder is the root), `single-file` (the
   server runs for that one file with no root, as LSP allows with a null `rootUri`) or `not-offered` (the
   tool is not a candidate for that file). `validate` rejects a `not-offered` server with no marker.
-- `servers[].priority`: an integer, 0 when absent, set by override. A client installs, for each
+- `servers[].priority`: an integer derived from Helix's `language-servers` lists, never written by hand. Every list orders its servers, the orders are merged and a server's priority is minus the length of the longest chain of servers listed before it. A cycle between lists stops the run. A client installs, for each
   language, the eligible server with the highest priority. `validate` rejects a filetype whose highest
   priority is shared by two eligible servers (runnable and joined to a package), so the default is
-  never a tie. Canonical servers carry 10, and a server that should only run when nothing better serves
-  the language carries a negative value (`vscode-eslint-language-server` carries -10).
+  never a tie.
 - `packages[].requires`: the program names that must be found on the host (`npm`, `node`, `python3`,
   `cargo`), generated from `requires.program` of the package's client and of the launchers of its
   `bin` entries. A client that finds one missing shows the tool once as unavailable, with the reason.
@@ -173,12 +174,7 @@ declaring server is installed in, and no other placeholder is filled.
 
 ### Overrides
 
-`tools/overrides/<kind>/<id>.yaml`, with `kind` one of `server`, `formatter`, `linter` or `debugger`,
-is deep merged over the generated entry. It may hold Jensen policy upstream knows nothing of:
-`config` (the files a tool reads, with `executes` and `code_keys` for files that run code), `priority`,
-`root`, `remedies` and `filetypes` (a correction to the languages a server serves). It may also supply a field that upstream sets with a function and
-`track` could not read. `validate` rejects an override that names no generated entry, repeats a value
-the generated entry already has, sets a field upstream provides, or sets a field outside the schema.
+`tools/overrides/<kind>/<id>.yaml` is deep merged over the generated entry and holds only a gap: a fact no trusted upstream publishes as data. The allowed fields are listed in `HAND_FIELDS` in `tools/validate.mjs` (servers: `init_options`, `roles`, `peers`, `interpreter`; formatters: `config`, `remedies`; linters: those and the parser fields), and every one of them appears as `hand` in `tools/provenance.yaml`. `validate` rejects an override that names no generated entry, repeats a generated value, sets a field upstream provides or sets a field outside that list. Each gap is closed by deleting its override once an upstream carries it.
 
 ### Hashes
 

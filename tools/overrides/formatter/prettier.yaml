@@ -17,4 +17,3 @@ config:
     executes: true
   - name: prettier.config.mjs
     executes: true
-priority: 10

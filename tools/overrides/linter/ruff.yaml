@@ -1,7 +1,6 @@
 config:
   - ruff.toml
   - .ruff.toml
-priority: 10
 parser:
   kind: json
   items: $

@@ -21,7 +21,6 @@ config:
       - overrides
   - name: .eslintrc.cjs
     executes: true
-priority: 10
 parser:
   kind: json
   groups: $

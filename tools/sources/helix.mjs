@@ -8,7 +8,7 @@ const names = (list = []) => list.map((item) => (typeof item === "string" ? { id
 
 export function readHelix(text) {
   const document = parse(text);
-  const languages = (document.language ?? []).map((language) => {
+  const languages = document.language.map((language) => {
     const fileTypes = language["file-types"] ?? [];
     return compact({
       id: language.name,
@@ -22,10 +22,11 @@ export function readHelix(text) {
       servers: names(language["language-servers"]),
     });
   });
-  const servers = Object.entries(document["language-server"] ?? {}).map(([id, server]) =>
+  const servers = Object.entries(document["language-server"]).map(([id, server]) =>
     compact({ id, command: server.command, args: server.args, settings: server.config, environment: server.environment, timeout: server.timeout }),
   );
-  return { languages, servers: servers.sort((a, b) => byText(a.id, b.id)) };
+  const grammars = document.grammar.map((grammar) => ({ name: grammar.name, git: grammar.source.git }));
+  return { languages, servers: servers.sort((a, b) => byText(a.id, b.id)), grammars };
 }
 
 export const readHelixSource = async ({ repo, sha }) => readHelix(await rawText(repo, sha, HELIX_FILE));

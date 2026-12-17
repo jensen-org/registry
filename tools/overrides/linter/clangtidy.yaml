@@ -1,3 +1,2 @@
 config:
   - .clang-tidy
-priority: 10

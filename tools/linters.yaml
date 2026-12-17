@@ -69,7 +69,6 @@ linters:
     config:
       - biome.json
       - biome.jsonc
-    priority: 20
     remedies:
       - match: nested root configuration
         explain: Biome found another root configuration above this project and refused this one. Biome decides its project from the directory it runs in.
@@ -203,7 +202,6 @@ linters:
         source: clang-tidy
     config:
       - .clang-tidy
-    priority: 10
   - id: clj-kondo
     package: clj-kondo
     filetypes:
@@ -416,7 +414,6 @@ linters:
           - overrides
       - name: .eslintrc.cjs
         executes: true
-    priority: 10
     parser:
       kind: json
       groups: $
@@ -667,7 +664,6 @@ linters:
         source: luacheck
     config:
       - .luacheckrc
-    priority: 10
   - id: markdownlint-cli2
     package: markdownlint-cli2
     filetypes:
@@ -708,7 +704,6 @@ linters:
       - .markdownlint.json
       - .markdownlint.yaml
       - .markdownlintrc
-    priority: 10
   - id: markuplint
     package: markuplint
     filetypes:
@@ -782,7 +777,6 @@ linters:
       - mypy.ini
       - .mypy.ini
       - setup.cfg
-    priority: 5
   - id: npm-groovy-lint
     package: npm-groovy-lint
     filetypes:
@@ -1134,7 +1128,6 @@ linters:
     config:
       - ruff.toml
       - .ruff.toml
-    priority: 10
     parser:
       kind: json
       items: $

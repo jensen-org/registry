@@ -1,7 +1,6 @@
 config:
   - biome.json
   - biome.jsonc
-priority: 20
 remedies:
   - match: nested root configuration
     explain: Biome found another root configuration above this project and refused this one. Biome decides its project from the directory it runs in.

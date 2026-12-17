@@ -1,9 +1,3 @@
-root:
-  markers:
-    - Cargo.toml
-    - Cargo.lock
-  pick: topmost
-priority: 10
 init_options:
   cargo:
     targetDir: true

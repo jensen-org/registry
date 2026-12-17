@@ -147,7 +147,6 @@ formatters:
     config:
       - biome.json
       - biome.jsonc
-    priority: 20
     remedies:
       - match: nested root configuration
         explain: Biome found another root configuration above this project and refused this one. Biome decides its project from the directory it runs in.
@@ -489,7 +488,6 @@ formatters:
     args:
       - -srcdir
       - "{dir}"
-    priority: 10
   - id: golangci-lint
     package: golangci-lint
     filetypes:
@@ -510,7 +508,6 @@ formatters:
     command: google-java-format
     args:
       - "-"
-    priority: 10
   - id: hcl
     package: hclfmt
     filetypes:
@@ -595,7 +592,6 @@ formatters:
       - --format
       - --stdin
       - --log-level=none
-    priority: 10
   - id: latexindent
     package: latexindent
     filetypes:
@@ -873,7 +869,6 @@ formatters:
         executes: true
       - name: prettier.config.mjs
         executes: true
-    priority: 10
   - id: prettierd
     package: prettierd
     filetypes:
@@ -988,7 +983,6 @@ formatters:
       - 1
     config:
       - .rubocop.yml
-    priority: 10
   - id: rubyfmt
     package: rubyfmt
     filetypes:
@@ -1036,7 +1030,6 @@ formatters:
     config:
       - ruff.toml
       - .ruff.toml
-    priority: 10
   - id: ruff_organize_imports
     package: ruff
     filetypes:
@@ -1125,7 +1118,6 @@ formatters:
     filetypes:
       - sql
     command: sql-formatter
-    priority: 10
   - id: sqlfluff
     package: sqlfluff
     filetypes:
@@ -1366,7 +1358,6 @@ formatters:
     command: xmlformat
     args:
       - "-"
-    priority: 10
   - id: yamlfix
     package: yamlfix
     filetypes:
@@ -1383,7 +1374,6 @@ formatters:
       - "-"
     config:
       - .yamlfmt
-    priority: 20
   - id: yapf
     package: yapf
     filetypes:

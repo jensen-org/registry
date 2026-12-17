@@ -1,3 +1,2 @@
 config:
   - .luacheckrc
-priority: 10

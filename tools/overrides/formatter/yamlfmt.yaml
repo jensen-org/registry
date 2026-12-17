@@ -1,3 +1,2 @@
 config:
   - .yamlfmt
-priority: 20
