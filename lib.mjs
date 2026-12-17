@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
+import pRetry from "p-retry";
 import { parse, stringify } from "yaml";
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -114,25 +116,35 @@ export const LONGEST_WAIT_SECONDS = 15 * 60;
 const rateLimited = (response) => response.status === 403 && retryAfterSeconds(response.headers) !== null;
 const transientStatus = (response) => response.status === 429 || response.status >= 500 || rateLimited(response);
 
-export function retryWaitSeconds(response, attempt) {
-  const wait = retryAfterSeconds(response.headers) ?? 2 ** attempt / 2;
-  return wait <= LONGEST_WAIT_SECONDS ? wait : null;
+class TransientAnswer extends Error {
+  constructor(response) {
+    super(`${response.url} answered ${response.status}`);
+    this.response = response;
+    this.waitSeconds = retryAfterSeconds(response.headers) ?? 0;
+  }
 }
 
-export async function fetchWithRetry(url, options, { attempts = FETCH_ATTEMPTS, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) } = {}) {
-  for (let attempt = 1; ; attempt += 1) {
-    let response;
-    try {
-      response = await fetch(url, options);
-    } catch (error) {
-      if (attempt >= attempts) throw error;
-      await sleep(2 ** attempt * 500);
-      continue;
-    }
-    if (response.ok || !transientStatus(response) || attempt >= attempts) return response;
-    const wait = retryWaitSeconds(response, attempt);
-    if (wait === null) return response;
-    await sleep(wait * 1000);
+export async function fetchWithRetry(url, options, { attempts = FETCH_ATTEMPTS, minTimeout = 1000 } = {}) {
+  try {
+    return await pRetry(
+      async () => {
+        const response = await fetch(url, options);
+        if (response.ok || !transientStatus(response)) return response;
+        throw new TransientAnswer(response);
+      },
+      {
+        retries: attempts - 1,
+        minTimeout,
+        factor: 2,
+        shouldRetry: ({ error }) => !(error instanceof TransientAnswer) || error.waitSeconds <= LONGEST_WAIT_SECONDS,
+        onFailedAttempt: async ({ error, retryDelay }) => {
+          if (error instanceof TransientAnswer && error.waitSeconds <= LONGEST_WAIT_SECONDS) await sleep(Math.max(0, error.waitSeconds * 1000 - retryDelay));
+        },
+      },
+    );
+  } catch (error) {
+    if (error instanceof TransientAnswer) return error.response;
+    throw error;
   }
 }
 

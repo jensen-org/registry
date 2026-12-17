@@ -9,7 +9,7 @@ afterEach(() => {
   globalThis.fetch = realFetch;
 });
 
-const noWait = { sleep: async () => {} };
+const noWait = { minTimeout: 1 };
 
 function script(steps) {
   const calls = [];

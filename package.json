@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "validate": "node registry.mjs validate",
@@ -17,6 +17,7 @@
     "fflate": "0.8.3",
     "luaparse": "0.3.1",
     "p-map": "7.1.1",
+    "p-retry": "9.0.0",
     "semver": "7.8.6",
     "simple-icons": "16.35.0",
     "smol-toml": "1.9.1",
