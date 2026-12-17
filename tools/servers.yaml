@@ -21,16 +21,18 @@ servers:
       - --language-gpr
     filetypes:
       - gpr
-    root_markers:
-      - alire.toml
+    root:
+      markers:
+        - alire.toml
   - id: ada-language-server
     package: ada-language-server
     cmd:
       - ada_language_server
     filetypes:
       - ada
-    root_markers:
-      - alire.toml
+    root:
+      markers:
+        - alire.toml
   - id: amber-lsp
     package: amber-lsp
     cmd:
@@ -42,9 +44,10 @@ servers:
       - ameba-ls
     filetypes:
       - crystal
-    root_markers:
-      - shard.lock
-      - shard.yml
+    root:
+      markers:
+        - shard.lock
+        - shard.yml
   - id: ansible-language-server
     package: ansible-language-server
     cmd:
@@ -517,8 +520,9 @@ servers:
       - c3-lsp
     filetypes:
       - c3
-    root_markers:
-      - project.json
+    root:
+      markers:
+        - project.json
   - id: cairo-language-server
     package: cairo-language-server
     cmd:
@@ -531,8 +535,9 @@ servers:
       - circom-lsp
     filetypes:
       - circom
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
   - id: cl-lsp
     cmd:
       - cl-lsp
@@ -638,19 +643,21 @@ servers:
       - lsp
     filetypes:
       - clarity
-    root_markers:
-      - Clarinet.toml
+    root:
+      markers:
+        - Clarinet.toml
   - id: clojure-lsp
     package: clojure-lsp
     cmd:
       - clojure-lsp
     filetypes:
       - clojure
-    root_markers:
-      - build.boot
-      - deps.edn
-      - project.clj
-      - shadow-cljs.edn
+    root:
+      markers:
+        - build.boot
+        - deps.edn
+        - project.clj
+        - shadow-cljs.edn
     priority: 10
   - id: cmake-language-server
     package: cmake-language-server
@@ -681,9 +688,10 @@ servers:
       - --stdio
     filetypes:
       - crystal
-    root_markers:
-      - shard.lock
-      - shard.yml
+    root:
+      markers:
+        - shard.lock
+        - shard.yml
   - id: cs
     cmd:
       - cs
@@ -694,18 +702,20 @@ servers:
       - "0"
     filetypes:
       - smithy
-    root_markers:
-      - smithy-build.json
+    root:
+      markers:
+        - smithy-build.json
   - id: csharp-ls
     package: csharp-language-server
     cmd:
       - csharp-ls
     filetypes:
       - c-sharp
-    root_markers:
-      - "*.csproj"
-      - "*.sln"
-      - "*.slnx"
+    root:
+      markers:
+        - "*.csproj"
+        - "*.sln"
+        - "*.slnx"
   - id: cuelsp
     package: cue
     cmd:
@@ -714,8 +724,9 @@ servers:
       - serve
     filetypes:
       - cue
-    root_markers:
-      - cue.mod
+    root:
+      markers:
+        - cue.mod
     priority: 10
   - id: dart
     cmd:
@@ -724,8 +735,9 @@ servers:
       - --client-id=helix
     filetypes:
       - dart
-    root_markers:
-      - pubspec.yaml
+    root:
+      markers:
+        - pubspec.yaml
   - id: debian-lsp
     cmd:
       - debian-lsp
@@ -744,11 +756,12 @@ servers:
       - --stdio
     filetypes:
       - docker-compose
-    root_markers:
-      - compose.yaml
-      - compose.yml
-      - docker-compose.yaml
-      - docker-compose.yml
+    root:
+      markers:
+        - compose.yaml
+        - compose.yml
+        - docker-compose.yaml
+        - docker-compose.yml
   - id: docker-langserver
     package: dockerfile-language-server
     cmd:
@@ -756,9 +769,10 @@ servers:
       - --stdio
     filetypes:
       - dockerfile
-    root_markers:
-      - Containerfile
-      - Dockerfile
+    root:
+      markers:
+        - Containerfile
+        - Dockerfile
     priority: 10
   - id: docker-language-server
     package: docker-language-server
@@ -770,13 +784,14 @@ servers:
       - docker-bake
       - docker-compose
       - dockerfile
-    root_markers:
-      - Containerfile
-      - Dockerfile
-      - compose.yaml
-      - compose.yml
-      - docker-compose.yaml
-      - docker-compose.yml
+    root:
+      markers:
+        - Containerfile
+        - Dockerfile
+        - compose.yaml
+        - compose.yml
+        - docker-compose.yaml
+        - docker-compose.yml
   - id: dot-language-server
     package: dot-language-server
     cmd:
@@ -789,9 +804,10 @@ servers:
       - drools-lsp
     filetypes:
       - drools
-    root_markers:
-      - .git
-      - pom.xml
+    root:
+      markers:
+        - .git
+        - pom.xml
   - id: dts-lsp
     cmd:
       - dts-lsp
@@ -803,8 +819,9 @@ servers:
       - earthlyls
     filetypes:
       - earthfile
-    root_markers:
-      - Earthfile
+    root:
+      markers:
+        - Earthfile
   - id: ebnfer
     cmd:
       - ebnfer
@@ -822,9 +839,10 @@ servers:
     filetypes:
       - elixir
       - heex
-    root_markers:
-      - mix.exs
-      - mix.lock
+    root:
+      markers:
+        - mix.exs
+        - mix.lock
     settings:
       elixirLS:
         dialyzerEnabled: false
@@ -963,8 +981,9 @@ servers:
       - elm-language-server
     filetypes:
       - elm
-    root_markers:
-      - elm.json
+    root:
+      markers:
+        - elm.json
     settings_schema:
       type: object
       properties:
@@ -1031,8 +1050,9 @@ servers:
       - server
     filetypes:
       - erlang
-    root_markers:
-      - rebar.config
+    root:
+      markers:
+        - rebar.config
   - id: elvish
     cmd:
       - elvish
@@ -1048,9 +1068,10 @@ servers:
       - gjs
       - glimmer
       - gts
-    root_markers:
-      - ember-cli-build.js
-      - package.json
+    root:
+      markers:
+        - ember-cli-build.js
+        - package.json
     priority: 5
   - id: erlang-ls
     package: erlang-ls
@@ -1058,8 +1079,9 @@ servers:
       - erlang_ls
     filetypes:
       - erlang
-    root_markers:
-      - rebar.config
+    root:
+      markers:
+        - rebar.config
   - id: expert
     package: expert
     cmd:
@@ -1068,9 +1090,10 @@ servers:
     filetypes:
       - elixir
       - heex
-    root_markers:
-      - mix.exs
-      - mix.lock
+    root:
+      markers:
+        - mix.exs
+        - mix.lock
   - id: fennel-ls
     package: fennel-ls
     cmd:
@@ -1091,9 +1114,10 @@ servers:
       - lsp
     filetypes:
       - sway
-    root_markers:
-      - Forc.lock
-      - Forc.toml
+    root:
+      markers:
+        - Forc.lock
+        - Forc.toml
   - id: forth-lsp
     cmd:
       - forth-lsp
@@ -1106,8 +1130,9 @@ servers:
       - --lowercase_intrinsics
     filetypes:
       - fortran
-    root_markers:
-      - fpm.toml
+    root:
+      markers:
+        - fpm.toml
     priority: 10
   - id: fsharp-ls
     package: fsautocomplete
@@ -1115,10 +1140,11 @@ servers:
       - fsautocomplete
     filetypes:
       - fsharp
-    root_markers:
-      - "*.fsproj"
-      - "*.sln"
-      - "*.slnx"
+    root:
+      markers:
+        - "*.fsproj"
+        - "*.sln"
+        - "*.slnx"
     settings:
       AutomaticWorkspaceInit: true
     settings_schema:
@@ -1629,8 +1655,9 @@ servers:
       - lsp
     filetypes:
       - gleam
-    root_markers:
-      - gleam.toml
+    root:
+      markers:
+        - gleam.toml
   - id: glsl_analyzer
     package: glsl_analyzer
     cmd:
@@ -1651,17 +1678,19 @@ servers:
       - "6005"
     filetypes:
       - gdscript
-    root_markers:
-      - project.godot
+    root:
+      markers:
+        - project.godot
   - id: golangci-lint-lsp
     package: golangci-lint-langserver
     cmd:
       - golangci-lint-langserver
     filetypes:
       - go
-    root_markers:
-      - go.mod
-      - go.work
+    root:
+      markers:
+        - go.mod
+        - go.work
     settings:
       command:
         - golangci-lint
@@ -1678,9 +1707,10 @@ servers:
       - gomod
       - gotmpl
       - gowork
-    root_markers:
-      - go.mod
-      - go.work
+    root:
+      markers:
+        - go.mod
+        - go.work
     settings:
       hints:
         assignVariableTypes: true
@@ -3671,11 +3701,12 @@ servers:
       - cabal
       - haskell
       - haskell-literate
-    root_markers:
-      - Setup.hs
-      - cabal.project
-      - hie.yaml
-      - stack.yaml
+    root:
+      markers:
+        - Setup.hs
+        - cabal.project
+        - hie.yaml
+        - stack.yaml
     priority: 10
   - id: hdls
     cmd:
@@ -3689,23 +3720,26 @@ servers:
       - serve
     filetypes:
       - helm
-    root_markers:
-      - Chart.yaml
+    root:
+      markers:
+        - Chart.yaml
   - id: hyprls
     package: hyprls
     cmd:
       - hyprls
     filetypes:
       - hyprlang
-    root_markers:
-      - hyprland.conf
+    root:
+      markers:
+        - hyprland.conf
   - id: hyuga
     cmd:
       - hyuga
     filetypes:
       - hy
-    root_markers:
-      - pyproject.toml
+    root:
+      markers:
+        - pyproject.toml
   - id: idris2-lsp
     cmd:
       - idris2-lsp
@@ -3718,9 +3752,10 @@ servers:
       - --stdio
     filetypes:
       - php
-    root_markers:
-      - composer.json
-      - index.php
+    root:
+      markers:
+        - composer.json
+        - index.php
     priority: 10
     settings_schema:
       type: object
@@ -4458,10 +4493,11 @@ servers:
       - jdtls
     filetypes:
       - java
-    root_markers:
-      - build.gradle
-      - build.gradle.kts
-      - pom.xml
+    root:
+      markers:
+        - build.gradle
+        - build.gradle.kts
+        - pom.xml
     priority: 10
     settings_schema:
       type: object
@@ -5540,11 +5576,12 @@ servers:
       - jedi-language-server
     filetypes:
       - python
-    root_markers:
-      - poetry.lock
-      - pyproject.toml
-      - pyrightconfig.json
-      - setup.py
+    root:
+      markers:
+        - poetry.lock
+        - pyproject.toml
+        - pyrightconfig.json
+        - setup.py
   - id: jq-lsp
     package: jq-lsp
     cmd:
@@ -5559,8 +5596,9 @@ servers:
       - --lint
     filetypes:
       - jsonnet
-    root_markers:
-      - jsonnetfile.json
+    root:
+      markers:
+        - jsonnetfile.json
   - id: julia
     cmd:
       - julia
@@ -5571,9 +5609,10 @@ servers:
       - using LanguageServer; runserver()
     filetypes:
       - julia
-    root_markers:
-      - Manifest.toml
-      - Project.toml
+    root:
+      markers:
+        - Manifest.toml
+        - Project.toml
   - id: just-lsp
     package: just-lsp
     cmd:
@@ -5601,9 +5640,10 @@ servers:
       - kotlin-language-server
     filetypes:
       - kotlin
-    root_markers:
-      - settings.gradle
-      - settings.gradle.kts
+    root:
+      markers:
+        - settings.gradle
+        - settings.gradle.kts
     priority: 10
     settings_schema:
       type: object
@@ -5808,21 +5848,23 @@ servers:
       - serve
     filetypes:
       - lean
-    root_markers:
-      - lakefile.lean
-      - lakefile.toml
+    root:
+      markers:
+        - lakefile.lean
+        - lakefile.toml
   - id: lua-language-server
     package: lua-language-server
     cmd:
       - lua-language-server
     filetypes:
       - lua
-    root_markers:
-      - .git
-      - .luacheckrc
-      - .luarc.json
-      - .stylua.toml
-      - selene.toml
+    root:
+      markers:
+        - .git
+        - .luacheckrc
+        - .luarc.json
+        - .stylua.toml
+        - selene.toml
     settings:
       Lua:
         hint:
@@ -8469,15 +8511,16 @@ servers:
       - lsp
     filetypes:
       - luau
-    root_markers:
-      - .darklua.json
-      - .luaurc
-      - aftman.toml
-      - default.project.json
-      - foreman.toml
-      - rokit.toml
-      - selene.toml
-      - wally.toml
+    root:
+      markers:
+        - .darklua.json
+        - .luaurc
+        - aftman.toml
+        - default.project.json
+        - foreman.toml
+        - rokit.toml
+        - selene.toml
+        - wally.toml
     settings_schema:
       type: object
       properties:
@@ -8984,8 +9027,9 @@ servers:
       - markdown-oxide
     filetypes:
       - markdown
-    root_markers:
-      - .marksman.toml
+    root:
+      markers:
+        - .marksman.toml
   - id: marksman
     package: marksman
     cmd:
@@ -8993,9 +9037,15 @@ servers:
       - server
     filetypes:
       - markdown
-    root_markers:
-      - .marksman.toml
-    root_strategy: document-dir
+    root:
+      markers:
+        - .marksman.toml
+        - .git
+        - .hg
+        - .svn
+        - .jj
+      pick: topmost
+      when_none: single-file
     priority: 10
   - id: mesonlsp
     package: mesonlsp
@@ -9009,13 +9059,14 @@ servers:
       - metals
     filetypes:
       - scala
-    root_markers:
-      - .scala-build
-      - build.gradle
-      - build.gradle.kts
-      - build.sbt
-      - build.sc
-      - pom.xml
+    root:
+      markers:
+        - .scala-build
+        - build.gradle
+        - build.gradle.kts
+        - build.sbt
+        - build.sc
+        - pom.xml
     settings:
       isHttpEnabled: true
       metals:
@@ -9029,8 +9080,9 @@ servers:
       - millet-ls
     filetypes:
       - sml
-    root_markers:
-      - millet.toml
+    root:
+      markers:
+        - millet.toml
   - id: mint
     cmd:
       - mint
@@ -9043,8 +9095,9 @@ servers:
       - mm-lsp-server
     filetypes:
       - metamath
-    root_markers:
-      - set.mm
+    root:
+      markers:
+        - set.mm
   - id: mojo-lsp-server
     cmd:
       - pixi
@@ -9052,16 +9105,18 @@ servers:
       - mojo-lsp-server
     filetypes:
       - mojo
-    root_markers:
-      - pixi.lock
-      - pixi.toml
+    root:
+      markers:
+        - pixi.lock
+        - pixi.toml
   - id: moonbit-lsp
     cmd:
       - moonbit-lsp
     filetypes:
       - moonbit
-    root_markers:
-      - moon.mod.json
+    root:
+      markers:
+        - moon.mod.json
   - id: neocmakelsp
     package: neocmakelsp
     cmd:
@@ -9075,8 +9130,9 @@ servers:
       - nginx-language-server
     filetypes:
       - nginx
-    root_markers:
-      - nginx.conf
+    root:
+      markers:
+        - nginx.conf
   - id: nil
     package: nil
     cmd:
@@ -9198,9 +9254,10 @@ servers:
       - ols
     filetypes:
       - odin
-    root_markers:
-      - main.odin
-      - ols.json
+    root:
+      markers:
+        - main.odin
+        - ols.json
     settings_schema:
       type: object
       properties:
@@ -9427,10 +9484,11 @@ servers:
       - --languageserver
     filetypes:
       - c-sharp
-    root_markers:
-      - "*.csproj"
-      - "*.sln"
-      - "*.slnx"
+    root:
+      markers:
+        - "*.csproj"
+        - "*.sln"
+        - "*.slnx"
     priority: 10
     settings_schema:
       type: object
@@ -10339,9 +10397,10 @@ servers:
       - --stdio
     filetypes:
       - ponylang
-    root_markers:
-      - corral.json
-      - lock.json
+    root:
+      markers:
+        - corral.json
+        - lock.json
     settings:
       defines: []
       ponypath: []
@@ -10352,8 +10411,9 @@ servers:
       - --stdio
     filetypes:
       - prisma
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
     settings:
       prisma:
         enableDiagnostics: true
@@ -10542,10 +10602,11 @@ servers:
       - --stdio
     filetypes:
       - purescript
-    root_markers:
-      - bower.json
-      - spago.dhall
-      - spago.yaml
+    root:
+      markers:
+        - bower.json
+        - spago.dhall
+        - spago.yaml
     settings_schema:
       type: object
       properties:
@@ -10706,15 +10767,16 @@ servers:
     filetypes:
       - python
       - snakemake
-    root_markers:
-      - Snakefile
-      - config.yaml
-      - environment.yaml
-      - poetry.lock
-      - pyproject.toml
-      - pyrightconfig.json
-      - setup.py
-      - workflow/
+    root:
+      markers:
+        - Snakefile
+        - config.yaml
+        - environment.yaml
+        - poetry.lock
+        - pyproject.toml
+        - pyrightconfig.json
+        - setup.py
+        - workflow/
     settings_schema:
       type: object
       properties:
@@ -11238,8 +11300,9 @@ servers:
       - --stdio
     filetypes:
       - rescript
-    root_markers:
-      - bsconfig.json
+    root:
+      markers:
+        - bsconfig.json
     priority: 10
     settings_schema:
       type: object
@@ -11344,8 +11407,9 @@ servers:
       - --stdio
     filetypes:
       - ripple
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
   - id: robotcode
     package: robotcode
     cmd:
@@ -11366,8 +11430,9 @@ servers:
       - ron-lsp
     filetypes:
       - ron
-    root_markers:
-      - Cargo.toml
+    root:
+      markers:
+        - Cargo.toml
   - id: roslyn-language-server
     package: roslyn-language-server
     cmd:
@@ -11376,10 +11441,11 @@ servers:
       - --autoLoadProjects
     filetypes:
       - c-sharp
-    root_markers:
-      - "*.csproj"
-      - "*.sln"
-      - "*.slnx"
+    root:
+      markers:
+        - "*.csproj"
+        - "*.sln"
+        - "*.slnx"
   - id: rshtml-analyzer
     package: rshtml-analyzer
     cmd:
@@ -11387,9 +11453,10 @@ servers:
       - --stdio
     filetypes:
       - rshtml
-    root_markers:
-      - Cargo.lock
-      - Cargo.toml
+    root:
+      markers:
+        - Cargo.lock
+        - Cargo.toml
   - id: ruby-lsp
     package: ruby-lsp
     cmd:
@@ -11672,11 +11739,12 @@ servers:
       - server
     filetypes:
       - python
-    root_markers:
-      - poetry.lock
-      - pyproject.toml
-      - pyrightconfig.json
-      - setup.py
+    root:
+      markers:
+        - poetry.lock
+        - pyproject.toml
+        - pyrightconfig.json
+        - setup.py
     settings_schema:
       type: object
       properties:
@@ -12088,17 +12156,20 @@ servers:
       - server
     filetypes:
       - markdown
-    root_markers:
-      - .marksman.toml
+    root:
+      markers:
+        - .marksman.toml
   - id: rust-analyzer
     package: rust-analyzer
     cmd:
       - rust-analyzer
     filetypes:
       - rust
-    root_markers:
-      - Cargo.lock
-      - Cargo.toml
+    root:
+      markers:
+        - Cargo.toml
+        - Cargo.lock
+      pick: topmost
     settings:
       inlayHints:
         bindingModeHints:
@@ -12115,7 +12186,6 @@ servers:
           hideClosureInitialization: false
       files:
         watcher: server
-    root_strategy: cargo-workspace
     priority: 10
     init_options:
       cargo:
@@ -13947,8 +14017,9 @@ servers:
       - sourcekit-lsp
     filetypes:
       - swift
-    root_markers:
-      - Package.swift
+    root:
+      markers:
+        - Package.swift
     priority: 10
   - id: sourcepawn-studio
     cmd:
@@ -13961,8 +14032,9 @@ servers:
       - lsp
     filetypes:
       - spade
-    root_markers:
-      - swim.toml
+    root:
+      markers:
+        - swim.toml
   - id: starpls
     package: starpls
     cmd:
@@ -13984,9 +14056,10 @@ servers:
     filetypes:
       - html
       - rshtml
-    root_markers:
-      - Cargo.lock
-      - Cargo.toml
+    root:
+      markers:
+        - Cargo.lock
+        - Cargo.toml
   - id: svelteserver
     package: svelte-language-server
     cmd:
@@ -14531,8 +14604,9 @@ servers:
       - teal-language-server
     filetypes:
       - teal
-    root_markers:
-      - tlconfig.lua
+    root:
+      markers:
+        - tlconfig.lua
   - id: templ
     package: templ
     cmd:
@@ -14540,9 +14614,10 @@ servers:
       - lsp
     filetypes:
       - templ
-    root_markers:
-      - go.mod
-      - go.work
+    root:
+      markers:
+        - go.mod
+        - go.work
     priority: 10
   - id: termux-language-server
     package: termux-language-server
@@ -15104,11 +15179,12 @@ servers:
       - server
     filetypes:
       - python
-    root_markers:
-      - poetry.lock
-      - pyproject.toml
-      - pyrightconfig.json
-      - setup.py
+    root:
+      markers:
+        - poetry.lock
+        - pyproject.toml
+        - pyrightconfig.json
+        - setup.py
   - id: typescript-language-server
     package: typescript-language-server
     cmd:
@@ -15121,11 +15197,12 @@ servers:
       - jsx
       - tsx
       - typescript
-    root_markers:
-      - ember-cli-build.js
-      - jsconfig.json
-      - package.json
-      - tsconfig.json
+    root:
+      markers:
+        - ember-cli-build.js
+        - jsconfig.json
+        - package.json
+        - tsconfig.json
     settings:
       hostInfo: helix
       typescript:
@@ -16705,8 +16782,9 @@ servers:
       - --stdio
     filetypes:
       - typespec
-    root_markers:
-      - tspconfig.yaml
+    root:
+      markers:
+        - tspconfig.yaml
   - id: vala-language-server
     package: vala-language-server
     cmd:
@@ -16739,8 +16817,9 @@ servers:
       - v-analyzer
     filetypes:
       - v
-    root_markers:
-      - v.mod
+    root:
+      markers:
+        - v.mod
   - id: vscode-css-language-server
     package: css-lsp
     cmd:
@@ -17462,17 +17541,18 @@ servers:
     filetypes:
       - gjs
       - gts
-    root_markers:
-      - eslint.config.js
-      - eslint.config.mjs
-      - eslint.config.cjs
-      - eslint.config.ts
-      - .eslintrc
-      - .eslintrc.json
-      - .eslintrc.js
-      - .eslintrc.cjs
-      - .eslintrc.yaml
-      - .eslintrc.yml
+    root:
+      markers:
+        - eslint.config.js
+        - eslint.config.mjs
+        - eslint.config.cjs
+        - eslint.config.ts
+        - .eslintrc
+        - .eslintrc.json
+        - .eslintrc.js
+        - .eslintrc.cjs
+        - .eslintrc.yaml
+        - .eslintrc.yml
     settings:
       validate: on
       experimental:
@@ -17922,9 +18002,10 @@ servers:
     filetypes:
       - html
       - rshtml
-    root_markers:
-      - Cargo.lock
-      - Cargo.toml
+    root:
+      markers:
+        - Cargo.lock
+        - Cargo.toml
     settings:
       provideFormatter: true
     priority: 10
@@ -18188,8 +18269,9 @@ servers:
       - --stdio
     filetypes:
       - vue
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
     settings:
       typescript:
         tsdk: node_modules/typescript/lib/
@@ -18510,11 +18592,12 @@ servers:
       - gitlab-ci
       - woodpecker-ci
       - yaml
-    root_markers:
-      - compose.yaml
-      - compose.yml
-      - docker-compose.yaml
-      - docker-compose.yml
+    root:
+      markers:
+        - compose.yaml
+        - compose.yml
+        - docker-compose.yaml
+        - docker-compose.yml
     priority: 10
     settings_schema:
       type: object
@@ -18629,8 +18712,9 @@ servers:
       - zls
     filetypes:
       - zig
-    root_markers:
-      - build.zig
+    root:
+      markers:
+        - build.zig
     priority: 10
     settings_schema:
       type: object
@@ -18739,8 +18823,9 @@ servers:
       - server
     filetypes:
       - python
-    root_markers:
-      - poetry.lock
-      - pyproject.toml
-      - pyrightconfig.json
-      - setup.py
+    root:
+      markers:
+        - poetry.lock
+        - pyproject.toml
+        - pyrightconfig.json
+        - setup.py

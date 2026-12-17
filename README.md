@@ -83,7 +83,7 @@ same bytes.
 | File | Source | Entry |
 |---|---|---|
 | `packages.yaml` | the Mason registry release (`registry.json.zip`, checked against its pinned sha256 and the checksum Mason publishes) | one package: `source` (the purl type), `coordinate`, `version`, `description`, `homepage`, `languages` (Mason's names), `filetypes` (the Neovim filetypes those map to), `categories`, `lspconfig`, `bin` (each name with its `client` and `target`), `share`, `opt`, and `artifacts` |
-| `servers.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | `cmd`, `filetypes`, `root_markers`, `settings`, joined to its `package` by its command matching a Mason `bin` name (a spelling that differs only in case is accepted and corrected), and a `settings_schema` taken from nvim-lspconfig through the Mason `lspconfig` name |
+| `servers.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | `cmd`, `filetypes`, `root`, `settings`, joined to its `package` by its command matching a Mason `bin` name (a spelling that differs only in case is accepted and corrected), and a `settings_schema` taken from nvim-lspconfig through the Mason `lspconfig` name |
 | `settings_sources.yaml` | nvim-lspconfig (pinned commit) | the settings schemas servers refer to: each `url`, its `commit` and its `sha256` |
 | `formatters.yaml` | conform.nvim | `command`, `args`, `range_args`, `stdin`, `cwd_markers`, `require_cwd`, `exit_codes`, `env`, joined to the package that ships `command` |
 | `linters.yaml` | nvim-lint | `cmd`, `args`, `stdin`, `append_file`, `stream`, `ignore_exitcode`, `env`, and `parser` |
@@ -91,7 +91,7 @@ same bytes.
 | `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, its `grammar`, its `highlights` (Helix's `runtime/queries/<id>/highlights.scm`, with inherited queries followed), and the `markers` and `embeds` from the overrides |
 | `entrypoints.yaml` | hand maintained in registry | a project manifest (`manifest`, `format`, `declarations` of entry points by `selector`, and the `implicit` paths a toolchain assumes) |
 | `noise.yaml` | hand maintained in registry | the folders that never matter to a watcher, per ecosystem: `markers` that name the ecosystem, `dirs` the graph skips and `editor`, the subset the editor hides too |
-| `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root_markers`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
+| `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
 
 Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `tools/overrides/filetypes.yaml` adds `markers`, `grammar` and `embeds` by language id.
 Every other source names languages its own way, so `tools/harmonize.mjs` resolves each name to one Helix language: an exact name, then Helix's `language-id` (the LSP id), then Helix's own
@@ -114,8 +114,12 @@ All four are optional and say nothing a client may not ignore.
   depth, so a stray `.rb` file in a repository without a `Gemfile` does not bring Ruby tooling. A
   filetype without `markers` counts whenever it has files. `validate` rejects a marker on a filetype
   `filetypes.yaml` does not list and an empty marker.
-- `servers[].workspace_required`: the server is a candidate only when one of its `root_markers` other
-  than `.git` exists near the file. `validate` rejects a workspace required server with no such marker.
+- `servers[].root` and `testrunners[].root`: where the tool's root is, one block with three keys.
+  `markers` are file or folder names, any one counts. `pick` is `topmost` (the default, as in Helix) or
+  `nearest`, searched from the file up to the project folder. `when_none` says what a client does when no
+  marker is found: `project-folder` (the default, the project folder is the root), `single-file` (the
+  server runs for that one file with no root, as LSP allows with a null `rootUri`) or `not-offered` (the
+  tool is not a candidate for that file). `validate` rejects a `not-offered` server with no marker.
 - `servers[].priority`: an integer, 0 when absent, set by override. A client installs, for each
   language, the eligible server with the highest priority. `validate` rejects a filetype whose highest
   priority is shared by two eligible servers (runnable and joined to a package), so the default is
@@ -157,7 +161,7 @@ a required field (a server `cmd`, a formatter `command`, a linter `cmd` or `pars
 `tools/overrides/<kind>/<id>.yaml`, with `kind` one of `server`, `formatter`, `linter` or `debugger`,
 is deep merged over the generated entry. It may hold Jensen policy upstream knows nothing of:
 `config` (the files a tool reads, with `executes` and `code_keys` for files that run code), `priority`,
-`root_strategy`, `remedies` and `filetypes` (a correction to the languages a server serves). It may also supply a field that upstream sets with a function and
+`root`, `remedies` and `filetypes` (a correction to the languages a server serves). It may also supply a field that upstream sets with a function and
 `track` could not read. `validate` rejects an override that names no generated entry, repeats a value
 the generated entry already has, sets a field upstream provides, or sets a field outside the schema.
 
