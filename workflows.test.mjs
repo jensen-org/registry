@@ -45,7 +45,7 @@ test("pull requests from outside the organisation are closed and suggestions go 
   const script = job.steps.map((step) => step.run ?? "").join("\n");
   assert.match(script, /collaborators\/\$AUTHOR\/permission/);
   assert.match(script, /admin\|maintain\|write\) exit 0/);
-  assert.match(script, /permission=none/, "a failed lookup closes the pull request instead of letting it through");
+  assert.doesNotMatch(script, /permission=none|\|\|/, "a failed lookup fails the job instead of deciding");
   const issues = fileURLToPath(new URL("./.github/ISSUE_TEMPLATE/", import.meta.url));
   assert.equal(parse(readFileSync(`${issues}config.yml`, "utf8")).blank_issues_enabled, false);
   assert.ok(parse(readFileSync(`${issues}suggest-an-entry.yml`, "utf8")).body.length > 0);
@@ -135,4 +135,9 @@ test("every workflow sets up node and the dependencies through the one composite
     assert.equal(steps.filter((step) => step.uses === "./.github/actions/setup").length, 1, name);
     assert.ok(!steps.some((step) => step.uses?.startsWith("actions/setup-node@") || /npm ci/.test(step.run ?? "")), `${name} repeats the setup`);
   }
+});
+
+test("validate lints every workflow with actionlint at a pinned version", () => {
+  const run = load("validate.yml").jobs.validate.steps.map((step) => step.run ?? "").join("\n");
+  assert.match(run, /rhysd\/actionlint\/[0-9a-f]{40}\/scripts\/download-actionlint\.bash\) \d+\.\d+\.\d+ && \.\/actionlint/);
 });
