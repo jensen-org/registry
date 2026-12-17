@@ -28,7 +28,7 @@ export function expectedEntries() {
   const sources = readYaml(SOURCES_FILE);
   return sources.grammars.map((grammar) => {
     const up = grammar.upstream_wasm;
-    return { grammar, entry: { id: grammar.id, version: grammar.version, url: up.url, sha256: up.sha256, provenance: up.provenance, queries: queryEntries(grammar) } };
+    return { grammar, entry: { id: grammar.id, version: grammar.version, url: up.url, sha256: up.sha256, provenance: up.provenance, abi: up.abi, ...(up.attested ? { attested: up.attested } : {}), ...(up.computed ? { computed: up.computed } : {}), queries: queryEntries(grammar) } };
   });
 }
 

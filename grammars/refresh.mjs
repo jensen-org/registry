@@ -3,7 +3,8 @@
 import semver from "semver";
 import { githubCommitLatest } from "../latest.mjs";
 import { CRATES_PAUSE_MS, canonicalParser, defaultRepositories, pause, release, resolveCrates, wantedParsers } from "./discover.mjs";
-import { adoptUpstreamWasm } from "./upstream.mjs";
+import pMap from "p-map";
+import { adoptUpstreamWasm, reclassify } from "./upstream.mjs";
 
 const MINIMUM_PARSERS = 100;
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
@@ -16,7 +17,7 @@ export function requireParsers(parsers, upstream) {
   if (parsers.size < MINIMUM_PARSERS) throw new Error(`${upstream.repo} at ${upstream.sha} lists ${parsers.size} parsers, fewer than the ${MINIMUM_PARSERS} expected, so its parsers file changed shape`);
 }
 
-export async function refreshSources({ sources, parsers, filetypes, lookup = release, resolve = resolveCrates, adopt = adoptUpstreamWasm, pauseMs = CRATES_PAUSE_MS, repositories = defaultRepositories, log = console.log, gaps = [] }) {
+export async function refreshSources({ sources, parsers, filetypes, lookup = release, resolve = resolveCrates, adopt = adoptUpstreamWasm, classify = reclassify, pauseMs = CRATES_PAUSE_MS, repositories = defaultRepositories, log = console.log, gaps = [] }) {
   const kept = [];
   const bumped = [];
   for (const grammar of sources.grammars) {
@@ -48,6 +49,7 @@ export async function refreshSources({ sources, parsers, filetypes, lookup = rel
   for (const { id, reason } of skipped) gaps.push(`${id}: ${reason}`);
   const { sources: withNew } = await adopt({ sources: { ...sources, grammars: added }, parsers, log, gaps });
   const fresh = withNew.grammars.filter((grammar) => grammar.upstream_wasm);
+  const classified = await pMap(kept, (grammar) => (bumped.includes(grammar.id) ? grammar : classify({ grammar })), { concurrency: 8 });
   log(`${bumped.length} grammars moved to a newer release, ${fresh.length} parsers are installable for the first time`);
-  return { ...sources, grammars: [...kept, ...fresh].sort(byId) };
+  return { ...sources, grammars: [...classified, ...fresh].sort(byId) };
 }
