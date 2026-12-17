@@ -10,7 +10,7 @@ import { HELIX_LICENSE, HELIX_OUTPUTS, KINDS, LANGUAGES_FILE, OUTPUTS, generate,
 const POLICY = new Set(["config", "priority", "root_strategy", "remedies", "filetypes", "root_markers", "roles", "peers"]);
 const WITH_PARSER = new Set(["args", "stdin", "stream", "append_file", "ignore_exitcode"]);
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
-const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints" };
+const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints", noise: "noise" };
 const FULL_SHA = /^[0-9a-f]{40}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 
@@ -50,6 +50,18 @@ export function claimConflicts(filetypes) {
     .filter(([, owners]) => new Set(owners.map((entry) => entry.language_id)).size > 1)
     .map(([type, owners]) => `${type}: ${owners.map((entry) => entry.id).sort().join(", ")}`)
     .sort();
+}
+
+export function noiseProblems(groups) {
+  const problems = [];
+  const seen = new Set();
+  for (const group of groups) {
+    if (seen.has(group.id)) problems.push(`tools/noise.yaml: ${group.id} is listed twice`);
+    seen.add(group.id);
+    for (const dir of group.editor ?? []) if (!group.dirs.includes(dir)) problems.push(`tools/noise.yaml: ${group.id} hides ${dir} from the editor but does not list it in dirs`);
+    for (const dir of group.dirs) if (dir.includes("/")) problems.push(`tools/noise.yaml: ${group.id} names ${dir}, a folder name never holds a slash`);
+  }
+  return problems;
 }
 
 export function aliasProblems(filetypes) {
@@ -204,7 +216,7 @@ export function validateOffline({ problems }) {
   const served = new Set(["servers", "formatters", "linters", "debuggers"].flatMap((name) => data[name].flatMap((entry) => entry.filetypes ?? [])));
   const conflictBaseline = existsSync(join(ROOT, CONFLICTS_FILE)) ? JSON.parse(readFileSync(join(ROOT, CONFLICTS_FILE), "utf8")) : [];
   problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
-  problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes));
+  problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes), ...noiseProblems(data.noise));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
   problems.push(...workspaceServerProblems(data.servers), ...peerProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
