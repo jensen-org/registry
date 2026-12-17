@@ -2,9 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import Ajv2020 from "ajv/dist/2020.js";
 import { architectureFiles, architectureProblems } from "./architecture/validate.mjs";
-import { ROOT, readYaml, validator } from "./lib.mjs";
+import { ROOT, readYaml, schemaCheck, validator } from "./lib.mjs";
 
 const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "tools"];
 const schemaOf = (resource) => JSON.parse(readFileSync(join(ROOT, resource, "schema.json"), "utf8"));
@@ -37,11 +36,7 @@ test("the architecture schema accepts the published files and each rule refuses 
 });
 
 test("the tools schema reaches every kind and refuses a broken server file", () => {
-  const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
-  const tools = schemaOf("tools");
-  for (const kind of Object.keys(tools.$defs)) ajv.addSchema(JSON.parse(readFileSync(join(ROOT, "tools/schema", `${kind}.json`), "utf8")));
-  ajv.addSchema(tools);
-  const servers = ajv.getSchema(`${tools.$id}#/$defs/servers`);
-  assert.equal(servers(readYaml("tools/servers.yaml")), true, JSON.stringify(servers.errors));
-  assert.equal(servers({ schema_version: 2, servers: [{ nope: true }] }), false);
+  const servers = schemaCheck("tools/schema/servers.json");
+  assert.deepEqual(servers(readYaml("tools/servers.yaml"), "servers"), []);
+  assert.ok(servers({ schema_version: 2, servers: [{ nope: true }] }, "broken").length > 0);
 });

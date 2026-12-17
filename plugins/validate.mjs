@@ -1,15 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import Ajv2020 from "ajv/dist/2020.js";
-import { ROOT, github, schemaProblem } from "../lib.mjs";
-import { readYaml } from "../lib.mjs";
+import { ROOT, github, readYaml, schemaCheck } from "../lib.mjs";
 import { manifestOf } from "./track.mjs";
 
 export const PLUGIN_INDEX = "plugins/index.json";
 
 export function pluginProblems() {
-  const ajv = new Ajv2020({ allErrors: true, strict: true });
-  const validate = ajv.compile(JSON.parse(readFileSync(join(ROOT, "plugins/schema.json"), "utf8")));
+  const check = schemaCheck("plugins/schema.json");
   const problems = [];
   let index;
   try {
@@ -18,7 +15,7 @@ export function pluginProblems() {
     problems.push(`${PLUGIN_INDEX}: ${error.message}`);
     return problems;
   }
-  if (!validate(index)) problems.push(...validate.errors.map((error) => schemaProblem(PLUGIN_INDEX, error)));
+  problems.push(...check(index, PLUGIN_INDEX));
   const seen = new Set();
   for (const plugin of index.plugins ?? []) {
     if (seen.has(plugin.id)) problems.push(`${PLUGIN_INDEX}: ${plugin.id} is listed twice`);

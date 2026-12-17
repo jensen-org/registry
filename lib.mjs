@@ -59,21 +59,29 @@ export function purl(ecosystem, name, version) {
   return `pkg:${ecosystem}/${encoded}@${version}`;
 }
 
-const SCHEMAS = ["skills", "mcp", "integrations", "agents", "runtimes", "grammars"];
+const SCHEMA_ROOTS = ["skills", "mcp", "integrations", "agents", "runtimes", "grammars", "architecture", "clients", "plugins", "sandbox/schema", "tools", "tools/schema"];
+const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
+let schemasLoaded = false;
 
-export function validator() {
-  const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
-  const schemas = SCHEMAS.map((folder) => JSON.parse(readFileSync(join(ROOT, folder, "schema.json"), "utf8")));
-  for (const schema of schemas) ajv.addSchema(schema);
-  return (folder, name) => {
-    const schema = schemas[SCHEMAS.indexOf(folder)];
-    const validate = ajv.getSchema(`${schema.$id}#/$defs/${name}`);
-    return (value, label) => {
-      if (validate(value)) return [];
-      return validate.errors.map((error) => schemaProblem(label, error));
-    };
-  };
+function loadSchemas() {
+  if (schemasLoaded) return;
+  for (const folder of SCHEMA_ROOTS) {
+    const files = folder.endsWith("schema") ? readdirSync(join(ROOT, folder)).filter((name) => name.endsWith(".json")).map((name) => `${folder}/${name}`) : [`${folder}/schema.json`];
+    for (const file of files) ajv.addSchema(JSON.parse(readFileSync(join(ROOT, file), "utf8")));
+  }
+  schemasLoaded = true;
 }
+
+const PROBLEM_LIMIT = 20;
+
+export function schemaCheck(file, definition) {
+  loadSchemas();
+  const validate = ajv.getSchema(`${SCHEMA_BASE}/${file}${definition ? `#/$defs/${definition}` : ""}`);
+  if (!validate) throw new Error(`${file} is not a registered schema${definition ? ` or has no ${definition}` : ""}`);
+  return (value, label) => (validate(value) ? [] : validate.errors.slice(0, PROBLEM_LIMIT).map((error) => schemaProblem(label, error)));
+}
+
+export const validator = () => (folder, name) => schemaCheck(`${folder}/schema.json`, name);
 
 export function retryAfterSeconds(headers, now = Date.now()) {
   const wait = Number(headers.get("retry-after"));

@@ -1,6 +1,4 @@
-import Ajv2020 from "ajv/dist/2020.js";
-import { entryFiles, readYaml, schemaProblem } from "../lib.mjs";
-import schema from "./schema.json" with { type: "json" };
+import { entryFiles, readYaml, schemaCheck } from "../lib.mjs";
 
 const PLACEHOLDER = /\{([^{}]+)\}/g;
 const KNOWN = new Set(["dir", "name", "version", "coordinate", "namespace", "leaf", "target", "rest", "url", "file", "script", "extra_packages", "bin_root"]);
@@ -17,12 +15,13 @@ function placeholdersOf(value) {
 const knownPlaceholder = (name) => KNOWN.has(name) || /^qualifier\.[a-z_]+$/.test(name) || /^bin_root:[a-z-]+$/.test(name);
 
 export function validateClients({ problems, packages = [] }) {
-  const validate = new Ajv2020({ allErrors: true, strict: true, strictRequired: false }).compile(schema);
+  const check = schemaCheck("clients/schema.json");
   const clients = loadClients();
   const byId = new Map();
   for (const { path, client } of clients) {
-    if (!validate(client)) {
-      for (const error of validate.errors) problems.push(schemaProblem(path, error));
+    const invalid = check(client, path);
+    if (invalid.length) {
+      problems.push(...invalid);
       continue;
     }
     if (path !== `clients/${client.id}.yaml`) problems.push(`${path}: id ${client.id} does not match the file name`);

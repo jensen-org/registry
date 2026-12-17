@@ -1,8 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import Ajv2020 from "ajv/dist/2020.js";
 import { validateClients } from "../clients/validate.mjs";
-import { ROOT, readYaml, schemaProblem } from "../lib.mjs";
+import { ROOT, readYaml, schemaCheck } from "../lib.mjs";
 import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
 import { interpreterKeyProblems } from "./interpreters.mjs";
@@ -21,8 +20,6 @@ const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
 const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints" };
 const FULL_SHA = /^[0-9a-f]{40}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
-
-const schemaOf = (name) => JSON.parse(readFileSync(join(ROOT, `tools/schema/${name}.json`), "utf8"));
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -203,15 +200,13 @@ export function validateOffline({ problems }) {
   problems.push(...releasePinProblems(upstreams.releases), ...npmPinProblems(upstreams.npm));
   for (const name of LEGACY) if (existsSync(join(ROOT, name))) problems.push(`${name}: legacy file must not exist`);
 
-  const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
   const data = {};
   for (const [name, key] of Object.entries(FILES)) {
     const file = `tools/${name}.yaml`;
-    const schema = schemaOf(name);
-    const validate = ajv.compile(schema);
     const value = readYaml(file);
-    if (!validate(value)) {
-      for (const error of validate.errors.slice(0, 20)) problems.push(schemaProblem(file, error));
+    const invalid = schemaCheck(`tools/schema/${name}.json`)(value, file);
+    if (invalid.length) {
+      problems.push(...invalid);
       continue;
     }
     data[name] = value[key];
