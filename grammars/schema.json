@@ -27,13 +27,28 @@
       "required": ["algorithm", "revision", "date"],
       "properties": { "algorithm": { "const": "sha256" }, "revision": { "$ref": "#/$defs/commit" }, "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } }
     },
+    "built": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "revision", "cli", "wasi_sdk", "date"],
+      "properties": {
+        "repo": { "type": "string", "pattern": "^https://" },
+        "revision": { "$ref": "#/$defs/commit" },
+        "location": { "type": "string" },
+        "generate": { "const": true },
+        "cli": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "wasi_sdk": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
     "installable": {
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "version", "url", "sha256", "provenance", "abi", "queries"],
       "allOf": [
         { "if": { "properties": { "provenance": { "const": "github-attestation" } } }, "then": { "required": ["attested"] } },
-        { "if": { "properties": { "provenance": { "const": "jensen-computed" } } }, "then": { "required": ["computed"] } }
+        { "if": { "properties": { "provenance": { "const": "jensen-computed" } } }, "then": { "required": ["computed"] } },
+        { "if": { "properties": { "provenance": { "const": "jensen-built" } } }, "then": { "required": ["built"] } }
       ],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
@@ -44,6 +59,7 @@
         "abi": { "type": "integer", "minimum": 1 },
         "attested": { "$ref": "#/$defs/attested" },
         "computed": { "$ref": "#/$defs/computed" },
+        "built": { "$ref": "#/$defs/built" },
         "queries": { "type": "array", "items": { "$ref": "#/$defs/query" } }
       }
     },
@@ -66,6 +82,31 @@
           }
         },
         "queries": { "type": "array", "items": { "$ref": "#/$defs/query" } }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision", "url", "sha256", "abi", "cli", "wasi_sdk", "date"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "revision": { "$ref": "#/$defs/commit" },
+        "location": { "type": "string" },
+        "url": { "$ref": "#/$defs/https" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "abi": { "type": "integer", "minimum": 1 },
+        "cli": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "wasi_sdk": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "builtFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "grammars"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "grammars": { "type": "array", "items": { "$ref": "#/$defs/record" } }
       }
     },
     "installableFile": {

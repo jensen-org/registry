@@ -17,7 +17,7 @@ There are eleven folders. Each holds its entries, the assets generated from them
 |---|---|---|---|
 | `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `exceptions.yaml` (the one hand data file, every entry justified and checked) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
 | `clients/` | `<id>.yaml`: how to install a package of one type, or launch a binary through one runtime | | `schema.json`, `validate.mjs` |
-| `grammars/` | `sources.yaml`: the grammars `track` resolved from crates.io and the nvim-treesitter commit it read | `grammars.yaml` and `buildable.yaml` (generated), `queries/` | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `upstream.mjs`, `buildable.mjs`, `generate.mjs`, `validate.mjs` |
+| `grammars/` | `sources.yaml`: the grammars `track` resolved from upstream releases and the parser lists it read | `grammars.yaml` and `buildable.yaml` (generated), `queries/` | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `hosts.mjs`, `upstream.mjs`, `buildable.mjs`, `build.mjs`, `built.mjs`, `generate.mjs`, `validate.mjs` |
 | `skills/` | `<id>.yaml`: the repo, path and ref a skill tracks | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `agents/` | `<id>.yaml`: a preset agent, its prompt, its wake rule (`ask` or `diff`) and the skills it relies on | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `runtimes/` | `<id>.yaml`: an agent runtime Jensen can drive, its program, its ACP adapter and how it takes an MCP server | | `schema.json`, `track.mjs`, `validate.mjs` |
@@ -53,7 +53,7 @@ Entries name what to follow, a repository, a package or a crate, and the tooling
 | What | Resolved by | From |
 |---|---|---|
 | Tools, servers, formatters, linters, debuggers | `track`, nightly | The newest Mason release and the head of each upstream project |
-| Grammars | `track`, nightly | The newest crates.io release that publishes a wasm, and nvim-treesitter's parser list |
+| Grammars | `track`, nightly | The newest settled release that attaches a loadable wasm, and the Helix and nvim-treesitter parser lists |
 | Skills, MCP servers and their lockfiles | `track`, nightly | The head of each `ref`, and npm or PyPI for each package, with the locks rebuilt every run |
 | Plugins | `track`, nightly | The newest release of each repository in `plugins/sources.yaml`, read from its `manifest.json` |
 | npm dependencies and GitHub Actions | the `deps` workflow, nightly | `ncu` and `pinact`, in a job that runs no project code |
@@ -222,31 +222,35 @@ Package level strings that Mason makes depend on the platform are resolved for n
 Jensen reads imports through tree-sitter grammars and holds none itself. When a project holds a
 language, Jensen installs that language's grammar from here: it downloads the wasm the entry in
 `grammars/grammars.yaml` names, checks it against the sha256 there, and loads it into a sandboxed wasm
-runtime. Nothing native is loaded. The wasm is always the upstream project's own release asset: this
-registry stores no wasm and builds none.
+runtime. Nothing native is loaded.
 
-`track` keeps `grammars/sources.yaml` current with no hand edit. It moves the pinned nvim-treesitter commit to the newest settled one and moves each grammar to the newest crates.io release that publishes a `.wasm` asset
-(the same tag, so the wasm and the queries come from one release). It also adds a parser nvim-treesitter lists when a filetype of the catalog uses it, its crate is published from the same repository and a wasm is attached.
-Each entry records an `upstream_wasm` block (tag, asset url, sha256 and `provenance`) and `grammars.yaml` points at the asset. `provenance` is `github-digest` when the sha256 is the digest
-GitHub publishes for the asset, which `validate --online` checks again, and `computed` when GitHub publishes
-none and the registry hashed the download. `validate --online` downloads every such wasm, checks its sha256,
-loads it and compiles its queries against it. A wasm that does not load in `web-tree-sitter` is not adopted
-and `track` says so. nvim-treesitter points a few parsers at a fork with no release, such as haskell and
-julia, and `discover.mjs` resolves those through their canonical repository. A release newer than the settled age, or one with no loadable wasm, leaves the grammar on the version it has.
+One catalog drives everything: the parser lists of Helix and nvim-treesitter are joined by repository and
+subfolder (`discover.mjs`), and a repository on github.com, gitlab.com, codeberg.org or git.sr.ht is read
+through its own raw and archive addresses (`hosts.mjs`). Every catalog grammar ends in one of two forms.
 
-A parser that a filetype of the catalog uses and that no release covers is not lost: `grammars/buildable.yaml` lists it as
-an entry of the `grammar-sources` kind, pinned to a commit of its repository (`source.repo`, `source.revision`,
-`source.location` for a subfolder, `source.generate` when its parser must be generated first) with its queries
-as raw urls at that commit and their sha256. It holds no wasm and no sha256 of one, because a build is not
-reproducible: the commit is what is verified. Jensen builds it on the user's machine with the tree-sitter CLI,
-and refuses a `generate` entry because generating a parser runs code from the repository. A parser that is
-also installable is never listed twice, and `validate` rejects a source that is not a pinned github.com commit.
+- Installable: the upstream project attaches a wasm to a settled release whose `tree-sitter.json` lists the
+  grammar. `track` keeps `grammars/sources.yaml` current with no hand edit and picks the newest such release
+  whose wasm loads in `web-tree-sitter`. Each entry records an `upstream_wasm` block (tag, asset url, sha256,
+  `provenance`, `abi`). `provenance` says who vouches for the sha256: `github-digest` (GitHub publishes it),
+  `github-attestation` (a Sigstore attestation verified by `integrity.mjs`), `upstream-checksum` (a checksum
+  file of the release) or `jensen-computed` (nothing upstream published one, so the registry hashed the
+  download and says so in a `computed` block). `validate --online` repeats every check.
+- Source only: `grammars/buildable.yaml` pins the repository at a commit (`source.repo`, `source.revision`,
+  `source.location`, `source.generate`) with its queries as raw urls at that commit. The grammars workflow
+  builds these with `tree-sitter build --wasm` from the pinned commit, publishes the wasm as a release asset of
+  this registry and records it in `grammars/built.yaml`. The entry then moves to `grammars.yaml` with
+  `provenance: jensen-built`, a `built` block (source, CLI version, wasi-sdk version) and the digest GitHub
+  publishes for the registry asset. The tree-sitter ABI of every wasm is recorded and must lie in the range the
+  runtime loads.
+
+No crate registry is read: Cargo documents that the provenance of a package is not verified, and the
+repository tags and `tree-sitter.json` carry the same facts. See `specs/language-layer/registry-integrity.md`.
 
 ### Queries
 
 Jensen's code index reads up to five queries per grammar: `tags` and `locals` (symbols), `imports` (the import
 graph), `metrics` (complexity) and `injections` (embedded languages). Nothing is written per language. A
-query is the one the grammar's upstream publishes, its crate or its nvim-treesitter queries, or else one
+query is the one the grammar's upstream repository publishes at the pinned commit, or else one
 generated from the grammar's own `src/node-types.json`:
 
 - `tags`: a node with a `name` field and a definition like type, such as `function_definition`.
@@ -307,11 +311,11 @@ the plugin's `manifest.json` (id, name, author, description, version, minimum ap
 Two checks protect a download. The registry's own files are checked against the release `checksums.txt`. The
 download itself is checked against the `sha256` its entry records, together with its provenance. Asking the source
 for its current value, so a difference can be named instead of only refused, is defined by `verify.mjs` and is not
-built into the Jensen client yet. A grammar's `provenance` is `github-digest` (the digest
-GitHub publishes for the asset) or `computed` (GitHub publishes none and the registry hashed the download).
+built into the Jensen client yet. A grammar's `provenance` is one of `github-digest`, `github-attestation`, `upstream-checksum` (an upstream vouches for
+the digest), `jensen-computed` or `jensen-built` (Jensen vouches for it, and the client shows that).
 A package's provenance is derived by `verify.mjs`: `upstream-checksum` when the package manager publishes a
 checksum (npm, PyPI, crates.io, RubyGems, the Go checksum database, NuGet), `github-digest` when every file of
-a GitHub release carries GitHub's digest, otherwise `none`.
+a GitHub release carries GitHub's digest, otherwise `jensen-computed`.
 
 | Download | Recorded | Source now | Result |
 |---|---|---|---|

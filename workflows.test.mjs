@@ -30,6 +30,18 @@ test("validate and track resolve urls against the same branch", () => {
   assert.equal(validate.env.REGISTRY_REF, track.env.REGISTRY_REF);
 });
 
+test("the grammar build runs upstream code with a read only token and the release job never builds", () => {
+  const workflow = load("grammars.yml");
+  const { build, publish } = workflow.jobs;
+  assert.deepEqual(workflow.permissions, { contents: "read" });
+  assert.equal(build.permissions, undefined, "the build job keeps the read only default");
+  assert.ok(!JSON.stringify(build).includes("REGISTRY_BUMP_TOKEN"));
+  assert.ok(!build.steps.some((step) => /gh release/.test(step.run ?? "")));
+  assert.ok(!publish.steps.some((step) => step.run === "node registry.mjs build"));
+  const install = build.steps.find((step) => /sha256sum -c/.test(step.run ?? "")).run;
+  assert.equal((install.match(/sha256sum -c/g) ?? []).length, 2, "both the CLI and the wasi-sdk are checked against a pinned digest");
+});
+
 test("the nightly track needs no grammar build toolchain", () => {
   const steps = load("track.yml").jobs.track.steps;
   assert.ok(!steps.some((step) => /wasi-sdk|tree-sitter-cli/.test(step.run ?? "")));

@@ -1,13 +1,14 @@
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, checksumsText, dump, loadEntries, readYaml, validator, writeText } from "./lib.mjs";
-import { QUERIES_DIR } from "./grammars/track.mjs";
+import { QUERIES_DIR } from "./grammars/queries.mjs";
 import { baselineProblems, formatReport, loadCoverage, writeBaseline } from "./report.mjs";
 import { trackRuntimes } from "./runtimes/track.mjs";
 import { validateRuntimes } from "./runtimes/validate.mjs";
 import { trackAgents } from "./agents/track.mjs";
 import { validateAgents } from "./agents/validate.mjs";
 import { trackGrammars } from "./grammars/track.mjs";
+import { buildPending, recordBuilt } from "./grammars/built.mjs";
 import { validateGrammars } from "./grammars/validate.mjs";
 import { trackIntegrations } from "./integrations/track.mjs";
 import { validateIntegrations } from "./integrations/validate.mjs";
@@ -49,11 +50,12 @@ async function track() {
     process.exit(1);
   }
   const grammars = await trackGrammars();
+  console.log(`grammar gaps (${grammars.gaps.length}):\n${grammars.gaps.map((line) => `  ${line}`).join("\n")}`);
   await trackPlugins();
   await trackTools();
   writeText("index.yaml", dump({ schema_version: SCHEMA_VERSION, skills, mcp, integrations, agents, runtimes }));
   writeText("checksums.txt", checksumsText());
-  console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers, ${integrations.length} integrations and ${grammars.length} grammars`);
+  console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers, ${integrations.length} integrations and ${grammars.entries.length} installable and ${grammars.buildable.length} buildable grammars`);
 }
 
 async function validate(online) {
@@ -88,6 +90,15 @@ const commands = {
     console.log(formatReport(result));
     if (flag === "--update") writeBaseline(result);
   },
+  build: async () => {
+    const { buildable } = await trackGrammars();
+    const results = await buildPending({ buildable });
+    console.log(`${results.filter((result) => !result.failed).length} built, ${results.filter((result) => result.failed).length} failed`);
+  },
+  record: async () => {
+    const failed = await recordBuilt({ tag: flag, env: process.env });
+    for (const result of failed) console.error(`${result.id}: ${result.failed}`);
+  },
   validate: () => validate(flag === "--online"),
   bundle: async () => {
     const files = writeBundles();
@@ -95,7 +106,7 @@ const commands = {
   },
 };
 if (!commands[command]) {
-  console.error("usage: node registry.mjs track | bundle | queries | report [--update] | validate [--online]");
+  console.error("usage: node registry.mjs track | build | record <tag> | bundle | queries | report [--update] | validate [--online]");
   process.exit(2);
 }
 try {
