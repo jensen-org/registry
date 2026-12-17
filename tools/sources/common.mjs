@@ -54,6 +54,8 @@ export function packageForBin(map, bin, category, onAmbiguous) {
   const candidates = map.get(bin) ?? [];
   const inCategory = candidates.filter((pkg) => pkg.categories?.includes(category));
   const chosen = inCategory.length ? inCategory : candidates;
+  const named = chosen.filter((pkg) => pkg.id === bin);
+  if (chosen.length > 1 && named.length === 1) return named[0];
   if (chosen.length > 1) {
     onAmbiguous(`${bin} (${category}): ${chosen.map((pkg) => pkg.id).join(", ")}`);
     return undefined;

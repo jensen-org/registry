@@ -1345,6 +1345,12 @@ formatters:
       - --stdin_name
       - "{file}"
       - "-"
+  - id: vsg
+    package: vsg
+    filetypes:
+      - vhdl
+    command: vsg
+    stdin: false
   - id: xmlformatter
     package: xmlformatter
     filetypes:

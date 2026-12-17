@@ -52,8 +52,7 @@ gaps:
     - "vls: https://github.com/vlang/vls/releases/download/latest/vls_macos_x64 answers 404, so its artifact is not published"
     - "vls: https://github.com/vlang/vls/releases/download/latest/vls_windows_x64.exe answers 404, so its artifact is not published"
     - "yq: https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_openbsd_arm64.tar.gz answers 404, so its artifact is not published"
-  ambiguous_packages:
-    - "vsg (Formatter): vhdl-style-guide, vsg"
+  ambiguous_packages: []
   unevaluated_modules:
     - "lua/conform/formatters/clang_format.lua: it does not return a table the reader can evaluate"
     - "lua/conform/formatters/init.lua: it does not return a table the reader can evaluate"
@@ -308,7 +307,6 @@ gaps:
       - ufmt
       - uncrustify
       - v
-      - vsg
       - xmllint
       - xmlstarlet
       - yew-fmt
