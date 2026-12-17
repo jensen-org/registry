@@ -274,7 +274,7 @@ export async function generate(upstreams, { repin = false } = {}) {
   const upstream = (pin) => ({ schema_version: SCHEMA_VERSION, upstream: pin });
   const files = new Map([
     ["tools/packages.yaml", dump({ ...upstream({ repo: mason.repo, tag: mason.tag, sha256: mason.sha256 }), packages })],
-    ["tools/servers.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), servers: merged.server })],
+    ["tools/servers.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), servers: merged.server.map((entry) => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "filetypes"))) })],
     ["tools/formatters.yaml", dump({ ...upstream(sources.conform), formatters: merged.formatter })],
     ["tools/linters.yaml", dump({ ...upstream(sources.lint), linters: merged.linter })],
     ["tools/debuggers.yaml", dump({ ...upstream(sources.dap), debuggers: merged.debugger })],

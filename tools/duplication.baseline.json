@@ -1,0 +1,16 @@
+{
+  "debuggers.filetypes": 3,
+  "filetypes.embeds": 1,
+  "filetypes.markers": 14,
+  "filetypes.servers": 24,
+  "filetypes.shebangs": 1,
+  "formatters.args": 38,
+  "formatters.cwd_markers": 9,
+  "formatters.exit_codes": 9,
+  "formatters.filetypes": 73,
+  "linters.args": 9,
+  "linters.env": 1,
+  "linters.filetypes": 41,
+  "linters.parser": 2,
+  "servers.root": 40
+}

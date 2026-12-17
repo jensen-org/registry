@@ -69,7 +69,7 @@
         "id": { "type": "string" },
         "package": { "type": "string" },
         "runnable": { "const": false },
-        "cmd": { "$ref": "#/$defs/strings" }, "filetypes": { "$ref": "#/$defs/strings" }, "root": { "$ref": "#/$defs/root" }, "settings": { "type": "object" }, "init_options": { "type": "object" }, "settings_schema": { "type": "object" }, 
+        "cmd": { "$ref": "#/$defs/strings" }, "root": { "$ref": "#/$defs/root" }, "settings": { "type": "object" }, "init_options": { "type": "object" }, "settings_schema": { "type": "object" }, 
         "roles": { "$ref": "#/$defs/strings" },
         "peers": { "type": "array", "items": { "$ref": "#/$defs/peer" } },
         "interpreter": { "$ref": "#/$defs/interpreter" }

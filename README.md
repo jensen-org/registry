@@ -122,6 +122,7 @@ All four are optional and say nothing a client may not ignore.
   server runs for that one file with no root, as LSP allows with a null `rootUri`) or `not-offered` (the
   tool is not a candidate for that file). `validate` rejects a `not-offered` server with no marker.
 - `filetypes[].servers`: the servers of a language in Helix's `language-servers` order. A server ranks per language by its position there, first is the default. There is no priority field.
+- `servers[]` carries no `filetypes`: the languages of a server are the `filetypes[]` that list it, so the fact is stored once. `npm run duplication` prints how many array and object values repeat across entries, and `validate` fails when a count rises above `tools/duplication.baseline.json`.
 - `packages[].requires`: the program names that must be found on the host (`npm`, `node`, `python3`,
   `cargo`), generated from `requires.program` of the package's client and of the launchers of its
   `bin` entries. A client that finds one missing shows the tool once as unavailable, with the reason.

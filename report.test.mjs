@@ -3,9 +3,8 @@ import test from "node:test";
 import { coverage, formatReport, regressions } from "./report.mjs";
 
 const input = {
-  filetypes: [{ id: "rust" }, { id: "cs", grammar: "c_sharp" }, { id: "odd" }],
+  filetypes: [{ id: "rust", servers: ["ra"] }, { id: "cs", grammar: "c_sharp" }, { id: "odd" }],
   grammars: [{ id: "rust", queries: [{ name: "tags" }, { name: "imports" }] }, { id: "c_sharp", queries: [{ name: "tags" }] }],
-  servers: [{ id: "ra", filetypes: ["rust"] }],
   formatters: [{ id: "rustfmt", filetypes: ["rust"] }],
   linters: [],
 };
