@@ -141,3 +141,9 @@ test("validate lints every workflow with actionlint at a pinned version", () => 
   const run = load("validate.yml").jobs.validate.steps.map((step) => step.run ?? "").join("\n");
   assert.match(run, /rhysd\/actionlint\/[0-9a-f]{40}\/scripts\/download-actionlint\.bash\) \d+\.\d+\.\d+ && \.\/actionlint/);
 });
+
+test("every workflow job has a timeout", () => {
+  for (const name of readdirSync(folder).filter((file) => /\.ya?ml$/.test(file))) {
+    for (const [id, job] of Object.entries(load(name).jobs)) assert.ok(job["timeout-minutes"] > 0, `${name} job ${id}`);
+  }
+});

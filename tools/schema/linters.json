@@ -23,12 +23,6 @@
     }
   },
   "$defs": {
-    "strings": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
     "entry": {
       "type": "object",
       "additionalProperties": false,
@@ -46,13 +40,13 @@
           "const": false
         },
         "filetypes": {
-          "$ref": "#/$defs/strings"
+          "$ref": "common.json#/$defs/strings"
         },
         "cmd": {
           "type": "string"
         },
         "args": {
-          "$ref": "#/$defs/strings"
+          "$ref": "common.json#/$defs/strings"
         },
         "stdin": {
           "type": "boolean"

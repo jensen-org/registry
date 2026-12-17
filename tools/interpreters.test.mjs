@@ -14,3 +14,8 @@ test("a key with no schema to check it is listed", () => {
   assert.equal(unverifiedInterpreterKeys([server(["a"], undefined)]).length, 1);
   assert.equal(unverifiedInterpreterKeys([server(["a"], schema)]).length, 0);
 });
+
+test("a receiving key behind a hoisted definition is found", () => {
+  const hoisted = { properties: { nested: { $ref: "#/$defs/a" } }, $defs: { a: { properties: { "a.b": {} } } } };
+  assert.deepEqual(interpreterKeyProblems([server(["nested", "a", "b"], hoisted)]), []);
+});

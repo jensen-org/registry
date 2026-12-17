@@ -6,6 +6,7 @@
   "required": [
     "schema_version",
     "upstream",
+    "interpreters",
     "servers"
   ],
   "properties": {
@@ -29,12 +30,6 @@
     }
   },
   "$defs": {
-    "strings": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
     "peer": {
       "type": "object",
       "additionalProperties": false,
@@ -122,13 +117,7 @@
       "additionalProperties": false,
       "properties": {
         "markers": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
+          "$ref": "common.json#/$defs/markers"
         },
         "pick": {
           "enum": [
@@ -162,7 +151,7 @@
           "const": false
         },
         "cmd": {
-          "$ref": "#/$defs/strings"
+          "$ref": "common.json#/$defs/strings"
         },
         "root": {
           "$ref": "#/$defs/root"

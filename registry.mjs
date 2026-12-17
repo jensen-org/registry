@@ -23,6 +23,18 @@ import { trackPlugins } from "./plugins/track.mjs";
 import { pluginOnlineProblems, pluginProblems } from "./plugins/validate.mjs";
 import { DIST_DIR, bundleProblems, writeBundles } from "./bundle.mjs";
 
+const KINDS = [
+  { name: "tools", validate: validateTools },
+  { name: "sandbox", validate: validateSandbox },
+  { name: "architecture", validate: validateArchitecture },
+  { name: "grammars", validate: validateGrammars },
+  { name: "skills", validate: validateSkills },
+  { name: "mcp", validate: validateMcp },
+  { name: "agents", validate: validateAgents },
+  { name: "runtimes", validate: validateRuntimes },
+  { name: "integrations", validate: validateIntegrations },
+];
+
 async function track() {
   const check = validator();
   const previous = existsSync(join(ROOT, "index.yaml")) ? readYaml("index.yaml") : {};
@@ -52,21 +64,11 @@ async function validate(online) {
   const same = (label, left, right) => {
     if (JSON.stringify(left ?? null) !== JSON.stringify(right ?? null)) problems.push(`${label} differs from its entry file`);
   };
-  const context = { check, index, problems, same, online };
-  await validateTools(context);
-  validateSandbox(context);
-  validateArchitecture(context);
-  await validateGrammars(context);
-  problems.push(...baselineProblems(loadCoverage()));
-  problems.push(...bundleProblems());
-  await validateSkills(context);
-  validateMcp(context);
-  validateAgents(context);
-  validateRuntimes(context);
-  validateIntegrations({ ...context, mcpEntries: loadEntries("mcp") });
-  if (readFileSync(join(ROOT, "checksums.txt"), "utf8") !== checksumsText()) problems.push("checksums.txt does not match index.yaml, run npm run track");
-  problems.push(...pluginProblems());
+  const context = { check, index, problems, same, online, mcpEntries: loadEntries("mcp") };
+  for (const kind of KINDS) await kind.validate(context);
+  problems.push(...baselineProblems(loadCoverage()), ...bundleProblems(), ...pluginProblems());
   if (online) problems.push(...(await pluginOnlineProblems()));
+  if (readFileSync(join(ROOT, "checksums.txt"), "utf8") !== checksumsText()) problems.push("checksums.txt does not match index.yaml, run npm run track");
   if (problems.length) {
     console.error(problems.join("\n"));
     process.exit(1);

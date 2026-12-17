@@ -3459,6 +3459,7 @@ filetypes:
         sha256: a0a8162790d6747bb2a06115bc046d389a4ba0e9fb6ceddb9e0df1b8c79605d4
     grammar: svelte
     embeds:
+      - css
       - javascript
       - tsx
       - typescript

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
-import { DESCRIPTION_LIMIT, localized, nest, pinnedUrl, prune, readIndex, readSettingsSchemas, settingsSchema } from "./settings.mjs";
+import { DESCRIPTION_LIMIT, hoistRepeats, localized, nest, pinnedUrl, prune, readIndex, readSettingsSchemas, settingsSchema } from "./settings.mjs";
 
 const lua = `local index = {
   rust_analyzer = 'https://raw.githubusercontent.com/rust-analyzer/rust-analyzer/master/editors/code/package.json',
@@ -150,4 +150,15 @@ test("bytes that no longer match the pinned sha256 fail the run", async () => {
 
 test("a source that was never pinned fails unless the run re-pins", async () => {
   await assert.rejects(readSettingsSchemas(lua, new Set(["zls"]), options(pages)), /is not pinned/);
+});
+
+test("a subtree repeated in one schema becomes one definition and the schema keeps its meaning", () => {
+  const big = { type: "object", properties: { a: { type: "string" }, b: { type: "number" }, c: { enum: ["x", "y"] }, d: { type: "boolean" } } };
+  const out = hoistRepeats({ type: "object", properties: { one: big, two: big, three: { type: "string" } } });
+  const [name] = Object.keys(out.$defs);
+  assert.deepEqual(out.properties.one, { $ref: `#/$defs/${name}` });
+  assert.deepEqual(out.properties.two, out.properties.one);
+  assert.deepEqual(out.$defs[name], big);
+  assert.deepEqual(out.properties.three, { type: "string" });
+  assert.equal(hoistRepeats({ type: "object", properties: { only: big } }).$defs, undefined);
 });

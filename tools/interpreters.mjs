@@ -1,8 +1,11 @@
-const schemaHas = (node, path) => {
+const resolved = (node, root) => (node?.$ref ? root.$defs?.[node.$ref.replace("#/$defs/", "")] : node);
+
+const schemaHas = (node, path, root) => {
   if (!path.length) return true;
+  const here = resolved(node, root);
   for (let end = 1; end <= path.length; end += 1) {
-    const child = node?.properties?.[path.slice(0, end).join(".")];
-    if (child && schemaHas(child, path.slice(end))) return true;
+    const child = here?.properties?.[path.slice(0, end).join(".")];
+    if (child && schemaHas(child, path.slice(end), root)) return true;
   }
   return false;
 };
@@ -11,7 +14,7 @@ export function interpreterKeyProblems(servers) {
   const problems = [];
   for (const server of servers) {
     const receives = server.interpreter?.receives;
-    if (receives?.in === "settings" && server.settings_schema && !schemaHas(server.settings_schema, receives.path)) {
+    if (receives?.in === "settings" && server.settings_schema && !schemaHas(server.settings_schema, receives.path, server.settings_schema)) {
       problems.push(`tools/servers.yaml: ${server.id} sends the interpreter to ${receives.path.join(".")}, which its settings_schema does not define`);
     }
   }

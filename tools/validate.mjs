@@ -152,7 +152,7 @@ export function validateOffline({ problems }) {
   const upstreams = readYaml("tools/upstreams.yaml");
   if (upstreams.schema_version !== 3) problems.push("tools/upstreams.yaml: schema_version must be 3");
   if (!SHA256.test(upstreams.mason?.sha256 ?? "") || !upstreams.mason?.tag) problems.push("tools/upstreams.yaml: mason needs a tag and a sha256");
-  for (const [name, pin] of Object.entries(upstreams.sources ?? {})) {
+  for (const [name, pin] of Object.entries(upstreams.sources)) {
     if (!FULL_SHA.test(pin.sha ?? "")) problems.push(`tools/upstreams.yaml: ${name} must be pinned to a full commit sha`);
   }
   problems.push(...releasePinProblems(upstreams.releases), ...npmPinProblems(upstreams.npm));
@@ -168,7 +168,7 @@ export function validateOffline({ problems }) {
       continue;
     }
     data[name] = value[key];
-    if (name === "servers") data.interpreters = value.interpreters ?? [];
+    if (name === "servers") data.interpreters = value.interpreters;
     const seen = new Set();
     for (const entry of value[key]) {
       const identity = entry.kind ? `${entry.kind}:${entry.id}` : entry.id;
@@ -179,7 +179,7 @@ export function validateOffline({ problems }) {
   if (Object.keys(FILES).some((name) => !data[name])) return;
   const packageIds = new Set(data.packages.map((pkg) => pkg.id));
   const filetypeIds = new Set(data.filetypes.map((entry) => entry.id));
-  const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars ?? []).map((entry) => entry.id));
+  const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars).map((entry) => entry.id));
   const served = new Set([...data.filetypes.filter((entry) => entry.servers?.length).map((entry) => entry.id), ...["formatters", "linters", "debuggers"].flatMap((name) => data[name].flatMap((entry) => entry.filetypes ?? []))]);
   const conflictBaseline = JSON.parse(readFileSync(join(ROOT, CONFLICTS_FILE), "utf8"));
   problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
@@ -188,12 +188,12 @@ export function validateOffline({ problems }) {
   problems.push(...duplicationProblems(repeatedBlocks(Object.fromEntries(DUPLICATED.map((name) => [name, data[name]]))), readBaseline()));
   problems.push(...rootProblems(data.servers), ...peerProblems(data.servers, data.filetypes), ...interpreterProblems(data.servers, data.interpreters), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
-    for (const entry of data[name] ?? []) {
+    for (const entry of data[name]) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);
       for (const type of entry.filetypes ?? []) if (!filetypeIds.has(type)) problems.push(`tools/${name}.yaml: ${entry.id} names filetype ${type}, which does not exist`);
     }
   }
-  for (const entry of data.testrunners ?? []) {
+  for (const entry of data.testrunners) {
     try {
       new RegExp(entry.pattern.replaceAll("(?P<", "(?<"));
     } catch (error) {

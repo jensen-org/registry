@@ -129,10 +129,11 @@ entries:
       id: svelte
     set:
       embeds:
+        - css
         - javascript
         - tsx
         - typescript
-    fact: A svelte file embeds javascript, tsx, typescript through its lang attribute.
+    fact: A svelte file embeds css by default in style, javascript by default in script, and tsx or typescript through the lang attribute.
     reason: Helix runtime/queries/svelte/injections.scm at the pinned commit sets only static languages and takes the lang attribute value from @injection.language, so no query holds the value.
     consumer: backend/crates/graph/src/adapters/tree_sitter_source.rs
     upstream_to_ask: https://github.com/helix-editor/helix/issues

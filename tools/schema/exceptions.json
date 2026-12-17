@@ -24,17 +24,6 @@
     }
   },
   "$defs": {
-    "cause": {
-      "enum": [
-        "no-package",
-        "no-artifact",
-        "ambiguous-package",
-        "unreadable-module",
-        "untranslatable-parser",
-        "no-language",
-        "no-runnable-command"
-      ]
-    },
     "target": {
       "type": "object",
       "additionalProperties": false,
@@ -97,7 +86,7 @@
       ],
       "properties": {
         "cause": {
-          "$ref": "#/$defs/cause"
+          "$ref": "common.json#/$defs/cause"
         }
       }
     },

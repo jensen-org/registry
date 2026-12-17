@@ -1,5 +1,7 @@
 import { getBytes, github, sha256 } from "../../lib.mjs";
 
+export const HOIST_MIN_NODES = 6;
+
 export const INDEX_PATH = "scripts/gen_json_schemas.lua";
 export const DESCRIPTION_LIMIT = 300;
 
@@ -78,7 +80,34 @@ export function settingsSchema(document, { prefix = "", nls } = {}) {
     for (const [key, value] of Object.entries(section.properties ?? {})) if (key !== "$schema") properties[`${prefix}${key}`] = nls ? localized(value, nls) : value;
   }
   if (!Object.keys(properties).length) throw new Error("it declares no settings");
-  return prune(nest(Object.fromEntries(Object.entries(properties).map(([key, value]) => [key, prune(value)]))));
+  return hoistRepeats(prune(nest(Object.fromEntries(Object.entries(properties).map(([key, value]) => [key, prune(value)])))));
+}
+
+const nodeCount = (node) => (node && typeof node === "object" ? 1 + Object.values(node).reduce((sum, child) => sum + nodeCount(child), 0) : 1);
+
+export function hoistRepeats(schema) {
+  const counts = new Map();
+  const count = (node) => {
+    if (!node || typeof node !== "object") return;
+    const text = JSON.stringify(node);
+    const seen = counts.get(text) ?? 0;
+    if (nodeCount(node) >= HOIST_MIN_NODES) counts.set(text, seen + 1);
+    if (!seen) for (const child of Object.values(node)) count(child);
+  };
+  for (const child of Object.values(schema.properties ?? {})) count(child);
+  const defs = {};
+  const swap = (node) => {
+    if (!node || typeof node !== "object") return node;
+    const text = JSON.stringify(node);
+    if (counts.get(text) > 1) {
+      const name = sha256(Buffer.from(text)).slice(0, 12);
+      defs[name] ??= Object.fromEntries(Object.entries(node).map(([key, child]) => [key, swap(child)]));
+      return { $ref: `#/$defs/${name}` };
+    }
+    return Array.isArray(node) ? node.map(swap) : Object.fromEntries(Object.entries(node).map(([key, child]) => [key, swap(child)]));
+  };
+  const out = { ...schema, properties: Object.fromEntries(Object.entries(schema.properties ?? {}).map(([key, child]) => [key, swap(child)])) };
+  return Object.keys(defs).length ? { ...out, $defs: defs } : out;
 }
 
 export function localized(node, table) {
