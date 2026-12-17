@@ -19,6 +19,9 @@ sources:
   dap:
     repo: jay-babu/mason-nvim-dap.nvim
     sha: 9a10e096703966335bd5c46c8c875d5b0690dade
+  schemastore:
+    repo: SchemaStore/schemastore
+    sha: 9a94e1924a56546ef6e574467672d6be5a25f2b0
   linguist:
     repo: github-linguist/linguist
     sha: f6e9adfc7240b5b1f098bc9d4722cb6b3b210049

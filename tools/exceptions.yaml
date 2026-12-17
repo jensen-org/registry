@@ -1,5 +1,5 @@
 schema_version: 3
-max_entries: 36
+max_entries: 28
 entries:
   - id: python-environment
     target:
@@ -156,12 +156,9 @@ entries:
         - name: .prettierrc.yml
           code_keys:
             - plugins
-        - name: .prettierrc.js
-          executes: true
-        - name: prettier.config.js
-          executes: true
-        - name: prettier.config.mjs
-          executes: true
+        - .prettierrc.js
+        - prettier.config.js
+        - prettier.config.mjs
     fact: prettier finds its project configuration in .prettierrc, .prettierrc.json, .prettierrc.yaml, .prettierrc.yml, .prettierrc.js, prettier.config.js, prettier.config.mjs.
     reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
     consumer: backend/crates/host/src/application/resolve_tool.rs
@@ -174,29 +171,24 @@ entries:
       id: eslint_d
     set:
       config:
-        - name: eslint.config.js
-          executes: true
-        - name: eslint.config.mjs
-          executes: true
-        - name: eslint.config.cjs
-          executes: true
+        - eslint.config.js
+        - eslint.config.mjs
+        - eslint.config.cjs
         - name: .eslintrc
           code_keys:
             - plugins
             - extends
             - parser
             - overrides
-        - name: .eslintrc.js
-          executes: true
+        - .eslintrc.js
         - name: .eslintrc.json
           code_keys:
             - plugins
             - extends
             - parser
             - overrides
-        - name: .eslintrc.cjs
-          executes: true
-    fact: eslint_d finds its project configuration in eslint.config.js, eslint.config.mjs, eslint.config.cjs, .eslintrc, .eslintrc.js, .eslintrc.json, .eslintrc.cjs.
+        - .eslintrc.cjs
+    fact: eslint-d finds its project configuration in eslint.config.js, eslint.config.mjs, eslint.config.cjs, .eslintrc, .eslintrc.js, .eslintrc.json, .eslintrc.cjs.
     reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
     consumer: backend/crates/host/src/application/resolve_tool.rs
     upstream_to_ask: https://github.com/mantoni/eslint_d.js/issues
@@ -280,10 +272,8 @@ entries:
       id: twig-cs-fixer
     set:
       config:
-        - name: .twig-cs-fixer.php
-          executes: true
-        - name: .twig-cs-fixer.dist.php
-          executes: true
+        - .twig-cs-fixer.php
+        - .twig-cs-fixer.dist.php
     fact: twig-cs-fixer finds its project configuration in .twig-cs-fixer.php, .twig-cs-fixer.dist.php.
     reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
     consumer: backend/crates/host/src/application/resolve_tool.rs
@@ -378,117 +368,6 @@ entries:
     upstream_to_ask: https://github.com/llvm/llvm-project/issues
     remove_when:
       generated_has: config
-  - id: clangtidy-config
-    target:
-      kind: package
-      id: clang-tidy
-    set:
-      config:
-        - .clang-tidy
-    fact: clangtidy finds its project configuration in .clang-tidy.
-    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
-    consumer: backend/crates/host/src/application/resolve_tool.rs
-    upstream_to_ask: https://github.com/llvm/llvm-project/issues
-    remove_when:
-      generated_has: config
-  - id: hadolint-config
-    target:
-      kind: linter
-      id: hadolint
-    set:
-      config:
-        - .hadolint.yaml
-    fact: hadolint finds its project configuration in .hadolint.yaml.
-    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
-    consumer: backend/crates/host/src/application/resolve_tool.rs
-    upstream_to_ask: https://github.com/hadolint/hadolint/issues
-    remove_when:
-      generated_has: config
-  - id: markdownlint-config
-    target:
-      kind: linter
-      id: markdownlint
-    set:
-      config:
-        - .markdownlint.json
-        - .markdownlint.yaml
-        - .markdownlintrc
-    fact: markdownlint finds its project configuration in .markdownlint.json, .markdownlint.yaml, .markdownlintrc.
-    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
-    consumer: backend/crates/host/src/application/resolve_tool.rs
-    upstream_to_ask: https://github.com/DavidAnson/markdownlint/issues
-    remove_when:
-      generated_has: config
-  - id: ruff-config
-    target:
-      kind: package
-      id: ruff
-    set:
-      config:
-        - ruff.toml
-        - .ruff.toml
-    fact: ruff finds its project configuration in ruff.toml, .ruff.toml.
-    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
-    consumer: backend/crates/host/src/application/resolve_tool.rs
-    upstream_to_ask: https://github.com/astral-sh/ruff/issues
-    remove_when:
-      generated_has: config
-  - id: stylua-config
-    target:
-      kind: formatter
-      id: stylua
-    set:
-      config:
-        - stylua.toml
-        - .stylua.toml
-    fact: stylua finds its project configuration in stylua.toml, .stylua.toml.
-    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
-    consumer: backend/crates/host/src/application/resolve_tool.rs
-    upstream_to_ask: https://github.com/JohnnyMorganz/StyLua/issues
-    remove_when:
-      generated_has: config
-  - id: taplo-config
-    target:
-      kind: formatter
-      id: taplo
-    set:
-      config:
-        - .taplo.toml
-        - taplo.toml
-    fact: taplo finds its project configuration in .taplo.toml, taplo.toml.
-    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
-    consumer: backend/crates/host/src/application/resolve_tool.rs
-    upstream_to_ask: https://github.com/tamasfe/taplo/issues
-    remove_when:
-      generated_has: config
-  - id: yamlfmt-config
-    target:
-      kind: formatter
-      id: yamlfmt
-    set:
-      config:
-        - .yamlfmt
-    fact: yamlfmt finds its project configuration in .yamlfmt.
-    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
-    consumer: backend/crates/host/src/application/resolve_tool.rs
-    upstream_to_ask: https://github.com/google/yamlfmt/issues
-    remove_when:
-      generated_has: config
-  - id: yamllint-config
-    target:
-      kind: linter
-      id: yamllint
-    set:
-      config:
-        - .yamllint
-        - .yamllint.yml
-        - .yamllint.yaml
-    fact: yamllint finds its project configuration in .yamllint, .yamllint.yml, .yamllint.yaml.
-    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
-    consumer: backend/crates/host/src/application/resolve_tool.rs
-    upstream_to_ask: https://github.com/adrienverge/yamllint/issues
-    remove_when:
-      generated_has: config
   - id: eslint-d-output
     target:
       kind: linter
@@ -534,12 +413,7 @@ entries:
           end_column: end_location.column
           code: code
           message: message
-      args:
-        - check
-        - --output-format
-        - json
-        - "{file}"
-    fact: ruff prints findings in a format Jensen reads with a declared parser and the arguments that ask for it.
+    fact: ruff prints findings as JSON in a format Jensen reads with a declared parser.
     reason: nvim-lint holds the parser and the severity table as a Lua function.
     consumer: backend/crates/host/src/application/lint_file.rs
     upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
@@ -585,7 +459,7 @@ entries:
     set:
       parser:
         kind: json
-        items: $
+        items: comments
         field:
           path: file
           line: line
@@ -603,10 +477,11 @@ entries:
             style: 4
           default: 2
       args:
-        - --format=json
-        - "{file}"
-    fact: shellcheck prints findings in a format Jensen reads with a declared parser and the arguments that ask for it.
-    reason: nvim-lint holds the parser as a Lua function, and builds its arguments from a Lua function that picks a file name or stdin.
+        - --format
+        - json1
+        - "-"
+    fact: shellcheck reads the open buffer on stdin and prints json1, which Jensen reads with a declared parser.
+    reason: nvim-lint holds the parser as a Lua function and builds its arguments from a Lua function that picks a file name or stdin, so neither is data. The file name is not used, which loses the SCRIPTDIR source-path resolution nvim-lint documents.
     consumer: backend/crates/host/src/application/lint_file.rs
     upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
     remove_when:

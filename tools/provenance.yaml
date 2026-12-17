@@ -18,6 +18,9 @@ sources:
   dap:
     repo: jay-babu/mason-nvim-dap.nvim
     sha: 9a10e096703966335bd5c46c8c875d5b0690dade
+  schemastore:
+    repo: SchemaStore/schemastore
+    sha: 9a94e1924a56546ef6e574467672d6be5a25f2b0
   linguist:
     repo: github-linguist/linguist
     sha: f6e9adfc7240b5b1f098bc9d4722cb6b3b210049
@@ -280,6 +283,38 @@ entries:
     zuban:
       root: helix
   formatter:
+    air:
+      config: schemastore
+    buf:
+      config: schemastore
+    djlint:
+      config: schemastore
+    markdownlint:
+      config: schemastore
+    oxfmt:
+      config: schemastore
+    oxlint:
+      config: schemastore
+    panache-fix:
+      config: schemastore
+    panache:
+      config: schemastore
+    ruff_fix:
+      config: schemastore
+    ruff_format:
+      config: schemastore
+    ruff_organize_imports:
+      config: schemastore
+    rumdl:
+      config: schemastore
+    stylua:
+      config: schemastore
+    taplo:
+      config: schemastore
+    tombi:
+      config: schemastore
+    yamlfmt:
+      config: schemastore
     prettier:
       config: exception:prettier-config
     rubocop:
@@ -296,19 +331,41 @@ entries:
       config: exception:golangcilint-config
     clang-format:
       config: exception:clang-format-config
-    ruff_fix:
-      config: exception:ruff-config
-    ruff_format:
-      config: exception:ruff-config
-    ruff_organize_imports:
-      config: exception:ruff-config
-    stylua:
-      config: exception:stylua-config
-    taplo:
-      config: exception:taplo-config
-    yamlfmt:
-      config: exception:yamlfmt-config
   linter:
+    actionlint:
+      config: schemastore
+    buf_lint:
+      config: schemastore
+    clangtidy:
+      config: schemastore
+    djlint:
+      config: schemastore
+    hadolint:
+      config: schemastore
+      parser: exception:hadolint-output
+    htmlhint:
+      config: schemastore
+    markdownlint:
+      config: schemastore
+    oxlint:
+      config: exception:oxlint-config
+    panache:
+      config: schemastore
+    ruff:
+      config: schemastore
+      parser: exception:ruff-output
+    rumdl:
+      config: schemastore
+    tombi:
+      config: schemastore
+    trivy:
+      config: schemastore
+    trivy_secret:
+      config: schemastore
+    yamllint:
+      config: schemastore
+    zizmor:
+      config: schemastore
     eslint_d:
       config: exception:eslint-d-config
       parser: exception:eslint-d-output
@@ -325,8 +382,6 @@ entries:
       args: exception:shellcheck-output
     twig-cs-fixer:
       config: exception:twig-cs-fixer-config
-    oxlint:
-      config: exception:oxlint-config
     standardjs:
       config: exception:standardjs-config
     ts-standard:
@@ -339,19 +394,6 @@ entries:
       config: exception:golangcilint-config
       parser: exception:golangcilint-output
       args: exception:golangcilint-output
-    clangtidy:
-      config: exception:clangtidy-config
-    hadolint:
-      config: exception:hadolint-config
-      parser: exception:hadolint-output
-    markdownlint:
-      config: exception:markdownlint-config
-    ruff:
-      config: exception:ruff-config
-      parser: exception:ruff-output
-      args: exception:ruff-output
-    yamllint:
-      config: exception:yamllint-config
   debugger: {}
   interpreter:
     python:

@@ -15,8 +15,17 @@ test("a set field lands on the target and is tagged with its exception", () => {
 
 test("a field upstream now carries fails the entry", () => {
   const input = tables();
-  input.linter[0].config = ["x.toml"];
-  assert.match(applyExceptions(input, file(entry()), ["linter"]).problems[0], /x-config sets config of linter x, which upstream now carries/);
+  input.linter[0].parser = { kind: "json" };
+  const parser = entry({ set: { parser: { kind: "regex" } }, remove_when: { generated_has: "parser" } });
+  assert.match(applyExceptions(input, file(parser), ["linter"]).problems[0], /x-config sets parser of linter x, which upstream now carries/);
+});
+
+test("a config name is merged by name, never duplicated, and a plain repeat fails", () => {
+  const input = tables();
+  input.linter[0].config = [".x", "y"];
+  const merged = applyExceptions(input, file(entry({ set: { config: [{ name: ".x", code_keys: ["plugins"] }, "z"] } })), ["linter"]);
+  assert.deepEqual(merged.tables.linter[0].config, [{ name: ".x", code_keys: ["plugins"] }, "y", "z"]);
+  assert.match(applyExceptions(input, file(entry({ set: { config: ["y"] } })), ["linter"]).problems[0], /lists the config name y/);
 });
 
 test("a package target reaches every formatter and linter of the package", () => {

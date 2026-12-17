@@ -3,6 +3,20 @@ import { readYaml, schemaCheck, fetchWithRetry } from "../lib.mjs";
 export const EXCEPTIONS_FILE = "tools/exceptions.yaml";
 export const PROVENANCE_KIND = { language: "filetype" };
 export const OUTPUT_GROUP = new Set(["args", "stdin", "stream", "append_file", "ignore_exitcode"]);
+const asItem = (item) => (typeof item === "string" ? { name: item } : item);
+const plainItem = (item) => (Object.keys(item).length === 1 ? item.name : item);
+
+function mergeConfig(entry, items, label, problems) {
+  const merged = entry.config.map(asItem);
+  for (const item of items.map((raw) => structuredClone(asItem(raw)))) {
+    const at = merged.findIndex((held) => held.name === item.name);
+    if (at < 0) merged.push(item);
+    else if (Object.keys(item).length === 1) problems.push(`${label} lists the config name ${item.name} of ${entry.id}, which upstream now carries, remove it`);
+    else merged[at] = { ...merged[at], ...item };
+  }
+  entry.config = merged.map(plainItem);
+}
+
 const PACKAGE_KINDS = ["formatter", "linter"];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const source = (id) => `exception:${id}`;
@@ -45,7 +59,8 @@ export function applyExceptions(tables, exceptions, kinds) {
       const parsed = entry.parser !== undefined;
       const replaces = (field) => table === "linter" && set.parser !== undefined && !parsed && OUTPUT_GROUP.has(field);
       for (const [field, value] of Object.entries(set)) {
-        if (entry[field] !== undefined && !replaces(field)) problems.push(`${label} sets ${field} of ${table} ${entry.id}, which upstream now carries, remove the field or the entry`);
+        if (field === "config" && entry.config !== undefined) mergeConfig(entry, value, label, problems);
+        else if (entry[field] !== undefined && !replaces(field)) problems.push(`${label} sets ${field} of ${table} ${entry.id}, which upstream now carries, remove the field or the entry`);
         else entry[field] = structuredClone(value);
         note(table, entry.id, field, id);
       }
@@ -71,6 +86,9 @@ export function exceptionProblems(file, outputs) {
   return problems;
 }
 
+const holds = (found, wanted, field) =>
+  field === "config" ? wanted.every((item) => (found ?? []).some((held) => Object.entries(asItem(item)).every(([key, part]) => same(asItem(held)[key], part)))) : same(found, wanted);
+
 function outputProblems({ id, target, set, exclude }, { tables, provenance }, label) {
   const hits = hitsOf(target, tables);
   if (exclude) return hits.length ? [`${label} excludes ${target.id}, which the output still carries`] : [];
@@ -78,7 +96,7 @@ function outputProblems({ id, target, set, exclude }, { tables, provenance }, la
   const problems = [];
   for (const { table, entry } of hits) {
     for (const [field, value] of Object.entries(set)) {
-      if (!same(entry[field], value)) problems.push(`${label} sets ${field} of ${entry.id}, but the output differs, run npm run track`);
+      if (!holds(entry[field], value, field)) problems.push(`${label} sets ${field} of ${entry.id}, but the output differs, run npm run track`);
       if (provenance[PROVENANCE_KIND[table] ?? table]?.[entry.id]?.[field] !== source(id)) problems.push(`${label} sets ${field} of ${entry.id} without the provenance tag ${source(id)}`);
     }
   }

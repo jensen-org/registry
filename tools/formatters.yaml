@@ -15,6 +15,9 @@ formatters:
     cwd_markers:
       - air.toml
       - .air.toml
+    config:
+      - air.toml
+      - .air.toml
   - id: alejandra
     package: alejandra
     filetypes:
@@ -203,6 +206,8 @@ formatters:
     stdin: false
     cwd_markers:
       - buf.yaml
+    config:
+      - buf.yaml
   - id: buildifier
     package: buildifier
     filetypes:
@@ -329,6 +334,10 @@ formatters:
       - "-"
     cwd_markers:
       - .djlintrc
+    config:
+      - .djlintrc
+      - djlint.toml
+      - .djlint.toml
   - id: docformatter
     package: docformatter
     filetypes:
@@ -637,6 +646,12 @@ formatters:
     exit_codes:
       - 0
       - 1
+    config:
+      - .markdownlintrc
+      - .markdownlint.json
+      - .markdownlint.jsonc
+      - .markdownlint.yaml
+      - .markdownlint.yml
   - id: mdformat
     package: mdformat
     filetypes:
@@ -767,6 +782,9 @@ formatters:
       - oxfmt.config.ts
       - vite.config.ts
       - vite.config.js
+    config:
+      - .oxfmtrc.json
+      - .oxfmtrc.jsonc
   - id: oxlint
     package: oxlint
     filetypes:
@@ -780,6 +798,9 @@ formatters:
     exit_codes:
       - 0
       - 1
+    config:
+      - .oxlintrc.json
+      - .oxlintrc.jsonc
   - id: palantir-java-format
     package: palantir-java-format
     filetypes:
@@ -804,6 +825,9 @@ formatters:
     cwd_markers:
       - .panache.toml
       - panache.toml
+    config:
+      - panache.toml
+      - .panache.toml
   - id: panache
     package: panache
     filetypes:
@@ -819,6 +843,9 @@ formatters:
     cwd_markers:
       - .panache.toml
       - panache.toml
+    config:
+      - panache.toml
+      - .panache.toml
   - id: pg_format
     package: pgformatter
     filetypes:
@@ -1070,6 +1097,9 @@ formatters:
       - "{file}"
       - "-"
     stdin: true
+    config:
+      - .rumdl.toml
+      - rumdl.toml
   - id: rustywind
     package: rustywind
     filetypes:
@@ -1217,8 +1247,8 @@ formatters:
       - .stylua.toml
       - stylua.toml
     config:
-      - stylua.toml
       - .stylua.toml
+      - stylua.toml
   - id: superhtml
     package: superhtml
     filetypes:
@@ -1320,6 +1350,8 @@ formatters:
       - "{file}"
       - "-"
     stdin: true
+    config:
+      - tombi.toml
   - id: typstyle
     package: typstyle
     filetypes:
@@ -1375,6 +1407,10 @@ formatters:
       - "-"
     config:
       - .yamlfmt
+      - yamlfmt.yml
+      - yamlfmt.yaml
+      - .yamlfmt.yaml
+      - .yamlfmt.yml
   - id: yapf
     package: yapf
     filetypes:

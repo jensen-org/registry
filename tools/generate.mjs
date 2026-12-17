@@ -11,7 +11,8 @@ import { downloadDigest, hashicorpDigests, masonRegistry, rawText, releaseDigest
 import { readHelixSource } from "./sources/helix.mjs";
 import { readLinters } from "./sources/lint.mjs";
 import { readServerRoot } from "./sources/lspconfig.mjs";
-import { linguistLookup, linguistNames } from "./sources/linguist.mjs";
+import { linguistLookup, linguistNames, programmingExtensions } from "./sources/linguist.mjs";
+import { configNames, schemaStoreLookup } from "./sources/schemastore.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
 import { buildPackages } from "./sources/mason.mjs";
 import { buildNpmPackages } from "./sources/npmpins.mjs";
@@ -119,7 +120,12 @@ export async function generate(upstreams, { repin = false } = {}) {
   const formatterSet = harmonized(formatters.formatters, packages, resolve, evidence);
   const linterSet = harmonized(linters.linters, packages, resolve, evidence);
   const debuggerSet = harmonized(debuggers.debuggers, packages, resolve, evidence);
-  const generated = { server: servers, formatter: formatterSet.kept, linter: linterSet.kept, debugger: debuggerSet.kept };
+  const schemaStore = schemaStoreLookup(await rawText(sources.schemastore.repo, sources.schemastore.sha, "src/api/json/catalog.json"));
+  const withConfig = (entries) => entries.map((entry) => {
+    const names = configNames(schemaStore, entry.id, entry.package);
+    return names ? { ...entry, config: names } : entry;
+  });
+  const generated = { server: servers, formatter: withConfig(formatterSet.kept), linter: withConfig(linterSet.kept), debugger: debuggerSet.kept };
 
   const exceptions = loadExceptions();
   const first = applyExceptions({ ...generated, interpreter: [] }, exceptions, ["server", "formatter", "linter", "debugger", "package", "interpreter"]);
@@ -127,8 +133,16 @@ export async function generate(upstreams, { repin = false } = {}) {
   const note = (kind, id, field, source) => {
     provenance[kind][id] = { ...provenance[kind][id], [field]: source };
   };
+  for (const kind of ["formatter", "linter"]) for (const entry of generated[kind]) if (entry.config) note(kind, entry.id, "config", "schemastore");
   for (const { table, id, field, source } of first.notes) note(table, id, field, source);
-  const { interpreter: interpreters, ...merged } = first.tables;
+  const { interpreter: interpreters, ...applied } = first.tables;
+  const programming = programmingExtensions(linguistText);
+  const executes = (item) => {
+    const entry = typeof item === "string" ? { name: item } : item;
+    return entry.name.includes(".") && programming.has(entry.name.split(".").at(-1)) ? { ...entry, executes: true } : item;
+  };
+  const merged = { ...applied };
+  for (const kind of ["formatter", "linter"]) merged[kind] = applied[kind].map((entry) => (entry.config ? { ...entry, config: entry.config.map(executes) } : entry));
   const indexLua = archives.lspconfig.get(INDEX_PATH)?.toString("utf8");
   if (!indexLua) throw new Error(`nvim-lspconfig ${sources.lspconfig.sha} has no ${INDEX_PATH}`);
   const lspconfigOf = new Map(packages.filter((pkg) => pkg.lspconfig).map((pkg) => [pkg.id, pkg.lspconfig]));
