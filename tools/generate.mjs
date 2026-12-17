@@ -61,6 +61,8 @@ const previousSettingsPins = () => new Map(settingsPinned() ? (readYaml(SETTINGS
 
 const union = (lists) => [...new Set(lists.flat())].sort(byText);
 
+const rootOf = (markers) => (markers.length ? { markers } : undefined);
+
 export function serverEntries(helix, packages) {
   const bins = bySource(packages);
   return helix.servers
@@ -71,7 +73,7 @@ export function serverEntries(helix, packages) {
         package: packageForBin(bins, server.command, "LSP")?.id,
         cmd: [server.command, ...(server.args ?? [])],
         filetypes: languages.map((language) => language.id).sort(byText),
-        root_markers: union(languages.map((language) => language.roots ?? [])),
+        root: rootOf(union(languages.map((language) => language.roots ?? []))),
         settings: server.settings && Object.keys(server.settings).length ? server.settings : undefined,
       });
     })
