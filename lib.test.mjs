@@ -70,18 +70,18 @@ test("a server that is not offered without a marker needs a root marker", () => 
 
 test("an override may not set a field upstream already sets", () => {
   const generated = { server: [server("a", ["x"], { cmd: ["a"] })] };
-  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { cmd: ["b"], roles: ["r"] } }]]) };
+  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { cmd: ["b"], peers: ["r"] } }]]) };
   const problems = [];
-  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["cmd", "roles"]) } });
+  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["cmd", "peers"]) } });
   assert.deepEqual(problems, ["tools/overrides/server/a.yaml: cmd is already provided by upstream"]);
 });
 
 test("an override that repeats a generated value is reported", () => {
-  const generated = { server: [server("a", ["x"], { roles: ["r"] })] };
-  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { roles: ["r"] } }]]) };
+  const generated = { server: [server("a", ["x"], { peers: ["r"] })] };
+  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { peers: ["r"] } }]]) };
   const problems = [];
-  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["roles"]) } });
-  assert.deepEqual(problems, ["tools/overrides/server/a.yaml: roles repeats the generated value"]);
+  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["peers"]) } });
+  assert.deepEqual(problems, ["tools/overrides/server/a.yaml: peers repeats the generated value"]);
 });
 
 test("package requirements are unique lowercase program tokens", () => {
@@ -120,7 +120,6 @@ test("an interpreter needs a way to be found and a peer fills only the package f
   assert.equal(interpreterProblems([server("a", ["x"], { interpreter: { ...python, programs: ["python3"] } })]).length, 0);
   assert.equal(interpreterProblems([server("a", ["x"], { interpreter: { ...python, programs: ["python3"], active_env: ["VIRTUAL_ENV"] } })]).length, 1);
   assert.equal(interpreterProblems([server("a", ["x"], { interpreter: { ...python, marker: "*/pyvenv.cfg", executable: ["bin/python"] } })]).length, 0);
-  const holder = server("t", ["x"], { roles: ["r"] });
-  const peer = { method: "m", target: "r", command: "c", reply: "p", shape: "tsserver", init_options: { location: "{package_dir}/x", other: "{home}" } };
-  assert.equal(peerProblems([holder, server("a", ["x"], { peers: [peer] })]).length, 1);
+  const peer = { method: "m", language: "x", command: "c", reply: "p", shape: "tsserver", init_options: { location: "{package_dir}/x", other: "{home}" } };
+  assert.equal(peerProblems([server("a", ["x"], { peers: [peer] })], [{ id: "x", servers: ["a"] }]).length, 1);
 });

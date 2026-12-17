@@ -9,12 +9,12 @@ import { DUPLICATED, duplicationProblems, readBaseline, repeatedBlocks } from ".
 import { HELIX_LICENSE, HELIX_OUTPUTS, KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
 
 export const HAND_FIELDS = {
-  server: ["init_options", "roles", "peers", "interpreter"],
-  formatter: ["config", "remedies"],
-  linter: ["config", "remedies", "parser", "args", "stdin", "stream", "append_file", "ignore_exitcode"],
+  server: ["peers", "interpreter"],
+  formatter: ["config"],
+  linter: ["config", "parser", "args", "stdin", "stream", "append_file", "ignore_exitcode"],
   debugger: [],
 };
-const POLICY = new Set(["config", "remedies", "roles", "peers", "interpreter", "init_options"]);
+const POLICY = new Set(["config", "peers", "interpreter"]);
 const WITH_PARSER = new Set(["args", "stdin", "stream", "append_file", "ignore_exitcode"]);
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
 const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints" };
@@ -102,12 +102,12 @@ export function languageFileProblems(languages, filetypeIds) {
   return problems;
 }
 
-export function peerProblems(servers) {
+export function peerProblems(servers, filetypes) {
   const problems = [];
-  const held = new Set(servers.flatMap((server) => server.roles ?? []));
+  const served = new Set(filetypes.filter((entry) => entry.servers?.length).map((entry) => entry.id));
   for (const server of servers) {
     for (const peer of server.peers ?? []) {
-      if (!held.has(peer.target)) problems.push(`tools/servers.yaml: ${server.id} has a peer for the role ${peer.target}, which no server holds`);
+      if (!served.has(peer.language)) problems.push(`tools/servers.yaml: ${server.id} has a peer for the language ${peer.language}, which no server serves`);
       for (const name of JSON.stringify(peer.init_options ?? {}).matchAll(/\{([a-z_]+)\}/g)) {
         if (name[1] !== "package_dir") problems.push(`tools/servers.yaml: ${server.id} names the placeholder {${name[1]}} in a peer, only {package_dir} is filled`);
       }
@@ -227,7 +227,7 @@ export function validateOffline({ problems }) {
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
   problems.push(...duplicationProblems(repeatedBlocks(Object.fromEntries(DUPLICATED.map((name) => [name, data[name]]))), readBaseline()));
-  problems.push(...rootProblems(data.servers), ...peerProblems(data.servers), ...interpreterProblems(data.servers), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
+  problems.push(...rootProblems(data.servers), ...peerProblems(data.servers, data.filetypes), ...interpreterProblems(data.servers), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name] ?? []) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);

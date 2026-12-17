@@ -29,14 +29,8 @@ entries:
     pylsp:
       interpreter: hand, contribute the receiving key to https://github.com/python-lsp/python-lsp-server
       root: helix
-    rust-analyzer:
-      init_options: hand
-      root: helix
     ty:
       interpreter: hand, contribute the receiving key to https://github.com/astral-sh/ty
-      root: helix
-    typescript-language-server:
-      roles: hand
       root: helix
     vuels:
       peers: hand
@@ -221,6 +215,8 @@ entries:
       root: helix
     rumdl:
       root: helix
+    rust-analyzer:
+      root: helix
     serve-d:
       root: lspconfig
     slangd:
@@ -257,6 +253,8 @@ entries:
       root: lspconfig
     ts_query_ls:
       root: lspconfig
+    typescript-language-server:
+      root: helix
     typespec:
       root: helix
     verible-verilog-ls:
@@ -284,7 +282,6 @@ entries:
   formatter:
     biome:
       config: hand
-      remedies: hand
     clang-format:
       config: hand
     prettier:
@@ -304,7 +301,6 @@ entries:
   linter:
     biomejs:
       config: hand
-      remedies: hand
       parser: hand
       args: hand
     clangtidy:

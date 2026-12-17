@@ -1,6 +1,6 @@
 peers:
   - method: tsserver/request
-    target: typescript-server
+    language: typescript
     command: typescript.tsserverRequest
     reply: tsserver/response
     shape: tsserver

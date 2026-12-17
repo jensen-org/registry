@@ -12048,13 +12048,6 @@ servers:
           hideClosureInitialization: false
       files:
         watcher: server
-    init_options:
-      cargo:
-        targetDir: true
-      cachePriming:
-        numThreads: 2
-      lru:
-        capacity: 64
     settings_schema:
       type: object
       properties:
@@ -15096,8 +15089,6 @@ servers:
           includeInlayParameterNameHintsWhenArgumentMatchesName: true
           includeInlayPropertyDeclarationTypeHints: true
           includeInlayVariableTypeHints: true
-    roles:
-      - typescript-server
     settings_schema:
       type: object
       properties:
@@ -18125,7 +18116,7 @@ servers:
         tsdk: node_modules/typescript/lib/
     peers:
       - method: tsserver/request
-        target: typescript-server
+        language: typescript
         command: typescript.tsserverRequest
         reply: tsserver/response
         shape: tsserver

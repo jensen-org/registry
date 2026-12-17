@@ -14,10 +14,10 @@
     "peer": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["method", "target", "command", "reply", "shape"],
+      "required": ["method", "language", "command", "reply", "shape"],
       "properties": {
         "method": { "type": "string", "minLength": 1 },
-        "target": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "minLength": 1 },
         "command": { "type": "string", "minLength": 1 },
         "reply": { "type": "string", "minLength": 1 },
         "shape": { "enum": ["tsserver"] },
@@ -65,8 +65,7 @@
         "id": { "type": "string" },
         "package": { "type": "string" },
         "runnable": { "const": false },
-        "cmd": { "$ref": "#/$defs/strings" }, "root": { "$ref": "#/$defs/root" }, "settings": { "type": "object" }, "init_options": { "type": "object" }, "settings_schema": { "type": "object" }, 
-        "roles": { "$ref": "#/$defs/strings" },
+        "cmd": { "$ref": "#/$defs/strings" }, "root": { "$ref": "#/$defs/root" }, "settings": { "type": "object" }, "settings_schema": { "type": "object" }, 
         "peers": { "type": "array", "items": { "$ref": "#/$defs/peer" } },
         "interpreter": { "$ref": "#/$defs/interpreter" }
       }
