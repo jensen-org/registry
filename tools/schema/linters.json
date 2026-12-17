@@ -39,6 +39,9 @@
         "runnable": {
           "const": false
         },
+        "unavailable": {
+          "$ref": "unavailable.json#/$defs/unavailable"
+        },
         "filetypes": {
           "$ref": "common.json#/$defs/strings"
         },
@@ -76,6 +79,14 @@
         "priority": {
           "type": "integer"
         }
+      },
+      "dependentRequired": {
+        "runnable": [
+          "unavailable"
+        ],
+        "unavailable": [
+          "runnable"
+        ]
       }
     },
     "parser": {

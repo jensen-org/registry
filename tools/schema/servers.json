@@ -150,6 +150,9 @@
         "runnable": {
           "const": false
         },
+        "unavailable": {
+          "$ref": "unavailable.json#/$defs/unavailable"
+        },
         "cmd": {
           "$ref": "common.json#/$defs/strings"
         },
@@ -171,6 +174,14 @@
         "interpreter": {
           "$ref": "#/$defs/interpreter"
         }
+      },
+      "dependentRequired": {
+        "runnable": [
+          "unavailable"
+        ],
+        "unavailable": [
+          "runnable"
+        ]
       }
     },
     "interpreterEnv": {

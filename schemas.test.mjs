@@ -40,3 +40,12 @@ test("the tools schema reaches every kind and refuses a broken server file", () 
   assert.deepEqual(servers(readYaml("tools/servers.yaml"), "servers"), []);
   assert.ok(servers({ schema_version: 2, servers: [{ nope: true }] }, "broken").length > 0);
 });
+
+test("an entry marked not runnable must say why, and a reason without the mark is refused", () => {
+  const linters = schemaCheck("tools/schema/linters.json");
+  const file = (entry) => ({ schema_version: 3, upstream: {}, linters: [{ id: "x", ...entry }] });
+  assert.deepEqual(linters(file({ runnable: false, unavailable: [{ cause: "missing_field", detail: "parser" }] }), "ok"), []);
+  assert.ok(linters(file({ runnable: false }), "no reason").length > 0);
+  assert.ok(linters(file({ unavailable: [{ cause: "missing_field", detail: "parser" }] }), "no mark").length > 0);
+  assert.ok(linters(file({ runnable: false, unavailable: [{ cause: "other", detail: "x" }] }), "unknown cause").length > 0);
+});

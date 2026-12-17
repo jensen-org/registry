@@ -152,7 +152,7 @@ and functions that only return the buffer path. A field set by any other functio
 counted, and `npm run track` prints the count for each kind. A `cmd` function is read when it only
 starts an rpc client with a literal command, or falls back to a literal binary. An entry still missing
 a required field (a server `cmd`, a formatter `command`, a linter `cmd` or `parser`, a debugger
-`adapter`), naming a filetype Helix does not have, or whose command is not a binary of its package (`package_binary`) stays in its file with `runnable: false`, and `npm run track` prints what is missing for each. A host must skip an entry marked `runnable: false`; an override completes it.
+`adapter`), naming a filetype Helix does not have, or whose command is not a binary of its package (`package_binary`) stays in its file with `runnable: false` and an `unavailable` list of typed reasons (`missing_field`, `package_binary`, `unknown_language`), and `npm run track` prints what is missing for each. A host must skip an entry marked `runnable: false` and may show its reasons; an override completes it.
 
 ### Interpreters and peers
 

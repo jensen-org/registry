@@ -192,6 +192,9 @@ debuggers:
           - test/**/test_helper.exs
           - test/**/*_test.exs
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: adapter
   - id: erlang
     package: erlang-debugger
     filetypes:
@@ -240,17 +243,26 @@ debuggers:
     filetypes:
       - java
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: adapter
   - id: javatest
     package: java-test
     filetypes:
       - java
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: adapter
   - id: js
     package: js-debug-adapter
     filetypes:
       - javascript
       - typescript
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: adapter
   - id: kotlin
     package: kotlin-debug-adapter
     filetypes:
@@ -301,6 +313,9 @@ debuggers:
     filetypes:
       - puppet
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: adapter
   - id: python
     package: debugpy
     filetypes:

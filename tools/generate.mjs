@@ -8,6 +8,7 @@ import { readFormatters } from "./sources/conform.mjs";
 import { bySource, byText, compact, packageForBin } from "./sources/common.mjs";
 import { readDebuggers } from "./sources/dap.mjs";
 import { downloadDigest, hashicorpDigests, masonRegistry, rawText, releaseDigests, repoFiles, sidecarDigest } from "./sources/fetch.mjs";
+import { quarantined } from "./quarantine.mjs";
 import { readHelixSource } from "./sources/helix.mjs";
 import { readLinters } from "./sources/lint.mjs";
 import { helixFormatterLanguages, readNonels } from "./sources/nonels.mjs";
@@ -231,7 +232,7 @@ export async function generate(upstreams, { repin = false } = {}) {
 
   const bins = new Map(packages.map((pkg) => [pkg.id, Object.keys(pkg.bin ?? {})]));
   const programOf = { server: (entry) => entry.cmd?.[0], formatter: (entry) => entry.command, linter: (entry) => entry.cmd };
-  const mismatched = new Set();
+  const mismatched = new Map();
   for (const [kind, read] of Object.entries(programOf)) {
     merged[kind] = merged[kind].map((entry) => {
       const program = read(entry);
@@ -239,7 +240,7 @@ export async function generate(upstreams, { repin = false } = {}) {
       if (!program || !installed?.length || installed.includes(program)) return entry;
       const spelling = installed.find((bin) => bin.toLowerCase() === program.toLowerCase());
       if (!spelling) {
-        mismatched.add(`${kind}:${entry.id}`);
+        mismatched.set(`${kind}:${entry.id}`, `${program} is not a binary of ${entry.package} (${installed.join(", ")})`);
         return entry;
       }
       if (kind === "server") return { ...entry, cmd: [spelling, ...entry.cmd.slice(1)] };
@@ -251,11 +252,12 @@ export async function generate(upstreams, { repin = false } = {}) {
   for (const [kind, fields] of Object.entries(required)) {
     merged[kind] = merged[kind].map((entry) => {
       const missing = fields.filter((name) => entry[name] === undefined);
-      if (entry.filetypes?.some((id) => !ids.has(id))) missing.push("filetype");
+      const unknown = (entry.filetypes ?? []).filter((id) => !ids.has(id));
+      if (unknown.length) missing.push("filetype");
       if (mismatched.has(`${kind}:${entry.id}`)) missing.push("package_binary");
       if (!missing.length) return entry;
       unresolved.push({ kind, id: entry.id, missing });
-      return { ...entry, runnable: false };
+      return quarantined(entry, missing, { filetype: unknown.join(", "), package_binary: mismatched.get(`${kind}:${entry.id}`) });
     });
   }
   unresolved.sort((a, b) => byText(a.kind, b.kind) || byText(a.id, b.id));
@@ -266,7 +268,6 @@ export async function generate(upstreams, { repin = false } = {}) {
     ...[...formatters.summary.unreadable, ...linters.summary.unreadable, ...nonels.unreadable].map((line) => `unreadable upstream file ${line}`),
     ...formatters.summary.unknown_placeholders.map((token) => `conform placeholder ${token} has no equivalent`),
     ...harmonization.map((entry) => `${entry.term} resolves to no language (${entry.how})`),
-    ...unresolved.filter((entry) => entry.kind === "server").map((entry) => `server ${entry.id} is not runnable, missing ${entry.missing.join(", ")}`),
   ];
   if (fatal.length) throw new Error(`the upstreams changed shape:\n${fatal.join("\n")}`);
   const sorted = (list) => [...list].sort(byText);

@@ -50,7 +50,18 @@
           "items": {
             "type": "object"
           }
+        },
+        "unavailable": {
+          "$ref": "unavailable.json#/$defs/unavailable"
         }
+      },
+      "dependentRequired": {
+        "runnable": [
+          "unavailable"
+        ],
+        "unavailable": [
+          "runnable"
+        ]
       }
     }
   }
