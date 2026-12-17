@@ -10,7 +10,11 @@ const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers",
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
 
 const json = (value) => `${JSON.stringify(value)}\n`;
-const fromIndex = (key) => () => ({ [key]: readYaml("index.yaml")[key] ?? [] });
+const fromIndex = (key) => () => {
+  const list = readYaml("index.yaml")[key];
+  if (!Array.isArray(list)) throw new Error(`index.yaml has no ${key} list, so no ${key} bundle can be built`);
+  return { [key]: list };
+};
 
 export const architectureOf = () => ({ schema_version: 1, types: architectureFiles().flatMap(({ entry }) => entry.types) });
 
@@ -69,7 +73,12 @@ export function bundleProblems(files = buildBundles()) {
     if (!files.has(`${resource}.json.zip`)) problems.push(`${resource}.json.zip is not built`);
     const { data } = bundleOf(resource);
     for (const path of LISTS[resource]) {
-      const ids = (at(data, path) ?? []).map((entry) => entry.id);
+      const list = at(data, path);
+      if (!Array.isArray(list)) {
+        problems.push(`${resource}.json: ${path} is not a list`);
+        continue;
+      }
+      const ids = list.map((entry) => entry.id);
       const seen = new Set();
       for (const id of ids) {
         if (seen.has(id)) problems.push(`${resource}.json: ${path} lists ${id} twice`);

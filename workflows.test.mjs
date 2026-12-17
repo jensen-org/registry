@@ -55,7 +55,9 @@ test("the release publishes the bundles from develop only, and nothing but the t
   assert.deepEqual(workflow.on.push.branches, ["develop"]);
   const steps = workflow.jobs.release.steps;
   assert.equal(steps.find((step) => step.uses?.startsWith("actions/checkout@")).with.ref, "develop");
-  assert.ok(steps.some((step) => step.run === "node registry.mjs bundle"));
+  const index = (match) => steps.findIndex((step) => step.run === match);
+  assert.ok(index("npm test") >= 0 && index("npm test") < index("node registry.mjs bundle"), "the tests gate the bundles");
+  assert.ok(index("node registry.mjs validate --online") >= 0 && index("node registry.mjs validate --online") < index("node registry.mjs bundle"), "the online validation gates the bundles");
   const publish = steps.find((step) => /gh release create/.test(step.run ?? ""));
   assert.match(publish.run, /dist\/\*/);
   assert.deepEqual(Object.keys(publish.env), ["GH_TOKEN"]);
@@ -102,4 +104,26 @@ test("the track job provides uv before it locks a pypi mcp server", () => {
 test("the release verifies the immutable release it just published", () => {
   const run = load("release.yml").jobs.release.steps.find((step) => /gh release create/.test(step.run ?? "")).run;
   assert.ok(run.indexOf("gh release verify") > run.indexOf("gh release create"));
+});
+
+test("no workflow hides a failure", () => {
+  for (const name of readdirSync(folder).filter((file) => /\.ya?ml$/.test(file))) {
+    const workflow = load(name);
+    for (const [jobName, job] of Object.entries(workflow.jobs)) {
+      assert.equal(job["continue-on-error"], undefined, `${name} ${jobName} continues on error`);
+      for (const step of job.steps ?? []) {
+        const label = `${name} ${jobName} ${step.name ?? step.uses ?? step.run?.slice(0, 30)}`;
+        assert.equal(step["continue-on-error"], undefined, `${label} continues on error`);
+        assert.doesNotMatch(step.run ?? "", /\|\|\s*(true|:|exit 0)\b/, `${label} swallows an exit status`);
+        assert.doesNotMatch(String(step.if ?? ""), /always\(\)/, `${label} runs after a failure and can hide it`);
+      }
+    }
+  }
+});
+
+test("a failed validation or release never replaces the published catalog", () => {
+  const steps = load("release.yml").jobs.release.steps;
+  const run = steps.find((step) => /gh release create/.test(step.run ?? "")).run;
+  assert.match(run, /set -euo pipefail/);
+  assert.ok(run.indexOf("--draft") > 0 && run.indexOf("--draft=false --latest") > run.indexOf("diff expected.txt published.txt"), "the release stays a draft until its digests match");
 });

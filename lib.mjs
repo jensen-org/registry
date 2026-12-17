@@ -9,8 +9,14 @@ export const ROOT = dirname(fileURLToPath(import.meta.url));
 export const SCHEMA_VERSION = 1;
 export const TOOLS_SCHEMA_VERSION = 2;
 export const RAW_BASE = "https://raw.githubusercontent.com/jensen-org/registry";
-export const REF = process.env.REGISTRY_REF || "main";
+export const registryRef = () => {
+  const ref = process.env.REGISTRY_REF;
+  if (!ref) throw new Error("REGISTRY_REF is not set, so the branch the published urls point at is unknown");
+  return ref;
+};
 export const SCHEMA_BASE = "https://github.com/jensen-org/registry";
+
+export const schemaProblem = (label, error) => `${label}: ${error.instancePath === "" ? "/" : error.instancePath} ${error.message}`;
 
 export const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
@@ -64,7 +70,7 @@ export function validator() {
     const validate = ajv.getSchema(`${schema.$id}#/$defs/${name}`);
     return (value, label) => {
       if (validate(value)) return [];
-      return validate.errors.map((e) => `${label}: ${e.instancePath || "/"} ${e.message}`);
+      return validate.errors.map((error) => schemaProblem(label, error));
     };
   };
 }

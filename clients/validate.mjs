@@ -1,5 +1,5 @@
 import Ajv2020 from "ajv/dist/2020.js";
-import { entryFiles, readYaml } from "../lib.mjs";
+import { entryFiles, readYaml, schemaProblem } from "../lib.mjs";
 import schema from "./schema.json" with { type: "json" };
 
 const PLACEHOLDER = /\{([^{}]+)\}/g;
@@ -22,7 +22,7 @@ export function validateClients({ problems, packages = [] }) {
   const byId = new Map();
   for (const { path, client } of clients) {
     if (!validate(client)) {
-      for (const error of validate.errors) problems.push(`${path}: ${error.instancePath || "/"} ${error.message}`);
+      for (const error of validate.errors) problems.push(schemaProblem(path, error));
       continue;
     }
     if (path !== `clients/${client.id}.yaml`) problems.push(`${path}: id ${client.id} does not match the file name`);

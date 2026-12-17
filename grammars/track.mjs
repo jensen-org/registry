@@ -6,7 +6,7 @@ import { trackBuildable } from "./buildable.mjs";
 import { SOURCES_FILE, loadParsers } from "./discover.mjs";
 import { generateQueries, isGenerated } from "./generate.mjs";
 import { latestParsersPin, refreshSources, requireParsers } from "./refresh.mjs";
-import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, getJson, readYaml, sha256, schemaHeader, writeText } from "../lib.mjs";
+import { RAW_BASE, ROOT, SCHEMA_VERSION, dump, getBytes, getJson, readYaml, registryRef, sha256, schemaHeader, writeText } from "../lib.mjs";
 
 export const GRAMMARS_FILE = "grammars/grammars.yaml";
 export const GAPS_FILE = "grammars/gaps.yaml";
@@ -15,7 +15,7 @@ export const QUERY_NAMES = ["tags", "locals", "injections", "metrics", "imports"
 const MAX_QUERY_BYTES = 256 * 1024;
 const MAX_NODE_TYPES_BYTES = 8 * 1024 * 1024;
 export const queryPath = (grammar, name) => `${QUERIES_DIR}/${grammar.id}-${grammar.version}/${name}.scm`;
-export const queryUrl = (grammar, name) => `${RAW_BASE}/${REF}/${queryPath(grammar, name)}`;
+export const queryUrl = (grammar, name) => `${RAW_BASE}/${registryRef()}/${queryPath(grammar, name)}`;
 
 export function queryEntries(grammar) {
   return QUERY_NAMES.filter((name) => existsSync(join(ROOT, queryPath(grammar, name)))).map((name) => {

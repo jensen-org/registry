@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import { validateClients } from "../clients/validate.mjs";
-import { ROOT, readYaml } from "../lib.mjs";
+import { ROOT, readYaml, schemaProblem } from "../lib.mjs";
 import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
 import { HELIX_LICENSE, HELIX_OUTPUTS, KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
@@ -210,7 +210,7 @@ export function validateOffline({ problems }) {
     const validate = ajv.compile(schema);
     const value = readYaml(file);
     if (!validate(value)) {
-      for (const error of validate.errors.slice(0, 20)) problems.push(`${file}: ${error.instancePath || "/"} ${error.message}`);
+      for (const error of validate.errors.slice(0, 20)) problems.push(schemaProblem(file, error));
       continue;
     }
     data[name] = value[key];

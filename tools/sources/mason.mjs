@@ -1,3 +1,4 @@
+import semver from "semver";
 import { resolveDeep } from "./mason-template.mjs";
 
 const list = (value) => (value === undefined ? [] : Array.isArray(value) ? value : [value]);
@@ -18,16 +19,10 @@ export function parsePurl(text) {
   return { type, coordinate, version: version === undefined ? "" : decodeURIComponent(version), qualifiers };
 }
 
-const numbers = (version) => version.replace(/^[^\d]*/, "").split(/[.\-+]/).map((part) => parseInt(part, 10) || 0);
-
 function atMost(version, limit) {
-  const a = numbers(version);
-  const b = numbers(limit);
-  for (let index = 0; index < Math.max(a.length, b.length); index += 1) {
-    const difference = (a[index] ?? 0) - (b[index] ?? 0);
-    if (difference !== 0) return difference < 0;
-  }
-  return true;
+  const [found, bound] = [version, limit].map((text) => semver.coerce(text));
+  if (!found || !bound) throw new Error(`${version} or ${limit} is not a version`);
+  return semver.lte(found, bound);
 }
 
 function withVersionOverride(source, version) {

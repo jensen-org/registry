@@ -96,7 +96,9 @@ if (!commands[command]) {
   console.error("usage: node registry.mjs track | bundle | queries | report [--update] | validate [--online]");
   process.exit(2);
 }
-commands[command]().catch((error) => {
+try {
+  await commands[command]();
+} catch (error) {
   console.error(error);
   process.exit(1);
-});
+}

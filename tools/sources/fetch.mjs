@@ -18,7 +18,8 @@ export function untar(bytes) {
     const header = bytes.subarray(offset, offset + 512);
     if (header.every((byte) => byte === 0)) break;
     const field = (start, length) => Buffer.from(header.subarray(start, start + length)).toString("utf8").replace(/\0.*$/s, "");
-    const size = parseInt(field(124, 12).trim() || "0", 8);
+    const size = parseInt(field(124, 12).trim(), 8);
+    if (Number.isNaN(size)) throw new Error("a tar entry has no readable size");
     const type = field(156, 1);
     const prefix = field(345, 155);
     let name = longName ?? (prefix ? `${prefix}/${field(0, 100)}` : field(0, 100));

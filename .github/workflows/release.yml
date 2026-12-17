@@ -15,7 +15,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     permissions:
       contents: write
     steps:
@@ -26,13 +26,23 @@ jobs:
         with:
           node-version: lts/*
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: node registry.mjs validate --online
+        env:
+          REGISTRY_REF: develop
+          GITHUB_TOKEN: ${{ github.token }}
       - run: node registry.mjs bundle
       - name: Publish the bundles and checksums.txt as a release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           tag="$(date -u +%Y-%m-%d)-$(git rev-parse --short HEAD)"
-          gh release create "$tag" dist/* --target "$GITHUB_SHA" --title "$tag" --latest --notes "Registry bundles built from $GITHUB_SHA. checksums.txt lists the sha256 of every bundle."
+          gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" --title "$tag" --notes "Registry bundles built from $GITHUB_SHA. checksums.txt lists the sha256 of every bundle."
+          gh release view "$tag" --json assets --jq '.assets[] | select(.name != "checksums.txt") | "\(.digest | ltrimstr("sha256:"))  \(.name)"' | sort > published.txt
+          grep -v '  checksums.txt$' dist/checksums.txt | sort > expected.txt
+          diff expected.txt published.txt
+          gh release edit "$tag" --draft=false --latest
           for attempt in 1 2 3 4 5 6; do
             gh release verify "$tag" && exit 0
             sleep 10
