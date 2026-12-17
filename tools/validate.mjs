@@ -52,6 +52,19 @@ export function claimConflicts(filetypes) {
     .sort();
 }
 
+export function aliasProblems(filetypes) {
+  const problems = [];
+  const owner = new Map(filetypes.map((entry) => [entry.id, entry.id]));
+  for (const entry of filetypes) {
+    for (const alias of entry.aliases ?? []) {
+      const held = owner.get(alias);
+      if (held && held !== entry.id) problems.push(`tools/filetypes.yaml: the alias ${alias} of ${entry.id} is already ${held}`);
+      else owner.set(alias, entry.id);
+    }
+  }
+  return problems;
+}
+
 export function languageRuleProblems(filetypes, servedIds, baseline) {
   const problems = [];
   for (const entry of filetypes) {
@@ -191,7 +204,7 @@ export function validateOffline({ problems }) {
   const served = new Set(["servers", "formatters", "linters", "debuggers"].flatMap((name) => data[name].flatMap((entry) => entry.filetypes ?? [])));
   const conflictBaseline = existsSync(join(ROOT, CONFLICTS_FILE)) ? JSON.parse(readFileSync(join(ROOT, CONFLICTS_FILE), "utf8")) : [];
   problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
-  problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds));
+  problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
   problems.push(...workspaceServerProblems(data.servers), ...peerProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
