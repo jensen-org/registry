@@ -19,6 +19,7 @@
           "file_types": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
           "globs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
           "shebangs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "aliases": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
           "servers": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
           "highlights": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["url", "sha256"], "properties": { "url": { "type": "string", "pattern": "^https://raw\\.githubusercontent\\.com/" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } } },
           "grammar": { "type": "string", "minLength": 1 },

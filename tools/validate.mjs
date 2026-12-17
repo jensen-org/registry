@@ -7,7 +7,7 @@ import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
 import { HELIX_LICENSE, HELIX_OUTPUTS, KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
 
-const POLICY = new Set(["config", "priority", "root_strategy", "remedies", "filetypes", "root_markers"]);
+const POLICY = new Set(["config", "priority", "root_strategy", "remedies", "filetypes", "root_markers", "roles", "peers"]);
 const WITH_PARSER = new Set(["args", "stdin", "stream", "append_file", "ignore_exitcode"]);
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
 const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints", noise: "noise" };
@@ -64,6 +64,19 @@ export function noiseProblems(groups) {
   return problems;
 }
 
+export function aliasProblems(filetypes) {
+  const problems = [];
+  const owner = new Map(filetypes.map((entry) => [entry.id, entry.id]));
+  for (const entry of filetypes) {
+    for (const alias of entry.aliases ?? []) {
+      const held = owner.get(alias);
+      if (held && held !== entry.id) problems.push(`tools/filetypes.yaml: the alias ${alias} of ${entry.id} is already ${held}`);
+      else owner.set(alias, entry.id);
+    }
+  }
+  return problems;
+}
+
 export function languageRuleProblems(filetypes, servedIds, baseline) {
   const problems = [];
   for (const entry of filetypes) {
@@ -92,6 +105,17 @@ export function languageFileProblems(languages, filetypeIds) {
   for (const [id, language] of Object.entries(languages ?? {})) {
     if (!filetypeIds.has(id)) problems.push(`${LANGUAGES_FILE}: ${id} names no filetype in tools/filetypes.yaml`);
     for (const marker of language.markers ?? []) if (typeof marker !== "string" || !marker.trim()) problems.push(`${LANGUAGES_FILE}: ${id} lists an empty marker`);
+  }
+  return problems;
+}
+
+export function peerProblems(servers) {
+  const problems = [];
+  const held = new Set(servers.flatMap((server) => server.roles ?? []));
+  for (const server of servers) {
+    for (const peer of server.peers ?? []) {
+      if (!held.has(peer.target)) problems.push(`tools/servers.yaml: ${server.id} has a peer for the role ${peer.target}, which no server holds`);
+    }
   }
   return problems;
 }
@@ -192,9 +216,9 @@ export function validateOffline({ problems }) {
   const served = new Set(["servers", "formatters", "linters", "debuggers"].flatMap((name) => data[name].flatMap((entry) => entry.filetypes ?? [])));
   const conflictBaseline = existsSync(join(ROOT, CONFLICTS_FILE)) ? JSON.parse(readFileSync(join(ROOT, CONFLICTS_FILE), "utf8")) : [];
   problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
-  problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...noiseProblems(data.noise));
+  problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes), ...noiseProblems(data.noise));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
-  problems.push(...workspaceServerProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
+  problems.push(...workspaceServerProblems(data.servers), ...peerProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name] ?? []) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);

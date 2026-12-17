@@ -15147,6 +15147,8 @@ servers:
           includeInlayPropertyDeclarationTypeHints: true
           includeInlayVariableTypeHints: true
     priority: 10
+    roles:
+      - typescript-server
     settings_schema:
       type: object
       properties:
@@ -18192,6 +18194,12 @@ servers:
       typescript:
         tsdk: node_modules/typescript/lib/
     priority: 10
+    peers:
+      - method: tsserver/request
+        target: typescript-server
+        command: typescript.tsserverRequest
+        reply: tsserver/response
+        shape: tsserver
     settings_schema:
       type: object
       properties:
