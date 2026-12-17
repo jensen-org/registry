@@ -5582,6 +5582,33 @@ servers:
         - pyproject.toml
         - pyrightconfig.json
         - setup.py
+    interpreter:
+      id: python
+      label: Python
+      programs:
+        - python3
+        - python
+      environments:
+        - .venv
+        - venv
+      executable:
+        unix: bin/python
+        windows: Scripts/python.exe
+      managers:
+        - label: Poetry
+          marker:
+            file: pyproject.toml
+            contains: "[tool.poetry]"
+          command:
+            - poetry
+            - env
+            - info
+            - -p
+      receives:
+        in: init_options
+        path:
+          - workspace
+          - environmentPath
   - id: jq-lsp
     package: jq-lsp
     cmd:
@@ -10777,6 +10804,35 @@ servers:
         - pyrightconfig.json
         - setup.py
         - workflow/
+    interpreter:
+      id: python
+      label: Python
+      programs:
+        - python3
+        - python
+      environments:
+        - .venv
+        - venv
+      executable:
+        unix: bin/python
+        windows: Scripts/python.exe
+      managers:
+        - label: Poetry
+          marker:
+            file: pyproject.toml
+            contains: "[tool.poetry]"
+          command:
+            - poetry
+            - env
+            - info
+            - -p
+      receives:
+        in: settings
+        path:
+          - pylsp
+          - plugins
+          - jedi
+          - environment
     settings_schema:
       type: object
       properties:
@@ -15185,6 +15241,35 @@ servers:
         - pyproject.toml
         - pyrightconfig.json
         - setup.py
+    interpreter:
+      id: python
+      label: Python
+      programs:
+        - python3
+        - python
+      environments:
+        - .venv
+        - venv
+      executable:
+        unix: bin/python
+        windows: Scripts/python.exe
+      managers:
+        - label: Poetry
+          marker:
+            file: pyproject.toml
+            contains: "[tool.poetry]"
+          command:
+            - poetry
+            - env
+            - info
+            - -p
+      receives:
+        in: settings
+        path:
+          - ty
+          - configuration
+          - environment
+          - python
   - id: typescript-language-server
     package: typescript-language-server
     cmd:
@@ -18282,6 +18367,13 @@ servers:
         command: typescript.tsserverRequest
         reply: tsserver/response
         shape: tsserver
+        init_options:
+          plugins:
+            - name: "@vue/typescript-plugin"
+              location: "{package_dir}/node_modules/@vue/language-server"
+              languages:
+                - vue
+              configNamespace: typescript
     settings_schema:
       type: object
       properties:

@@ -1,0 +1,29 @@
+interpreter:
+  id: python
+  label: Python
+  programs:
+    - python3
+    - python
+  environments:
+    - .venv
+    - venv
+  executable:
+    unix: bin/python
+    windows: Scripts/python.exe
+  managers:
+    - label: Poetry
+      marker:
+        file: pyproject.toml
+        contains: "[tool.poetry]"
+      command:
+        - poetry
+        - env
+        - info
+        - -p
+  receives:
+    in: settings
+    path:
+      - ty
+      - configuration
+      - environment
+      - python

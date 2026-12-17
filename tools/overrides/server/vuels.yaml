@@ -5,3 +5,10 @@ peers:
     command: typescript.tsserverRequest
     reply: tsserver/response
     shape: tsserver
+    init_options:
+      plugins:
+        - name: "@vue/typescript-plugin"
+          location: "{package_dir}/node_modules/@vue/language-server"
+          languages:
+            - vue
+          configNamespace: typescript

@@ -7,7 +7,7 @@ import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
 import { HELIX_LICENSE, HELIX_OUTPUTS, KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
 
-const POLICY = new Set(["config", "priority", "root", "remedies", "filetypes", "roles", "peers"]);
+const POLICY = new Set(["config", "priority", "root", "remedies", "filetypes", "roles", "peers", "interpreter"]);
 const WITH_PARSER = new Set(["args", "stdin", "stream", "append_file", "ignore_exitcode"]);
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
 const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints", noise: "noise" };
@@ -115,7 +115,27 @@ export function peerProblems(servers) {
   for (const server of servers) {
     for (const peer of server.peers ?? []) {
       if (!held.has(peer.target)) problems.push(`tools/servers.yaml: ${server.id} has a peer for the role ${peer.target}, which no server holds`);
+      for (const name of JSON.stringify(peer.init_options ?? {}).matchAll(/\{([a-z_]+)\}/g)) {
+        if (name[1] !== "package_dir") problems.push(`tools/servers.yaml: ${server.id} names the placeholder {${name[1]}} in a peer, only {package_dir} is filled`);
+      }
     }
+  }
+  return problems;
+}
+
+export function interpreterProblems(servers) {
+  const problems = [];
+  const declared = new Map();
+  for (const server of servers) {
+    const kind = server.interpreter;
+    if (!kind) continue;
+    const found = [...(kind.programs ?? []), ...(kind.environments ?? [])];
+    if (!found.length) problems.push(`tools/servers.yaml: ${server.id} declares the interpreter ${kind.id} with no programs and no environments to find it`);
+    if (kind.environments?.length && !kind.executable) problems.push(`tools/servers.yaml: ${server.id} lists environments for ${kind.id} but no executable inside them`);
+    if (kind.managers?.length && !kind.executable) problems.push(`tools/servers.yaml: ${server.id} lists managers for ${kind.id} but no executable inside their environment`);
+    const previous = declared.get(kind.id);
+    if (previous && JSON.stringify({ ...previous.kind, receives: 0 }) !== JSON.stringify({ ...kind, receives: 0 })) problems.push(`tools/servers.yaml: ${server.id} and ${previous.server} declare the interpreter ${kind.id} differently`);
+    declared.set(kind.id, previous ?? { server: server.id, kind });
   }
   return problems;
 }
@@ -216,7 +236,7 @@ export function validateOffline({ problems }) {
   problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes), ...noiseProblems(data.noise));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
-  problems.push(...rootProblems(data.servers), ...peerProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
+  problems.push(...rootProblems(data.servers), ...peerProblems(data.servers), ...interpreterProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name] ?? []) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);

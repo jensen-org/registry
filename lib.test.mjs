@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { checksummed, entryFiles, getBytes, getJson } from "./lib.mjs";
 import { requiresOf } from "./tools/generate.mjs";
-import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageDigestProblems, packageRequirementProblems, rootProblems } from "./tools/validate.mjs";
+import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageDigestProblems, interpreterProblems, packageRequirementProblems, peerProblems, rootProblems } from "./tools/validate.mjs";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -114,4 +114,13 @@ test("checksums.txt vouches for index.yaml, the contract every registry client r
 test("an artifact file without a sha256 is a problem", () => {
   const packages = [{ id: "jdtls", artifacts: [{ files: [{ name: "a", url: "https://x.test/a", sha256: "ab".repeat(32) }, { name: "b", url: "https://x.test/b" }] }] }];
   assert.deepEqual(packageDigestProblems(packages), ["tools/packages.yaml: jdtls https://x.test/b has no sha256"]);
+});
+
+test("an interpreter needs a way to be found and a peer fills only the package folder", () => {
+  const python = { id: "python", label: "Python", receives: { in: "settings", path: ["a"] } };
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: python })]).length, 1);
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: { ...python, programs: ["python3"] } })]).length, 0);
+  const holder = server("t", ["x"], { roles: ["r"] });
+  const peer = { method: "m", target: "r", command: "c", reply: "p", shape: "tsserver", init_options: { location: "{package_dir}/x", other: "{home}" } };
+  assert.equal(peerProblems([holder, server("a", ["x"], { peers: [peer] })]).length, 1);
 });

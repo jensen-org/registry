@@ -156,6 +156,19 @@ starts an rpc client with a literal command, or falls back to a literal binary. 
 a required field (a server `cmd`, a formatter `command`, a linter `cmd` or `parser`, a debugger
 `adapter`), naming a filetype Helix does not have, or whose command is not a binary of its package (`package_binary`) stays in its file with `runnable: false`, and `npm run track` prints what is missing for each. A host must skip an entry marked `runnable: false`; an override completes it.
 
+### Interpreters and peers
+
+`servers[].interpreter` says how a server's runtime environment is found, so a client names no language to offer a picker:
+`id` (the choice is shared by every server declaring the same id), `label`, `programs` (names searched on the host), `environments`
+(folder names under the project root that hold one), `executable` (the program inside an environment, `unix` and `windows`),
+`managers` (a tool that reports an environment: a `marker` file that must contain a text, and the `command` that prints the
+environment folder) and `receives` (the `settings` or `init_options` key path that gets the chosen executable). Environments
+and managers are only read in a trusted project. `validate` rejects an interpreter that cannot be found, one that lists
+environments or managers without an `executable`, and two servers that declare one id differently.
+
+`servers[].peers[].init_options` are the initialization options of the peer's server. `{package_dir}` is the folder the
+declaring server is installed in, and no other placeholder is filled.
+
 ### Overrides
 
 `tools/overrides/<kind>/<id>.yaml`, with `kind` one of `server`, `formatter`, `linter` or `debugger`,
