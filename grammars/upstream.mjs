@@ -1,11 +1,12 @@
 import pMap from "p-map";
 import { Language, Parser } from "web-tree-sitter";
 import { getBytes, github, sha256 } from "../lib.mjs";
-import { assetFor, canonical, repoPath } from "./discover.mjs";
+import { assetFor, canonicalParser, defaultRepositories, repoPath } from "./discover.mjs";
 
 export const PROVENANCE = ["github-digest", "computed"];
 
 export const defaultIo = {
+  canonical: defaultRepositories.canonical,
   async releases(repo) {
     try {
       const found = await github(`/repos/${repo}/releases?per_page=30`);
@@ -21,6 +22,14 @@ export const defaultIo = {
     }
   },
   bytes: getBytes,
+  async treeSitterConfig(repo, tag) {
+    try {
+      return JSON.parse((await getBytes(`https://raw.githubusercontent.com/${repo}/${tag}/tree-sitter.json`)).toString("utf8"));
+    } catch (error) {
+      if (error.status === 404) return null;
+      throw error;
+    }
+  },
   async load(bytes) {
     await Parser.init();
     (await Language.load(bytes)).delete?.();
@@ -49,12 +58,17 @@ export async function adoptUpstreamWasm({ sources, parsers, io = defaultIo, log 
     async (grammar) => {
       const nvim = parsers.get(grammar.id);
       if (grammar.upstream_wasm || !nvim) return grammar;
-      const parser = canonical(grammar.id, nvim);
+      const parser = await canonicalParser(nvim, io);
       const repo = repoPath(parser.url);
       const release = (await releasesOf(repo)).find((candidate) => [`v${grammar.version}`, grammar.version].includes(candidate.tag));
-      const asset = release && assetFor(grammar.id, grammar, parser, release.assets);
+      if (!release) {
+        gaps.push(`${grammar.id}: ${repo} publishes no release tagged ${grammar.version}, so it has no upstream wasm`);
+        return grammar;
+      }
+      const config = await io.treeSitterConfig(repo, release.tag);
+      const { asset, problem } = config ? assetFor(grammar.id, config, release.assets) : { problem: "the release carries no tree-sitter.json" };
       if (!asset) {
-        gaps.push(`${grammar.id}: ${repo} publishes ${release ? "no wasm asset matching it" : `no release tagged ${grammar.version}`}, so it has no upstream wasm`);
+        gaps.push(`${grammar.id}: ${repo} ${release.tag}: ${problem}, so it has no upstream wasm`);
         return grammar;
       }
       const bytes = await io.bytes(asset.url);

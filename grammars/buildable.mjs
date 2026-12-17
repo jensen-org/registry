@@ -2,7 +2,7 @@ import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import pMap from "p-map";
 import { ROOT, SCHEMA_VERSION, dump, getBytes, github, readYaml, sha256, writeText, schemaHeader } from "../lib.mjs";
-import { canonical, repoPath, wantedParsers } from "./discover.mjs";
+import { repoPath, wantedParsers } from "./discover.mjs";
 import { GENERATED_NAMES, generateQueries } from "./generate.mjs";
 import { queryEntries, queryPath, writeQuery } from "./track.mjs";
 
@@ -52,8 +52,8 @@ export async function buildableEntries({ ids, parsers, previous = new Map(), io 
     ids,
     async (id) => {
       const nvim = parsers.get(id);
-      if (!nvim?.revision) return void left.push(`${id}: nvim-treesitter lists no revision`);
-      const parser = canonical(id, nvim);
+      if (!nvim) return void left.push(`${id}: nvim-treesitter lists no parser`);
+      const parser = nvim;
       let repo;
       try {
         repo = repoPath(parser.url);

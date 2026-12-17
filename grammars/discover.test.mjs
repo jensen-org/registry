@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { canonical, crateNames, parseParsers, repoPath, resolveCrates, wantedParsers } from "./discover.mjs";
+import { assetFor, canonicalParser, crateNameOf, parseParsers, repoPath, resolveCrates, wantedParsers } from "./discover.mjs";
 
 const LUA = `---@type nvim-ts.parsers
 return {
@@ -40,20 +40,30 @@ test("every parser of a language the catalog knows is wanted, subfolder grammars
   assert.deepEqual(wanted, ["ada", "apex", "c_sharp"]);
 });
 
-test("the crate is looked up under the repository name first, then under the parser name", () => {
-  assert.deepEqual(crateNames("c_sharp", { url: "https://github.com/tree-sitter/tree-sitter-c-sharp.git" }), ["tree-sitter-c-sharp"]);
-  assert.deepEqual(crateNames("ada", { url: "https://github.com/briot/ada-grammar" }), ["ada-grammar", "tree-sitter-ada"]);
+const cargo = (files) => async (repo, revision, dir) => files[dir] ?? null;
+
+test("the crate is the package name of the nearest Cargo.toml, from the subfolder up to the root", async () => {
+  const parser = { url: "https://github.com/tree-sitter-grammars/tree-sitter-markdown", revision: "abc", location: "tree-sitter-markdown-inline" };
+  const io = { cargo: cargo({ "": '[package]\nname = "tree-sitter-md"\n' }) };
+  assert.equal(await crateNameOf(parser, io), "tree-sitter-md");
+  assert.equal(await crateNameOf({ ...parser, location: undefined }, io), "tree-sitter-md");
 });
 
-test("a language whose crate carries another name is looked up under it too", () => {
-  assert.ok(crateNames("markdown", { url: "https://github.com/tree-sitter-grammars/tree-sitter-markdown" }).includes("tree-sitter-md"));
+test("a workspace manifest without a package, or no manifest at all, names no crate", async () => {
+  const parser = { url: "https://github.com/o/tree-sitter-x", revision: "abc", location: "sub" };
+  assert.equal(await crateNameOf(parser, { cargo: cargo({ "": "[workspace]\nmembers = []\n" }) }), null);
+  assert.equal(await crateNameOf(parser, { cargo: cargo({}) }), null);
 });
 
 test("one run resolves every candidate, however many there are, and records why each other one is left out", async () => {
-  const wanted = Array.from({ length: 40 }, (_, index) => [`lang${index}`, { url: `https://github.com/o/tree-sitter-lang${index}`, location: index % 10 === 0 ? "sub" : undefined }]);
+  const wanted = Array.from({ length: 40 }, (_, index) => [`lang${index}`, { url: `https://github.com/o/tree-sitter-lang${index}`, revision: "abc", location: index % 10 === 0 ? "sub" : undefined }]);
+  const io = {
+    canonical: async (repo) => repo,
+    cargo: async (repo, revision, dir) => (dir === "" || dir === "sub" ? `[package]\nname = "${repo.split("/")[1]}"\n` : null),
+  };
   const lookup = async (crate) => (crate.endsWith("7") ? null : "1.0.0");
   const builds = async (crate, version, location) => !(location && crate.endsWith("20"));
-  const { added, skipped } = await resolveCrates(wanted, { known: new Set(["lang1"]), log: () => {}, lookup, builds, pauseMs: 0 });
+  const { added, skipped } = await resolveCrates(wanted, { known: new Set(["lang1"]), log: () => {}, lookup, builds, pauseMs: 0, io });
   assert.equal(added.length + skipped.length, 39);
   assert.ok(added.length > 6);
   assert.equal(added.find((entry) => entry.id === "lang10").path, "sub");
@@ -63,10 +73,23 @@ test("one run resolves every candidate, however many there are, and records why 
   assert.ok(!added.some((entry) => entry.id === "lang1"));
 });
 
-test("a fork nvim-treesitter points at resolves to its canonical repository", () => {
+test("a fork resolves to its parent and a plain repository to itself", async () => {
+  const io = { canonical: async (repo) => (repo.startsWith("tree-sitter-grammars/") ? repo.replace("tree-sitter-grammars", "tree-sitter") : repo) };
   const fork = { url: "https://github.com/tree-sitter-grammars/tree-sitter-haskell" };
-  assert.equal(canonical("haskell", fork).url, "https://github.com/tree-sitter/tree-sitter-haskell");
-  assert.equal(canonical("ada", fork), fork);
+  assert.equal((await canonicalParser(fork, io)).url, "https://github.com/tree-sitter/tree-sitter-haskell");
+  assert.equal((await canonicalParser({ url: "https://github.com/briot/tree-sitter-ada" }, io)).url, "https://github.com/briot/tree-sitter-ada");
+});
+
+test("a wasm asset is tree-sitter-<id>.wasm, and only when tree-sitter.json lists that grammar", () => {
+  const config = { grammars: [{ name: "c-sharp" }] };
+  const assets = [{ name: "tree-sitter-c_sharp.wasm" }, { name: "other.wasm" }];
+  assert.equal(assetFor("c_sharp", config, assets).asset.name, "tree-sitter-c_sharp.wasm");
+  assert.match(assetFor("go", config, assets).problem, /lists no grammar named go/);
+  assert.match(assetFor("c_sharp", config, [{ name: "other.wasm" }]).problem, /no asset named tree-sitter-c_sharp.wasm/);
+});
+
+test("a parser with a url and no revision is a changed upstream shape", () => {
+  assert.throws(() => parseParsers("\n  ada = {\n    install_info = {\n      url = 'https://github.com/o/r',\n    },\n  },\n"), /ada has a url and no revision/);
 });
 
 test("only github.com repositories with an owner and a name are resolved", () => {
