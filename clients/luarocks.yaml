@@ -6,6 +6,8 @@ requires:
   probe: [luarocks, --version]
 hosts:
   - luarocks.org
+dependency_dirs:
+  - lua_modules
 bin_root:
   unix: bin
   windows: bin

@@ -6,6 +6,10 @@ requires:
   probe: [opam, --version]
 hosts:
   - opam.ocaml.org
+dependency_dirs:
+  - _opam
+output_dirs:
+  - _build
 bin_root:
   unix: bin
   windows: bin

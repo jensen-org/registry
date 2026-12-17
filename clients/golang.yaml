@@ -9,6 +9,8 @@ hosts:
   - sum.golang.org
 mirror_env:
   - GOPROXY
+dependency_dirs:
+  - vendor
 bin_root:
   unix: bin
   windows: bin

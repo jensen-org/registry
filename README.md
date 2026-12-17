@@ -90,7 +90,6 @@ same bytes.
 | `debuggers.yaml` | mason-nvim-dap | the adapter (`bin` names a package binary), its `filetypes` and its `configurations` |
 | `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, its `grammar`, its `highlights` (Helix's `runtime/queries/<id>/highlights.scm`, with inherited queries followed), and the `markers` and `embeds` from the overrides |
 | `entrypoints.yaml` | hand maintained in registry | a project manifest (`manifest`, `format`, `declarations` of entry points by `selector`, and the `implicit` paths a toolchain assumes) |
-| `noise.yaml` | hand maintained in registry | the folders that never matter to a watcher, per ecosystem: `markers` that name the ecosystem (a group applies only beside one of them), `dirs` the graph skips, `editor` the subset the editor hides too, `inherit` the subset a new worktree links from the primary checkout instead of reinstalling, and `outputs` the subset a build writes and a client may drop |
 | `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
 
 Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `tools/overrides/filetypes.yaml` adds `markers`, `grammar` and `embeds` by language id.
@@ -201,7 +200,7 @@ package in `packages.yaml`, and holds no per package manager code. Jensen instal
   `java-jar`, `pyvenv` or `path` is started. A launcher writes a shim in the package's `bin_root`
   that runs the `target` through its `interpreter`.
 
-A client has `requires` (a `program` and an optional `probe` that must succeed), `mirror_env` (the environment variables its package manager reads a mirror address from, such as `NPM_CONFIG_REGISTRY`), a `bin_root` per
+A client has `requires` (a `program` and an optional `probe` that must succeed), `dependency_dirs` and `output_dirs` (folders the package manager or build tool fills inside a project, such as `node_modules` or `target`, which a scan skips and a new worktree links or drops), `mirror_env` (the environment variables its package manager reads a mirror address from, such as `NPM_CONFIG_REGISTRY`), a `bin_root` per
 platform (where its binaries land, relative to the package folder), an optional `env` set whenever its
 binaries run, and `install` steps. A step is one of:
 

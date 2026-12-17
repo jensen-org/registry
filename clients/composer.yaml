@@ -7,6 +7,8 @@ requires:
 hosts:
   - repo.packagist.org
   - packagist.org
+dependency_dirs:
+  - vendor
 bin_root:
   unix: vendor/bin
   windows: vendor/bin

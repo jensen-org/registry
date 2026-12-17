@@ -6,7 +6,7 @@ import { ROOT, SCHEMA_VERSION, entryFiles, readYaml, sha256 } from "./lib.mjs";
 
 export const DIST_DIR = "dist";
 export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "tools"];
-const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "noise"];
+const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints"];
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
 
 const json = (value) => `${JSON.stringify(value)}\n`;
