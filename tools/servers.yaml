@@ -278,18 +278,20 @@ servers:
       - --stdio
     filetypes:
       - agentscript
-    root_markers:
-      - package.json
-      - .git
+    root:
+      markers:
+        - package.json
+        - .git
   - id: aiken
     cmd:
       - aiken
       - lsp
     filetypes:
       - aiken
-    root_markers:
-      - aiken.toml
-      - .git
+    root:
+      markers:
+        - aiken.toml
+        - .git
   - id: air
     package: air
     cmd:
@@ -297,30 +299,33 @@ servers:
       - language-server
     filetypes:
       - r
-    root_markers:
-      - air.toml
-      - .air.toml
-      - .git
+    root:
+      markers:
+        - air.toml
+        - .air.toml
+        - .git
   - id: alloy_ls
     cmd:
       - alloy
       - lsp
     filetypes:
       - alloy
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: anakin_language_server
     cmd:
       - anakinls
     filetypes:
       - python
-    root_markers:
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - requirements.txt
-      - Pipfile
-      - .git
+    root:
+      markers:
+        - pyproject.toml
+        - setup.py
+        - setup.cfg
+        - requirements.txt
+        - Pipfile
+        - .git
     settings:
       anakinls:
         pyflakes_errors:
@@ -362,9 +367,10 @@ servers:
       - html
       - typescriptreact
       - htmlangular
-    root_markers:
-      - angular.json
-      - nx.json
+    root:
+      markers:
+        - angular.json
+        - nx.json
     settings_schema:
       type: object
       properties:
@@ -554,9 +560,10 @@ servers:
       - --stdio
     filetypes:
       - yaml.ansible
-    root_markers:
-      - ansible.cfg
-      - .ansible-lint
+    root:
+      markers:
+        - ansible.cfg
+        - .ansible-lint
     settings:
       ansible:
         python:
@@ -789,14 +796,16 @@ servers:
     filetypes:
       - html
       - antlers
-    root_markers:
-      - composer.json
+    root:
+      markers:
+        - composer.json
   - id: apex_ls
     filetypes:
       - apex
       - apexcode
-    root_markers:
-      - sfdx-project.json
+    root:
+      markers:
+        - sfdx-project.json
     runnable: false
   - id: arduino_language_server
     package: arduino-language-server
@@ -824,9 +833,10 @@ servers:
     filetypes:
       - asm
       - vmasm
-    root_markers:
-      - .asm-lsp.toml
-      - .git
+    root:
+      markers:
+        - .asm-lsp.toml
+        - .git
   - id: ast_grep
     package: ast-grep
     cmd:
@@ -860,10 +870,11 @@ servers:
       - typescript
       - typescriptreact
       - yaml
-    root_markers:
-      - sgconfig.yaml
-      - sgconfig.yml
-    workspace_required: true
+    root:
+      markers:
+        - sgconfig.yaml
+        - sgconfig.yml
+      when_none: not-offered
     priority: -5
   - id: astro
     package: astro-language-server
@@ -872,11 +883,12 @@ servers:
       - --stdio
     filetypes:
       - astro
-    root_markers:
-      - package.json
-      - tsconfig.json
-      - jsconfig.json
-      - .git
+    root:
+      markers:
+        - package.json
+        - tsconfig.json
+        - jsconfig.json
+        - .git
     init_options:
       typescript: {}
     priority: 10
@@ -932,8 +944,9 @@ servers:
       - --stdio
     filetypes:
       - atlas-*
-    root_markers:
-      - atlas.hcl
+    root:
+      markers:
+        - atlas.hcl
     runnable: false
   - id: atopile
     cmd:
@@ -942,18 +955,20 @@ servers:
       - start
     filetypes:
       - ato
-    root_markers:
-      - ato.yaml
-      - .ato
-      - .git
+    root:
+      markers:
+        - ato.yaml
+        - .ato
+        - .git
   - id: autocorrect
     cmd:
       - autocorrect
       - server
-    root_markers:
-      - .autocorrectrc
-      - .autocorrectignore
-      - .git
+    root:
+      markers:
+        - .autocorrectrc
+        - .autocorrectignore
+        - .git
     runnable: false
   - id: autohotkey_lsp
     package: autohotkey_lsp
@@ -962,8 +977,9 @@ servers:
       - --stdio
     filetypes:
       - autohotkey
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
     init_options:
       locale: en-us
       AutoLibInclude: All
@@ -1031,17 +1047,19 @@ servers:
       - --stdio
     filetypes:
       - yaml
-    root_markers:
-      - azure-pipelines.yml
+    root:
+      markers:
+        - azure-pipelines.yml
   - id: bacon_ls
     package: bacon-ls
     cmd:
       - bacon-ls
     filetypes:
       - rust
-    root_markers:
-      - .bacon-locations
-      - Cargo.toml
+    root:
+      markers:
+        - .bacon-locations
+        - Cargo.toml
   - id: badness
     package: badness
     cmd:
@@ -1051,17 +1069,19 @@ servers:
       - tex
       - plaintex
       - bib
-    root_markers:
-      - badness.toml
-      - .git
+    root:
+      markers:
+        - badness.toml
+        - .git
   - id: ballerina
     cmd:
       - bal
       - start-language-server
     filetypes:
       - ballerina
-    root_markers:
-      - Ballerina.toml
+    root:
+      markers:
+        - Ballerina.toml
   - id: basedpyright
     package: basedpyright
     cmd:
@@ -1069,14 +1089,15 @@ servers:
       - --stdio
     filetypes:
       - python
-    root_markers:
-      - pyrightconfig.json
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - requirements.txt
-      - Pipfile
-      - .git
+    root:
+      markers:
+        - pyrightconfig.json
+        - pyproject.toml
+        - setup.py
+        - setup.cfg
+        - requirements.txt
+        - Pipfile
+        - .git
     settings:
       basedpyright:
         analysis:
@@ -2590,8 +2611,9 @@ servers:
     filetypes:
       - bash
       - sh
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings:
       bashIde:
         globPattern: "*@(.sh|.inc|.bash|.command)"
@@ -2724,10 +2746,11 @@ servers:
       - lsp
     filetypes:
       - bazelrc
-    root_markers:
-      - WORKSPACE
-      - WORKSPACE.bazel
-      - MODULE.bazel
+    root:
+      markers:
+        - WORKSPACE
+        - WORKSPACE.bazel
+        - MODULE.bazel
   - id: beancount
     package: beancount-language-server
     cmd:
@@ -2736,15 +2759,17 @@ servers:
     filetypes:
       - beancount
       - bean
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: bicep
     package: bicep-lsp
     filetypes:
       - bicep
       - bicep-params
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: biome
     package: biome
@@ -2766,34 +2791,38 @@ servers:
       - typescriptreact
       - vue
       - yaml
-    workspace_required: true
+    root:
+      when_none: not-offered
+      markers:
+        - biome.json
+        - biome.jsonc
     priority: -10
-    root_markers:
-      - biome.json
-      - biome.jsonc
   - id: bitbake_language_server
     cmd:
       - bitbake-language-server
     filetypes:
       - bitbake
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: blueprint_ls
     cmd:
       - blueprint-compiler
       - lsp
     filetypes:
       - blueprint
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: bqls
     package: bqls
     cmd:
       - bqls
     filetypes:
       - sql
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: bright_script
     package: brighterscript
     cmd:
@@ -2802,10 +2831,11 @@ servers:
       - --stdio
     filetypes:
       - brs
-    root_markers:
-      - makefile
-      - Makefile
-      - .git
+    root:
+      markers:
+        - makefile
+        - Makefile
+        - .git
     runnable: false
   - id: brioche
     cmd:
@@ -2813,15 +2843,17 @@ servers:
       - lsp
     filetypes:
       - brioche
-    root_markers:
-      - project.bri
+    root:
+      markers:
+        - project.bri
   - id: bsl_ls
     package: bsl-language-server
     filetypes:
       - bsl
       - os
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: buck2
     cmd:
@@ -2829,15 +2861,17 @@ servers:
       - lsp
     filetypes:
       - bzl
-    root_markers:
-      - .buckconfig
+    root:
+      markers:
+        - .buckconfig
   - id: buddy_ls
     cmd:
       - buddy-lsp-server
     filetypes:
       - mlir
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: buf_ls
     package: buf
     cmd:
@@ -2848,9 +2882,10 @@ servers:
     filetypes:
       - proto
       - buf-config
-    root_markers:
-      - buf.yaml
-      - .git
+    root:
+      markers:
+        - buf.yaml
+        - .git
     priority: 10
   - id: bzl
     cmd:
@@ -2859,9 +2894,10 @@ servers:
       - serve
     filetypes:
       - bzl
-    root_markers:
-      - WORKSPACE
-      - WORKSPACE.bazel
+    root:
+      markers:
+        - WORKSPACE
+        - WORKSPACE.bazel
   - id: c3_lsp
     package: c3-lsp
     cmd:
@@ -2869,10 +2905,11 @@ servers:
     filetypes:
       - c3
       - c3i
-    root_markers:
-      - project.json
-      - manifest.json
-      - .git
+    root:
+      markers:
+        - project.json
+        - manifest.json
+        - .git
     settings_schema:
       type: object
       properties:
@@ -2929,10 +2966,11 @@ servers:
       - --node-ipc
     filetypes:
       - cairo
-    root_markers:
-      - Scarb.toml
-      - cairo_project.toml
-      - .git
+    root:
+      markers:
+        - Scarb.toml
+        - cairo_project.toml
+        - .git
     init_options:
       hostInfo: neovim
     runnable: false
@@ -2945,11 +2983,12 @@ servers:
       - objc
       - objcpp
       - cuda
-    root_markers:
-      - compile_commands.json
-      - .ccls
-      - .git
-    workspace_required: true
+    root:
+      markers:
+        - compile_commands.json
+        - .ccls
+        - .git
+      when_none: not-offered
   - id: cds_lsp
     package: cds-lsp
     cmd:
@@ -2957,10 +2996,11 @@ servers:
       - --stdio
     filetypes:
       - cds
-    root_markers:
-      - package.json
-      - db
-      - srv
+    root:
+      markers:
+        - package.json
+        - db
+        - srv
     settings:
       cds:
         validate: true
@@ -2969,15 +3009,17 @@ servers:
       - cir-lsp-server
     filetypes:
       - cir
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: circom-lsp
     cmd:
       - circom-lsp
     filetypes:
       - circom
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: clangd
     package: clangd
     cmd:
@@ -2990,14 +3032,15 @@ servers:
       - objc
       - objcpp
       - cuda
-    root_markers:
-      - .clangd
-      - .clang-tidy
-      - .clang-format
-      - compile_commands.json
-      - compile_flags.txt
-      - configure.ac
-      - .git
+    root:
+      markers:
+        - .clangd
+        - .clang-tidy
+        - .clang-format
+        - compile_commands.json
+        - compile_flags.txt
+        - configure.ac
+        - .git
     priority: 10
     settings_schema:
       type: object
@@ -3090,8 +3133,9 @@ servers:
     filetypes:
       - clar
       - clarity
-    root_markers:
-      - Clarinet.toml
+    root:
+      markers:
+        - Clarinet.toml
   - id: clice
     package: clice
     cmd:
@@ -3105,10 +3149,11 @@ servers:
       - objcpp
       - opencl
       - hip
-    root_markers:
-      - clice.toml
-      - compile_commands.json
-      - .git
+    root:
+      markers:
+        - clice.toml
+        - compile_commands.json
+        - .git
   - id: clojure_lsp
     package: clojure-lsp
     cmd:
@@ -3116,13 +3161,14 @@ servers:
     filetypes:
       - clojure
       - edn
-    root_markers:
-      - project.clj
-      - deps.edn
-      - build.boot
-      - shadow-cljs.edn
-      - .git
-      - bb.edn
+    root:
+      markers:
+        - project.clj
+        - deps.edn
+        - build.boot
+        - shadow-cljs.edn
+        - .git
+        - bb.edn
     priority: 10
   - id: cmake
     package: cmake-language-server
@@ -3130,12 +3176,13 @@ servers:
       - cmake-language-server
     filetypes:
       - cmake
-    root_markers:
-      - CMakePresets.json
-      - CTestConfig.cmake
-      - .git
-      - build
-      - cmake
+    root:
+      markers:
+        - CMakePresets.json
+        - CTestConfig.cmake
+        - .git
+        - build
+        - cmake
     init_options:
       buildDirectory: build
     priority: 10
@@ -3145,8 +3192,9 @@ servers:
       - cobol-language-support
     filetypes:
       - cobol
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: codebook
     package: codebook
     cmd:
@@ -3174,32 +3222,36 @@ servers:
       - typescript
       - typescriptreact
       - zig
-    root_markers:
-      - .git
-      - codebook.toml
-      - .codebook.toml
+    root:
+      markers:
+        - .git
+        - codebook.toml
+        - .codebook.toml
   - id: coffeesense
     cmd:
       - coffeesense-language-server
       - --stdio
     filetypes:
       - coffee
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
   - id: contextive
     cmd:
       - Contextive.LanguageServer
-    root_markers:
-      - .contextive
-      - .git
+    root:
+      markers:
+        - .contextive
+        - .git
     runnable: false
   - id: copilot
     package: copilot-language-server
     cmd:
       - copilot-language-server
       - --stdio
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings:
       telemetry:
         telemetryLevel: off
@@ -3215,9 +3267,10 @@ servers:
       - coq-lsp
     filetypes:
       - coq
-    root_markers:
-      - _CoqProject
-      - .git
+    root:
+      markers:
+        - _CoqProject
+        - .git
   - id: cqlls
     package: cqlls
     cmd:
@@ -3225,18 +3278,20 @@ servers:
     filetypes:
       - cql
       - cqlang
-    root_markers:
-      - .cqlls
-      - .git
+    root:
+      markers:
+        - .cqlls
+        - .git
   - id: crystalline
     package: crystalline
     cmd:
       - crystalline
     filetypes:
       - crystal
-    root_markers:
-      - shard.yml
-      - .git
+    root:
+      markers:
+        - shard.yml
+        - .git
   - id: csharp_ls
     package: csharp-language-server
     cmd:
@@ -3250,20 +3305,20 @@ servers:
     cmd:
       - cspell-lsp
       - --stdio
-    root_markers:
-      - .git
-      - cspell.json
-      - .cspell.json
-      - cspell.json
-      - .cSpell.json
-      - cSpell.json
-      - cspell.config.js
-      - cspell.config.cjs
-      - cspell.config.json
-      - cspell.config.yaml
-      - cspell.config.yml
-      - cspell.yaml
-      - cspell.yml
+    root:
+      markers:
+        - .git
+        - cspell.json
+        - .cspell.json
+        - .cSpell.json
+        - cSpell.json
+        - cspell.config.js
+        - cspell.config.cjs
+        - cspell.config.json
+        - cspell.config.yaml
+        - cspell.config.yml
+        - cspell.yaml
+        - cspell.yml
     runnable: false
   - id: css_variables
     package: css-variables-language-server
@@ -3301,9 +3356,10 @@ servers:
       - lsp
     filetypes:
       - css
-    root_markers:
-      - package.json
-      - .git
+    root:
+      markers:
+        - package.json
+        - .git
   - id: cssls
     package: css-lsp
     cmd:
@@ -3313,9 +3369,10 @@ servers:
       - css
       - scss
       - less
-    root_markers:
-      - package.json
-      - .git
+    root:
+      markers:
+        - package.json
+        - .git
     settings:
       css:
         validate: true
@@ -4033,16 +4090,18 @@ servers:
       - javascriptreact
       - typescript
       - typescriptreact
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
   - id: ctags_lsp
     package: ctags-lsp
     cmd:
       - ctags-lsp
-    root_markers:
-      - tags
-      - .tags
-      - .git
+    root:
+      markers:
+        - tags
+        - .tags
+        - .git
     runnable: false
   - id: cucumber_language_server
     package: cucumber-language-server
@@ -4051,8 +4110,9 @@ servers:
       - --stdio
     filetypes:
       - cucumber
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: cue
     package: cue
     cmd:
@@ -4060,20 +4120,22 @@ servers:
       - lsp
     filetypes:
       - cue
-    root_markers:
-      - cue.mod
-      - .git
+    root:
+      markers:
+        - cue.mod
+        - .git
     priority: 10
   - id: custom_elements_ls
     package: custom-elements-languageserver
     cmd:
       - custom-elements-languageserver
       - --stdio
-    root_markers:
-      - tsconfig.json
-      - package.json
-      - jsconfig.json
-      - .git
+    root:
+      markers:
+        - tsconfig.json
+        - package.json
+        - jsconfig.json
+        - .git
     init_options:
       hostInfo: neovim
     runnable: false
@@ -4084,21 +4146,23 @@ servers:
       - --stdio
     filetypes:
       - cypher
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: daedalus_ls
     cmd:
       - DaedalusLanguageServer
     filetypes:
       - d
-    root_markers:
-      - Gothic.src
-      - Camera.src
-      - Menu.src
-      - Music.src
-      - ParticleFX.src
-      - SFX.src
-      - VisualFX.src
+    root:
+      markers:
+        - Gothic.src
+        - Camera.src
+        - Menu.src
+        - Music.src
+        - ParticleFX.src
+        - SFX.src
+        - VisualFX.src
     settings:
       DaedalusLanguageServer:
         loglevel: debug
@@ -4114,17 +4178,19 @@ servers:
     filetypes:
       - dfy
       - dafny
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: dagger
     package: cuelsp
     cmd:
       - cuelsp
     filetypes:
       - cue
-    root_markers:
-      - cue.mod
-      - .git
+    root:
+      markers:
+        - cue.mod
+        - .git
   - id: dartls
     cmd:
       - dart
@@ -4132,8 +4198,9 @@ servers:
       - --protocol=lsp
     filetypes:
       - dart
-    root_markers:
-      - pubspec.yaml
+    root:
+      markers:
+        - pubspec.yaml
     settings:
       dart:
         completeFunctionCalls: true
@@ -5128,8 +5195,9 @@ servers:
       - --client=neovim
     filetypes:
       - dart
-    root_markers:
-      - pubspec.yaml
+    root:
+      markers:
+        - pubspec.yaml
   - id: debputy
     cmd:
       - debputy
@@ -5142,8 +5210,9 @@ servers:
       - autopkgtest
       - make
       - yaml
-    root_markers:
-      - debian
+    root:
+      markers:
+        - debian
   - id: denols
     package: deno
     cmd:
@@ -5372,11 +5441,12 @@ servers:
       - elixir
       - eelixir
       - heex
-    root_markers:
-      - .dexter/dexter.db
-      - .dexter.db
-      - .git
-      - mix.exs
+    root:
+      markers:
+        - .dexter/dexter.db
+        - .dexter.db
+        - .git
+        - mix.exs
     init_options:
       followDelegates: true
   - id: dhall_lsp_server
@@ -5385,15 +5455,17 @@ servers:
       - dhall-lsp-server
     filetypes:
       - dhall
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: diagnosticls
     package: diagnostic-languageserver
     cmd:
       - diagnostic-languageserver
       - --stdio
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: digestif
     cmd:
@@ -5402,8 +5474,9 @@ servers:
       - tex
       - plaintex
       - context
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: djlint
     cmd:
       - djlint
@@ -5422,12 +5495,13 @@ servers:
       - gotmpl
       - tera
       - mako
-    root_markers:
-      - pyproject.toml
-      - djlint.toml
-      - .djlint.toml
-      - .djlintrc
-      - .git
+    root:
+      markers:
+        - pyproject.toml
+        - djlint.toml
+        - .djlint.toml
+        - .djlintrc
+        - .git
   - id: djls
     package: django-language-server
     cmd:
@@ -5437,10 +5511,11 @@ servers:
       - htmldjango
       - html
       - python
-    root_markers:
-      - manage.py
-      - pyproject.toml
-      - .git
+    root:
+      markers:
+        - manage.py
+        - pyproject.toml
+        - .git
     priority: 5
   - id: djlsp
     package: django-template-lsp
@@ -5449,8 +5524,9 @@ servers:
     filetypes:
       - html
       - htmldjango
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: docker_compose_language_service
     package: docker-compose-language-service
     cmd:
@@ -5458,11 +5534,12 @@ servers:
       - --stdio
     filetypes:
       - yaml.docker-compose
-    root_markers:
-      - docker-compose.yaml
-      - docker-compose.yml
-      - compose.yaml
-      - compose.yml
+    root:
+      markers:
+        - docker-compose.yaml
+        - docker-compose.yml
+        - compose.yaml
+        - compose.yml
     runnable: false
   - id: docker_language_server
     package: docker-language-server
@@ -5474,16 +5551,17 @@ servers:
       - dockerfile
       - yaml.docker-compose
       - hcl.docker-bake
-    root_markers:
-      - Dockerfile
-      - docker-compose.yaml
-      - docker-compose.yml
-      - compose.yaml
-      - compose.yml
-      - docker-bake.json
-      - docker-bake.hcl
-      - docker-bake.override.json
-      - docker-bake.override.hcl
+    root:
+      markers:
+        - Dockerfile
+        - docker-compose.yaml
+        - docker-compose.yml
+        - compose.yaml
+        - compose.yml
+        - docker-bake.json
+        - docker-bake.hcl
+        - docker-bake.override.json
+        - docker-bake.override.hcl
   - id: dockerls
     package: dockerfile-language-server
     cmd:
@@ -5491,8 +5569,9 @@ servers:
       - --stdio
     filetypes:
       - dockerfile
-    root_markers:
-      - Dockerfile
+    root:
+      markers:
+        - Dockerfile
     priority: 10
   - id: dolmenls
     cmd:
@@ -5504,8 +5583,9 @@ servers:
       - cnf
       - icnf
       - zf
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: dotls
     package: dot-language-server
     cmd:
@@ -5513,8 +5593,9 @@ servers:
       - --stdio
     filetypes:
       - dot
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: dprint
     package: dprint
     cmd:
@@ -5533,19 +5614,21 @@ servers:
       - rust
       - roslyn
       - graphql
-    root_markers:
-      - dprint.json
-      - .dprint.json
-      - dprint.jsonc
-      - .dprint.jsonc
+    root:
+      markers:
+        - dprint.json
+        - .dprint.json
+        - dprint.jsonc
+        - .dprint.jsonc
   - id: ds_pinyin_lsp
     cmd:
       - ds-pinyin-lsp
     filetypes:
       - markdown
       - org
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     init_options:
       completion_on: true
       show_symbols: true
@@ -5561,30 +5644,34 @@ servers:
       - dts
       - dtsi
       - overlay
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: earthlyls
     package: earthlyls
     cmd:
       - earthlyls
     filetypes:
       - earthfile
-    root_markers:
-      - Earthfile
+    root:
+      markers:
+        - Earthfile
   - id: ecsact
     cmd:
       - ecsact_lsp_server
       - --stdio
     filetypes:
       - ecsact
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: efm
     package: efm
     cmd:
       - efm-langserver
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: elixirls
     package: elixir-ls
@@ -5801,10 +5888,11 @@ servers:
       - server
     filetypes:
       - erlang
-    root_markers:
-      - rebar.config
-      - erlang.mk
-      - .git
+    root:
+      markers:
+        - rebar.config
+        - erlang.mk
+        - .git
   - id: ember
     package: ember-language-server
     cmd:
@@ -5816,9 +5904,10 @@ servers:
       - javascript
       - typescript.glimmer
       - javascript.glimmer
-    root_markers:
-      - ember-cli-build.js
-      - .git
+    root:
+      markers:
+        - ember-cli-build.js
+        - .git
     priority: 5
   - id: emmet_language_server
     package: emmet-language-server
@@ -5839,8 +5928,9 @@ servers:
       - svelte
       - typescriptreact
       - vue
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     priority: 1
   - id: emmet_ls
     package: emmet-ls
@@ -5863,15 +5953,15 @@ servers:
       - templ
       - typescriptreact
       - vue
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: emmylua_ls
     package: emmylua_ls
     cmd:
       - emmylua_ls
     filetypes:
       - lua
-    workspace_required: false
     settings:
       emmylua:
         codeLens:
@@ -5988,9 +6078,10 @@ servers:
       - --language-server
     filetypes:
       - erg
-    root_markers:
-      - package.er
-      - .git
+    root:
+      markers:
+        - package.er
+        - .git
     runnable: false
   - id: esbonio
     package: esbonio
@@ -5999,9 +6090,10 @@ servers:
       - server
     filetypes:
       - rst
-    root_markers:
-      - conf.py
-      - .git
+    root:
+      markers:
+        - conf.py
+        - .git
     priority: 10
   - id: eslint
     package: eslint-lsp
@@ -6017,7 +6109,19 @@ servers:
       - svelte
       - astro
       - htmlangular
-    workspace_required: true
+    root:
+      when_none: not-offered
+      markers:
+        - eslint.config.js
+        - eslint.config.mjs
+        - eslint.config.cjs
+        - eslint.config.ts
+        - .eslintrc
+        - .eslintrc.json
+        - .eslintrc.js
+        - .eslintrc.cjs
+        - .eslintrc.yaml
+        - .eslintrc.yml
     settings:
       validate: on
       packageManager: null
@@ -6043,17 +6147,6 @@ servers:
         showDocumentation:
           enable: true
     priority: -10
-    root_markers:
-      - eslint.config.js
-      - eslint.config.mjs
-      - eslint.config.cjs
-      - eslint.config.ts
-      - .eslintrc
-      - .eslintrc.json
-      - .eslintrc.js
-      - .eslintrc.cjs
-      - .eslintrc.yaml
-      - .eslintrc.yml
     settings_schema:
       type: object
       properties:
@@ -6493,8 +6586,9 @@ servers:
       - facility-language-server
     filetypes:
       - fsd
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: fallow
     cmd:
       - fallow-lsp
@@ -6503,17 +6597,19 @@ servers:
       - typescript
       - javascriptreact
       - typescriptreact
-    root_markers:
-      - .fallowrc.json
-      - .git
+    root:
+      markers:
+        - .fallowrc.json
+        - .git
   - id: fennel_language_server
     package: fennel-language-server
     cmd:
       - fennel-language-server
     filetypes:
       - fennel
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: fennel_ls
     package: fennel-ls
     cmd:
@@ -6528,15 +6624,17 @@ servers:
       - start
     filetypes:
       - fish
-    root_markers:
-      - config.fish
-      - .git
+    root:
+      markers:
+        - config.fish
+        - .git
   - id: flow
     filetypes:
       - javascript
       - javascriptreact
-    root_markers:
-      - .flowconfig
+    root:
+      markers:
+        - .flowconfig
     settings_schema:
       type: object
       properties:
@@ -6612,8 +6710,9 @@ servers:
       - flux-lsp
     filetypes:
       - flux
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: foam_ls
     package: foam-language-server
     cmd:
@@ -6629,11 +6728,12 @@ servers:
       - server
     filetypes:
       - fortran
-    root_markers:
-      - fpm.toml
-      - fortitude.toml
-      - .fortitude.toml
-      - .git
+    root:
+      markers:
+        - fpm.toml
+        - fortitude.toml
+        - .fortitude.toml
+        - .git
   - id: fortls
     package: fortls
     cmd:
@@ -6644,11 +6744,12 @@ servers:
       - --use_signature_help
     filetypes:
       - fortran
-    root_markers:
-      - .fortls
-      - .fortlsrc
-      - .fortls.json
-      - .git
+    root:
+      markers:
+        - .fortls
+        - .fortlsrc
+        - .fortls.json
+        - .git
     priority: 10
   - id: fsautocomplete
     package: fsautocomplete
@@ -7182,8 +7283,9 @@ servers:
       - --lsp
     filetypes:
       - fstar
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: futhark_lsp
     cmd:
       - futhark
@@ -7191,14 +7293,16 @@ servers:
     filetypes:
       - futhark
       - fut
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: gdscript
     filetypes:
       - gdscript
-    root_markers:
-      - project.godot
-      - .git
+    root:
+      markers:
+        - project.godot
+        - .git
     runnable: false
   - id: gdshader_lsp
     cmd:
@@ -7207,8 +7311,9 @@ servers:
     filetypes:
       - gdshader
       - gdshaderinc
-    root_markers:
-      - project.godot
+    root:
+      markers:
+        - project.godot
   - id: gh_actions_ls
     package: gh-actions-language-server
     cmd:
@@ -7223,28 +7328,31 @@ servers:
     filetypes:
       - haskell
       - lhaskell
-    root_markers:
-      - stack.yaml
-      - hie-bios
-      - BUILD.bazel
-      - cabal.config
-      - package.yaml
+    root:
+      markers:
+        - stack.yaml
+        - hie-bios
+        - BUILD.bazel
+        - cabal.config
+        - package.yaml
   - id: ghdl_ls
     cmd:
       - ghdl-ls
     filetypes:
       - vhdl
-    root_markers:
-      - hdl-prj.json
-      - .git
+    root:
+      markers:
+        - hdl-prj.json
+        - .git
   - id: ginko_ls
     package: ginko_ls
     cmd:
       - ginko_ls
     filetypes:
       - dts
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: gitlab_ci_ls
     package: gitlab-ci-ls
     cmd:
@@ -7283,8 +7391,9 @@ servers:
       - scss
       - json
       - yaml
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings:
       baseUrl: https://gitlab.com
       logLevel: info
@@ -7309,17 +7418,19 @@ servers:
       - glasgow
     filetypes:
       - wgsl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: gleam
     cmd:
       - gleam
       - lsp
     filetypes:
       - gleam
-    root_markers:
-      - gleam.toml
-      - .git
+    root:
+      markers:
+        - gleam.toml
+        - .git
   - id: glint
     package: glint
     cmd:
@@ -7331,14 +7442,15 @@ servers:
       - typescript.glimmer
       - javascript
       - javascript.glimmer
-    root_markers:
-      - .glintrc.yml
-      - .glintrc
-      - .glintrc.json
-      - .glintrc.js
-      - glint.config.js
-      - package.json
-    workspace_required: true
+    root:
+      markers:
+        - .glintrc.yml
+        - .glintrc
+        - .glintrc.json
+        - .glintrc.js
+        - glint.config.js
+        - package.json
+      when_none: not-offered
     init_options:
       glint:
         useGlobal: false
@@ -7354,8 +7466,9 @@ servers:
       - frag
       - geom
       - comp
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     priority: 10
   - id: glslls
     package: glslls
@@ -7370,8 +7483,9 @@ servers:
       - frag
       - geom
       - comp
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: gn_language_server
     package: gn-language-server
     cmd:
@@ -7379,18 +7493,20 @@ servers:
       - --stdio
     filetypes:
       - gn
-    root_markers:
-      - .gn
-      - .git
+    root:
+      markers:
+        - .gn
+        - .git
   - id: gnls
     cmd:
       - gnls
       - --stdio
     filetypes:
       - gn
-    root_markers:
-      - .gn
-      - .git
+    root:
+      markers:
+        - .gn
+        - .git
   - id: golangci_lint_ls
     package: golangci-lint-langserver
     cmd:
@@ -7398,14 +7514,15 @@ servers:
     filetypes:
       - go
       - gomod
-    root_markers:
-      - .golangci.yml
-      - .golangci.yaml
-      - .golangci.toml
-      - .golangci.json
-      - go.work
-      - go.mod
-      - .git
+    root:
+      markers:
+        - .golangci.yml
+        - .golangci.yaml
+        - .golangci.toml
+        - .golangci.json
+        - go.work
+        - go.mod
+        - .git
     init_options:
       command:
         - golangci-lint
@@ -9394,9 +9511,10 @@ servers:
       - gradle-language-server
     filetypes:
       - groovy
-    root_markers:
-      - settings.gradle
-      - build.gradle
+    root:
+      markers:
+        - settings.gradle
+        - build.gradle
     init_options:
       settings:
         gradleWrapperEnabled: true
@@ -9406,8 +9524,9 @@ servers:
       - --stdio
     filetypes:
       - markdown
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     init_options:
       clientId: client_BaDkMgx4X19X9UxxYRCXZo
     settings_schema:
@@ -9903,18 +10022,20 @@ servers:
       - groovy-language-server
     filetypes:
       - groovy
-    root_markers:
-      - Jenkinsfile
-      - .git
+    root:
+      markers:
+        - Jenkinsfile
+        - .git
     priority: 10
   - id: guile_ls
     cmd:
       - guile-lsp-server
     filetypes:
       - scheme.guile
-    root_markers:
-      - guix.scm
-      - .git
+    root:
+      markers:
+        - guix.scm
+        - .git
     runnable: false
   - id: hare_lsp
     cmd:
@@ -9922,9 +10043,9 @@ servers:
       - -S
     filetypes:
       - hare
-    root_markers:
-      - .git
-    workspace_required: false
+    root:
+      markers:
+        - .git
   - id: harper_ls
     package: harper-ls
     cmd:
@@ -9959,9 +10080,10 @@ servers:
       - dart
       - clojure
       - sh
-    root_markers:
-      - .harper-dictionary.txt
-      - .git
+    root:
+      markers:
+        - .harper-dictionary.txt
+        - .git
     priority: -3
   - id: haxe_language_server
     package: haxe-language-server
@@ -9969,11 +10091,12 @@ servers:
       - haxe-language-server
     filetypes:
       - haxe
-    root_markers:
-      - "*.hxml"
-      - haxelib.json
-      - .git
-    workspace_required: true
+    root:
+      markers:
+        - "*.hxml"
+        - haxelib.json
+        - .git
+      when_none: not-offered
     settings:
       haxe:
         executable: haxe
@@ -9986,8 +10109,9 @@ servers:
       - vhdl
       - verilog
       - systemverilog
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: helm_ls
     package: helm-ls
     cmd:
@@ -9996,8 +10120,9 @@ servers:
     filetypes:
       - helm
       - yaml.helm-values
-    root_markers:
-      - Chart.yaml
+    root:
+      markers:
+        - Chart.yaml
   - id: herb_ls
     package: herb-language-server
     cmd:
@@ -10006,9 +10131,10 @@ servers:
     filetypes:
       - html
       - eruby
-    root_markers:
-      - Gemfile
-      - .git
+    root:
+      markers:
+        - Gemfile
+        - .git
   - id: hhvm
     cmd:
       - hh_client
@@ -10018,8 +10144,9 @@ servers:
     filetypes:
       - php
       - hack
-    root_markers:
-      - .hhconfig
+    root:
+      markers:
+        - .hhconfig
     settings_schema:
       type: object
       properties:
@@ -10107,10 +10234,11 @@ servers:
       - --lsp
     filetypes:
       - haskell
-    root_markers:
-      - stack.yaml
-      - package.yaml
-      - .git
+    root:
+      markers:
+        - stack.yaml
+        - package.yaml
+        - .git
     settings_schema:
       type: object
       properties:
@@ -11002,8 +11130,9 @@ servers:
       - hlasm_language_server
     filetypes:
       - hlasm
-    root_markers:
-      - .hlasmplugin
+    root:
+      markers:
+        - .hlasmplugin
   - id: hls
     package: haskell-language-server
     cmd:
@@ -11024,17 +11153,19 @@ servers:
       - --stdio
     filetypes:
       - yaml
-    root_markers:
-      - configuration.yaml
-      - configuration.yml
+    root:
+      markers:
+        - configuration.yaml
+        - configuration.yml
   - id: hoon_ls
     package: hoon-language-server
     cmd:
       - hoon-language-server
     filetypes:
       - hoon
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: html
     package: html-lsp
     cmd:
@@ -11042,9 +11173,10 @@ servers:
       - --stdio
     filetypes:
       - html
-    root_markers:
-      - package.json
-      - .git
+    root:
+      markers:
+        - package.json
+        - .git
     init_options:
       provideFormatter: true
       embeddedLanguages:
@@ -11251,8 +11383,9 @@ servers:
       - vue
       - svelte
       - templ
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     priority: -5
   - id: hydra_lsp
     package: hydra-lsp
@@ -11260,8 +11393,9 @@ servers:
       - hydra-lsp
     filetypes:
       - yaml
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: hylo_ls
     package: hylo-language-server
     cmd:
@@ -11269,8 +11403,9 @@ servers:
       - --stdio
     filetypes:
       - hylo
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: hyprls
     package: hyprls
     cmd:
@@ -11278,8 +11413,9 @@ servers:
       - --stdio
     filetypes:
       - hyprlang
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: idris2_lsp
     cmd:
       - idris2-lsp
@@ -11292,9 +11428,10 @@ servers:
       - --stdio
     filetypes:
       - php
-    root_markers:
-      - .git
-      - composer.json
+    root:
+      markers:
+        - .git
+        - composer.json
     settings:
       intelephense:
         telemetry:
@@ -12036,20 +12173,22 @@ servers:
       - --stdio
     filetypes:
       - janet
-    root_markers:
-      - project.janet
-      - .git
+    root:
+      markers:
+        - project.janet
+        - .git
   - id: java_language_server
     package: java-language-server
     cmd:
       - java-language-server
     filetypes:
       - java
-    root_markers:
-      - build.gradle
-      - build.gradle.kts
-      - pom.xml
-      - .git
+    root:
+      markers:
+        - build.gradle
+        - build.gradle.kts
+        - pom.xml
+        - .git
     settings_schema:
       type: object
       properties:
@@ -13195,21 +13334,23 @@ servers:
       - jedi-language-server
     filetypes:
       - python
-    root_markers:
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - requirements.txt
-      - Pipfile
-      - .git
+    root:
+      markers:
+        - pyproject.toml
+        - setup.py
+        - setup.cfg
+        - requirements.txt
+        - Pipfile
+        - .git
   - id: jetls
     cmd:
       - jetls
       - serve
     filetypes:
       - julia
-    root_markers:
-      - Project.toml
+    root:
+      markers:
+        - Project.toml
     settings_schema:
       type: object
       properties:
@@ -13534,30 +13675,33 @@ servers:
       - jinja-lsp
     filetypes:
       - jinja
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: jls
     cmd:
       - jls
     filetypes:
       - java
-    root_markers:
-      - pom.xml
-      - build.gradle
-      - build.gradle.kts
-      - settings.gradle
-      - settings.gradle.kts
-      - WORKSPACE
-      - WORKSPACE.bazel
-      - .java-version
+    root:
+      markers:
+        - pom.xml
+        - build.gradle
+        - build.gradle.kts
+        - settings.gradle
+        - settings.gradle.kts
+        - WORKSPACE
+        - WORKSPACE.bazel
+        - .java-version
   - id: jqls
     package: jq-lsp
     cmd:
       - jq-lsp
     filetypes:
       - jq
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: jsonls
     package: json-lsp
     cmd:
@@ -13566,8 +13710,9 @@ servers:
     filetypes:
       - json
       - jsonc
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     init_options:
       provideFormatter: true
     priority: 10
@@ -13668,9 +13813,10 @@ servers:
     filetypes:
       - jsonnet
       - libsonnet
-    root_markers:
-      - jsonnetfile.json
-      - .git
+    root:
+      markers:
+        - jsonnetfile.json
+        - .git
   - id: julials
     package: julia-lsp
     cmd:
@@ -13703,9 +13849,10 @@ servers:
         \  "
     filetypes:
       - julia
-    root_markers:
-      - Project.toml
-      - JuliaProject.toml
+    root:
+      markers:
+        - Project.toml
+        - JuliaProject.toml
     settings_schema:
       type: object
       properties:
@@ -14027,15 +14174,17 @@ servers:
       - just-lsp
     filetypes:
       - just
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: kakehashi
     package: kakehashi
     cmd:
       - kakehashi
-    root_markers:
-      - kakehashi.toml
-      - .git
+    root:
+      markers:
+        - kakehashi.toml
+        - .git
     runnable: false
   - id: kcl
     package: kcl
@@ -14043,23 +14192,26 @@ servers:
       - kcl-language-server
     filetypes:
       - kcl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: kconfig_lsp
     cmd:
       - kconfig-lsp
     filetypes:
       - kconfig
-    root_markers:
-      - .git
-      - Kconfig
+    root:
+      markers:
+        - .git
+        - Kconfig
   - id: kdl_lsp
     cmd:
       - kdl-lsp
     filetypes:
       - kdl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: kmp_lsp
     cmd:
       - kmp-lsp
@@ -14067,14 +14219,15 @@ servers:
       - kotlin
       - java
       - swift
-    root_markers:
-      - .git
-      - settings.gradle
-      - settings.gradle.kts
-      - pom.xml
-      - build.gradle
-      - build.gradle.kts
-      - Package.swift
+    root:
+      markers:
+        - .git
+        - settings.gradle
+        - settings.gradle.kts
+        - pom.xml
+        - build.gradle
+        - build.gradle.kts
+        - Package.swift
   - id: koka
     cmd:
       - koka
@@ -14082,21 +14235,23 @@ servers:
       - --lsstdio
     filetypes:
       - koka
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: kotlin_language_server
     package: kotlin-language-server
     cmd:
       - kotlin-language-server
     filetypes:
       - kotlin
-    root_markers:
-      - settings.gradle
-      - settings.gradle.kts
-      - build.xml
-      - pom.xml
-      - build.gradle
-      - build.gradle.kts
+    root:
+      markers:
+        - settings.gradle
+        - settings.gradle.kts
+        - build.xml
+        - pom.xml
+        - build.gradle
+        - build.gradle.kts
     priority: 10
     settings_schema:
       type: object
@@ -14297,21 +14452,23 @@ servers:
       - --stdio
     filetypes:
       - kotlin
-    root_markers:
-      - settings.gradle
-      - settings.gradle.kts
-      - pom.xml
-      - build.gradle
-      - build.gradle.kts
-      - workspace.json
+    root:
+      markers:
+        - settings.gradle
+        - settings.gradle.kts
+        - pom.xml
+        - build.gradle
+        - build.gradle.kts
+        - workspace.json
   - id: kulala_ls
     cmd:
       - kulala-ls
       - --stdio
     filetypes:
       - http
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: laravel_ls
     package: laravel-ls
     cmd:
@@ -14319,8 +14476,9 @@ servers:
     filetypes:
       - php
       - blade
-    root_markers:
-      - artisan
+    root:
+      markers:
+        - artisan
     priority: 5
   - id: laravel_lsp
     package: laravel_lsp
@@ -14346,8 +14504,9 @@ servers:
       - lelwel-ls
     filetypes:
       - llw
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: lemminx
     package: lemminx
     cmd:
@@ -14358,8 +14517,9 @@ servers:
       - xsl
       - xslt
       - svg
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     priority: 10
   - id: lexical
     package: lexical
@@ -14370,9 +14530,10 @@ servers:
       - eelixir
       - heex
       - surface
-    root_markers:
-      - mix.exs
-      - .git
+    root:
+      markers:
+        - mix.exs
+        - .git
   - id: lsp_ai
     cmd:
       - lsp-ai
@@ -14400,8 +14561,9 @@ servers:
       - xhtml
       - mail
       - text
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings:
       ltex:
         enabled: {}
@@ -15713,8 +15875,9 @@ servers:
       - text
       - typst
       - xhtml
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings:
       ltex:
         enabled:
@@ -18389,8 +18552,9 @@ servers:
       - lsp
     filetypes:
       - luau
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings_schema:
       type: object
       properties:
@@ -18893,8 +19057,9 @@ servers:
     filetypes:
       - javascript
       - html
-    root_markers:
-      - sfdx-project.json
+    root:
+      markers:
+        - sfdx-project.json
     init_options:
       embeddedLanguages:
         javascript: true
@@ -18904,19 +19069,21 @@ servers:
       - --stdio
     filetypes:
       - asm68k
-    root_markers:
-      - Makefile
-      - .git
+    root:
+      markers:
+        - Makefile
+        - .git
   - id: markdown_oxide
     package: markdown-oxide
     cmd:
       - markdown-oxide
     filetypes:
       - markdown
-    root_markers:
-      - .git
-      - .obsidian
-      - .moxide.toml
+    root:
+      markers:
+        - .git
+        - .obsidian
+        - .moxide.toml
   - id: marko-js
     package: marko-language-server
     cmd:
@@ -18924,8 +19091,9 @@ servers:
       - --stdio
     filetypes:
       - marko
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: marksman
     package: marksman
     cmd:
@@ -18934,10 +19102,15 @@ servers:
     filetypes:
       - markdown
       - markdown.mdx
-    root_markers:
-      - .marksman.toml
-      - .git
-    root_strategy: document-dir
+    root:
+      markers:
+        - .marksman.toml
+        - .git
+        - .hg
+        - .svn
+        - .jj
+      pick: topmost
+      when_none: single-file
     priority: 10
   - id: matlab_ls
     package: matlab-language-server
@@ -18959,8 +19132,9 @@ servers:
       - --stdio
     filetypes:
       - mdx
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
     init_options:
       typescript: {}
     priority: 10
@@ -18976,12 +19150,13 @@ servers:
       - metals
     filetypes:
       - scala
-    root_markers:
-      - build.sbt
-      - build.sc
-      - build.gradle
-      - build.gradle.kts
-      - pom.xml
+    root:
+      markers:
+        - build.sbt
+        - build.sc
+        - build.gradle
+        - build.gradle.kts
+        - pom.xml
     init_options:
       statusBarProvider: show-message
       isHttpEnabled: true
@@ -18993,54 +19168,60 @@ servers:
       - --stdio
     filetypes:
       - microcad
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: millet
     package: millet
     cmd:
       - millet
     filetypes:
       - sml
-    root_markers:
-      - millet.toml
+    root:
+      markers:
+        - millet.toml
   - id: mint
     cmd:
       - mint
       - ls
     filetypes:
       - mint
-    root_markers:
-      - mint.json
-      - .git
+    root:
+      markers:
+        - mint.json
+        - .git
   - id: mise
     cmd:
       - mise
       - lsp
     filetypes:
       - toml
-    root_markers:
-      - mise.toml
-      - .mise.toml
-      - mise.local.toml
-      - .mise.local.toml
-      - mise/config.toml
-      - .mise/config.toml
-      - .config/mise/config.toml
+    root:
+      markers:
+        - mise.toml
+        - .mise.toml
+        - mise.local.toml
+        - .mise.local.toml
+        - mise/config.toml
+        - .mise/config.toml
+        - .config/mise/config.toml
   - id: mlir_lsp_server
     cmd:
       - mlir-lsp-server
     filetypes:
       - mlir
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: mlir_pdll_lsp_server
     cmd:
       - mlir-pdll-lsp-server
     filetypes:
       - pdll
-    root_markers:
-      - pdll_compile_commands.yml
-      - .git
+    root:
+      markers:
+        - pdll_compile_commands.yml
+        - .git
   - id: mm0_ls
     package: metamath-zero-lsp
     cmd:
@@ -19048,18 +19229,20 @@ servers:
       - server
     filetypes:
       - metamath-zero
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: mojo
     cmd:
       - mojo-lsp-server
     filetypes:
       - mojo
-    root_markers:
-      - pixi.toml
-      - pixi.lock
-      - .git
+    root:
+      markers:
+        - pixi.toml
+        - pixi.lock
+        - .git
   - id: motoko_lsp
     package: motoko-lsp
     cmd:
@@ -19067,9 +19250,10 @@ servers:
       - --stdio
     filetypes:
       - motoko
-    root_markers:
-      - dfx.json
-      - .git
+    root:
+      markers:
+        - dfx.json
+        - .git
     init_options:
       formatter: auto
   - id: move_analyzer
@@ -19078,8 +19262,9 @@ servers:
       - move-analyzer
     filetypes:
       - move
-    root_markers:
-      - Move.toml
+    root:
+      markers:
+        - Move.toml
   - id: mpls
     package: mpls
     cmd:
@@ -19091,9 +19276,10 @@ servers:
       - --no-auto
     filetypes:
       - markdown
-    root_markers:
-      - .marksman.toml
-      - .git
+    root:
+      markers:
+        - .marksman.toml
+        - .git
   - id: ms_terraform_lsp
     package: ms-terraform-lsp
     cmd:
@@ -19101,9 +19287,10 @@ servers:
       - serve
     filetypes:
       - terraform
-    root_markers:
-      - .terraform
-      - .git
+    root:
+      markers:
+        - .terraform
+        - .git
   - id: msbuild_project_tools_server
     cmd:
       - dotnet
@@ -19124,15 +19311,17 @@ servers:
     filetypes:
       - muttrc
       - neomuttrc
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: nelua_lsp
     filetypes:
       - nelua
-    root_markers:
-      - Makefile
-      - .git
-      - "*.nelua"
+    root:
+      markers:
+        - Makefile
+        - .git
+        - "*.nelua"
     runnable: false
   - id: neocmake
     package: neocmakelsp
@@ -19141,20 +19330,22 @@ servers:
       - stdio
     filetypes:
       - cmake
-    root_markers:
-      - .neocmake.toml
-      - .git
-      - build
-      - cmake
+    root:
+      markers:
+        - .neocmake.toml
+        - .git
+        - build
+        - cmake
   - id: nextflow_ls
     package: nextflow-language-server
     cmd:
       - nextflow-language-server
     filetypes:
       - nextflow
-    root_markers:
-      - nextflow.config
-      - .git
+    root:
+      markers:
+        - nextflow.config
+        - .git
     settings:
       nextflow:
         files:
@@ -19172,18 +19363,20 @@ servers:
       - eelixir
       - heex
       - surface
-    root_markers:
-      - mix.exs
-      - .git
+    root:
+      markers:
+        - mix.exs
+        - .git
   - id: nginx_language_server
     package: nginx-language-server
     cmd:
       - nginx-language-server
     filetypes:
       - nginx
-    root_markers:
-      - nginx.conf
-      - .git
+    root:
+      markers:
+        - nginx.conf
+        - .git
   - id: nickel_ls
     package: nickel-lang-lsp
     cmd:
@@ -19191,8 +19384,9 @@ servers:
     filetypes:
       - ncl
       - nickel
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings_schema:
       type: object
       properties:
@@ -19219,9 +19413,10 @@ servers:
       - nil
     filetypes:
       - nix
-    root_markers:
-      - flake.nix
-      - .git
+    root:
+      markers:
+        - flake.nix
+        - .git
     priority: 10
     settings_schema:
       type: object
@@ -19291,9 +19486,10 @@ servers:
       - nixd
     filetypes:
       - nix
-    root_markers:
-      - flake.nix
-      - .git
+    root:
+      markers:
+        - flake.nix
+        - .git
     settings_schema:
       type: object
       properties:
@@ -19329,9 +19525,10 @@ servers:
       - --stdio
     filetypes:
       - nlp
-    root_markers:
-      - spec
-      - .git
+    root:
+      markers:
+        - spec
+        - .git
   - id: nomad_lsp
     cmd:
       - nomad-lsp
@@ -19345,8 +19542,9 @@ servers:
       - langserver
     filetypes:
       - ttcn
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: nushell
     cmd:
       - nu
@@ -19360,9 +19558,10 @@ servers:
     filetypes:
       - json
       - jsonc
-    root_markers:
-      - nx.json
-      - .git
+    root:
+      markers:
+        - nx.json
+        - .git
   - id: ocamllsp
     package: ocaml-lsp
     cmd:
@@ -20352,16 +20551,18 @@ servers:
       - opencl-language-server
     filetypes:
       - opencl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     priority: 10
   - id: openscad_ls
     cmd:
       - openscad-language-server
     filetypes:
       - openscad
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: openscad_lsp
     package: openscad-lsp
     cmd:
@@ -20369,8 +20570,9 @@ servers:
       - --stdio
     filetypes:
       - openscad
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: oso
     cmd:
       - oso-cloud
@@ -20420,8 +20622,9 @@ servers:
       - pact-lsp
     filetypes:
       - pact
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: panache
     package: panache
     cmd:
@@ -20431,12 +20634,13 @@ servers:
       - markdown
       - quarto
       - rmd
-    root_markers:
-      - .panache.toml
-      - panache.toml
-      - _quarto.yml
-      - _bookdown.yml
-      - .git
+    root:
+      markers:
+        - .panache.toml
+        - panache.toml
+        - _quarto.yml
+        - _bookdown.yml
+        - .git
   - id: pasls
     cmd:
       - pasls
@@ -20448,20 +20652,22 @@ servers:
       - pbls
     filetypes:
       - proto
-    root_markers:
-      - .pbls.toml
-      - .git
+    root:
+      markers:
+        - .pbls.toml
+        - .git
   - id: perl_lsp
     package: perl-lsp
     cmd:
       - perl-lsp
     filetypes:
       - perl
-    root_markers:
-      - cpanfile
-      - Makefile.PL
-      - Build.PL
-      - .git
+    root:
+      markers:
+        - cpanfile
+        - Makefile.PL
+        - Build.PL
+        - .git
   - id: perlls
     cmd:
       - perl
@@ -20473,8 +20679,9 @@ servers:
       - --nostdio 0
     filetypes:
       - perl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings:
       perl:
         perlCmd: perl
@@ -20599,8 +20806,9 @@ servers:
       - perlnavigator
     filetypes:
       - perl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     priority: 10
     settings_schema:
       type: object
@@ -20754,8 +20962,9 @@ servers:
       - pls
     filetypes:
       - perl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings:
       perl:
         perlcritic:
@@ -20866,8 +21075,9 @@ servers:
       - pest-language-server
     filetypes:
       - pest
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: phan
     cmd:
       - phan
@@ -20887,10 +21097,11 @@ servers:
       - php-lsp
     filetypes:
       - php
-    root_markers:
-      - composer.json
-      - .git
-    workspace_required: true
+    root:
+      markers:
+        - composer.json
+        - .git
+      when_none: not-offered
   - id: phpactor
     package: phpactor
     cmd:
@@ -20898,12 +21109,13 @@ servers:
       - language-server
     filetypes:
       - php
-    root_markers:
-      - .git
-      - composer.json
-      - .phpactor.json
-      - .phpactor.yml
-    workspace_required: true
+    root:
+      markers:
+        - .git
+        - composer.json
+        - .phpactor.json
+        - .phpactor.yml
+      when_none: not-offered
   - id: phpantom_lsp
     package: phpantom_lsp
     cmd:
@@ -20911,10 +21123,11 @@ servers:
     filetypes:
       - php
       - blade
-    root_markers:
-      - .phpantom.toml
-      - .git
-      - composer.json
+    root:
+      markers:
+        - .phpantom.toml
+        - .git
+        - composer.json
   - id: phptools
     package: devsense-php-ls
     cmd:
@@ -20938,9 +21151,10 @@ servers:
     filetypes:
       - pkl
       - pcf
-    root_markers:
-      - PklProject
-      - .git
+    root:
+      markers:
+        - PklProject
+        - .git
   - id: please
     cmd:
       - plz
@@ -20948,30 +21162,34 @@ servers:
       - lps
     filetypes:
       - bzl
-    root_markers:
-      - .plzconfig
+    root:
+      markers:
+        - .plzconfig
   - id: pli
     cmd:
       - pli_language_server
     filetypes:
       - pli
-    root_markers:
-      - .pliplugin
+    root:
+      markers:
+        - .pliplugin
   - id: pony_lsp
     cmd:
       - pony-lsp
     filetypes:
       - pony
-    root_markers:
-      - corral.json
-      - .git
+    root:
+      markers:
+        - corral.json
+        - .git
   - id: poryscript_pls
     cmd:
       - poryscript-pls
     filetypes:
       - pory
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: postgres_lsp
     package: postgres-language-server
     cmd:
@@ -20979,16 +21197,18 @@ servers:
       - lsp-proxy
     filetypes:
       - sql
-    root_markers:
-      - postgres-language-server.jsonc
-    workspace_required: true
+    root:
+      markers:
+        - postgres-language-server.jsonc
+      when_none: not-offered
   - id: powershell_es
     package: powershell-editor-services
     filetypes:
       - ps1
-    root_markers:
-      - PSScriptAnalyzerSettings.psd1
-      - .git
+    root:
+      markers:
+        - PSScriptAnalyzerSettings.psd1
+        - .git
     init_options:
       enableProfileLoading: false
     settings_schema:
@@ -21359,9 +21579,10 @@ servers:
       - --stdio
     filetypes:
       - prisma
-    root_markers:
-      - .git
-      - package.json
+    root:
+      markers:
+        - .git
+        - package.json
     settings:
       prisma:
         prismaFmtBinPath: ""
@@ -21379,8 +21600,9 @@ servers:
       - stdio
     filetypes:
       - prolog
-    root_markers:
-      - pack.pl
+    root:
+      markers:
+        - pack.pl
     runnable: false
   - id: prosemd_lsp
     package: prosemd-lsp
@@ -21389,16 +21611,18 @@ servers:
       - --stdio
     filetypes:
       - markdown
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: protols
     package: protols
     cmd:
       - protols
     filetypes:
       - proto
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: psalm
     package: psalm
     cmd:
@@ -21406,9 +21630,10 @@ servers:
       - --language-server
     filetypes:
       - php
-    root_markers:
-      - psalm.xml
-      - psalm.xml.dist
+    root:
+      markers:
+        - psalm.xml
+        - psalm.xml.dist
     settings_schema:
       type: object
       properties:
@@ -21525,8 +21750,9 @@ servers:
       - pug-lsp
     filetypes:
       - pug
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
   - id: puppet
     package: puppet-editor-services
     cmd:
@@ -21534,11 +21760,12 @@ servers:
       - --stdio
     filetypes:
       - puppet
-    root_markers:
-      - manifests
-      - .puppet-lint.rc
-      - hiera.yaml
-      - .git
+    root:
+      markers:
+        - manifests
+        - .puppet-lint.rc
+        - hiera.yaml
+        - .git
     settings_schema:
       type: object
       properties:
@@ -21711,13 +21938,14 @@ servers:
       - --stdio
     filetypes:
       - purescript
-    root_markers:
-      - bower.json
-      - flake.nix
-      - psc-package.json
-      - shell.nix
-      - spago.dhall
-      - spago.yaml
+    root:
+      markers:
+        - bower.json
+        - flake.nix
+        - psc-package.json
+        - shell.nix
+        - spago.dhall
+        - spago.yaml
     settings_schema:
       type: object
       properties:
@@ -21877,13 +22105,14 @@ servers:
       - pylsp
     filetypes:
       - python
-    root_markers:
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - requirements.txt
-      - Pipfile
-      - .git
+    root:
+      markers:
+        - pyproject.toml
+        - setup.py
+        - setup.cfg
+        - requirements.txt
+        - Pipfile
+        - .git
     settings_schema:
       type: object
       properties:
@@ -22372,13 +22601,14 @@ servers:
       - --server
     filetypes:
       - python
-    root_markers:
-      - setup.py
-      - tox.ini
-      - requirements.txt
-      - Pipfile
-      - pyproject.toml
-      - .git
+    root:
+      markers:
+        - setup.py
+        - tox.ini
+        - requirements.txt
+        - Pipfile
+        - pyproject.toml
+        - .git
     settings:
       python:
         diagnostics: true
@@ -22392,8 +22622,9 @@ servers:
       - persistent
     filetypes:
       - python
-    root_markers:
-      - .pyre_configuration
+    root:
+      markers:
+        - .pyre_configuration
   - id: pyrefly
     package: pyrefly
     cmd:
@@ -22401,14 +22632,15 @@ servers:
       - lsp
     filetypes:
       - python
-    root_markers:
-      - pyrefly.toml
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - requirements.txt
-      - Pipfile
-      - .git
+    root:
+      markers:
+        - pyrefly.toml
+        - pyproject.toml
+        - setup.py
+        - setup.cfg
+        - requirements.txt
+        - Pipfile
+        - .git
   - id: pyright
     package: pyright
     cmd:
@@ -22416,14 +22648,15 @@ servers:
       - --stdio
     filetypes:
       - python
-    root_markers:
-      - pyrightconfig.json
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - requirements.txt
-      - Pipfile
-      - .git
+    root:
+      markers:
+        - pyrightconfig.json
+        - pyproject.toml
+        - setup.py
+        - setup.cfg
+        - requirements.txt
+        - Pipfile
+        - .git
     settings:
       pyright:
         disableTaggedHints: true
@@ -23602,12 +23835,13 @@ servers:
       - pytest-language-server
     filetypes:
       - python
-    root_markers:
-      - pytest.ini
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - .git
+    root:
+      markers:
+        - pytest.ini
+        - pyproject.toml
+        - setup.py
+        - setup.cfg
+        - .git
   - id: qmlls
     package: qmlls
     cmd:
@@ -23615,8 +23849,9 @@ servers:
     filetypes:
       - qml
       - qmljs
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: quick_lint_js
     package: quick-lint-js
     cmd:
@@ -23625,10 +23860,11 @@ servers:
     filetypes:
       - javascript
       - typescript
-    root_markers:
-      - package.json
-      - jsconfig.json
-      - .git
+    root:
+      markers:
+        - package.json
+        - jsconfig.json
+        - .git
   - id: r_language_server
     package: r-languageserver
     cmd:
@@ -23697,14 +23933,16 @@ servers:
     filetypes:
       - racket
       - scheme
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: raku_navigator
     package: raku-navigator
     filetypes:
       - raku
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: reason_ls
     package: reason-language-server
@@ -23712,9 +23950,10 @@ servers:
       - reason-language-server
     filetypes:
       - reason
-    root_markers:
-      - bsconfig.json
-      - .git
+    root:
+      markers:
+        - bsconfig.json
+        - .git
   - id: regal
     package: regal
     cmd:
@@ -23736,15 +23975,16 @@ servers:
       - --stdio
     filetypes:
       - markdown
-    root_markers:
-      - .remarkrc
-      - .remarkrc.json
-      - .remarkrc.js
-      - .remarkrc.cjs
-      - .remarkrc.mjs
-      - .remarkrc.yml
-      - .remarkrc.yaml
-      - .remarkignore
+    root:
+      markers:
+        - .remarkrc
+        - .remarkrc.json
+        - .remarkrc.js
+        - .remarkrc.cjs
+        - .remarkrc.mjs
+        - .remarkrc.yml
+        - .remarkrc.yaml
+        - .remarkignore
   - id: rescriptls
     package: rescript-language-server
     cmd:
@@ -23752,10 +23992,11 @@ servers:
       - --stdio
     filetypes:
       - rescript
-    root_markers:
-      - bsconfig.json
-      - rescript.json
-      - .git
+    root:
+      markers:
+        - bsconfig.json
+        - rescript.json
+        - .git
     init_options:
       extensionConfiguration:
         askToStartBuild: false
@@ -23880,11 +24121,12 @@ servers:
       - language-server
     filetypes:
       - robot
-    root_markers:
-      - robot.toml
-      - pyproject.toml
-      - Pipfile
-      - .git
+    root:
+      markers:
+        - robot.toml
+        - pyproject.toml
+        - Pipfile
+        - .git
     priority: 10
   - id: robotframework_ls
     package: robotframework-lsp
@@ -23892,20 +24134,22 @@ servers:
       - robotframework_ls
     filetypes:
       - robot
-    root_markers:
-      - robotidy.toml
-      - pyproject.toml
-      - conda.yaml
-      - robot.yaml
-      - .git
+    root:
+      markers:
+        - robotidy.toml
+        - pyproject.toml
+        - conda.yaml
+        - robot.yaml
+        - .git
   - id: roc_ls
     package: roc_language_server
     cmd:
       - roc_language_server
     filetypes:
       - roc
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: rome
     cmd:
       - rome
@@ -23916,10 +24160,11 @@ servers:
       - json
       - typescript
       - typescriptreact
-    root_markers:
-      - package.json
-      - node_modules
-      - .git
+    root:
+      markers:
+        - package.json
+        - node_modules
+        - .git
     settings_schema:
       type: object
       properties:
@@ -23993,8 +24238,9 @@ servers:
       - --stdio
     filetypes:
       - spec
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: rubocop
     package: rubocop
     cmd:
@@ -24002,9 +24248,10 @@ servers:
       - --lsp
     filetypes:
       - ruby
-    root_markers:
-      - Gemfile
-      - .git
+    root:
+      markers:
+        - Gemfile
+        - .git
   - id: ruby_lsp
     package: ruby-lsp
     cmd:
@@ -24012,9 +24259,10 @@ servers:
     filetypes:
       - ruby
       - eruby
-    root_markers:
-      - Gemfile
-      - .git
+    root:
+      markers:
+        - Gemfile
+        - .git
     init_options:
       formatter: auto
     priority: 10
@@ -24293,11 +24541,12 @@ servers:
       - server
     filetypes:
       - python
-    root_markers:
-      - pyproject.toml
-      - ruff.toml
-      - .ruff.toml
-      - .git
+    root:
+      markers:
+        - pyproject.toml
+        - ruff.toml
+        - .ruff.toml
+        - .git
     settings_schema:
       type: object
       properties:
@@ -24707,10 +24956,11 @@ servers:
       - ruff-lsp
     filetypes:
       - python
-    root_markers:
-      - pyproject.toml
-      - ruff.toml
-      - .git
+    root:
+      markers:
+        - pyproject.toml
+        - ruff.toml
+        - .git
     settings_schema:
       type: object
       properties:
@@ -24897,15 +25147,17 @@ servers:
       - server
     filetypes:
       - markdown
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: rune_languageserver
     cmd:
       - rune-languageserver
     filetypes:
       - rune
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: rust_analyzer
     package: rust-analyzer
     cmd:
@@ -24933,7 +25185,10 @@ servers:
             enable: true
           updateTest:
             enable: true
-    root_strategy: cargo-workspace
+    root:
+      markers:
+        - Cargo.toml
+        - Cargo.lock
     priority: 10
     init_options:
       cargo:
@@ -26606,8 +26861,9 @@ servers:
       - salt_lsp_server
     filetypes:
       - sls
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: scheme_langserver
     cmd:
@@ -26617,34 +26873,38 @@ servers:
       - disable
     filetypes:
       - scheme
-    root_markers:
-      - Akku.manifest
-      - .git
+    root:
+      markers:
+        - Akku.manifest
+        - .git
   - id: scry
     cmd:
       - scry
     filetypes:
       - crystal
-    root_markers:
-      - shard.yml
-      - .git
+    root:
+      markers:
+        - shard.yml
+        - .git
   - id: selene3p_ls
     cmd:
       - selene-3p-language-server
     filetypes:
       - lua
-    root_markers:
-      - selene.toml
+    root:
+      markers:
+        - selene.toml
   - id: serve_d
     package: serve-d
     cmd:
       - serve-d
     filetypes:
       - d
-    root_markers:
-      - dub.json
-      - dub.sdl
-      - .git
+    root:
+      markers:
+        - dub.json
+        - dub.sdl
+        - .git
   - id: shopify_theme_ls
     package: shopify-cli
     cmd:
@@ -26653,11 +26913,12 @@ servers:
       - language-server
     filetypes:
       - liquid
-    root_markers:
-      - .shopifyignore
-      - .theme-check.yml
-      - .theme-check.yaml
-      - shopify.theme.toml
+    root:
+      markers:
+        - .shopifyignore
+        - .theme-check.yml
+        - .theme-check.yaml
+        - shopify.theme.toml
     priority: 10
   - id: shuck
     package: shuck
@@ -26668,9 +26929,10 @@ servers:
       - bash
       - sh
       - zsh
-    root_markers:
-      - .shuck.toml
-      - .git
+    root:
+      markers:
+        - .shuck.toml
+        - .git
   - id: sixtyfps
     cmd:
       - sixtyfps-lsp
@@ -26683,9 +26945,10 @@ servers:
     filetypes:
       - systemverilog
       - verilog
-    root_markers:
-      - .git
-      - .slang
+    root:
+      markers:
+        - .git
+        - .slang
   - id: slangd
     package: slang
     cmd:
@@ -26693,18 +26956,20 @@ servers:
     filetypes:
       - hlsl
       - shaderslang
-    root_markers:
-      - slangdconfig.json
-      - .clang-format
-      - .git
+    root:
+      markers:
+        - slangdconfig.json
+        - .clang-format
+        - .git
   - id: slint_lsp
     package: slint-lsp
     cmd:
       - slint-lsp
     filetypes:
       - slint
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: smarty_ls
     cmd:
       - smarty-language-server
@@ -26725,11 +26990,12 @@ servers:
       - smithy-language-server:0.8.0
     filetypes:
       - smithy
-    root_markers:
-      - smithy-build.json
-      - build.gradle
-      - build.gradle.kts
-      - .git
+    root:
+      markers:
+        - smithy-build.json
+        - build.gradle
+        - build.gradle.kts
+        - .git
     init_options:
       statusBarProvider: show-message
       isHttpEnabled: true
@@ -26744,8 +27010,9 @@ servers:
       - --stdio
     filetypes:
       - ss
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
     runnable: false
   - id: snyk_ls
     package: snyk-ls
@@ -26785,9 +27052,10 @@ servers:
       - terraform-vars
       - typescript
       - yaml
-    root_markers:
-      - .git
-      - .snyk
+    root:
+      markers:
+        - .git
+        - .snyk
     init_options:
       activateSnykOpenSource: "true"
       activateSnykCode: "false"
@@ -26804,8 +27072,9 @@ servers:
       - evm
     filetypes:
       - solidity
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: solargraph
     package: solargraph
     cmd:
@@ -26813,9 +27082,10 @@ servers:
       - stdio
     filetypes:
       - ruby
-    root_markers:
-      - Gemfile
-      - .git
+    root:
+      markers:
+        - Gemfile
+        - .git
     settings:
       solargraph:
         diagnostics: true
@@ -26965,9 +27235,10 @@ servers:
       - --stdio
     filetypes:
       - solidity
-    root_markers:
-      - .git
-      - package.json
+    root:
+      markers:
+        - .git
+        - package.json
     settings:
       solidity:
         includePath: ""
@@ -26979,16 +27250,17 @@ servers:
       - --stdio
     filetypes:
       - solidity
-    root_markers:
-      - hardhat.config.js
-      - hardhat.config.ts
-      - foundry.toml
-      - remappings.txt
-      - truffle.js
-      - truffle-config.js
-      - ape-config.yaml
-      - .git
-      - package.json
+    root:
+      markers:
+        - hardhat.config.js
+        - hardhat.config.ts
+        - foundry.toml
+        - remappings.txt
+        - truffle.js
+        - truffle-config.js
+        - ape-config.yaml
+        - .git
+        - package.json
     settings_schema:
       type: object
       properties:
@@ -27113,16 +27385,17 @@ servers:
       - --stdio
     filetypes:
       - solidity
-    root_markers:
-      - hardhat.config.js
-      - hardhat.config.ts
-      - foundry.toml
-      - remappings.txt
-      - truffle.js
-      - truffle-config.js
-      - ape-config.yaml
-      - .git
-      - package.json
+    root:
+      markers:
+        - hardhat.config.js
+        - hardhat.config.ts
+        - foundry.toml
+        - remappings.txt
+        - truffle.js
+        - truffle-config.js
+        - ape-config.yaml
+        - .git
+        - package.json
     priority: 10
   - id: somesass_ls
     package: some-sass-language-server
@@ -27132,9 +27405,10 @@ servers:
     filetypes:
       - scss
       - sass
-    root_markers:
-      - .git
-      - .package.json
+    root:
+      markers:
+        - .git
+        - .package.json
     settings:
       somesass:
         suggestAllFromOpenDocument: true
@@ -27147,9 +27421,10 @@ servers:
       - --lsp
     filetypes:
       - ruby
-    root_markers:
-      - Gemfile
-      - .git
+    root:
+      markers:
+        - Gemfile
+        - .git
     settings_schema:
       type: object
       properties:
@@ -27722,8 +27997,9 @@ servers:
       - spade-language-server
     filetypes:
       - spade
-    root_markers:
-      - swim.toml
+    root:
+      markers:
+        - swim.toml
   - id: spectral
     package: spectral-language-server
     cmd:
@@ -27733,11 +28009,12 @@ servers:
       - yaml
       - json
       - yml
-    root_markers:
-      - .spectral.yaml
-      - .spectral.yml
-      - .spectral.json
-      - .spectral.js
+    root:
+      markers:
+        - .spectral.yaml
+        - .spectral.yml
+        - .spectral.json
+        - .spectral.js
     settings:
       enable: true
       run: onType
@@ -27796,8 +28073,9 @@ servers:
       - --stdio
     filetypes:
       - mcfunction
-    root_markers:
-      - pack.mcmeta
+    root:
+      markers:
+        - pack.mcmeta
   - id: sqlls
     package: sqlls
     cmd:
@@ -27808,8 +28086,9 @@ servers:
     filetypes:
       - sql
       - mysql
-    root_markers:
-      - .sqllsrc.json
+    root:
+      markers:
+        - .sqllsrc.json
     settings_schema:
       type: object
       properties:
@@ -27831,8 +28110,9 @@ servers:
     filetypes:
       - sql
       - mysql
-    root_markers:
-      - config.yml
+    root:
+      markers:
+        - config.yml
     priority: 10
   - id: sqruff
     package: sqruff
@@ -27841,9 +28121,10 @@ servers:
       - lsp
     filetypes:
       - sql
-    root_markers:
-      - .sqruff
-      - .git
+    root:
+      markers:
+        - .sqruff
+        - .git
   - id: stan_ls
     package: stan-language-server
     cmd:
@@ -27851,8 +28132,9 @@ servers:
       - --stdio
     filetypes:
       - stan
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: standardrb
     package: standardrb
     cmd:
@@ -27860,9 +28142,10 @@ servers:
       - --lsp
     filetypes:
       - ruby
-    root_markers:
-      - Gemfile
-      - .git
+    root:
+      markers:
+        - Gemfile
+        - .git
   - id: starlark_rust
     package: starlark-rust
     cmd:
@@ -27872,18 +28155,20 @@ servers:
       - star
       - bzl
       - BUILD.bazel
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: starpls
     package: starpls
     cmd:
       - starpls
     filetypes:
       - bzl
-    root_markers:
-      - WORKSPACE
-      - WORKSPACE.bazel
-      - MODULE.bazel
+    root:
+      markers:
+        - WORKSPACE
+        - WORKSPACE.bazel
+        - MODULE.bazel
     priority: 10
   - id: statix
     package: statix
@@ -27893,9 +28178,10 @@ servers:
       - --stdin
     filetypes:
       - nix
-    root_markers:
-      - flake.nix
-      - .git
+    root:
+      markers:
+        - flake.nix
+        - .git
   - id: steep
     package: steep
     cmd:
@@ -27904,9 +28190,10 @@ servers:
     filetypes:
       - ruby
       - eruby
-    root_markers:
-      - Steepfile
-      - .git
+    root:
+      markers:
+        - Steepfile
+        - .git
   - id: stimulus_ls
     package: stimulus-language-server
     cmd:
@@ -27918,9 +28205,10 @@ servers:
       - eruby
       - blade
       - php
-    root_markers:
-      - Gemfile
-      - .git
+    root:
+      markers:
+        - Gemfile
+        - .git
   - id: stylelint_lsp
     package: stylelint-language-server
     cmd:
@@ -28106,10 +28394,11 @@ servers:
       - --lsp
     filetypes:
       - lua
-    root_markers:
-      - .stylua.toml
-      - stylua.toml
-      - .editorconfig
+    root:
+      markers:
+        - .stylua.toml
+        - stylua.toml
+        - .editorconfig
     settings_schema:
       type: object
       properties:
@@ -28170,9 +28459,10 @@ servers:
       - stylua-3p-language-server
     filetypes:
       - lua
-    root_markers:
-      - .stylua.toml
-      - stylua.toml
+    root:
+      markers:
+        - .stylua.toml
+        - stylua.toml
   - id: superhtml
     package: superhtml
     cmd:
@@ -28181,8 +28471,9 @@ servers:
     filetypes:
       - superhtml
       - html
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: svelte
     package: svelte-language-server
     cmd:
@@ -28572,9 +28863,10 @@ servers:
     filetypes:
       - verilog
       - systemverilog
-    root_markers:
-      - .svlangserver
-      - .git
+    root:
+      markers:
+        - .svlangserver
+        - .git
     settings:
       systemverilog:
         includeIndexing:
@@ -28686,19 +28978,21 @@ servers:
     filetypes:
       - verilog
       - systemverilog
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: swift_mesonls
     cmd:
       - Swift-MesonLSP
       - --lsp
     filetypes:
       - meson
-    root_markers:
-      - meson.build
-      - meson_options.txt
-      - meson.options
-      - .git
+    root:
+      markers:
+        - meson.build
+        - meson_options.txt
+        - meson.options
+        - .git
   - id: symfony_lsp
     package: symfony-lsp
     cmd:
@@ -28706,10 +29000,11 @@ servers:
     filetypes:
       - php
       - twig
-    root_markers:
-      - composer.json
-      - .git
-    workspace_required: true
+    root:
+      markers:
+        - composer.json
+        - .git
+      when_none: not-offered
     settings:
       symfonyLsp:
         phpCommand:
@@ -28737,10 +29032,11 @@ servers:
       - lsp
     filetypes:
       - ruby
-    root_markers:
-      - .streerc
-      - Gemfile
-      - .git
+    root:
+      markers:
+        - .streerc
+        - Gemfile
+        - .git
   - id: sysml_lsp
     cmd:
       - sysml-lsp
@@ -28748,9 +29044,9 @@ servers:
     filetypes:
       - sysml
       - kerml
-    root_markers:
-      - .git
-    workspace_required: false
+    root:
+      markers:
+        - .git
   - id: systemd_lsp
     package: systemd-lsp
     cmd:
@@ -28762,8 +29058,9 @@ servers:
       - tabby-agent
       - --lsp
       - --stdio
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: tailwindcss
     package: tailwindcss-language-server
@@ -28821,7 +29118,13 @@ servers:
       - vue
       - svelte
       - templ
-    workspace_required: true
+    root:
+      when_none: not-offered
+      markers:
+        - tailwind.config.js
+        - tailwind.config.cjs
+        - tailwind.config.mjs
+        - tailwind.config.ts
     settings:
       tailwindCSS:
         validate: true
@@ -28847,11 +29150,6 @@ servers:
           htmlangular: html
           templ: html
     priority: -10
-    root_markers:
-      - tailwind.config.js
-      - tailwind.config.cjs
-      - tailwind.config.mjs
-      - tailwind.config.ts
     settings_schema:
       type: object
       properties:
@@ -29052,17 +29350,19 @@ servers:
       - stdio
     filetypes:
       - toml
-    root_markers:
-      - .taplo.toml
-      - taplo.toml
-      - .git
+    root:
+      markers:
+        - .taplo.toml
+        - taplo.toml
+        - .git
     priority: 10
   - id: tblgen_lsp_server
     filetypes:
       - tablegen
-    root_markers:
-      - tablegen_compile_commands.yml
-      - .git
+    root:
+      markers:
+        - tablegen_compile_commands.yml
+        - .git
     runnable: false
   - id: tclsp
     package: tclint
@@ -29073,19 +29373,21 @@ servers:
       - sdc
       - xdc
       - upf
-    root_markers:
-      - tclint.toml
-      - .tclint
-      - pyproject.toml
-      - .git
+    root:
+      markers:
+        - tclint.toml
+        - .tclint
+        - pyproject.toml
+        - .git
   - id: teal_ls
     package: teal-language-server
     cmd:
       - teal-language-server
     filetypes:
       - teal
-    root_markers:
-      - tlconfig.lua
+    root:
+      markers:
+        - tlconfig.lua
   - id: templ
     package: templ
     cmd:
@@ -29093,10 +29395,11 @@ servers:
       - lsp
     filetypes:
       - templ
-    root_markers:
-      - go.work
-      - go.mod
-      - .git
+    root:
+      markers:
+        - go.work
+        - go.mod
+        - .git
     priority: 10
   - id: termux_language_server
     package: termux-language-server
@@ -29109,9 +29412,10 @@ servers:
     filetypes:
       - terraform
       - hcl
-    root_markers:
-      - .terraform
-      - .git
+    root:
+      markers:
+        - .terraform
+        - .git
   - id: terraformls
     package: terraform-ls
     cmd:
@@ -29120,9 +29424,10 @@ servers:
     filetypes:
       - terraform
       - terraform-vars
-    root_markers:
-      - .terraform
-      - .git
+    root:
+      markers:
+        - .terraform
+        - .git
     priority: 10
     settings_schema:
       type: object
@@ -29229,9 +29534,10 @@ servers:
       - terragrunt-ls
     filetypes:
       - hcl
-    root_markers:
-      - terragrunt.hcl
-      - .git
+    root:
+      markers:
+        - terragrunt.hcl
+        - .git
   - id: texlab
     package: texlab
     cmd:
@@ -29240,13 +29546,14 @@ servers:
       - tex
       - plaintex
       - bib
-    root_markers:
-      - .git
-      - .latexmkrc
-      - latexmkrc
-      - .texlabroot
-      - texlabroot
-      - Tectonic.toml
+    root:
+      markers:
+        - .git
+        - .latexmkrc
+        - latexmkrc
+        - .texlabroot
+        - texlabroot
+        - Tectonic.toml
     settings:
       texlab:
         rootDirectory: null
@@ -29281,8 +29588,9 @@ servers:
       - text
       - tex
       - org
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings:
       textLSP:
         analysers:
@@ -29305,26 +29613,29 @@ servers:
       - --langserver
     filetypes:
       - terraform
-    root_markers:
-      - .terraform
-      - .git
-      - .tflint.hcl
+    root:
+      markers:
+        - .terraform
+        - .git
+        - .tflint.hcl
   - id: theme_check
     cmd:
       - theme-check-language-server
       - --stdio
     filetypes:
       - liquid
-    root_markers:
-      - .theme-check.yml
+    root:
+      markers:
+        - .theme-check.yml
   - id: thriftls
     package: thriftls
     cmd:
       - thriftls
     filetypes:
       - thrift
-    root_markers:
-      - .thrift
+    root:
+      markers:
+        - .thrift
   - id: tilt_ls
     package: tilt
     cmd:
@@ -29333,16 +29644,18 @@ servers:
       - start
     filetypes:
       - tiltfile
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: tinymist
     package: tinymist
     cmd:
       - tinymist
     filetypes:
       - typst
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     priority: 10
     settings_schema:
       type: object
@@ -29701,9 +30014,10 @@ servers:
       - opentofu-vars
       - terraform
       - terraform-vars
-    root_markers:
-      - .terraform
-      - .git
+    root:
+      markers:
+        - .terraform
+        - .git
   - id: tombi
     package: tombi
     cmd:
@@ -29711,10 +30025,11 @@ servers:
       - lsp
     filetypes:
       - toml
-    root_markers:
-      - tombi.toml
-      - pyproject.toml
-      - .git
+    root:
+      markers:
+        - tombi.toml
+        - pyproject.toml
+        - .git
     settings_schema:
       type: object
       properties:
@@ -31335,9 +31650,10 @@ servers:
       - ts_query_ls
     filetypes:
       - query
-    root_markers:
-      - .tsqueryrc.json
-      - .git
+    root:
+      markers:
+        - .tsqueryrc.json
+        - .git
     init_options:
       parser_aliases:
         ecma: javascript
@@ -31382,9 +31698,10 @@ servers:
       - --stdio
     filetypes:
       - typespec
-    root_markers:
-      - tspconfig.yaml
-      - .git
+    root:
+      markers:
+        - tspconfig.yaml
+        - .git
   - id: ttags
     cmd:
       - ttags
@@ -31394,8 +31711,9 @@ servers:
       - rust
       - javascript
       - haskell
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: turbo_ls
     cmd:
       - turbo-language-server
@@ -31406,15 +31724,17 @@ servers:
       - eruby
       - blade
       - php
-    root_markers:
-      - Gemfile
-      - .git
+    root:
+      markers:
+        - Gemfile
+        - .git
   - id: turtle_ls
     filetypes:
       - turtle
       - ttl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: tvm_ffi_navigator
     cmd:
@@ -31424,9 +31744,10 @@ servers:
     filetypes:
       - python
       - cpp
-    root_markers:
-      - pyproject.toml
-      - .git
+    root:
+      markers:
+        - pyproject.toml
+        - .git
   - id: twiggy_language_server
     package: twiggy-language-server
     cmd:
@@ -31434,9 +31755,10 @@ servers:
       - --stdio
     filetypes:
       - twig
-    root_markers:
-      - composer.json
-      - .git
+    root:
+      markers:
+        - composer.json
+        - .git
     priority: 10
   - id: ty
     package: ty
@@ -31445,13 +31767,14 @@ servers:
       - server
     filetypes:
       - python
-    root_markers:
-      - ty.toml
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - requirements.txt
-      - .git
+    root:
+      markers:
+        - ty.toml
+        - pyproject.toml
+        - setup.py
+        - setup.cfg
+        - requirements.txt
+        - .git
   - id: typeprof
     cmd:
       - typeprof
@@ -31460,27 +31783,30 @@ servers:
     filetypes:
       - ruby
       - eruby
-    root_markers:
-      - Gemfile
-      - .git
+    root:
+      markers:
+        - Gemfile
+        - .git
   - id: typos_lsp
     package: typos-lsp
     cmd:
       - typos-lsp
-    root_markers:
-      - typos.toml
-      - _typos.toml
-      - .typos.toml
-      - pyproject.toml
-      - Cargo.toml
+    root:
+      markers:
+        - typos.toml
+        - _typos.toml
+        - .typos.toml
+        - pyproject.toml
+        - Cargo.toml
     runnable: false
   - id: typst_lsp
     cmd:
       - typst-lsp
     filetypes:
       - typst
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings_schema:
       type: object
       properties:
@@ -31540,18 +31866,20 @@ servers:
       - lsp
     filetypes:
       - uiua
-    root_markers:
-      - main.ua
-      - .fmt.ua
-      - .git
+    root:
+      markers:
+        - main.ua
+        - .fmt.ua
+        - .git
   - id: ungrammar_languageserver
     cmd:
       - ungrammar-languageserver
       - --stdio
     filetypes:
       - ungrammar
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings:
       ungrammar:
         validate:
@@ -31591,19 +31919,21 @@ servers:
       - astro
       - rescript
       - rust
-    root_markers:
-      - unocss.config.js
-      - unocss.config.ts
-      - uno.config.js
-      - uno.config.ts
-    workspace_required: true
+    root:
+      markers:
+        - unocss.config.js
+        - unocss.config.ts
+        - uno.config.js
+        - uno.config.ts
+      when_none: not-offered
   - id: uvls
     cmd:
       - uvls
     filetypes:
       - uvl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: v_analyzer
     package: v-analyzer
     cmd:
@@ -31612,9 +31942,10 @@ servers:
       - v
       - vsh
       - vv
-    root_markers:
-      - v.mod
-      - .git
+    root:
+      markers:
+        - v.mod
+        - .git
   - id: vacuum
     package: vacuum
     cmd:
@@ -31623,8 +31954,9 @@ servers:
     filetypes:
       - yaml.openapi
       - json.openapi
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: vala_ls
     package: vala-language-server
@@ -31645,8 +31977,9 @@ servers:
       - rst
       - html
       - xml
-    root_markers:
-      - .vale.ini
+    root:
+      markers:
+        - .vale.ini
   - id: vectorcode_server
     package: vectorcode
     cmd:
@@ -31659,9 +31992,10 @@ servers:
     filetypes:
       - systemverilog
       - verilog
-    root_markers:
-      - verible.filelist
-      - .git
+    root:
+      markers:
+        - verible.filelist
+        - .git
     priority: 10
   - id: veridian
     cmd:
@@ -31669,16 +32003,18 @@ servers:
     filetypes:
       - systemverilog
       - verilog
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: veryl_ls
     package: veryl-ls
     cmd:
       - veryl-ls
     filetypes:
       - veryl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: vespa_ls
     package: vespa-language-server
     cmd:
@@ -31689,8 +32025,9 @@ servers:
       - sd
       - profile
       - yql
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     runnable: false
   - id: vhdl_ls
     package: rust_hdl
@@ -31699,19 +32036,20 @@ servers:
     filetypes:
       - vhd
       - vhdl
-    root_markers:
-      - vhdl_ls.toml
-    workspace_required: true
+    root:
+      markers:
+        - vhdl_ls.toml
+      when_none: not-offered
     priority: 10
   - id: vimdoc_ls
     cmd:
       - vimdoc-language-server
     filetypes:
       - help
-    root_markers:
-      - doc
-      - .git
-    workspace_required: false
+    root:
+      markers:
+        - doc
+        - .git
   - id: vimls
     package: vim-language-server
     cmd:
@@ -31719,8 +32057,9 @@ servers:
       - --stdio
     filetypes:
       - vim
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     init_options:
       isNeovim: true
       iskeyword: "@,48-57,_,192-255,-#"
@@ -31745,8 +32084,9 @@ servers:
     package: visualforce-language-server
     filetypes:
       - visualforce
-    root_markers:
-      - sfdx-project.json
+    root:
+      markers:
+        - sfdx-project.json
     init_options:
       embeddedLanguages:
         css: true
@@ -31760,19 +32100,21 @@ servers:
     filetypes:
       - v
       - vlang
-    root_markers:
-      - v.mod
-      - .git
+    root:
+      markers:
+        - v.mod
+        - .git
     runnable: false
   - id: vsrocq
     cmd:
       - vsrocqtop
     filetypes:
       - coq
-    root_markers:
-      - _RocqProject
-      - _CoqProject
-      - .git
+    root:
+      markers:
+        - _RocqProject
+        - _CoqProject
+        - .git
   - id: vtsls
     package: vtsls
     cmd:
@@ -32794,8 +33136,9 @@ servers:
       - --stdio
     filetypes:
       - vue
-    root_markers:
-      - package.json
+    root:
+      markers:
+        - package.json
     priority: 10
     settings_schema:
       type: object
@@ -33102,14 +33445,15 @@ servers:
       - css
       - scss
       - less
-    root_markers:
-      - wc.config.js
-      - wc.config.ts
-      - wc.config.mjs
-      - wc.config.cjs
-      - custom-elements.json
-      - package.json
-      - .git
+    root:
+      markers:
+        - wc.config.js
+        - wc.config.ts
+        - wc.config.mjs
+        - wc.config.cjs
+        - custom-elements.json
+        - package.json
+        - .git
     init_options:
       hostInfo: neovim
   - id: wgsl_analyzer
@@ -33118,8 +33462,9 @@ servers:
       - wgsl-analyzer
     filetypes:
       - wgsl
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: wolfram_lsp
     cmd:
       - WolframKernel
@@ -33132,8 +33477,9 @@ servers:
       - Needs["LSPServer`"];LSPServer`StartServer[]
     filetypes:
       - mma
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     init_options:
       semanticTokens: true
   - id: yamlls
@@ -33146,8 +33492,9 @@ servers:
       - yaml.docker-compose
       - yaml.gitlab
       - yaml.helm-values
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
     settings:
       redhat:
         telemetry:
@@ -33254,8 +33601,9 @@ servers:
       - yang-language-server
     filetypes:
       - yang
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: yls
     cmd:
       - yls
@@ -33263,16 +33611,18 @@ servers:
     filetypes:
       - yar
       - yara
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: ziggy
     cmd:
       - ziggy
       - lsp
     filetypes:
       - ziggy
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: ziggy_schema
     cmd:
       - ziggy
@@ -33280,8 +33630,9 @@ servers:
       - --schema
     filetypes:
       - ziggy_schema
-    root_markers:
-      - .git
+    root:
+      markers:
+        - .git
   - id: zizmor
     package: zizmor
     cmd:
@@ -33296,9 +33647,10 @@ servers:
       - lsp
     filetypes:
       - markdown
-    root_markers:
-      - .zk
-    workspace_required: true
+    root:
+      markers:
+        - .zk
+      when_none: not-offered
   - id: zls
     package: zls
     cmd:
@@ -33306,11 +33658,11 @@ servers:
     filetypes:
       - zig
       - zir
-    root_markers:
-      - zls.json
-      - build.zig
-      - .git
-    workspace_required: false
+    root:
+      markers:
+        - zls.json
+        - build.zig
+        - .git
     priority: 10
     settings_schema:
       type: object
@@ -33419,10 +33771,11 @@ servers:
       - server
     filetypes:
       - python
-    root_markers:
-      - pyproject.toml
-      - setup.py
-      - setup.cfg
-      - requirements.txt
-      - Pipfile
-      - .git
+    root:
+      markers:
+        - pyproject.toml
+        - setup.py
+        - setup.cfg
+        - requirements.txt
+        - Pipfile
+        - .git

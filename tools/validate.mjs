@@ -5,7 +5,7 @@ import { validateClients } from "../clients/validate.mjs";
 import { ROOT, readYaml } from "../lib.mjs";
 import { KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
 
-const POLICY = new Set(["config", "priority", "root_strategy", "remedies", "filetypes", "root_markers"]);
+const POLICY = new Set(["config", "priority", "root", "remedies", "filetypes"]);
 const WITH_PARSER = new Set(["args", "stdin", "stream", "append_file", "ignore_exitcode"]);
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
 const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints" };
@@ -64,12 +64,10 @@ export function serverPriorityProblems(servers) {
   return problems;
 }
 
-export function workspaceServerProblems(servers) {
+export function rootProblems(servers) {
   const problems = [];
-  for (const server of servers.filter((entry) => entry.workspace_required)) {
-    const markers = server.root_markers ?? [];
-    if (!markers.length) problems.push(`tools/servers.yaml: ${server.id} is workspace_required and lists no root marker`);
-    else if (markers.every((marker) => marker === ".git")) problems.push(`tools/servers.yaml: ${server.id} is workspace_required and its only root marker is .git`);
+  for (const server of servers) {
+    if (server.root?.when_none === "not-offered" && !server.root.markers?.length) problems.push(`tools/servers.yaml: ${server.id} has when_none not-offered and lists no root marker`);
   }
   return problems;
 }
@@ -146,7 +144,7 @@ export function validateOffline({ problems }) {
   const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars ?? []).map((entry) => entry.id));
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
-  problems.push(...serverPriorityProblems(data.servers), ...workspaceServerProblems(data.servers), ...packageRequirementProblems(data.packages));
+  problems.push(...serverPriorityProblems(data.servers), ...rootProblems(data.servers), ...packageRequirementProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name] ?? []) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);

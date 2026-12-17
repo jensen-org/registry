@@ -3,7 +3,7 @@ import { afterEach, test } from "node:test";
 import { checksummed, getBytes, getJson } from "./lib.mjs";
 import { requiresOf } from "./tools/generate.mjs";
 import { filetypeEntries } from "./tools/sources/filetype.mjs";
-import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageRequirementProblems, serverPriorityProblems, workspaceServerProblems } from "./tools/validate.mjs";
+import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageRequirementProblems, serverPriorityProblems, rootProblems } from "./tools/validate.mjs";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -84,30 +84,27 @@ test("a lower tie, an unrunnable server and a server without a package do not co
   assert.deepEqual(serverPriorityProblems(servers), []);
 });
 
-test("a workspace required server needs a root marker", () => {
-  const servers = [server("a", ["x"], { workspace_required: true }), server("b", ["x"], { workspace_required: true, root_markers: [".git"] }), server("c", ["x"], { workspace_required: true, root_markers: ["go.mod"] })];
-  assert.deepEqual(workspaceServerProblems(servers), [
-    "tools/servers.yaml: a is workspace_required and lists no root marker",
-    "tools/servers.yaml: b is workspace_required and its only root marker is .git",
-  ]);
+test("a server that is not offered without a marker needs a root marker", () => {
+  const servers = [server("a", ["x"], { root: { when_none: "not-offered" } }), server("b", ["x"], { root: { markers: ["go.mod"], when_none: "not-offered" } }), server("c", ["x"], { root: { when_none: "single-file" } })];
+  assert.deepEqual(rootProblems(servers), ["tools/servers.yaml: a has when_none not-offered and lists no root marker"]);
 });
 
-test("an override may widen root_markers upstream already sets, but not another field upstream already sets", () => {
-  const generated = { server: [server("a", ["x"], { cmd: ["a"], root_markers: [".git"] })] };
+test("an override may set the root upstream already sets, but not another field upstream already sets", () => {
+  const generated = { server: [server("a", ["x"], { cmd: ["a"], root: { markers: [".git"] } })] };
   const overrides = {
-    server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { root_markers: ["*.hxml", ".git"], cmd: ["b"] } }]]),
+    server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { root: { markers: ["*.hxml", ".git"] }, cmd: ["b"] } }]]),
   };
   const problems = [];
-  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["cmd", "root_markers"]) } });
+  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["cmd", "root"]) } });
   assert.deepEqual(problems, ["tools/overrides/server/a.yaml: cmd is already provided by upstream"]);
 });
 
-test("an override that repeats the generated root_markers is still reported", () => {
-  const generated = { server: [server("a", ["x"], { root_markers: [".git"] })] };
-  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { root_markers: [".git"] } }]]) };
+test("an override that repeats the generated root markers is still reported", () => {
+  const generated = { server: [server("a", ["x"], { root: { markers: [".git"] } })] };
+  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { root: { markers: [".git"] } } }]]) };
   const problems = [];
-  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["root_markers"]) } });
-  assert.deepEqual(problems, ["tools/overrides/server/a.yaml: root_markers repeats the generated value"]);
+  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["root"]) } });
+  assert.deepEqual(problems, ["tools/overrides/server/a.yaml: root.markers repeats the generated value"]);
 });
 
 test("package requirements are unique lowercase program tokens", () => {

@@ -1,2 +1,10 @@
-root_strategy: document-dir
+root:
+  markers:
+    - .marksman.toml
+    - .git
+    - .hg
+    - .svn
+    - .jj
+  pick: topmost
+  when_none: single-file
 priority: 10

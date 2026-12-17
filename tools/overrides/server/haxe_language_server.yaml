@@ -1,4 +1,5 @@
-root_markers:
-  - "*.hxml"
-  - haxelib.json
-  - .git
+root:
+  markers:
+    - "*.hxml"
+    - haxelib.json
+    - .git

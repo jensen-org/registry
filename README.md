@@ -54,7 +54,7 @@ same bytes.
 | File | Source | Entry |
 |---|---|---|
 | `packages.yaml` | the Mason registry release (`registry.json.zip`, checked against its pinned sha256 and the checksum Mason publishes) | one package: `source` (the purl type), `coordinate`, `version`, `description`, `homepage`, `languages` (Mason's names), `filetypes` (the Neovim filetypes those map to), `categories`, `lspconfig`, `bin` (each name with its `client` and `target`), `share`, `opt`, and `artifacts` |
-| `servers.yaml` | nvim-lspconfig `lsp/*.lua` | `cmd`, `filetypes`, `root_markers`, `settings`, `init_options`, joined to its package through Mason's `lspconfig` name |
+| `servers.yaml` | nvim-lspconfig `lsp/*.lua` | `cmd`, `filetypes`, `root`, `settings`, `init_options`, joined to its package through Mason's `lspconfig` name |
 | `formatters.yaml` | conform.nvim | `command`, `args`, `range_args`, `stdin`, `cwd_markers`, `require_cwd`, `exit_codes`, `env`, joined to the package that ships `command` |
 | `linters.yaml` | nvim-lint | `cmd`, `args`, `stdin`, `append_file`, `stream`, `ignore_exitcode`, `env`, and `parser` |
 | `debuggers.yaml` | mason-nvim-dap | the adapter (`bin` names a package binary), its `filetypes` and its `configurations` |
@@ -73,8 +73,12 @@ All four are optional and say nothing a client may not ignore.
   depth, so a stray `.rb` file in a repository without a `Gemfile` does not bring Ruby tooling. A
   filetype without `markers` counts whenever it has files. `validate` rejects a marker on a filetype
   `filetypes.yaml` does not list and an empty marker.
-- `servers[].workspace_required`: the server is a candidate only when one of its `root_markers` other
-  than `.git` exists near the file. `validate` rejects a workspace required server with no such marker.
+- `servers[].root` and `testrunners[].root`: where the tool's root is, one block with three keys.
+  `markers` are file or folder names, any one counts. `pick` is `topmost` (the default, as in Helix) or
+  `nearest`, searched from the file up to the project folder. `when_none` says what a client does when no
+  marker is found: `project-folder` (the default, the project folder is the root), `single-file` (the
+  server runs for that one file with no root, as LSP allows with a null `rootUri`) or `not-offered` (the
+  tool is not a candidate for that file). `validate` rejects a `not-offered` server with no marker.
 - `servers[].priority`: an integer, 0 when absent, set by override. A client installs, for each
   language, the eligible server with the highest priority. `validate` rejects a filetype whose highest
   priority is shared by two eligible servers (runnable and joined to a package), so the default is
@@ -117,7 +121,7 @@ a required field (a server `cmd`, a formatter `command`, a linter `cmd` or `pars
 `tools/overrides/<kind>/<id>.yaml`, with `kind` one of `server`, `formatter`, `linter` or `debugger`,
 is deep merged over the generated entry. It may hold Jensen policy upstream knows nothing of:
 `config` (the files a tool reads, with `executes` and `code_keys` for files that run code), `priority`,
-`root_strategy`, `remedies` and `filetypes` (a correction to the languages a server serves). It may also supply a field that upstream sets with a function and
+`root`, `remedies` and `filetypes` (a correction to the languages a server serves). It may also supply a field that upstream sets with a function and
 `track` could not read. `validate` rejects an override that names no generated entry, repeats a value
 the generated entry already has, sets a field upstream provides, or sets a field outside the schema.
 

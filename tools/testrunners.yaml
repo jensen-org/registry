@@ -5,8 +5,9 @@ testrunners:
   - id: cargo-nextest
     filetypes:
       - rust
-    root_markers:
-      - Cargo.toml
+    root:
+      markers:
+        - Cargo.toml
     cmd:
       - cargo
       - nextest
@@ -20,8 +21,9 @@ testrunners:
   - id: cargo-test
     filetypes:
       - rust
-    root_markers:
-      - Cargo.toml
+    root:
+      markers:
+        - Cargo.toml
     cmd:
       - cargo
       - test
@@ -34,8 +36,9 @@ testrunners:
   - id: go-test
     filetypes:
       - go
-    root_markers:
-      - go.mod
+    root:
+      markers:
+        - go.mod
     cmd:
       - go
       - test
@@ -49,11 +52,12 @@ testrunners:
   - id: pytest
     filetypes:
       - python
-    root_markers:
-      - pytest.ini
-      - pyproject.toml
-      - setup.cfg
-      - tox.ini
+    root:
+      markers:
+        - pytest.ini
+        - pyproject.toml
+        - setup.cfg
+        - tox.ini
     cmd:
       - pytest
       - --collect-only
@@ -68,11 +72,12 @@ testrunners:
       - javascriptreact
       - typescript
       - typescriptreact
-    root_markers:
-      - jest.config.js
-      - jest.config.ts
-      - jest.config.mjs
-      - jest.config.cjs
+    root:
+      markers:
+        - jest.config.js
+        - jest.config.ts
+        - jest.config.mjs
+        - jest.config.cjs
     cmd:
       - jest
       - --listTests
@@ -87,10 +92,11 @@ testrunners:
       - typescript
       - typescriptreact
       - vue
-    root_markers:
-      - vitest.config.ts
-      - vitest.config.js
-      - vitest.config.mts
+    root:
+      markers:
+        - vitest.config.ts
+        - vitest.config.js
+        - vitest.config.mts
     cmd:
       - vitest
       - list
@@ -101,9 +107,10 @@ testrunners:
   - id: phpunit
     filetypes:
       - php
-    root_markers:
-      - phpunit.xml
-      - phpunit.xml.dist
+    root:
+      markers:
+        - phpunit.xml
+        - phpunit.xml.dist
     cmd:
       - phpunit
       - --list-tests

@@ -1,4 +1,5 @@
 priority: -10
-root_markers:
-  - biome.json
-  - biome.jsonc
+root:
+  markers:
+    - biome.json
+    - biome.jsonc
