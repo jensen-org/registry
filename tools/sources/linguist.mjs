@@ -9,3 +9,7 @@ export function linguistLookup(text) {
   }
   return byName;
 }
+
+export function linguistNames(text) {
+  return Object.entries(parse(text)).map(([name, language]) => ({ name, names: [name, ...(language.aliases ?? [])].map((term) => term.toLowerCase()) }));
+}

@@ -9,6 +9,9 @@ filetypes:
     file_types:
       - adb
       - ads
+    aliases:
+      - ada2005
+      - ada95
     servers:
       - ada-language-server
     highlights:
@@ -136,6 +139,12 @@ filetypes:
       - dash
       - sh
       - zsh
+    aliases:
+      - envrc
+      - sh
+      - shell
+      - shell-script
+      - zsh
     servers:
       - bash-language-server
     highlights:
@@ -231,6 +240,8 @@ filetypes:
     language_id: blueprint
     file_types:
       - blp
+    aliases:
+      - blp
     servers:
       - blueprint-compiler
     highlights:
@@ -293,6 +304,8 @@ filetypes:
       - Caddyfile.*
       - caddyfile
       - caddyfile.*
+    aliases:
+      - caddy
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/caddyfile/highlights.scm
         sha256: 08d4d390bbb1d877d7ba28b70d944e1875d6dd69894633a81957945f5e67f90e
@@ -358,6 +371,8 @@ filetypes:
       - cljs
       - cljx
       - edn
+    aliases:
+      - edn
     servers:
       - clojure-lsp
     highlights:
@@ -385,6 +400,8 @@ filetypes:
     file_types:
       - ql
       - qll
+    aliases:
+      - ql
     servers:
       - codeql
     highlights:
@@ -533,6 +550,8 @@ filetypes:
       - pxd
       - pxi
       - pyx
+    aliases:
+      - pyrex
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/cython/highlights.scm
         sha256: b60e97ea65e6c4ecfb9510f924ca2ef680eb8a70215167343f06587a3351d8f0
@@ -541,6 +560,8 @@ filetypes:
     file_types:
       - d
       - dd
+    aliases:
+      - dlang
     servers:
       - serve-d
     highlights:
@@ -614,6 +635,8 @@ filetypes:
       - diff
       - patch
       - rej
+    aliases:
+      - udiff
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/diff/highlights.scm
         sha256: a4d3ad1fad447c5336ca6311dd3ba9bccdd55d307d23fae8a7631332a6827a5a
@@ -673,6 +696,8 @@ filetypes:
       - containerfile.*
       - dockerfile
       - dockerfile.*
+    aliases:
+      - containerfile
     servers:
       - docker-langserver
       - docker-language-server
@@ -979,6 +1004,8 @@ filetypes:
     file_types:
       - bas
       - bi
+    aliases:
+      - fb
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/freebasic/highlights.scm
         sha256: da3b477ed44bedc8098cca09bf4d19a5874d44b8f0550f297f4fa4af99c38170
@@ -1018,6 +1045,8 @@ filetypes:
     language_id: gemini
     file_types:
       - gmi
+    aliases:
+      - gemtext
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gemini/highlights.scm
         sha256: 58f365d3e833690dc497560d01e6691f79fc7246b19ba13d658680e97f04b821
@@ -1025,6 +1054,8 @@ filetypes:
     language_id: gherkin
     file_types:
       - feature
+    aliases:
+      - cucumber
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gherkin/highlights.scm
         sha256: a0897d99ff368b371375a13f4b7383ef6d627b458ef7f4598c102589c241e225
@@ -1227,6 +1258,8 @@ filetypes:
     language_id: go
     file_types:
       - go
+    aliases:
+      - golang
     servers:
       - gopls
       - golangci-lint-lsp
@@ -1399,6 +1432,10 @@ filetypes:
       - hcl
       - nomad
       - tf
+    aliases:
+      - hashicorp configuration language
+      - opentofu
+      - terraform
     servers:
       - terraform-ls
     highlights:
@@ -1479,6 +1516,8 @@ filetypes:
       - volt
       - xht
       - xhtml
+    aliases:
+      - xhtml
     servers:
       - vscode-html-language-server
       - superhtml
@@ -1498,6 +1537,8 @@ filetypes:
     language_id: hy
     file_types:
       - hy
+    aliases:
+      - hylang
     servers:
       - hyuga
     highlights:
@@ -1552,6 +1593,9 @@ filetypes:
       - mimeapps.list
       - npmrc
       - rclone.conf
+    aliases:
+      - conf
+      - dosini
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ini/highlights.scm
         sha256: b05dc75270bdfcf97940c413ffb23a200eca2e7855ef386773ca8505e69f300b
@@ -1612,6 +1656,9 @@ filetypes:
       - jakefile
     shebangs:
       - node
+    aliases:
+      - js
+      - node
     servers:
       - typescript-language-server
     highlights:
@@ -1633,6 +1680,11 @@ filetypes:
       - j2
       - jinja
       - jinja2
+    aliases:
+      - django
+      - html+django
+      - html+jinja
+      - htmldjango
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/jinja/highlights.scm
         sha256: 7e2a95c7eb832feb4196914eb9dabff1390b43472fbb7befbd6ced2a89fcbfb5
@@ -1736,6 +1788,11 @@ filetypes:
       - devenv.lock
       - flake.lock
       - manifest.lock
+    aliases:
+      - geojson
+      - jsonl
+      - sarif
+      - topojson
     servers:
       - vscode-json-language-server
     highlights:
@@ -1833,6 +1890,8 @@ filetypes:
       - .justfile
       - Justfile
       - justfile
+    aliases:
+      - justfile
     servers:
       - just-lsp
     highlights:
@@ -1914,6 +1973,8 @@ filetypes:
       - ins
       - sty
       - tex
+    aliases:
+      - tex
     servers:
       - texlab
     highlights:
@@ -1956,6 +2017,8 @@ filetypes:
     language_id: less
     file_types:
       - less
+    aliases:
+      - less-css
     servers:
       - vscode-css-language-server
     highlights:
@@ -2036,6 +2099,10 @@ filetypes:
     shebangs:
       - gmake
       - make
+    aliases:
+      - bsdmake
+      - makefile
+      - mf
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/make/highlights.scm
         sha256: 686232b19843f6a27e9279efe7c06ace7c07e73e3048a9ec83d576149aeed8e3
@@ -2066,6 +2133,9 @@ filetypes:
       - workbook
     globs:
       - PULLREQ_EDITMSG
+    aliases:
+      - md
+      - pandoc
     servers:
       - marksman
       - markdown-oxide
@@ -2081,6 +2151,8 @@ filetypes:
     shebangs:
       - matlab
       - octave-cli
+    aliases:
+      - octave
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/matlab/highlights.scm
         sha256: 41df7925bba36379d92d073e231c53a1690afa2fe819f05e2cb0819e54fce807
@@ -2090,6 +2162,8 @@ filetypes:
     file_types:
       - mermaid
       - mmd
+    aliases:
+      - mermaid example
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/mermaid/highlights.scm
         sha256: 98eea75088a2ee8a66b5db0672dd62537a9fa255ed157e7cdadf36962e97bd1b
@@ -2219,6 +2293,8 @@ filetypes:
       - nginx.conf
       - sites-available/*.conf
       - sites-enabled/*.conf
+    aliases:
+      - nginx configuration file
     servers:
       - nginx-language-server
     highlights:
@@ -2251,6 +2327,8 @@ filetypes:
     language_id: nix
     file_types:
       - nix
+    aliases:
+      - nixos
     servers:
       - nil
       - nixd
@@ -2265,6 +2343,8 @@ filetypes:
       - nuon
     shebangs:
       - nu
+    aliases:
+      - nush
     servers:
       - nu-lsp
       - nu-lint
@@ -2275,6 +2355,8 @@ filetypes:
   - id: nunjucks
     language_id: nunjucks
     file_types:
+      - njk
+    aliases:
       - njk
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/jinja/highlights.scm
@@ -2312,6 +2394,9 @@ filetypes:
     language_id: odin
     file_types:
       - odin
+    aliases:
+      - odin-lang
+      - odinlang
     servers:
       - ols
     highlights:
@@ -2364,6 +2449,9 @@ filetypes:
       - lfm
       - lpr
       - pas
+    aliases:
+      - delphi
+      - objectpascal
     servers:
       - pasls
     highlights:
@@ -2417,6 +2505,8 @@ filetypes:
       - latexmkrc
     shebangs:
       - perl
+    aliases:
+      - cperl
     servers:
       - perlnavigator
     highlights:
@@ -2446,6 +2536,8 @@ filetypes:
       - phtml
     shebangs:
       - php
+    aliases:
+      - inc
     servers:
       - intelephense
     highlights:
@@ -2520,6 +2612,8 @@ filetypes:
     language_id: ponylang
     file_types:
       - pony
+    aliases:
+      - pony
     servers:
       - pony-lsp
     highlights:
@@ -2535,6 +2629,9 @@ filetypes:
       - psrc
     shebangs:
       - powershell
+      - pwsh
+    aliases:
+      - posh
       - pwsh
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/powershell/highlights.scm
@@ -2653,6 +2750,11 @@ filetypes:
     shebangs:
       - python
       - uv
+    aliases:
+      - py
+      - py3
+      - python3
+      - rusthon
     servers:
       - ty
       - ruff
@@ -2716,6 +2818,9 @@ filetypes:
     shebangs:
       - R
       - r
+    aliases:
+      - rscript
+      - splus
     servers:
       - r
     highlights:
@@ -2825,6 +2930,9 @@ filetypes:
     language_id: rpmspec
     file_types:
       - spec
+    aliases:
+      - rpm spec
+      - specfile
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/rpmspec/highlights.scm
         sha256: ff2a714ae5d6ec1b0a2c65767e0c01197c66adf2ad4a063ec7b55342560ebd88
@@ -2891,6 +2999,12 @@ filetypes:
       - rakefile
     shebangs:
       - ruby
+    aliases:
+      - jruby
+      - macruby
+      - rake
+      - rb
+      - rbx
     servers:
       - ruby-lsp
       - solargraph
@@ -2907,6 +3021,8 @@ filetypes:
     shebangs:
       - cargo
       - rust-script
+    aliases:
+      - rs
     servers:
       - rust-analyzer
     highlights:
@@ -3052,6 +3168,8 @@ filetypes:
       - smk
     globs:
       - Snakefile
+    aliases:
+      - snakefile
     servers:
       - pylsp
     highlights:
@@ -3075,6 +3193,8 @@ filetypes:
     file_types:
       - inc
       - sp
+    aliases:
+      - sourcemod
     servers:
       - sourcepawn-studio
     highlights:
@@ -3128,6 +3248,9 @@ filetypes:
       - PACKAGE
       - WORKSPACE
       - WORKSPACE.bzlmod
+    aliases:
+      - bazel
+      - bzl
     servers:
       - starpls
       - buck2
@@ -3293,6 +3416,9 @@ filetypes:
       - tclish
       - tclsh
       - wish
+    aliases:
+      - sdc
+      - xdc
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/tcl/highlights.scm
         sha256: 33e9a619ed1ae6e7688cc2d792fc195f22e8dff454a9eed9ea37ba684be614d1
@@ -3374,6 +3500,8 @@ filetypes:
     language_id: tlaplus
     file_types:
       - tla
+    aliases:
+      - tla
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/tlaplus/highlights.scm
         sha256: a4acb1719749836c4133773f8956381c28135b84694ab1ae739ded42878757e5
@@ -3444,6 +3572,8 @@ filetypes:
     language_id: typescriptreact
     file_types:
       - tsx
+    aliases:
+      - typescriptreact
     servers:
       - typescript-language-server
     highlights:
@@ -3477,6 +3607,8 @@ filetypes:
       - bun
       - deno
       - ts-node
+    aliases:
+      - ts
     servers:
       - typescript-language-server
     highlights:
@@ -3496,6 +3628,8 @@ filetypes:
     language_id: typespec
     file_types:
       - tsp
+    aliases:
+      - tsp
     servers:
       - typespec
     highlights:
@@ -3507,6 +3641,8 @@ filetypes:
     file_types:
       - typ
       - typst
+    aliases:
+      - typ
     servers:
       - tinymist
     highlights:
@@ -3545,6 +3681,8 @@ filetypes:
       - vv
     shebangs:
       - v run
+    aliases:
+      - vlang
     servers:
       - vlang-language-server
     highlights:
@@ -3695,6 +3833,9 @@ filetypes:
       - mediawiki
       - wikimedia
       - wikitext
+    aliases:
+      - mediawiki
+      - wiki
     servers:
       - wikitext-lsp
     highlights:
@@ -3724,6 +3865,8 @@ filetypes:
     language_id: wren
     file_types:
       - wren
+    aliases:
+      - wrenlang
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/wren/highlights.scm
         sha256: e7fc2aead59a3f9214c8a53f0406afbcbac3fd6bf2a65ede39274d8fc90e629e
@@ -3817,6 +3960,10 @@ filetypes:
       - "*.tm[Ll]anguage"
       - "*.tm[Pp]references"
       - "*.tm[Tt]heme"
+    aliases:
+      - rss
+      - wsdl
+      - xsd
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/xml/highlights.scm
         sha256: 0a58347af1aebcedaf8b17256d1f4ae824ce254391ce8af4d8fb841622466208
@@ -3856,6 +4003,8 @@ filetypes:
       - .puppeteerrc
       - .stylelintrc
       - yarn.lock
+    aliases:
+      - yml
     servers:
       - yaml-language-server
       - ansible-language-server

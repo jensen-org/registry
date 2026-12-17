@@ -9,7 +9,7 @@ import { downloadDigest, hashicorpDigests, masonRegistry, rawText, releaseDigest
 import { readFiletypes } from "./sources/filetype.mjs";
 import { readHelixSource } from "./sources/helix.mjs";
 import { readLinters } from "./sources/lint.mjs";
-import { linguistLookup } from "./sources/linguist.mjs";
+import { linguistLookup, linguistNames } from "./sources/linguist.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
 import { buildPackages } from "./sources/mason.mjs";
 import { buildNpmPackages } from "./sources/npmpins.mjs";
@@ -115,7 +115,8 @@ export async function generate(upstreams, { repin = false } = {}) {
   const everything = await readHelixSource(sources.helix);
   const helix = { ...everything, languages: everything.languages.filter(reachable) };
   const resolve = harmonizer(helix.languages);
-  const linguist = linguistLookup(await rawText(sources.linguist.repo, sources.linguist.sha, "lib/linguist/languages.yml"));
+  const linguistText = await rawText(sources.linguist.repo, sources.linguist.sha, "lib/linguist/languages.yml");
+  const linguist = linguistLookup(linguistText);
   const { table } = readFiletypes(await rawText(sources.neovim.repo, sources.neovim.sha, "runtime/lua/vim/filetype.lua"));
   const evidence = [(term) => table.get(term), (term) => linguist.get(String(term).toLowerCase())];
 
@@ -164,6 +165,12 @@ export async function generate(upstreams, { repin = false } = {}) {
   const serverIds = new Set(merged.server.map((entry) => entry.id));
   const languageOverrides = readYaml(LANGUAGES_FILE).filetypes ?? {};
   const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars ?? []).map((entry) => entry.id));
+  const aliasesOf = new Map();
+  for (const { name, names } of linguistNames(linguistText)) {
+    const { ids, how } = resolve(name, ...evidence);
+    if (ids.length !== 1 || !["name", "injection"].includes(how)) continue;
+    aliasesOf.set(ids[0], union([...(aliasesOf.get(ids[0]) ?? []), ...names.filter((term) => term !== ids[0])]));
+  }
   const filetypes = helix.languages
     .map((language) => {
       const extra = languageOverrides[language.id] ?? {};
@@ -173,6 +180,7 @@ export async function generate(upstreams, { repin = false } = {}) {
         file_types: language.file_types,
         globs: language.globs,
         shebangs: language.shebangs,
+        aliases: aliasesOf.get(language.id),
         servers: (language.servers ?? []).map((link) => link.id).filter((id) => serverIds.has(id)),
         highlights: highlightsOf(language.id),
         grammar: extra.grammar ?? (grammarIds.has(language.grammar) ? language.grammar : undefined),
