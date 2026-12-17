@@ -142,7 +142,11 @@ function hashicorpRelease(url) {
 
 async function digestFor(pkg, file, digests) {
   const release = hashicorpRelease(file.url);
-  if (release) return (await digests.hashicorp(release.product, release.version)).get(release.name);
+  if (release) {
+    const digest = (await digests.hashicorp(release.product, release.version)).get(release.name);
+    if (!digest) throw new Error(`${file.url} is not listed in the SHA256SUMS HashiCorp publishes for it`);
+    return digest;
+  }
   if (pkg.source === "github") {
     const published = (await digests.github(pkg.coordinate, pkg.version)).get(file.name);
     if (published) return published;

@@ -81,7 +81,7 @@ const BODY_LIMIT = 240;
 
 export async function answeredError(url, response) {
   const retryAfter = retryAfterSeconds(response.headers);
-  const detail = (await response.text().catch(() => "")).replace(/\s+/g, " ").trim().slice(0, BODY_LIMIT);
+  const detail = (await response.text()).replace(/\s+/g, " ").trim().slice(0, BODY_LIMIT);
   const remaining = response.headers.get("x-ratelimit-remaining");
   const hints = [
     retryAfter ? `retry in ${retryAfter}s` : null,
@@ -94,10 +94,16 @@ export async function answeredError(url, response) {
   return error;
 }
 
-const FETCH_ATTEMPTS = 4;
-const MAX_RETRY_WAIT_SECONDS = 30;
+export const FETCH_ATTEMPTS = 6;
+export const LONGEST_WAIT_SECONDS = 15 * 60;
 
-const transientStatus = (status) => status === 429 || status >= 500;
+const rateLimited = (response) => response.status === 403 && retryAfterSeconds(response.headers) !== null;
+const transientStatus = (response) => response.status === 429 || response.status >= 500 || rateLimited(response);
+
+export function retryWaitSeconds(response, attempt) {
+  const wait = retryAfterSeconds(response.headers) ?? 2 ** attempt / 2;
+  return wait <= LONGEST_WAIT_SECONDS ? wait : null;
+}
 
 export async function fetchWithRetry(url, options, { attempts = FETCH_ATTEMPTS, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) } = {}) {
   for (let attempt = 1; ; attempt += 1) {
@@ -109,9 +115,10 @@ export async function fetchWithRetry(url, options, { attempts = FETCH_ATTEMPTS, 
       await sleep(2 ** attempt * 500);
       continue;
     }
-    if (response.ok || !transientStatus(response.status) || attempt >= attempts) return response;
-    const wait = retryAfterSeconds(response.headers);
-    await sleep(Math.min(wait ?? 2 ** attempt, MAX_RETRY_WAIT_SECONDS) * (wait ? 1000 : 500));
+    if (response.ok || !transientStatus(response) || attempt >= attempts) return response;
+    const wait = retryWaitSeconds(response, attempt);
+    if (wait === null) return response;
+    await sleep(wait * 1000);
   }
 }
 
@@ -135,25 +142,8 @@ export async function hashUrl(url, retry) {
   return hash.digest("hex");
 }
 
-const githubHeaders = process.env.GITHUB_TOKEN
-  ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: "application/vnd.github+json" }
-  : { accept: "application/vnd.github+json" };
-
-const anonymousHeaders = { accept: "application/vnd.github+json" };
-const anonymousOwners = new Set();
-
-export const refusedByAllowList = (error) => error?.status === 403 && /IP allow list/i.test(String(error.message));
-
 export async function github(path) {
-  const url = `https://api.github.com${path}`;
-  const owner = path.split("/")[2] ?? "";
-  if (!githubHeaders.authorization || anonymousOwners.has(owner)) return getJson(url, anonymousHeaders);
-  try {
-    return await getJson(url, githubHeaders);
-  } catch (error) {
-    if (!refusedByAllowList(error)) throw error;
-    anonymousOwners.add(owner);
-    return getJson(url, anonymousHeaders);
-  }
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) throw new Error(`GITHUB_TOKEN is not set, so ${path} would be read anonymously at a rate limit that cannot finish a run`);
+  return getJson(`https://api.github.com${path}`, { authorization: `Bearer ${token}`, accept: "application/vnd.github+json" });
 }
-

@@ -47,33 +47,18 @@ export async function masonRegistry({ repo, tag, sha256: pinned }) {
   });
 }
 
-const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-export const RETRY_ATTEMPTS = 6;
-export const LONGEST_WAIT_MS = 15 * 60 * 1000;
-
-export function retryDelay(error, attempt) {
-  if (![403, 429, 502, 503].includes(error.status) || attempt >= RETRY_ATTEMPTS) return null;
-  const wait = error.retryAfter ? error.retryAfter * 1000 : 2000 * 2 ** attempt;
-  return wait <= LONGEST_WAIT_MS ? wait : null;
-}
-
 export const releaseDigests = (repo, tag) =>
   once(`release:${repo}@${tag}`, async () => {
-    for (let attempt = 0; ; attempt += 1) {
-      try {
-        const release = await github(`/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`);
-        return new Map(
-          (release.assets ?? [])
-            .filter((asset) => asset.digest?.startsWith("sha256:"))
-            .map((asset) => [asset.name, asset.digest.slice("sha256:".length)]),
-        );
-      } catch (error) {
-        if ([404, 451].includes(error.status)) return new Map();
-        const wait = retryDelay(error, attempt);
-        if (wait === null) throw error;
-        await pause(wait);
-      }
+    try {
+      const release = await github(`/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`);
+      return new Map(
+        (release.assets ?? [])
+          .filter((asset) => asset.digest?.startsWith("sha256:"))
+          .map((asset) => [asset.name, asset.digest.slice("sha256:".length)]),
+      );
+    } catch (error) {
+      if (error.status === 404) return new Map();
+      throw error;
     }
   });
 
@@ -81,20 +66,15 @@ export const HASHICORP_RELEASES = "https://releases.hashicorp.com";
 
 export const hashicorpDigests = (product, version) =>
   once(`hashicorp:${product}@${version}`, async () => {
-    try {
-      const sums = await getBytes(`${HASHICORP_RELEASES}/${product}/${version}/${product}_${version}_SHA256SUMS`);
-      return new Map(
-        sums
-          .toString("utf8")
-          .split("\n")
-          .map((line) => line.trim().split(/\s+/))
-          .filter(([digest, name]) => digest && name)
-          .map(([digest, name]) => [name, digest]),
-      );
-    } catch (error) {
-      if (error.status === 404) return new Map();
-      throw error;
-    }
+    const sums = await getBytes(`${HASHICORP_RELEASES}/${product}/${version}/${product}_${version}_SHA256SUMS`);
+    return new Map(
+      sums
+        .toString("utf8")
+        .split("\n")
+        .map((line) => line.trim().split(/\s+/))
+        .filter(([digest, name]) => digest && name)
+        .map(([digest, name]) => [name, digest]),
+    );
   });
 
 const SIDECAR_DIGEST = /^[0-9a-f]{64}\b/i;
@@ -103,9 +83,10 @@ export const sidecarDigest = (url) =>
   once(`sidecar:${url}`, async () => {
     try {
       const text = (await getBytes(`${url}.sha256`)).toString("utf8").trim();
-      return SIDECAR_DIGEST.test(text) ? text.slice(0, 64).toLowerCase() : undefined;
+      if (!SIDECAR_DIGEST.test(text)) throw new Error(`${url}.sha256 does not start with a sha256 digest`);
+      return text.slice(0, 64).toLowerCase();
     } catch (error) {
-      if ([403, 404].includes(error.status)) return undefined;
+      if (error.status === 404) return undefined;
       throw error;
     }
   });
