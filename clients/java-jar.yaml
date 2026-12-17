@@ -4,5 +4,5 @@ requires:
   program: "java"
   probe: [java, --version]
 launcher:
-  interpreter: [java, -jar]
+  runner: [java, -jar]
   target: "{dir}/{target}"

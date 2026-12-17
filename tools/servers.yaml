@@ -5476,17 +5476,15 @@ servers:
       programs:
         - python3
         - python
-      environments:
-        - .venv
-        - venv
-      marker: pyvenv.cfg
+      marker: "*/pyvenv.cfg"
       active_env:
         - VIRTUAL_ENV
         - CONDA_PREFIX
       executable:
-        unix: bin/python
-        windows: Scripts/python.exe
+        - bin/python
+        - Scripts/python.exe
       receives:
+        value: executable
         in: init_options
         path:
           - workspace
@@ -10639,17 +10637,15 @@ servers:
       programs:
         - python3
         - python
-      environments:
-        - .venv
-        - venv
-      marker: pyvenv.cfg
+      marker: "*/pyvenv.cfg"
       active_env:
         - VIRTUAL_ENV
         - CONDA_PREFIX
       executable:
-        unix: bin/python
-        windows: Scripts/python.exe
+        - bin/python
+        - Scripts/python.exe
       receives:
+        value: executable
         in: settings
         path:
           - pylsp
@@ -15054,17 +15050,15 @@ servers:
       programs:
         - python3
         - python
-      environments:
-        - .venv
-        - venv
-      marker: pyvenv.cfg
+      marker: "*/pyvenv.cfg"
       active_env:
         - VIRTUAL_ENV
         - CONDA_PREFIX
       executable:
-        unix: bin/python
-        windows: Scripts/python.exe
+        - bin/python
+        - Scripts/python.exe
       receives:
+        value: executable
         in: settings
         path:
           - ty

@@ -4,5 +4,5 @@ requires:
   program: "node"
   probe: [node, --version]
 launcher:
-  interpreter: [node]
+  runner: [node]
   target: "{dir}/{target}"

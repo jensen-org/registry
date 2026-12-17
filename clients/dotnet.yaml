@@ -4,5 +4,5 @@ requires:
   program: "dotnet"
   probe: [dotnet, --version]
 launcher:
-  interpreter: [dotnet]
+  runner: [dotnet]
   target: "{dir}/{target}"

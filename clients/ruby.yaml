@@ -4,5 +4,5 @@ requires:
   program: "ruby"
   probe: [ruby, --version]
 launcher:
-  interpreter: [ruby]
+  runner: [ruby]
   target: "{dir}/{target}"

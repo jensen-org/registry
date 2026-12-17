@@ -4,5 +4,5 @@ requires:
   program: "php"
   probe: [php, --version]
 launcher:
-  interpreter: [php]
+  runner: [php]
   target: "{dir}/{target}"

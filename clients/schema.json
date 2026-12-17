@@ -64,11 +64,11 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "interpreter": { "$ref": "#/$defs/argv" },
+            "runner": { "$ref": "#/$defs/argv" },
             "target": { "type": "string" },
             "link": { "type": "string" }
           },
-          "oneOf": [{ "required": ["interpreter", "target"] }, { "required": ["link"] }]
+          "oneOf": [{ "required": ["runner", "target"] }, { "required": ["link"] }]
         }
       },
       "allOf": [

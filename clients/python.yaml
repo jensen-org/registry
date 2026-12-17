@@ -4,5 +4,5 @@ requires:
   program: "python3"
   probe: [python3, --version]
 launcher:
-  interpreter: [python3]
+  runner: [python3]
   target: "{dir}/{target}"
