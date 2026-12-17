@@ -1,94 +1,54 @@
-import { existsSync, rmSync } from "node:fs";
+//! Lists the grammars of the catalog that no upstream release carries a wasm for, each pinned to a commit the registry builds from.
+
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import pMap from "p-map";
-import { ROOT, SCHEMA_VERSION, dump, getBytes, github, readYaml, sha256, writeText, schemaHeader } from "../lib.mjs";
-import { repoPath, wantedParsers } from "./discover.mjs";
-import { GENERATED_NAMES, generateQueries } from "./generate.mjs";
-import { queryEntries, queryPath, writeQuery } from "./track.mjs";
+import { ROOT, getBytes, github, readYaml, sha256 } from "../lib.mjs";
+import { FULL_COMMIT, rawPrefix, repoAddress } from "./hosts.mjs";
+import { collectQueries, defaultIo as queryIo, queryEntries } from "./queries.mjs";
 
 export const BUILDABLE_FILE = "grammars/buildable.yaml";
-const UPSTREAM_QUERIES = ["tags", "locals", "injections", "imports"];
-const FULL_SHA = /^[0-9a-f]{40}$/;
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
 export const defaultIo = {
-  commit: async (repo, ref) => (await github(`/repos/${repo}/commits/${encodeURIComponent(ref)}`)).sha,
-  async raw(repo, revision, path) {
-    try {
-      return await getBytes(`https://raw.githubusercontent.com/${repo}/${revision}/${path}`);
-    } catch (error) {
-      if (error.status === 404) return null;
-      throw error;
-    }
-  },
+  ...queryIo,
+  commit: async (repo, ref) => (await github(`/repos/${repoAddress(repo).path}/commits/${encodeURIComponent(ref)}`)).sha,
 };
 
-async function generatedQueries(grammar, repo, location, upstream, io, gaps) {
-  const missing = GENERATED_NAMES.filter((name) => !upstream.some((query) => query.name === name));
-  for (const name of GENERATED_NAMES.filter((candidate) => !missing.includes(candidate))) rmSync(join(ROOT, queryPath(grammar, name)), { force: true });
-  const fresh = missing.filter((name) => !existsSync(join(ROOT, queryPath(grammar, name))));
-  const bytes = fresh.length ? await io.raw(repo, grammar.version, [location, "src/node-types.json"].filter(Boolean).join("/")) : null;
-  if (fresh.length && !bytes) gaps.push(`${grammar.id}: ${repo} publishes no src/node-types.json at ${grammar.version}, so ${fresh.join(", ")} cannot be generated`);
-  if (bytes) for (const [name, text] of Object.entries(generateQueries(JSON.parse(bytes.toString("utf8")), fresh))) writeQuery(grammar, name, text);
-  return queryEntries(grammar).filter((query) => missing.includes(query.name));
+async function revisionOf(source, io) {
+  if (FULL_COMMIT.test(source.revision)) return source.revision;
+  if (repoAddress(source.url).host !== "github.com") throw new Error(`${source.url} pins ${source.revision}, which is not a commit, and only github.com resolves a reference to one`);
+  return io.commit(source.url, source.revision);
 }
 
-async function upstreamQueries(repo, revision, location, io) {
-  const found = [];
-  for (const name of UPSTREAM_QUERIES) {
-    for (const path of [location && `${location}/queries/${name}.scm`, `queries/${name}.scm`].filter(Boolean)) {
-      const bytes = await io.raw(repo, revision, path);
-      if (bytes === null) continue;
-      if (bytes.toString("utf8").trim() !== "") found.push({ name, url: `https://raw.githubusercontent.com/${repo}/${revision}/${path}`, sha256: sha256(bytes) });
-      break;
-    }
-  }
-  return found;
-}
-
-export async function buildableEntries({ ids, parsers, previous = new Map(), io = defaultIo, log = console.log, gaps = [] }) {
+export async function buildableEntries({ catalog, installedIds, previous = new Map(), io = defaultIo, log = console.log, gaps = [] }) {
   const left = [];
   const entries = await pMap(
-    ids,
-    async (id) => {
-      const nvim = parsers.get(id);
-      if (!nvim) return void left.push(`${id}: nvim-treesitter lists no parser`);
-      const parser = nvim;
-      let repo;
+    [...catalog].filter(([id]) => !installedIds.has(id)),
+    async ([id, source]) => {
+      let revision;
       try {
-        repo = repoPath(parser.url);
+        revision = await revisionOf(source, io);
       } catch (error) {
         return void left.push(`${id}: ${error.message}`);
       }
-      const revision = FULL_SHA.test(parser.revision ?? nvim.revision) ? (parser.revision ?? nvim.revision) : await io.commit(repo, nvim.revision);
-      const before = previous.get(id);
-      const upstream = before?.source.revision === revision && before.source.repo === parser.url ? before.queries.filter((query) => query.url.startsWith(`https://raw.githubusercontent.com/${repo}/${revision}/`)) : await upstreamQueries(repo, revision, nvim.location, io);
-      const queries = [...upstream, ...(await generatedQueries({ id, version: revision }, repo, nvim.location, upstream, io, gaps))];
-      return {
-        id,
-        version: revision,
-        source: { repo: parser.url, revision, ...(nvim.location ? { location: nvim.location } : {}), ...(nvim.generate ? { generate: true } : {}) },
-        queries,
-      };
+      const location = source.location;
+      const queries = await collectQueries({ grammar: { id, version: revision }, source: { repo: source.url, revision, location }, previous: previous.get(id)?.source.revision === revision ? previous.get(id).queries : undefined, io, gaps });
+      return { id, version: revision, source: { repo: source.url, revision, ...(location ? { location } : {}), ...(source.generate ? { generate: true } : {}) }, queries };
     },
     { concurrency: 8 },
   );
-  const grammars = entries.filter(Boolean).sort(byId);
-  log(`${grammars.length} grammars are built by the client from source, ${left.length} cannot be`);
+  log(`${entries.length - left.length} grammars are built from source, ${left.length} cannot be`);
   for (const line of left) {
     log(`  ${line}`);
     gaps.push(line);
   }
-  return grammars;
+  return entries.filter(Boolean).sort(byId);
 }
 
-export async function trackBuildable({ parsers, installed, filetypes, io = defaultIo, log = console.log, gaps = [] }) {
-  const taken = new Set(installed.map((grammar) => grammar.id));
-  const ids = wantedParsers(parsers, filetypes).map(([name]) => name).filter((id) => !taken.has(id));
+export async function trackBuildable({ catalog, installed, io = defaultIo, log = console.log, gaps = [] }) {
   const previous = new Map((existsSync(join(ROOT, BUILDABLE_FILE)) ? (readYaml(BUILDABLE_FILE).grammars ?? []) : []).map((entry) => [entry.id, entry]));
-  const grammars = await buildableEntries({ ids, parsers, previous, io, log, gaps });
-  writeText(BUILDABLE_FILE, schemaHeader("grammars", "buildableFile") + dump({ schema_version: SCHEMA_VERSION, grammars }));
-  return grammars;
+  return buildableEntries({ catalog, installedIds: new Set(installed.map((grammar) => grammar.id)), previous, io, log, gaps });
 }
 
 export function buildableProblems({ published, installedIds }) {
@@ -99,29 +59,32 @@ export function buildableProblems({ published, installedIds }) {
   if (JSON.stringify(ids) !== JSON.stringify([...new Set(ids)].sort())) problems.push(`${label}: ids must be unique and sorted`);
   for (const entry of grammars) {
     if (installedIds.has(entry.id)) problems.push(`${label}: ${entry.id} is also an installable grammar`);
-    if (!FULL_SHA.test(entry.source?.revision ?? "") || entry.version !== entry.source.revision) problems.push(`${label}: ${entry.id} is not pinned to a commit`);
+    if (!FULL_COMMIT.test(entry.source?.revision ?? "") || entry.version !== entry.source.revision) problems.push(`${label}: ${entry.id} is not pinned to a commit`);
+    let prefix = null;
     try {
-      repoPath(entry.source?.repo ?? "");
+      prefix = rawPrefix(entry.source?.repo ?? "", entry.source?.revision);
     } catch (error) {
       problems.push(`${label}: ${entry.id} ${error.message}`);
     }
     for (const query of entry.queries) {
       if (!/^[0-9a-f]{64}$/.test(query.sha256 ?? "")) problems.push(`${label}: ${entry.id} ${query.name} has no sha256`);
       const generated = queryEntries(entry).find((candidate) => candidate.name === query.name && candidate.generated);
-      if (generated ? generated.url !== query.url || generated.sha256 !== query.sha256 : !query.url.startsWith(`https://raw.githubusercontent.com/${repoPath(entry.source.repo)}/${entry.source.revision}/`)) problems.push(`${label}: ${entry.id} ${query.name} does not come from its repository at the pinned commit or from a generated query`);
+      if (generated ? generated.url !== query.url || generated.sha256 !== query.sha256 : !prefix || !query.url.startsWith(prefix)) problems.push(`${label}: ${entry.id} ${query.name} does not come from its repository at the pinned commit or from a generated query`);
     }
   }
   return problems;
 }
 
-export async function buildableOnlineProblems({ published }) {
+export async function buildableOnlineProblems({ published, label = BUILDABLE_FILE }) {
   const problems = [];
   await pMap(
     (published.grammars ?? []).flatMap((entry) => entry.queries.filter((query) => !query.generated).map((query) => ({ entry, query }))),
     async ({ entry, query }) => {
-      if (sha256(await getBytes(query.url)) !== query.sha256) problems.push(`${BUILDABLE_FILE}: ${entry.id} ${query.name} at ${query.url} does not match its sha256`);
+      if (sha256(await getBytes(query.url)) !== query.sha256) problems.push(`${label}: ${entry.id} ${query.name} at ${query.url} does not match its sha256`);
     },
     { concurrency: 8 },
   );
   return problems;
 }
+
+

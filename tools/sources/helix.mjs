@@ -25,7 +25,7 @@ export function readHelix(text) {
   const servers = Object.entries(document["language-server"]).map(([id, server]) =>
     compact({ id, command: server.command, args: server.args, settings: server.config, environment: server.environment, timeout: server.timeout }),
   );
-  const grammars = document.grammar.map((grammar) => ({ name: grammar.name, git: grammar.source.git }));
+  const grammars = document.grammar.map((grammar) => compact({ name: grammar.name, git: grammar.source.git, rev: grammar.source.rev, subpath: grammar.source.subpath }));
   return { languages, servers: servers.sort((a, b) => byText(a.id, b.id)), grammars };
 }
 

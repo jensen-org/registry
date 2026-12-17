@@ -49,13 +49,6 @@ export async function pypiPythonRequirement(name, version) {
   return (await getJson(`https://pypi.org/pypi/${name}/${version}/json`)).info.requires_python ?? null;
 }
 
-export async function crateLatest(found, options) {
-  return newestSettled(
-    (found.versions ?? []).map((entry) => ({ version: entry.num, at: entry.created_at, yanked: entry.yanked })),
-    options,
-  );
-}
-
 export async function githubReleaseLatest(repo, { now = Date.now(), days = MIN_RELEASE_AGE_DAYS, filter = () => true } = {}) {
   const releases = await github(`/repos/${repo}/releases?per_page=100`);
   return (

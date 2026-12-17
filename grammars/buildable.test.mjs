@@ -4,28 +4,33 @@ import { sha256 } from "../lib.mjs";
 import { buildableEntries, buildableProblems } from "./buildable.mjs";
 
 const SHA = "a".repeat(40);
-const parsers = new Map([
+const catalog = new Map([
   ["zzz", { url: "https://github.com/owner/tree-sitter-zzz", revision: SHA, location: "sub", generate: true }],
   ["tag", { url: "https://github.com/owner/tree-sitter-tag", revision: "v1.2.0" }],
   ["lab", { url: "https://gitlab.com/owner/tree-sitter-lab", revision: SHA }],
+  ["moved", { url: "https://gitlab.com/owner/tree-sitter-moved", revision: "main" }],
+  ["done", { url: "https://github.com/owner/tree-sitter-done", revision: SHA }],
 ]);
 const io = {
   commit: async () => "b".repeat(40),
   raw: async (repo, revision, path) => (path === "sub/queries/tags.scm" || path === "queries/tags.scm" ? Buffer.from("(x) @y") : null),
 };
+const run = (ids) => buildableEntries({ catalog: new Map([...catalog].filter(([id]) => ids.includes(id))), installedIds: new Set(["done"]), io, log: () => {}, gaps: [] });
 
 test("a buildable grammar is pinned to a commit, with its subfolder, generate flag and queries", async () => {
-  const [entry] = await buildableEntries({ ids: ["zzz"], parsers, io, log: () => {} });
+  const [entry] = await run(["zzz"]);
   assert.deepEqual(entry.source, { repo: "https://github.com/owner/tree-sitter-zzz", revision: SHA, location: "sub", generate: true });
   assert.equal(entry.version, SHA);
-  assert.deepEqual(entry.queries, [{ name: "tags", url: `https://raw.githubusercontent.com/owner/tree-sitter-zzz/${SHA}/sub/queries/tags.scm`, sha256: sha256(Buffer.from("(x) @y")) }]);
+  assert.deepEqual(entry.queries[0], { name: "tags", url: `https://raw.githubusercontent.com/owner/tree-sitter-zzz/${SHA}/sub/queries/tags.scm`, sha256: sha256(Buffer.from("(x) @y")) });
 });
 
-test("a tag is resolved to the commit it points at, and a repository outside github.com is left out", async () => {
-  const lines = [];
-  const entries = await buildableEntries({ ids: ["tag", "lab"], parsers, io, log: (line) => lines.push(line) });
-  assert.deepEqual(entries.map((entry) => [entry.id, entry.version]), [["tag", "b".repeat(40)]]);
-  assert.match(lines.join("\n"), /lab: .* not a github.com repository/);
+test("a tag is resolved to its commit on github, a gitlab pin is kept as it is and a moving reference there is left out", async () => {
+  const gaps = [];
+  const entries = await buildableEntries({ catalog, installedIds: new Set(["done"]), io, log: () => {}, gaps });
+  assert.deepEqual(entries.map((entry) => [entry.id, entry.version]).sort(), [["lab", SHA], ["tag", "b".repeat(40)], ["zzz", SHA]]);
+  assert.equal(entries.find((entry) => entry.id === "lab").queries[0].url, `https://gitlab.com/owner/tree-sitter-lab/-/raw/${SHA}/queries/tags.scm`);
+  assert.match(gaps.join("\n"), /moved: .* main, which is not a commit/);
+  assert.ok(!entries.some((entry) => entry.id === "done"));
 });
 
 test("a published entry must be pinned to a commit, hosted on github and not also installable", () => {

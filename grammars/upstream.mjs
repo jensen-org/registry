@@ -1,10 +1,10 @@
 //! Adopts the wasm a grammar's upstream releases, classifies where its digest comes from and checks it again online.
 
-import pMap from "p-map";
 import { Language, Parser } from "web-tree-sitter";
 import { PROVENANCE, defaultIo as integrityIo, publishedDigest, tagCommit } from "../integrity.mjs";
 import { getBytes, github, sha256 } from "../lib.mjs";
-import { assetFor, canonicalParser, defaultRepositories, repoPath } from "./discover.mjs";
+import { settled } from "../latest.mjs";
+import { assetFor, defaultRepositories } from "./discover.mjs";
 
 export { PROVENANCE };
 
@@ -17,6 +17,8 @@ export const defaultIo = {
         .filter((release) => !release.draft)
         .map((release) => ({
           tag: release.tag_name,
+          prerelease: release.prerelease,
+          publishedAt: release.published_at,
           assets: release.assets.map((asset) => ({ name: asset.name, url: asset.browser_download_url, digest: asset.digest ?? null })),
         }));
     } catch (error) {
@@ -56,7 +58,7 @@ export function upstreamProblems(grammar) {
   const up = grammar.upstream_wasm;
   const label = `grammars/sources.yaml: ${grammar.id} upstream_wasm`;
   const problems = [];
-  if (![`v${grammar.version}`, grammar.version].includes(up.tag)) problems.push(`${label} is tag ${up.tag}, which is not version ${grammar.version} of its crate, so its queries would not match`);
+  if (versionOf(up.tag) !== grammar.version) problems.push(`${label} is tag ${up.tag}, which is not version ${grammar.version}, so its queries would not match`);
   if (!/^[0-9a-f]{64}$/.test(up.sha256 ?? "")) problems.push(`${label} has no sha256`);
   if (!PROVENANCE.includes(up.provenance)) problems.push(`${label} has no provenance`);
   if (up.provenance === "jensen-computed" && !up.computed) problems.push(`${label} is jensen-computed and records no computed block`);
@@ -66,48 +68,30 @@ export function upstreamProblems(grammar) {
   return problems;
 }
 
-export async function adoptUpstreamWasm({ sources, parsers, io = defaultIo, log = console.log, gaps = [] }) {
-  const releases = new Map();
-  const releasesOf = (repo) => {
-    if (!releases.has(repo)) releases.set(repo, io.releases(repo));
-    return releases.get(repo);
-  };
-  const grammars = await pMap(
-    sources.grammars,
-    async (grammar) => {
-      const nvim = parsers.get(grammar.id);
-      if (grammar.upstream_wasm || !nvim) return grammar;
-      const parser = await canonicalParser(nvim, io);
-      const repo = repoPath(parser.url);
-      const release = (await releasesOf(repo)).find((candidate) => [`v${grammar.version}`, grammar.version].includes(candidate.tag));
-      if (!release) {
-        gaps.push(`${grammar.id}: ${repo} publishes no release tagged ${grammar.version}, so it has no upstream wasm`);
-        return grammar;
-      }
-      const config = await io.treeSitterConfig(repo, release.tag);
-      const { asset, problem } = config ? assetFor(grammar.id, config, release.assets) : { problem: "the release carries no tree-sitter.json" };
-      if (!asset) {
-        gaps.push(`${grammar.id}: ${repo} ${release.tag}: ${problem}, so it has no upstream wasm`);
-        return grammar;
-      }
-      const bytes = await io.bytes(asset.url);
-      let abi;
-      try {
-        abi = await io.load(bytes);
-      } catch (error) {
-        const reason = String(error.message ?? error).split("\n")[0];
-        log(`  ${grammar.id}: ${asset.name} does not load in web-tree-sitter: ${reason}`);
-        gaps.push(`${grammar.id}: ${asset.name} does not load in web-tree-sitter: ${reason}`);
-        return grammar;
-      }
-      const klass = await classify({ repo, tag: release.tag, name: asset.name, bytes, io });
-      return { ...grammar, upstream_wasm: { tag: release.tag, url: asset.url, sha256: sha256(bytes), abi, ...klass } };
-    },
-    { concurrency: 8 },
-  );
-  const adopted = grammars.filter((grammar, index) => grammar.upstream_wasm && !sources.grammars[index].upstream_wasm).map((grammar) => grammar.id);
-  log(`${adopted.length} grammars now point at an upstream wasm`);
-  return { sources: { ...sources, grammars }, adopted };
+export const versionOf = (tag) => {
+  const bare = tag.replace(/^v(?=\d)/, "");
+  if (!/^[A-Za-z0-9._+-]+$/.test(bare)) throw new Error(`the release tag ${tag} is not a valid grammar version`);
+  return bare;
+};
+
+export async function newestWasm({ id, repo, releases, io = defaultIo, gaps = [] }) {
+  for (const release of releases.filter((candidate) => !candidate.prerelease && settled(candidate.publishedAt) && candidate.assets.some((asset) => asset.name.endsWith(".wasm")))) {
+    const config = await io.treeSitterConfig(repo, release.tag);
+    const { asset } = config ? assetFor(id, config, release.assets) : {};
+    if (!asset) continue;
+    const bytes = await io.bytes(asset.url);
+    let abi;
+    try {
+      abi = await io.load(bytes);
+    } catch (error) {
+      const reason = String(error.message ?? error).split("\n")[0];
+      gaps.push(`${id}: ${asset.name} of ${repo} ${release.tag} does not load in web-tree-sitter: ${reason}`);
+      continue;
+    }
+    const klass = await classify({ repo, tag: release.tag, name: asset.name, bytes, io });
+    return { tag: release.tag, url: asset.url, sha256: sha256(bytes), abi, ...klass };
+  }
+  return null;
 }
 
 export async function reclassify({ grammar, io = defaultIo }) {
