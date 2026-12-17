@@ -1,15 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { grammarResolver, rankServers } from "./rank.mjs";
-
-test("a server listed after another in any language ranks below it", () => {
-  const ranks = rankServers(["a", "b", "c"], [{ servers: ["a", "b"] }, { servers: ["b", "c"] }, { servers: ["c", "d"] }]);
-  assert.deepEqual([...ranks], [["a", 0], ["b", -1], ["c", -2]]);
-});
-
-test("conflicting orders stop the run", () => {
-  assert.throws(() => rankServers(["a", "b"], [{ servers: ["a", "b"] }, { servers: ["b", "a"] }]), /cycle/);
-});
+import { grammarResolver } from "./harmonize.mjs";
 
 test("a grammar is found by name, then by the repository it is built from", () => {
   const resolve = grammarResolver(

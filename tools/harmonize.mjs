@@ -64,3 +64,21 @@ export function resolveAll(terms, resolve, ...sources) {
   }
   return { resolved, unresolved: unresolved.sort((a, b) => byText(a.term, b.term)) };
 }
+
+const repoOf = (url) => /github\.com\/([^/]+\/[^/#]+?)(?:\.git)?(?:[/#]|$)/i.exec(url)?.[1].toLowerCase();
+
+export function grammarResolver(helixGrammars, registry) {
+  const ids = new Set(registry.map((entry) => entry.id));
+  const byRepo = new Map();
+  for (const entry of registry) {
+    const repo = repoOf(entry.source?.repo ?? entry.url);
+    if (repo) byRepo.set(repo, [...(byRepo.get(repo) ?? []), entry.id]);
+  }
+  const repos = new Map(helixGrammars.map((grammar) => [grammar.name, repoOf(grammar.git)]));
+  return (name) => {
+    if (ids.has(name)) return { id: name, how: "name" };
+    const found = byRepo.get(repos.get(name));
+    if (found?.length === 1) return { id: found[0], how: "repository" };
+    return undefined;
+  };
+}

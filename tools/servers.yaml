@@ -14,7 +14,6 @@ servers:
     settings:
       actions-language-server:
         sessionToken: ""
-    priority: 0
   - id: ada-gpr-language-server
     package: ada-language-server
     cmd:
@@ -25,7 +24,6 @@ servers:
     root:
       markers:
         - alire.toml
-    priority: 0
   - id: ada-language-server
     package: ada-language-server
     cmd:
@@ -35,14 +33,12 @@ servers:
     root:
       markers:
         - alire.toml
-    priority: 0
   - id: amber-lsp
     package: amber-lsp
     cmd:
       - amber-lsp
     filetypes:
       - amber
-    priority: 0
   - id: ameba-ls
     cmd:
       - ameba-ls
@@ -52,7 +48,6 @@ servers:
       markers:
         - shard.lock
         - shard.yml
-    priority: -1
   - id: ansible-language-server
     package: ansible-language-server
     cmd:
@@ -275,7 +270,6 @@ servers:
         - ansible.cfg
         - .ansible-lint
       pick: nearest
-    priority: -2
   - id: asm-lsp
     package: asm-lsp
     cmd:
@@ -288,7 +282,6 @@ servers:
         - .asm-lsp.toml
         - .git
       pick: nearest
-    priority: 0
   - id: astro-ls
     package: astro-language-server
     cmd:
@@ -350,7 +343,6 @@ servers:
         - jsconfig.json
         - .git
       pick: nearest
-    priority: 0
   - id: awk-language-server
     package: awk-language-server
     cmd:
@@ -378,7 +370,6 @@ servers:
               description: Turns on/off source files indexing. Requires restart.
               type: boolean
               default: true
-    priority: 0
   - id: bash-language-server
     package: bash-language-server
     cmd:
@@ -498,14 +489,12 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: -1
   - id: bass
     cmd:
       - bass
       - --lsp
     filetypes:
       - bass
-    priority: 0
   - id: beancount-language-server
     package: beancount-language-server
     cmd:
@@ -516,33 +505,28 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: bicep-langserver
     cmd:
       - bicep-langserver
     filetypes:
       - bicep
-    priority: 0
   - id: bitbake-language-server
     cmd:
       - bitbake-language-server
     filetypes:
       - bitbake
-    priority: 0
   - id: blueprint-compiler
     cmd:
       - blueprint-compiler
       - lsp
     filetypes:
       - blueprint
-    priority: 0
   - id: buck2
     cmd:
       - buck2
       - lsp
     filetypes:
       - starlark
-    priority: -1
   - id: buf
     package: buf
     cmd:
@@ -558,7 +542,6 @@ servers:
         - buf.yaml
         - .git
       pick: nearest
-    priority: 0
   - id: c3-lsp
     cmd:
       - c3-lsp
@@ -567,7 +550,6 @@ servers:
     root:
       markers:
         - project.json
-    priority: 0
   - id: cairo-language-server
     package: cairo-language-server
     cmd:
@@ -580,7 +562,6 @@ servers:
         - cairo_project.toml
         - .git
       pick: nearest
-    priority: 0
   - id: circom-lsp
     package: circom-lsp
     cmd:
@@ -590,13 +571,11 @@ servers:
     root:
       markers:
         - package.json
-    priority: 0
   - id: cl-lsp
     cmd:
       - cl-lsp
     filetypes:
       - common-lisp
-    priority: 0
   - id: clangd
     package: clangd
     cmd:
@@ -699,7 +678,6 @@ servers:
         - configure.ac
         - .git
       pick: nearest
-    priority: 0
   - id: clarinet
     package: clarinet
     cmd:
@@ -710,7 +688,6 @@ servers:
     root:
       markers:
         - Clarinet.toml
-    priority: 0
   - id: clojure-lsp
     package: clojure-lsp
     cmd:
@@ -723,7 +700,6 @@ servers:
         - deps.edn
         - project.clj
         - shadow-cljs.edn
-    priority: 0
   - id: cmake-language-server
     package: cmake-language-server
     cmd:
@@ -738,7 +714,6 @@ servers:
         - build
         - cmake
       pick: nearest
-    priority: -1
   - id: codeql
     package: codeql
     cmd:
@@ -748,14 +723,12 @@ servers:
       - --check-errors=ON_CHANGE
     filetypes:
       - codeql
-    priority: 0
   - id: commit-lsp
     cmd:
       - commit-lsp
       - run
     filetypes:
       - git-commit
-    priority: 0
   - id: crystalline
     package: crystalline
     cmd:
@@ -767,7 +740,6 @@ servers:
       markers:
         - shard.lock
         - shard.yml
-    priority: 0
   - id: cs
     cmd:
       - cs
@@ -781,7 +753,6 @@ servers:
     root:
       markers:
         - smithy-build.json
-    priority: 0
   - id: csharp-ls
     package: csharp-language-server
     cmd:
@@ -793,7 +764,6 @@ servers:
         - "*.csproj"
         - "*.sln"
         - "*.slnx"
-    priority: -2
   - id: cuelsp
     package: cue
     cmd:
@@ -805,7 +775,6 @@ servers:
     root:
       markers:
         - cue.mod
-    priority: 0
   - id: dart
     cmd:
       - dart
@@ -816,13 +785,11 @@ servers:
     root:
       markers:
         - pubspec.yaml
-    priority: 0
   - id: debian-lsp
     cmd:
       - debian-lsp
     filetypes:
       - debian
-    priority: 0
   - id: dhall-lsp-server
     package: dhall-lsp
     cmd:
@@ -833,7 +800,6 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: docker-compose-langserver
     package: docker-compose-language-service
     cmd:
@@ -847,7 +813,6 @@ servers:
         - compose.yml
         - docker-compose.yaml
         - docker-compose.yml
-    priority: 0
   - id: docker-langserver
     package: dockerfile-language-server
     cmd:
@@ -859,7 +824,6 @@ servers:
       markers:
         - Containerfile
         - Dockerfile
-    priority: 0
   - id: docker-language-server
     package: docker-language-server
     cmd:
@@ -878,7 +842,6 @@ servers:
         - compose.yml
         - docker-compose.yaml
         - docker-compose.yml
-    priority: -2
   - id: dot-language-server
     package: dot-language-server
     cmd:
@@ -890,7 +853,6 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: drools-lsp
     cmd:
       - drools-lsp
@@ -900,13 +862,11 @@ servers:
       markers:
         - .git
         - pom.xml
-    priority: 0
   - id: dts-lsp
     cmd:
       - dts-lsp
     filetypes:
       - devicetree
-    priority: 0
   - id: earthlyls
     package: earthlyls
     cmd:
@@ -916,19 +876,16 @@ servers:
     root:
       markers:
         - Earthfile
-    priority: 0
   - id: ebnfer
     cmd:
       - ebnfer
     filetypes:
       - ebnf
-    priority: 0
   - id: eiffel-language-server
     cmd:
       - eiffel-language-server
     filetypes:
       - eiffel
-    priority: 0
   - id: elixir-ls
     package: elixir-ls
     cmd:
@@ -1071,7 +1028,6 @@ servers:
               description: Set a specific port for the MCP server. If not set, uses `3789 + hash(workspace_path)` for predictable port assignment per workspace
               type: integer
               default: 0
-    priority: 0
   - id: elm-language-server
     package: elm-language-server
     cmd:
@@ -1140,7 +1096,6 @@ servers:
                 showElmTestOutput:
                   description: Show output of elm-test as terminal task
                   type: boolean
-    priority: 0
   - id: elp
     package: elp
     cmd:
@@ -1151,14 +1106,12 @@ servers:
     root:
       markers:
         - rebar.config
-    priority: -1
   - id: elvish
     cmd:
       - elvish
       - -lsp
     filetypes:
       - elvish
-    priority: 0
   - id: ember-language-server
     package: ember-language-server
     cmd:
@@ -1172,7 +1125,6 @@ servers:
       markers:
         - ember-cli-build.js
         - package.json
-    priority: -2
   - id: erlang-ls
     package: erlang-ls
     cmd:
@@ -1182,7 +1134,6 @@ servers:
     root:
       markers:
         - rebar.config
-    priority: 0
   - id: expert
     package: expert
     cmd:
@@ -1195,14 +1146,12 @@ servers:
       markers:
         - mix.exs
         - mix.lock
-    priority: -1
   - id: fennel-ls
     package: fennel-ls
     cmd:
       - fennel-ls
     filetypes:
       - fennel
-    priority: 0
   - id: fish-lsp
     package: fish-lsp
     cmd:
@@ -1215,7 +1164,6 @@ servers:
         - config.fish
         - .git
       pick: nearest
-    priority: 0
   - id: forc
     cmd:
       - forc
@@ -1226,13 +1174,11 @@ servers:
       markers:
         - Forc.lock
         - Forc.toml
-    priority: 0
   - id: forth-lsp
     cmd:
       - forth-lsp
     filetypes:
       - forth
-    priority: 0
   - id: fortls
     package: fortls
     cmd:
@@ -1243,7 +1189,6 @@ servers:
     root:
       markers:
         - fpm.toml
-    priority: 0
   - id: fsharp-ls
     package: fsautocomplete
     cmd:
@@ -1748,20 +1693,17 @@ servers:
                       default: false
                       required:
                         - FSharp.fsac.gc.server
-    priority: 0
   - id: ghostty-ls
     cmd:
       - ghostty-ls
     filetypes:
       - ghostty
-    priority: 0
   - id: gitlab-ci-ls
     package: gitlab-ci-ls
     cmd:
       - gitlab-ci-ls
     filetypes:
       - gitlab-ci
-    priority: -2
   - id: gleam
     cmd:
       - gleam
@@ -1771,7 +1713,6 @@ servers:
     root:
       markers:
         - gleam.toml
-    priority: 0
   - id: glsl_analyzer
     package: glsl_analyzer
     cmd:
@@ -1782,14 +1723,12 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: glsld
     cmd:
       - glsld
       - --stdio
     filetypes:
       - glsl
-    priority: -1
   - id: godot
     cmd:
       - ncat
@@ -1800,7 +1739,6 @@ servers:
     root:
       markers:
         - project.godot
-    priority: 0
   - id: golangci-lint-lsp
     package: golangci-lint-langserver
     cmd:
@@ -1818,7 +1756,6 @@ servers:
         - --output.json.path=stdout
         - --show-stats=false
         - --issues-exit-code=1
-    priority: -1
   - id: gopls
     package: gopls
     cmd:
@@ -3796,7 +3733,6 @@ servers:
               description: (For Debugging) verboseOutput enables additional debug logging.
               type: boolean
               default: false
-    priority: 0
   - id: graphql-language-service
     package: graphql-language-service-cli
     cmd:
@@ -3806,14 +3742,12 @@ servers:
       - stream
     filetypes:
       - graphql
-    priority: 0
   - id: hare-lsp
     cmd:
       - hare-lsp
       - -S
     filetypes:
       - hare
-    priority: 0
   - id: haskell-language-server
     package: haskell-language-server
     cmd:
@@ -3829,13 +3763,11 @@ servers:
         - cabal.project
         - hie.yaml
         - stack.yaml
-    priority: 0
   - id: hdls
     cmd:
       - hdls
     filetypes:
       - hdl
-    priority: 0
   - id: helm_ls
     package: helm-ls
     cmd:
@@ -3846,7 +3778,6 @@ servers:
     root:
       markers:
         - Chart.yaml
-    priority: 0
   - id: hyprls
     package: hyprls
     cmd:
@@ -3856,7 +3787,6 @@ servers:
     root:
       markers:
         - hyprland.conf
-    priority: 0
   - id: hyuga
     cmd:
       - hyuga
@@ -3865,13 +3795,11 @@ servers:
     root:
       markers:
         - pyproject.toml
-    priority: 0
   - id: idris2-lsp
     cmd:
       - idris2-lsp
     filetypes:
       - idris
-    priority: 0
   - id: intelephense
     package: intelephense
     cmd:
@@ -4613,7 +4541,6 @@ servers:
               default: 0
               minimum: 0
               maximum: 10
-    priority: 0
   - id: jdtls
     package: jdtls
     cmd:
@@ -5696,7 +5623,6 @@ servers:
                   description: Enable usage data and errors to be sent to Red Hat servers. Read our [privacy statement](https://developers.redhat.com/article/tool-data-collection).
                   type: boolean
                   default: null
-    priority: 0
   - id: jedi
     package: jedi-language-server
     cmd:
@@ -5730,7 +5656,6 @@ servers:
         path:
           - workspace
           - environmentPath
-    priority: -2
   - id: jq-lsp
     package: jq-lsp
     cmd:
@@ -5741,7 +5666,6 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: jsonnet-language-server
     package: jsonnet-language-server
     cmd:
@@ -5753,7 +5677,6 @@ servers:
     root:
       markers:
         - jsonnetfile.json
-    priority: 0
   - id: julia
     cmd:
       - julia
@@ -5768,7 +5691,6 @@ servers:
       markers:
         - Manifest.toml
         - Project.toml
-    priority: 0
   - id: just-lsp
     package: just-lsp
     cmd:
@@ -5779,7 +5701,6 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: kcl-lsp
     package: kcl
     cmd:
@@ -5792,7 +5713,6 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: koka
     cmd:
       - koka
@@ -5800,7 +5720,6 @@ servers:
       - --lsstdio
     filetypes:
       - koka
-    priority: 0
   - id: kotlin-language-server
     package: kotlin-language-server
     cmd:
@@ -6003,13 +5922,11 @@ servers:
                   description: Whether to provide inlay hints on chained function calls or not.
                   type: boolean
                   default: false
-    priority: 0
   - id: koto-ls
     cmd:
       - koto-ls
     filetypes:
       - koto
-    priority: 0
   - id: lean
     cmd:
       - lake
@@ -6020,7 +5937,6 @@ servers:
       markers:
         - lakefile.lean
         - lakefile.toml
-    priority: 0
   - id: lua-language-server
     package: lua-language-server
     cmd:
@@ -8672,7 +8588,6 @@ servers:
                   default: []
                   items:
                     type: string
-    priority: 0
   - id: luau
     package: luau-lsp
     cmd:
@@ -9184,14 +9099,12 @@ servers:
                       description: Allow plugins to read files within the workspace. Only files within the workspace can be accessed for security.
                       type: boolean
                       default: false
-    priority: 0
   - id: markdoc-ls
     cmd:
       - markdoc-ls
       - --stdio
     filetypes:
       - markdoc
-    priority: 0
   - id: markdown-oxide
     package: markdown-oxide
     cmd:
@@ -9201,7 +9114,6 @@ servers:
     root:
       markers:
         - .marksman.toml
-    priority: -1
   - id: marksman
     package: marksman
     cmd:
@@ -9212,7 +9124,6 @@ servers:
     root:
       markers:
         - .marksman.toml
-    priority: 0
   - id: mesonlsp
     package: mesonlsp
     cmd:
@@ -9220,7 +9131,6 @@ servers:
       - --lsp
     filetypes:
       - meson
-    priority: 0
   - id: metals
     cmd:
       - metals
@@ -9242,7 +9152,6 @@ servers:
             enable: true
           hintsInPatternMatch:
             enable: true
-    priority: 0
   - id: millet
     cmd:
       - millet-ls
@@ -9251,7 +9160,6 @@ servers:
     root:
       markers:
         - millet.toml
-    priority: 0
   - id: mint
     cmd:
       - mint
@@ -9259,7 +9167,6 @@ servers:
       - ls
     filetypes:
       - mint
-    priority: 0
   - id: mm-lsp-server
     cmd:
       - mm-lsp-server
@@ -9268,7 +9175,6 @@ servers:
     root:
       markers:
         - set.mm
-    priority: 0
   - id: mojo-lsp-server
     cmd:
       - pixi
@@ -9280,7 +9186,6 @@ servers:
       markers:
         - pixi.lock
         - pixi.toml
-    priority: 0
   - id: moonbit-lsp
     cmd:
       - moonbit-lsp
@@ -9289,7 +9194,6 @@ servers:
     root:
       markers:
         - moon.mod.json
-    priority: 0
   - id: neocmakelsp
     package: neocmakelsp
     cmd:
@@ -9304,7 +9208,6 @@ servers:
         - build
         - cmake
       pick: nearest
-    priority: 0
   - id: nginx-language-server
     package: nginx-language-server
     cmd:
@@ -9314,7 +9217,6 @@ servers:
     root:
       markers:
         - nginx.conf
-    priority: 0
   - id: nil
     package: nil
     cmd:
@@ -9376,20 +9278,17 @@ servers:
         - flake.nix
         - .git
       pick: nearest
-    priority: 0
   - id: nimlangserver
     package: nimlangserver
     cmd:
       - nimlangserver
     filetypes:
       - nim
-    priority: 0
   - id: nixd
     cmd:
       - nixd
     filetypes:
       - nix
-    priority: -1
   - id: nls
     package: nickel-lang-lsp
     cmd:
@@ -9420,21 +9319,18 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: nu-lint
     cmd:
       - nu-lint
       - --lsp
     filetypes:
       - nu
-    priority: -1
   - id: nu-lsp
     cmd:
       - nu
       - --lsp
     filetypes:
       - nu
-    priority: 0
   - id: ocamllsp
     package: ocaml-lsp
     cmd:
@@ -9442,7 +9338,6 @@ servers:
     filetypes:
       - ocaml
       - ocaml-interface
-    priority: 0
   - id: ols
     package: ols
     cmd:
@@ -9672,7 +9567,6 @@ servers:
             required:
               - name
               - checker_path
-    priority: 0
   - id: omnisharp
     package: omnisharp
     cmd:
@@ -10401,7 +10295,6 @@ servers:
                   description: "%configuration.razor.razor.advanced.showAllCSharpCodeActions%"
                   type: boolean
                   default: false
-    priority: -1
   - id: openscad-lsp
     package: openscad-lsp
     cmd:
@@ -10413,20 +10306,17 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: pasls
     cmd:
       - pasls
     filetypes:
       - pascal
-    priority: 0
   - id: pbkit
     cmd:
       - pb
       - lsp
     filetypes:
       - protobuf
-    priority: -1
   - id: perlnavigator
     package: perlnavigator
     cmd:
@@ -10585,7 +10475,6 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: pest-language-server
     package: pest-language-server
     cmd:
@@ -10596,14 +10485,12 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: pkl-lsp
     package: pkl-lsp
     cmd:
       - pkl-lsp
     filetypes:
       - pkl
-    priority: 0
   - id: pony-lsp
     cmd:
       - pony-lsp
@@ -10617,7 +10504,6 @@ servers:
     settings:
       defines: []
       ponypath: []
-    priority: 0
   - id: prisma-language-server
     package: prisma-language-server
     cmd:
@@ -10631,7 +10517,6 @@ servers:
     settings:
       prisma:
         enableDiagnostics: true
-    priority: 0
   - id: protols
     package: protols
     cmd:
@@ -10642,7 +10527,6 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: -2
   - id: puppet-languageserver
     package: puppet-editor-services
     cmd:
@@ -10822,7 +10706,6 @@ servers:
         - hiera.yaml
         - .git
       pick: nearest
-    priority: 0
   - id: purescript-language-server
     package: purescript-language-server
     cmd:
@@ -10988,7 +10871,6 @@ servers:
               description: Enable declaration codelenses for export management
               type: boolean
               default: true
-    priority: 0
   - id: pylsp
     package: python-lsp-server
     cmd:
@@ -11510,7 +11392,6 @@ servers:
                   description: Maximum line length in signatures.
                   type: integer
                   default: 88
-    priority: -3
   - id: qmlls
     package: qmlls
     cmd:
@@ -11521,14 +11402,12 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: quint-language-server
     cmd:
       - quint-language-server
       - --stdio
     filetypes:
       - quint
-    priority: 0
   - id: r
     cmd:
       - R
@@ -11539,7 +11418,6 @@ servers:
     filetypes:
       - r
       - rmarkdown
-    priority: 0
   - id: racket
     cmd:
       - racket
@@ -11547,14 +11425,12 @@ servers:
       - racket-langserver
     filetypes:
       - racket
-    priority: 0
   - id: regols
     package: regols
     cmd:
       - regols
     filetypes:
       - rego
-    priority: 0
   - id: rescript-language-server
     package: rescript-language-server
     cmd:
@@ -11662,7 +11538,6 @@ servers:
                     - warn
                     - info
                     - log
-    priority: 0
   - id: ripple-lsp
     cmd:
       - ripple-language-server
@@ -11672,7 +11547,6 @@ servers:
     root:
       markers:
         - package.json
-    priority: 0
   - id: robotcode
     package: robotcode
     cmd:
@@ -11688,7 +11562,6 @@ servers:
         - Pipfile
         - .git
       pick: nearest
-    priority: 0
   - id: robotframework_ls
     package: robotframework-lsp
     cmd:
@@ -11703,7 +11576,6 @@ servers:
         - robot.yaml
         - .git
       pick: nearest
-    priority: -1
   - id: ron-lsp
     cmd:
       - ron-lsp
@@ -11712,7 +11584,6 @@ servers:
     root:
       markers:
         - Cargo.toml
-    priority: 0
   - id: roslyn-language-server
     package: roslyn-language-server
     cmd:
@@ -11726,7 +11597,6 @@ servers:
         - "*.csproj"
         - "*.sln"
         - "*.slnx"
-    priority: 0
   - id: rshtml-analyzer
     package: rshtml-analyzer
     cmd:
@@ -11738,7 +11608,6 @@ servers:
       markers:
         - Cargo.lock
         - Cargo.toml
-    priority: 0
   - id: ruby-lsp
     package: ruby-lsp
     cmd:
@@ -12018,7 +11887,6 @@ servers:
         - Gemfile
         - .git
       pick: nearest
-    priority: 0
   - id: ruff
     package: ruff
     cmd:
@@ -12436,7 +12304,6 @@ servers:
           type:
             - boolean
             - "null"
-    priority: -1
   - id: rumdl
     package: rumdl
     cmd:
@@ -12447,7 +12314,6 @@ servers:
     root:
       markers:
         - .marksman.toml
-    priority: -2
   - id: rust-analyzer
     package: rust-analyzer
     cmd:
@@ -14132,7 +13998,6 @@ servers:
                           enum:
                             - workspace
                             - workspace_and_dependencies
-    priority: 0
   - id: serve-d
     package: serve-d
     cmd:
@@ -14145,7 +14010,6 @@ servers:
         - dub.sdl
         - .git
       pick: nearest
-    priority: 0
   - id: slangd
     package: slang
     cmd:
@@ -14158,7 +14022,6 @@ servers:
         - .clang-format
         - .git
       pick: nearest
-    priority: 0
   - id: slint-lsp
     package: slint-lsp
     cmd:
@@ -14169,13 +14032,11 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: smalisp
     cmd:
       - smalisp
     filetypes:
       - smali
-    priority: 0
   - id: solargraph
     package: solargraph
     cmd:
@@ -14318,7 +14179,6 @@ servers:
         - Gemfile
         - .git
       pick: nearest
-    priority: -1
   - id: solc
     package: solidity
     cmd:
@@ -14326,7 +14186,6 @@ servers:
       - --lsp
     filetypes:
       - solidity
-    priority: 0
   - id: sourcekit-lsp
     cmd:
       - sourcekit-lsp
@@ -14335,13 +14194,11 @@ servers:
     root:
       markers:
         - Package.swift
-    priority: 0
   - id: sourcepawn-studio
     cmd:
       - sourcepawn-studio
     filetypes:
       - sourcepawn
-    priority: 0
   - id: spade-language-server
     cmd:
       - swim
@@ -14351,7 +14208,6 @@ servers:
     root:
       markers:
         - swim.toml
-    priority: 0
   - id: starpls
     package: starpls
     cmd:
@@ -14364,14 +14220,12 @@ servers:
         - WORKSPACE.bazel
         - MODULE.bazel
       pick: nearest
-    priority: 0
   - id: styx
     cmd:
       - styx
       - lsp
     filetypes:
       - styx
-    priority: 0
   - id: superhtml
     package: superhtml
     cmd:
@@ -14384,7 +14238,6 @@ servers:
       markers:
         - Cargo.lock
         - Cargo.toml
-    priority: -2
   - id: svelteserver
     package: svelte-language-server
     cmd:
@@ -14780,7 +14633,6 @@ servers:
                           description: Enable document highlight support. Requires a restart.
                           type: boolean
                           default: true
-    priority: 0
   - id: svlangserver
     package: svlangserver
     cmd:
@@ -14896,7 +14748,6 @@ servers:
         - .svlangserver
         - .git
       pick: nearest
-    priority: 0
   - id: swipl
     cmd:
       - swipl
@@ -14910,14 +14761,12 @@ servers:
       - stdio
     filetypes:
       - prolog
-    priority: 0
   - id: systemd-lsp
     package: systemd-lsp
     cmd:
       - systemd-lsp
     filetypes:
       - systemd
-    priority: 0
   - id: taplo
     package: taplo
     cmd:
@@ -14936,7 +14785,6 @@ servers:
         - taplo.toml
         - .git
       pick: nearest
-    priority: 0
   - id: teal-language-server
     package: teal-language-server
     cmd:
@@ -14946,7 +14794,6 @@ servers:
     root:
       markers:
         - tlconfig.lua
-    priority: 0
   - id: templ
     package: templ
     cmd:
@@ -14958,14 +14805,12 @@ servers:
       markers:
         - go.mod
         - go.work
-    priority: 0
   - id: termux-language-server
     package: termux-language-server
     cmd:
       - termux-language-server
     filetypes:
       - pkgbuild
-    priority: 0
   - id: terraform-ls
     package: terraform-ls
     cmd:
@@ -15078,7 +14923,6 @@ servers:
         - .terraform
         - .git
       pick: nearest
-    priority: 0
   - id: texlab
     package: texlab
     cmd:
@@ -15095,7 +14939,6 @@ servers:
         - texlabroot
         - Tectonic.toml
       pick: nearest
-    priority: 0
   - id: tilt
     package: tilt
     cmd:
@@ -15108,7 +14951,6 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: tinymist
     package: tinymist
     cmd:
@@ -15466,7 +15308,6 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: tombi
     package: tombi
     cmd:
@@ -15536,7 +15377,6 @@ servers:
         - pyproject.toml
         - .git
       pick: nearest
-    priority: -1
   - id: ts_query_ls
     package: ts_query_ls
     cmd:
@@ -15548,7 +15388,6 @@ servers:
         - .tsqueryrc.json
         - .git
       pick: nearest
-    priority: 0
   - id: ty
     package: ty
     cmd:
@@ -15585,7 +15424,6 @@ servers:
           - configuration
           - environment
           - python
-    priority: 0
   - id: typescript-language-server
     package: typescript-language-server
     cmd:
@@ -17175,7 +17013,6 @@ servers:
                       description: "Enable/disable inlay hints for implicit return types on function signatures: ```typescript function foo() /* :number */ { return Date.now(); } ```"
                       type: boolean
                       default: false
-    priority: 0
   - id: typespec
     package: tsp-server
     cmd:
@@ -17186,20 +17023,17 @@ servers:
     root:
       markers:
         - tspconfig.yaml
-    priority: 0
   - id: vala-language-server
     package: vala-language-server
     cmd:
       - vala-language-server
     filetypes:
       - vala
-    priority: 0
   - id: varlink-language-server
     cmd:
       - varlink-language-server
     filetypes:
       - varlink
-    priority: 0
   - id: verible-verilog-ls
     package: verible
     cmd:
@@ -17212,7 +17046,6 @@ servers:
         - verible.filelist
         - .git
       pick: nearest
-    priority: -1
   - id: vhdl_ls
     package: rust_hdl
     cmd:
@@ -17224,7 +17057,6 @@ servers:
         - vhdl_ls.toml
       pick: nearest
       when_none: not-offered
-    priority: 0
   - id: vlang-language-server
     package: v-analyzer
     cmd:
@@ -17234,7 +17066,6 @@ servers:
     root:
       markers:
         - v.mod
-    priority: 0
   - id: vscode-css-language-server
     package: css-lsp
     cmd:
@@ -17952,7 +17783,6 @@ servers:
         - package.json
         - .git
       pick: nearest
-    priority: 0
   - id: vscode-eslint-language-server
     package: eslint-lsp
     cmd:
@@ -18405,7 +18235,6 @@ servers:
                       type: number
                       default: 6000
                       minimum: 0
-    priority: -1
   - id: vscode-html-language-server
     package: html-lsp
     cmd:
@@ -18568,7 +18397,6 @@ servers:
                     - off
                     - messages
                     - verbose
-    priority: -1
   - id: vscode-json-language-server
     package: json-lsp
     cmd:
@@ -18677,7 +18505,6 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: vuels
     package: vue-language-server
     cmd:
@@ -18985,14 +18812,12 @@ servers:
                   description: Enable underline `.value` when using composition API.
                   type: boolean
                   default: true
-    priority: 0
   - id: wasm-language-tools
     package: wasm-language-tools
     cmd:
       - wat_server
     filetypes:
       - wat
-    priority: 0
   - id: wgsl-analyzer
     package: wgsl-analyzer
     cmd:
@@ -19003,14 +18828,12 @@ servers:
       markers:
         - .git
       pick: nearest
-    priority: 0
   - id: wikitext-lsp
     cmd:
       - wikitext-lsp
       - --stdio
     filetypes:
       - wikitext
-    priority: 0
   - id: yaml-language-server
     package: yaml-language-server
     cmd:
@@ -19121,7 +18944,6 @@ servers:
               description: The maximum number of outline symbols and folding regions computed (limited for performance reasons).
               type: integer
               default: 5000
-    priority: -1
   - id: yls
     package: yls-yara
     cmd:
@@ -19129,7 +18951,6 @@ servers:
       - -vv
     filetypes:
       - yara
-    priority: 0
   - id: zizmor
     package: zizmor
     cmd:
@@ -19137,7 +18958,6 @@ servers:
       - --lsp
     filetypes:
       - github-action
-    priority: -2
   - id: zls
     package: zls
     cmd:
@@ -19247,7 +19067,6 @@ servers:
               description: Path to a directory that will be used as zig's cache. Will default to `${KnownFolders.Cache}/zls`.
               type: string
               default: null
-    priority: 0
   - id: zuban
     package: zuban
     cmd:
@@ -19261,4 +19080,3 @@ servers:
         - pyproject.toml
         - pyrightconfig.json
         - setup.py
-    priority: -4

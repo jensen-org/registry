@@ -94,7 +94,7 @@ same bytes.
 
 Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `grammar` is the Helix grammar name when the registry ships a grammar with that id, otherwise the registry grammar built from the same repository as the Helix grammar (`c-sharp` is `c_sharp`). A language with no such grammar has none and the generation report lists it. `tools/overrides/filetypes.yaml` only adds `embeds`.
 
-`tools/provenance.yaml` is generated and says, for each entry, where a field did not come from the file's primary upstream: `root` from Helix `roots` or nvim-lspconfig `root_markers`, `priority` from Helix's `language-servers` order, `grammar` found by repository, and `hand` for every field an override supplies.
+`tools/provenance.yaml` is generated and says, for each entry, where a field did not come from the file's primary upstream: `root` from Helix `roots` or nvim-lspconfig `root_markers`, `grammar` found by repository, and `hand` for every field an override supplies.
 Every other source names languages its own way, so `tools/harmonize.mjs` resolves each name to one Helix language: an exact name, then Helix's `language-id` (the LSP id), then Helix's own
 `injection-regex`, then a file type that only one Helix language claims, then the file types the name claims in GitHub Linguist against the file types Helix assigns.
 A name that resolves to nothing or to several languages is left out, and the generation report lists it. A formatter, linter or debugger takes its
@@ -121,10 +121,7 @@ All four are optional and say nothing a client may not ignore.
   marker is found: `project-folder` (the default, the project folder is the root), `single-file` (the
   server runs for that one file with no root, as LSP allows with a null `rootUri`) or `not-offered` (the
   tool is not a candidate for that file). `validate` rejects a `not-offered` server with no marker.
-- `servers[].priority`: an integer derived from Helix's `language-servers` lists, never written by hand. Every list orders its servers, the orders are merged and a server's priority is minus the length of the longest chain of servers listed before it. A cycle between lists stops the run. A client installs, for each
-  language, the eligible server with the highest priority. `validate` rejects a filetype whose highest
-  priority is shared by two eligible servers (runnable and joined to a package), so the default is
-  never a tie.
+- `filetypes[].servers`: the servers of a language in Helix's `language-servers` order. A server ranks per language by its position there, first is the default. There is no priority field.
 - `packages[].requires`: the program names that must be found on the host (`npm`, `node`, `python3`,
   `cargo`), generated from `requires.program` of the package's client and of the launchers of its
   `bin` entries. A client that finds one missing shows the tool once as unavailable, with the reason.

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, dump, entryFiles, readYaml, sha256 } from "../lib.mjs";
-import { harmonizer, reachable, resolveAll } from "./harmonize.mjs";
+import { grammarResolver, harmonizer, reachable, resolveAll } from "./harmonize.mjs";
 import { readFormatters } from "./sources/conform.mjs";
 import { bySource, byText, compact, packageForBin } from "./sources/common.mjs";
 import { readDebuggers } from "./sources/dap.mjs";
@@ -9,7 +9,6 @@ import { downloadDigest, hashicorpDigests, masonRegistry, rawText, releaseDigest
 import { readHelixSource } from "./sources/helix.mjs";
 import { readLinters } from "./sources/lint.mjs";
 import { readServerRoot } from "./sources/lspconfig.mjs";
-import { grammarResolver, rankServers } from "./rank.mjs";
 import { linguistLookup, linguistNames } from "./sources/linguist.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
 import { buildPackages } from "./sources/mason.mjs";
@@ -156,7 +155,6 @@ export async function generate(upstreams, { repin = false } = {}) {
   });
 
   const rootGaps = [];
-  const priorities = rankServers(merged.server.map((entry) => entry.id), helix.languages.map((language) => ({ servers: (language.servers ?? []).map((link) => link.id) })));
   merged.server = merged.server.map((entry) => {
     const lsp = lspconfigOf.get(entry.package);
     let root = entry.root;
@@ -168,8 +166,7 @@ export async function generate(upstreams, { repin = false } = {}) {
         note("server", entry.id, "root", "lspconfig");
       }
     } else if (root) note("server", entry.id, "root", "helix");
-    note("server", entry.id, "priority", "helix language-servers order");
-    return { ...entry, ...(root ? { root } : {}), priority: priorities.get(entry.id) };
+    return { ...entry, ...(root ? { root } : {}) };
   });
 
   const helixFiles = await repoFiles(sources.helix.repo, sources.helix.sha);
