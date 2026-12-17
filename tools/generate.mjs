@@ -10,6 +10,7 @@ import { readDebuggers } from "./sources/dap.mjs";
 import { downloadDigest, hashicorpDigests, masonRegistry, rawText, releaseDigests, repoFiles, sidecarDigest } from "./sources/fetch.mjs";
 import { readHelixSource } from "./sources/helix.mjs";
 import { readLinters } from "./sources/lint.mjs";
+import { helixFormatterLanguages, readNonels } from "./sources/nonels.mjs";
 import { readServerRoot } from "./sources/lspconfig.mjs";
 import { linguistLookup, linguistNames, programmingExtensions } from "./sources/linguist.mjs";
 import { configNames, schemaStoreLookup } from "./sources/schemastore.mjs";
@@ -68,21 +69,24 @@ export function serverEntries(helix, packages, ambiguous = []) {
     .filter((entry) => entry.filetypes?.length);
 }
 
-export function harmonized(entries, packages, resolve, evidence) {
+export function harmonized(entries, packages, resolve, evidence, byCommand, commandOf) {
   const languages = new Map(packages.map((pkg) => [pkg.id, pkg.languages ?? []]));
   const dropped = [];
+  const joined = [];
   const kept = entries.flatMap((entry) => {
     const own = resolveAll(entry.filetypes ?? [], resolve, ...evidence).resolved;
     const fromPackage = resolveAll(entry.package ? (languages.get(entry.package) ?? []) : [], resolve, ...evidence).resolved;
-    const ids = union([...own.values(), ...(own.size ? [] : [...fromPackage.values()])]);
+    const fromCommand = resolveAll(entry.package ? [] : (byCommand.get(commandOf(entry)) ?? []), resolve, ...evidence).resolved;
+    const ids = union([...own.values(), ...(own.size ? [] : [...fromPackage.values()]), ...fromCommand.values()]);
     if (!ids.length) {
       dropped.push(entry.id);
       return [];
     }
+    if (fromCommand.size) joined.push(entry.id);
     const { id, package: pkg, filetypes, ...rest } = entry;
     return [{ id, package: pkg, filetypes: ids, ...rest }];
   });
-  return { kept, dropped };
+  return { kept, dropped, joined };
 }
 
 export async function generate(upstreams, { repin = false } = {}) {
@@ -99,7 +103,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     const requires = requiresOf(pkg, programs);
     return requires ? { ...pkg, requires } : pkg;
   });
-  const archives = Object.fromEntries(await Promise.all(["lspconfig", "conform", "lint", "dap"].map(async (name) => [name, await repoFiles(sources[name].repo, sources[name].sha)])));
+  const archives = Object.fromEntries(await Promise.all(["lspconfig", "conform", "lint", "dap", "nonels"].map(async (name) => [name, await repoFiles(sources[name].repo, sources[name].sha)])));
 
   const everything = await readHelixSource(sources.helix);
   const helix = { ...everything, languages: everything.languages.filter(reachable) };
@@ -117,9 +121,13 @@ export async function generate(upstreams, { repin = false } = {}) {
   const debuggers = readDebuggers(archives.dap, packages);
   const ambiguousServers = [];
   const servers = serverEntries(helix, packages, ambiguousServers);
-  const formatterSet = harmonized(formatters.formatters, packages, resolve, evidence);
-  const linterSet = harmonized(linters.linters, packages, resolve, evidence);
-  const debuggerSet = harmonized(debuggers.debuggers, packages, resolve, evidence);
+  const nonels = readNonels(archives.nonels);
+  const helixCommands = helixFormatterLanguages(helix.languages);
+  const formatterTerms = new Map();
+  for (const terms of [nonels.formatter, helixCommands]) for (const [command, list] of terms) formatterTerms.set(command, union([formatterTerms.get(command) ?? [], list]));
+  const formatterSet = harmonized(formatters.formatters, packages, resolve, evidence, formatterTerms, (entry) => entry.command);
+  const linterSet = harmonized(linters.linters, packages, resolve, evidence, nonels.linter, (entry) => entry.cmd);
+  const debuggerSet = harmonized(debuggers.debuggers, packages, resolve, evidence, new Map(), () => undefined);
   const schemaStore = schemaStoreLookup(await rawText(sources.schemastore.repo, sources.schemastore.sha, "src/api/json/catalog.json"));
   const withConfig = (entries) => entries.map((entry) => {
     const names = configNames(schemaStore, entry.id, entry.package);
@@ -255,7 +263,7 @@ export async function generate(upstreams, { repin = false } = {}) {
   const terms = [...new Set([...formatters.formatters, ...linters.linters, ...debuggers.debuggers].flatMap((entry) => entry.filetypes ?? []))];
   const harmonization = resolveAll(terms, resolve, ...evidence).unresolved;
   const fatal = [
-    ...[...formatters.summary.unreadable, ...linters.summary.unreadable].map((line) => `unreadable upstream file ${line}`),
+    ...[...formatters.summary.unreadable, ...linters.summary.unreadable, ...nonels.unreadable].map((line) => `unreadable upstream file ${line}`),
     ...formatters.summary.unknown_placeholders.map((token) => `conform placeholder ${token} has no equivalent`),
     ...harmonization.map((entry) => `${entry.term} resolves to no language (${entry.how})`),
     ...unresolved.filter((entry) => entry.kind === "server").map((entry) => `server ${entry.id} is not runnable, missing ${entry.missing.join(", ")}`),

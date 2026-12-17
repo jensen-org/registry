@@ -19,6 +19,7 @@ export function readHelix(text) {
       roots: language.roots,
       injection_regex: language["injection-regex"],
       grammar: language.grammar ?? language.name,
+      formatter: language.formatter?.command,
       servers: names(language["language-servers"]),
     });
   });

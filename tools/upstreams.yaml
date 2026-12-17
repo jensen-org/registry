@@ -22,6 +22,9 @@ sources:
   schemastore:
     repo: SchemaStore/schemastore
     sha: 9a94e1924a56546ef6e574467672d6be5a25f2b0
+  nonels:
+    repo: nvimtools/none-ls.nvim
+    sha: 838f6f9df491bf0d3e5afc91866a052ed5d6e680
   linguist:
     repo: github-linguist/linguist
     sha: f6e9adfc7240b5b1f098bc9d4722cb6b3b210049
