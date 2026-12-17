@@ -187,6 +187,9 @@
           "items": {
             "$ref": "#/$defs/artifact"
           }
+        },
+        "unavailable": {
+          "$ref": "unavailable.json#/$defs/unavailable"
         }
       }
     }

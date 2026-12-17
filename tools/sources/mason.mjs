@@ -175,7 +175,7 @@ export async function buildPackages(registry, { digests, known = new Map(), conc
           } catch (error) {
             if (!GONE.includes(error.status)) throw error;
             artifact.gone = true;
-            miss(`${pkg.id}: ${file.url} answers ${error.status}, so its artifact is not published`);
+            (pkg.unavailable ??= []).push({ cause: "asset_missing", detail: `${artifact.targets.join(", ")}: ${file.url} answers ${error.status}` });
           }
         }
       }
