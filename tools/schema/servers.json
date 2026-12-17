@@ -39,24 +39,8 @@
           "required": ["unix", "windows"],
           "properties": { "unix": { "type": "string", "minLength": 1 }, "windows": { "type": "string", "minLength": 1 } }
         },
-        "managers": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["label", "marker", "command"],
-            "properties": {
-              "label": { "type": "string", "minLength": 1 },
-              "marker": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["file", "contains"],
-                "properties": { "file": { "type": "string", "minLength": 1 }, "contains": { "type": "string", "minLength": 1 } }
-              },
-              "command": { "$ref": "#/$defs/strings" }
-            }
-          }
-        },
+        "marker": { "type": "string", "minLength": 1, "pattern": "^[^/\\\\]+$" },
+        "active_env": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" } },
         "receives": {
           "type": "object",
           "additionalProperties": false,

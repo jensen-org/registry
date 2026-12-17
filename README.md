@@ -159,12 +159,15 @@ a required field (a server `cmd`, a formatter `command`, a linter `cmd` or `pars
 ### Interpreters and peers
 
 `servers[].interpreter` says how a server's runtime environment is found, so a client names no language to offer a picker:
-`id` (the choice is shared by every server declaring the same id), `label`, `programs` (names searched on the host), `environments`
-(folder names under the project root that hold one), `executable` (the program inside an environment, `unix` and `windows`),
-`managers` (a tool that reports an environment: a `marker` file that must contain a text, and the `command` that prints the
-environment folder) and `receives` (the `settings` or `init_options` key path that gets the chosen executable). Environments
-and managers are only read in a trusted project. `validate` rejects an interpreter that cannot be found, one that lists
-environments or managers without an `executable`, and two servers that declare one id differently.
+`id` (the choice is shared by every server declaring the same id), `label`, `programs` (names searched on the host),
+`environments` (folder names under the project root that may hold one), `marker` (a file inside an environment folder that
+proves it is one, such as `pyvenv.cfg`), `active_env` (environment variables whose value is the folder of an active
+environment, such as `VIRTUAL_ENV`), `executable` (the program inside an environment, `unix` and `windows`) and `receives`
+(the `settings` or `init_options` key path that gets the chosen executable). No environment manager is named and no command
+of the project is ever run to find an environment: a client lists what these rules find, always offers to choose a folder or
+an executable by hand, and the user's stored choice wins. Environment folders are only read in a trusted project. `validate`
+rejects an interpreter that cannot be found, one that lists environments or `active_env` without an `executable`, a `marker`
+without environments, and two servers that declare one id differently.
 
 `servers[].peers[].init_options` are the initialization options of the peer's server. `{package_dir}` is the folder the
 declaring server is installed in, and no other placeholder is filled.

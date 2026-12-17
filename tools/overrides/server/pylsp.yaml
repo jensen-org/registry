@@ -7,19 +7,13 @@ interpreter:
   environments:
     - .venv
     - venv
+  marker: pyvenv.cfg
+  active_env:
+    - VIRTUAL_ENV
+    - CONDA_PREFIX
   executable:
     unix: bin/python
     windows: Scripts/python.exe
-  managers:
-    - label: Poetry
-      marker:
-        file: pyproject.toml
-        contains: "[tool.poetry]"
-      command:
-        - poetry
-        - env
-        - info
-        - -p
   receives:
     in: settings
     path:

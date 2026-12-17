@@ -120,6 +120,8 @@ test("an interpreter needs a way to be found and a peer fills only the package f
   const python = { id: "python", label: "Python", receives: { in: "settings", path: ["a"] } };
   assert.equal(interpreterProblems([server("a", ["x"], { interpreter: python })]).length, 1);
   assert.equal(interpreterProblems([server("a", ["x"], { interpreter: { ...python, programs: ["python3"] } })]).length, 0);
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: { ...python, active_env: ["VIRTUAL_ENV"] } })]).length, 1);
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: { ...python, programs: ["python3"], marker: "pyvenv.cfg" } })]).length, 1);
   const holder = server("t", ["x"], { roles: ["r"] });
   const peer = { method: "m", target: "r", command: "c", reply: "p", shape: "tsserver", init_options: { location: "{package_dir}/x", other: "{home}" } };
   assert.equal(peerProblems([holder, server("a", ["x"], { peers: [peer] })]).length, 1);

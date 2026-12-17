@@ -130,10 +130,10 @@ export function interpreterProblems(servers) {
   for (const server of servers) {
     const kind = server.interpreter;
     if (!kind) continue;
-    const found = [...(kind.programs ?? []), ...(kind.environments ?? [])];
-    if (!found.length) problems.push(`tools/servers.yaml: ${server.id} declares the interpreter ${kind.id} with no programs and no environments to find it`);
-    if (kind.environments?.length && !kind.executable) problems.push(`tools/servers.yaml: ${server.id} lists environments for ${kind.id} but no executable inside them`);
-    if (kind.managers?.length && !kind.executable) problems.push(`tools/servers.yaml: ${server.id} lists managers for ${kind.id} but no executable inside their environment`);
+    const found = [...(kind.programs ?? []), ...(kind.environments ?? []), ...(kind.active_env ?? [])];
+    if (!found.length) problems.push(`tools/servers.yaml: ${server.id} declares the interpreter ${kind.id} with no programs, environments or active_env to find it`);
+    if ((kind.environments?.length || kind.active_env?.length) && !kind.executable) problems.push(`tools/servers.yaml: ${server.id} lists environments for ${kind.id} but no executable inside them`);
+    if (kind.marker && !kind.environments?.length && !kind.active_env?.length) problems.push(`tools/servers.yaml: ${server.id} names the marker ${kind.marker} for ${kind.id} but lists no environment to hold it`);
     const previous = declared.get(kind.id);
     if (previous && JSON.stringify({ ...previous.kind, receives: 0 }) !== JSON.stringify({ ...kind, receives: 0 })) problems.push(`tools/servers.yaml: ${server.id} and ${previous.server} declare the interpreter ${kind.id} differently`);
     declared.set(kind.id, previous ?? { server: server.id, kind });
