@@ -16,23 +16,25 @@ export function requireParsers(parsers, upstream) {
   if (parsers.size < MINIMUM_PARSERS) throw new Error(`${upstream.repo} at ${upstream.sha} lists ${parsers.size} parsers, fewer than the ${MINIMUM_PARSERS} expected, so its parsers file changed shape`);
 }
 
-export async function refreshSources({ sources, parsers, filetypes, lookup = release, resolve = resolveCrates, adopt = adoptUpstreamWasm, pauseMs = CRATES_PAUSE_MS, log = console.log }) {
+export async function refreshSources({ sources, parsers, filetypes, lookup = release, resolve = resolveCrates, adopt = adoptUpstreamWasm, pauseMs = CRATES_PAUSE_MS, log = console.log, gaps = [] }) {
   const kept = [];
   const bumped = [];
   for (const grammar of sources.grammars) {
     const nvim = parsers.get(grammar.id);
     if (!nvim) {
+      gaps.push(`${grammar.id}: nvim-treesitter no longer lists it, so it is not moved from ${grammar.version}`);
       kept.push(grammar);
       continue;
     }
     await pause(pauseMs);
     const latest = await lookup(grammar.crate, canonical(grammar.id, nvim));
+    if (!latest) gaps.push(`${grammar.id}: crates.io lists no release of ${grammar.crate} published from its repository, so it stays at ${grammar.version}`);
     if (!latest || !semver.gt(latest, grammar.version)) {
       kept.push(grammar);
       continue;
     }
     const { upstream_wasm: previous, ...bare } = grammar;
-    const { sources: next, adopted } = await adopt({ sources: { ...sources, grammars: [{ ...bare, version: latest }] }, parsers, log });
+    const { sources: next, adopted } = await adopt({ sources: { ...sources, grammars: [{ ...bare, version: latest }] }, parsers, log, gaps });
     if (adopted.length) {
       bumped.push(grammar.id);
       kept.push(next.grammars[0]);
@@ -42,8 +44,9 @@ export async function refreshSources({ sources, parsers, filetypes, lookup = rel
   }
   const known = new Set(kept.map((grammar) => grammar.id));
   const wanted = wantedParsers(parsers, filetypes).filter(([name]) => !known.has(name));
-  const { added } = await resolve(wanted, { known, log, pauseMs });
-  const { sources: withNew } = await adopt({ sources: { ...sources, grammars: added }, parsers, log });
+  const { added, skipped } = await resolve(wanted, { known, log, pauseMs });
+  for (const { id, reason } of skipped) gaps.push(`${id}: ${reason}`);
+  const { sources: withNew } = await adopt({ sources: { ...sources, grammars: added }, parsers, log, gaps });
   const fresh = withNew.grammars.filter((grammar) => grammar.upstream_wasm);
   log(`${bumped.length} grammars moved to a newer release, ${fresh.length} parsers are installable for the first time`);
   return { ...sources, grammars: [...kept, ...fresh].sort(byId) };

@@ -23,11 +23,12 @@ export const defaultIo = {
   },
 };
 
-async function generatedQueries(grammar, repo, location, upstream, io) {
+async function generatedQueries(grammar, repo, location, upstream, io, gaps) {
   const missing = GENERATED_NAMES.filter((name) => !upstream.some((query) => query.name === name));
   for (const name of GENERATED_NAMES.filter((candidate) => !missing.includes(candidate))) rmSync(join(ROOT, queryPath(grammar, name)), { force: true });
   const fresh = missing.filter((name) => !existsSync(join(ROOT, queryPath(grammar, name))));
   const bytes = fresh.length ? await io.raw(repo, grammar.version, [location, "src/node-types.json"].filter(Boolean).join("/")) : null;
+  if (fresh.length && !bytes) gaps.push(`${grammar.id}: ${repo} publishes no src/node-types.json at ${grammar.version}, so ${fresh.join(", ")} cannot be generated`);
   if (bytes) for (const [name, text] of Object.entries(generateQueries(JSON.parse(bytes.toString("utf8")), fresh))) writeQuery(grammar, name, text);
   return queryEntries(grammar).filter((query) => missing.includes(query.name));
 }
@@ -45,7 +46,7 @@ async function upstreamQueries(repo, revision, location, io) {
   return found;
 }
 
-export async function buildableEntries({ ids, parsers, previous = new Map(), io = defaultIo, log = console.log }) {
+export async function buildableEntries({ ids, parsers, previous = new Map(), io = defaultIo, log = console.log, gaps = [] }) {
   const left = [];
   const entries = await pMap(
     ids,
@@ -62,7 +63,7 @@ export async function buildableEntries({ ids, parsers, previous = new Map(), io 
       const revision = FULL_SHA.test(parser.revision ?? nvim.revision) ? (parser.revision ?? nvim.revision) : await io.commit(repo, nvim.revision);
       const before = previous.get(id);
       const upstream = before?.source.revision === revision && before.source.repo === parser.url ? before.queries.filter((query) => query.url.startsWith(`https://raw.githubusercontent.com/${repo}/${revision}/`)) : await upstreamQueries(repo, revision, nvim.location, io);
-      const queries = [...upstream, ...(await generatedQueries({ id, version: revision }, repo, nvim.location, upstream, io))];
+      const queries = [...upstream, ...(await generatedQueries({ id, version: revision }, repo, nvim.location, upstream, io, gaps))];
       return {
         id,
         version: revision,
@@ -74,15 +75,18 @@ export async function buildableEntries({ ids, parsers, previous = new Map(), io 
   );
   const grammars = entries.filter(Boolean).sort(byId);
   log(`${grammars.length} grammars are built by the client from source, ${left.length} cannot be`);
-  for (const line of left) log(`  ${line}`);
+  for (const line of left) {
+    log(`  ${line}`);
+    gaps.push(line);
+  }
   return grammars;
 }
 
-export async function trackBuildable({ parsers, installed, filetypes, io = defaultIo, log = console.log }) {
+export async function trackBuildable({ parsers, installed, filetypes, io = defaultIo, log = console.log, gaps = [] }) {
   const taken = new Set(installed.map((grammar) => grammar.id));
   const ids = wantedParsers(parsers, filetypes).map(([name]) => name).filter((id) => !taken.has(id));
   const previous = new Map((existsSync(join(ROOT, BUILDABLE_FILE)) ? (readYaml(BUILDABLE_FILE).grammars ?? []) : []).map((entry) => [entry.id, entry]));
-  const grammars = await buildableEntries({ ids, parsers, previous, io, log });
+  const grammars = await buildableEntries({ ids, parsers, previous, io, log, gaps });
   writeText(BUILDABLE_FILE, schemaHeader("grammars", "buildableFile") + dump({ schema_version: SCHEMA_VERSION, grammars }));
   return grammars;
 }

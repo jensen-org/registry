@@ -9,6 +9,7 @@ import { latestParsersPin, refreshSources, requireParsers } from "./refresh.mjs"
 import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, getJson, readYaml, sha256, schemaHeader, writeText } from "../lib.mjs";
 
 export const GRAMMARS_FILE = "grammars/grammars.yaml";
+export const GAPS_FILE = "grammars/gaps.yaml";
 export const QUERIES_DIR = "grammars/queries";
 export const QUERY_NAMES = ["tags", "locals", "injections", "metrics", "imports"];
 const MAX_QUERY_BYTES = 256 * 1024;
@@ -53,8 +54,11 @@ export function regularFileWithin(file, crateRoot, maxBytes = MAX_QUERY_BYTES) {
 function inheritedQueries(grammar, name) {
   const sources = readYaml("grammars/sources.yaml");
   return (grammar.inherit_queries ?? [])
-    .map((id) => sources.grammars.find((candidate) => candidate.id === id))
-    .map((parent) => (parent && existsSync(join(ROOT, queryPath(parent, name))) ? readFileSync(join(ROOT, queryPath(parent, name)), "utf8") : ""))
+    .map((id) => {
+      const parent = sources.grammars.find((candidate) => candidate.id === id);
+      if (!parent) throw new Error(`${grammar.id} inherits queries from ${id}, which grammars/sources.yaml does not list`);
+      return existsSync(join(ROOT, queryPath(parent, name))) ? readFileSync(join(ROOT, queryPath(parent, name)), "utf8") : "";
+    })
     .filter((text) => text !== "");
 }
 
@@ -111,7 +115,8 @@ export async function trackGrammars() {
   const pinned = await latestParsersPin(readYaml(SOURCES_FILE));
   const parsers = await loadParsers(pinned);
   requireParsers(parsers, pinned.upstream);
-  const sources = await refreshSources({ sources: pinned, parsers, filetypes });
+  const gaps = [];
+  const sources = await refreshSources({ sources: pinned, parsers, filetypes, gaps });
   writeText(SOURCES_FILE, dump(sources));
   const ordered = expectedEntries().sort((a, b) => (a.grammar.inherit_queries ? 1 : 0) - (b.grammar.inherit_queries ? 1 : 0));
   for (const { grammar } of ordered) {
@@ -119,7 +124,8 @@ export async function trackGrammars() {
   }
   const entries = expectedEntries().map(({ entry }) => entry);
   writeText(GRAMMARS_FILE, schemaHeader("grammars", "installableFile") + dump({ schema_version: SCHEMA_VERSION, grammars: entries }));
-  const buildable = await trackBuildable({ parsers, installed: entries, filetypes });
+  const buildable = await trackBuildable({ parsers, installed: entries, filetypes, gaps });
+  writeText(GAPS_FILE, dump({ schema_version: SCHEMA_VERSION, gaps: [...new Set(gaps)].sort() }));
   pruneQueries([...entries, ...buildable]);
   return entries;
 }

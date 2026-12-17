@@ -76,7 +76,7 @@ export async function release(crate, parser) {
   try {
     found = await getJson(`https://crates.io/api/v1/crates/${crate}`);
   } catch (error) {
-    if (String(error).includes("answered 404")) return null;
+    if (error.status === 404) return null;
     throw error;
   }
   const repository = found.crate.repository ?? "";

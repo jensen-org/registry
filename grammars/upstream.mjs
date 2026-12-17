@@ -38,7 +38,7 @@ export function upstreamProblems(grammar) {
   return problems;
 }
 
-export async function adoptUpstreamWasm({ sources, parsers, io = defaultIo, log = console.log }) {
+export async function adoptUpstreamWasm({ sources, parsers, io = defaultIo, log = console.log, gaps = [] }) {
   const releases = new Map();
   const releasesOf = (repo) => {
     if (!releases.has(repo)) releases.set(repo, io.releases(repo));
@@ -53,14 +53,19 @@ export async function adoptUpstreamWasm({ sources, parsers, io = defaultIo, log 
       const repo = repoPath(parser.url);
       const release = (await releasesOf(repo)).find((candidate) => [`v${grammar.version}`, grammar.version].includes(candidate.tag));
       const asset = release && assetFor(grammar.id, grammar, parser, release.assets);
-      if (!asset) return grammar;
+      if (!asset) {
+        gaps.push(`${grammar.id}: ${repo} publishes ${release ? "no wasm asset matching it" : `no release tagged ${grammar.version}`}, so it has no upstream wasm`);
+        return grammar;
+      }
       const bytes = await io.bytes(asset.url);
       const digest = sha256(bytes);
       if (asset.digest && asset.digest !== `sha256:${digest}`) throw new Error(`${asset.url} does not match the sha256 GitHub publishes for it`);
       try {
         await io.load(bytes);
       } catch (error) {
-        log(`  ${grammar.id}: ${asset.name} does not load in web-tree-sitter, so it stays built here: ${String(error.message ?? error).split("\n")[0]}`);
+        const reason = String(error.message ?? error).split("\n")[0];
+        log(`  ${grammar.id}: ${asset.name} does not load in web-tree-sitter: ${reason}`);
+        gaps.push(`${grammar.id}: ${asset.name} does not load in web-tree-sitter: ${reason}`);
         return grammar;
       }
       return { ...grammar, upstream_wasm: { tag: release.tag, url: asset.url, sha256: digest, provenance: asset.digest ? "github-digest" : "computed" } };
