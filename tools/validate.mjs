@@ -226,7 +226,7 @@ export function validateOffline({ problems }) {
   const filetypeIds = new Set(data.filetypes.map((entry) => entry.id));
   const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars ?? []).map((entry) => entry.id));
   const served = new Set(["servers", "formatters", "linters", "debuggers"].flatMap((name) => data[name].flatMap((entry) => entry.filetypes ?? [])));
-  const conflictBaseline = existsSync(join(ROOT, CONFLICTS_FILE)) ? JSON.parse(readFileSync(join(ROOT, CONFLICTS_FILE), "utf8")) : [];
+  const conflictBaseline = JSON.parse(readFileSync(join(ROOT, CONFLICTS_FILE), "utf8"));
   problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
