@@ -3,23 +3,99 @@
   "$id": "https://github.com/jensen-org/registry/tools/schema/linters.json",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "upstream", "linters"],
+  "required": [
+    "schema_version",
+    "upstream",
+    "linters"
+  ],
   "properties": {
-    "schema_version": { "const": 3 },
-    "upstream": { "type": "object" },
-    "linters": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+    "schema_version": {
+      "const": 3
+    },
+    "upstream": {
+      "type": "object"
+    },
+    "linters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
   },
   "$defs": {
-    "strings": { "type": "array", "items": { "type": "string" } },
+    "strings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "entry": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "properties": {
-        "id": { "type": "string" },
-        "package": { "type": "string" },
-        "runnable": { "const": false },
-        "filetypes": { "$ref": "#/$defs/strings" }, "cmd": { "type": "string" }, "args": { "$ref": "#/$defs/strings" }, "stdin": { "type": "boolean" }, "append_file": { "type": "boolean" }, "stream": { "enum": ["stdout", "stderr", "both"] }, "ignore_exitcode": { "type": "boolean" }, "env": { "type": "object" }, "parser": { "type": "object", "required": ["kind"], "properties": { "kind": { "enum": ["regex", "json"] } } }, "config": { "type": "array" }, "priority": { "type": "integer" }
+        "id": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "runnable": {
+          "const": false
+        },
+        "filetypes": {
+          "$ref": "#/$defs/strings"
+        },
+        "cmd": {
+          "type": "string"
+        },
+        "args": {
+          "$ref": "#/$defs/strings"
+        },
+        "stdin": {
+          "type": "boolean"
+        },
+        "append_file": {
+          "type": "boolean"
+        },
+        "stream": {
+          "enum": [
+            "stdout",
+            "stderr",
+            "both"
+          ]
+        },
+        "ignore_exitcode": {
+          "type": "boolean"
+        },
+        "env": {
+          "type": "object"
+        },
+        "parser": {
+          "$ref": "#/$defs/parser"
+        },
+        "config": {
+          "type": "array"
+        },
+        "priority": {
+          "type": "integer"
+        }
+      }
+    },
+    "parser": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "regex",
+            "json"
+          ]
+        }
       }
     }
   }

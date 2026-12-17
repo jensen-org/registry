@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { checksummed, entryFiles, getBytes, getJson } from "./lib.mjs";
 import { requiresOf } from "./tools/generate.mjs";
-import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageDigestProblems, interpreterProblems, packageRequirementProblems, peerProblems, rootProblems } from "./tools/validate.mjs";
+import { filetypeMarkerProblems, packageDigestProblems, interpreterProblems, packageRequirementProblems, peerProblems, rootProblems } from "./tools/validate.mjs";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -48,15 +48,6 @@ test("a network failure that never recovers is thrown after the last attempt", a
   assert.equal(calls.length, 2);
 });
 
-test("a marker on an unknown filetype or an empty marker is reported", () => {
-  const known = new Set(["ruby", "go"]);
-  const languages = { ruby: { markers: ["Gemfile"] }, cobol: { markers: ["x.cob"] }, go: { markers: ["go.mod", ""] } };
-  assert.deepEqual(languageFileProblems(languages, known), [
-    "tools/overrides/filetypes.yaml: cobol names no filetype in tools/filetypes.yaml",
-    "tools/overrides/filetypes.yaml: go lists an empty marker",
-  ]);
-});
-
 test("a marker in the generated filetypes may not be empty", () => {
   assert.deepEqual(filetypeMarkerProblems([{ id: "go", markers: ["go.mod", " "] }]), ["tools/filetypes.yaml: go lists an empty marker"]);
 });
@@ -66,22 +57,6 @@ const server = (id, filetypes, extra = {}) => ({ id, package: id, filetypes, ...
 test("a server that is not offered without a marker needs a root marker", () => {
   const servers = [server("a", ["x"], { root: { when_none: "not-offered" } }), server("b", ["x"], { root: { markers: ["go.mod"], when_none: "not-offered" } }), server("c", ["x"], { root: { when_none: "single-file" } })];
   assert.deepEqual(rootProblems(servers), ["tools/servers.yaml: a has when_none not-offered and lists no root marker"]);
-});
-
-test("an override may not set a field upstream already sets", () => {
-  const generated = { server: [server("a", ["x"], { cmd: ["a"] })] };
-  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { cmd: ["b"], peers: ["r"] } }]]) };
-  const problems = [];
-  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["cmd", "peers"]) } });
-  assert.deepEqual(problems, ["tools/overrides/server/a.yaml: cmd is already provided by upstream"]);
-});
-
-test("an override that repeats a generated value is reported", () => {
-  const generated = { server: [server("a", ["x"], { peers: ["r"] })] };
-  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { peers: ["r"] } }]]) };
-  const problems = [];
-  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["peers"]) } });
-  assert.deepEqual(problems, ["tools/overrides/server/a.yaml: peers repeats the generated value"]);
 });
 
 test("package requirements are unique lowercase program tokens", () => {
@@ -114,12 +89,14 @@ test("an artifact file without a sha256 is a problem", () => {
   assert.deepEqual(packageDigestProblems(packages), ["tools/packages.yaml: jdtls https://x.test/b has no sha256"]);
 });
 
-test("an interpreter needs a way to be found and a peer fills only the package folder", () => {
-  const python = { id: "python", label: "Python", receives: { in: "settings", path: ["a"], value: "executable" } };
-  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: python })]).length, 2);
-  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: { ...python, programs: ["python3"] } })]).length, 0);
-  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: { ...python, programs: ["python3"], active_env: ["VIRTUAL_ENV"] } })]).length, 1);
-  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: { ...python, marker: "*/pyvenv.cfg", executable: ["bin/python"] } })]).length, 0);
+test("an interpreter must be defined, found and used, and a peer fills only the package folder", () => {
+  const use = { id: "python", receives: { in: "settings", path: ["a"], value: "executable" } };
+  const python = { id: "python", label: "Python", programs: ["python3"], marker: "*/pyvenv.cfg", executable: ["bin/python"] };
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: use })], []).length, 1);
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: use })], [python]).length, 0);
+  assert.equal(interpreterProblems([], [python]).length, 1);
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: use })], [{ id: "python", label: "Python" }]).length, 2);
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: use })], [{ ...python, executable: undefined }]).length, 1);
   const peer = { method: "m", language: "x", command: "c", reply: "p", shape: "tsserver", init_options: { location: "{package_dir}/x", other: "{home}" } };
   assert.equal(peerProblems([server("a", ["x"], { peers: [peer] })], [{ id: "x", servers: ["a"] }]).length, 1);
 });

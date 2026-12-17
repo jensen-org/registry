@@ -24,16 +24,16 @@ sources:
 entries:
   server:
     jedi:
-      interpreter: hand, contribute the receiving key to https://github.com/pappasam/jedi-language-server
+      interpreter: exception:jedi-interpreter-key
       root: helix
     pylsp:
-      interpreter: hand, contribute the receiving key to https://github.com/python-lsp/python-lsp-server
+      interpreter: exception:pylsp-interpreter-key
       root: helix
     ty:
-      interpreter: hand, contribute the receiving key to https://github.com/astral-sh/ty
+      interpreter: exception:ty-interpreter-key
       root: helix
     vuels:
-      peers: hand
+      peers: exception:vuels-tsserver-bridge
       root: helix
     ada-gpr-language-server:
       root: helix
@@ -280,75 +280,92 @@ entries:
     zuban:
       root: helix
   formatter:
-    biome:
-      config: hand
-    clang-format:
-      config: hand
     prettier:
-      config: hand
+      config: exception:prettier-config
     rubocop:
-      config: hand
-    ruff_format:
-      config: hand
+      config: exception:rubocop-config
     shfmt:
-      config: hand
+      config: exception:shfmt-config
+    biome-check:
+      config: exception:biome-config
+    biome-organize-imports:
+      config: exception:biome-config
+    biome:
+      config: exception:biome-config
+    golangci-lint:
+      config: exception:golangcilint-config
+    clang-format:
+      config: exception:clang-format-config
+    ruff_fix:
+      config: exception:ruff-config
+    ruff_format:
+      config: exception:ruff-config
+    ruff_organize_imports:
+      config: exception:ruff-config
     stylua:
-      config: hand
+      config: exception:stylua-config
     taplo:
-      config: hand
+      config: exception:taplo-config
     yamlfmt:
-      config: hand
+      config: exception:yamlfmt-config
   linter:
-    biomejs:
-      config: hand
-      parser: hand
-      args: hand
-    clangtidy:
-      config: hand
     eslint_d:
-      config: hand
-      parser: hand
-    golangcilint:
-      config: hand
-      parser: hand
-      args: hand
-    hadolint:
-      config: hand
-      parser: hand
-    luacheck:
-      config: hand
-    markdownlint:
-      config: hand
-    mypy:
-      config: hand
-    oxlint:
-      config: hand
+      config: exception:eslint-d-config
+      parser: exception:eslint-d-output
     rubocop:
-      config: hand
-      parser: hand
-    ruff:
-      config: hand
-      parser: hand
-      args: hand
+      config: exception:rubocop-config
+      parser: exception:rubocop-output
+    luacheck:
+      config: exception:luacheck-config
+    mypy:
+      config: exception:mypy-config
     shellcheck:
-      config: hand
-      parser: hand
-      args: hand
-    standardjs:
-      config: hand
-    ts-standard:
-      config: hand
+      config: exception:shellcheck-config
+      parser: exception:shellcheck-output
+      args: exception:shellcheck-output
     twig-cs-fixer:
-      config: hand
+      config: exception:twig-cs-fixer-config
+    oxlint:
+      config: exception:oxlint-config
+    standardjs:
+      config: exception:standardjs-config
+    ts-standard:
+      config: exception:ts-standard-config
+    biomejs:
+      config: exception:biome-config
+      parser: exception:biomejs-output
+      args: exception:biomejs-output
+    golangcilint:
+      config: exception:golangcilint-config
+      parser: exception:golangcilint-output
+      args: exception:golangcilint-output
+    clangtidy:
+      config: exception:clangtidy-config
+    hadolint:
+      config: exception:hadolint-config
+      parser: exception:hadolint-output
+    markdownlint:
+      config: exception:markdownlint-config
+    ruff:
+      config: exception:ruff-config
+      parser: exception:ruff-output
+      args: exception:ruff-output
     yamllint:
-      config: hand
+      config: exception:yamllint-config
   debugger: {}
+  interpreter:
+    python:
+      label: exception:python-environment
+      programs: exception:python-environment
+      marker: exception:python-environment
+      active_env: exception:python-environment
+      executable: exception:python-environment
   filetype:
     c-sharp:
       grammar: registry grammar sharing the repository of Helix grammar c-sharp
     ocaml-interface:
       grammar: registry grammar sharing the repository of Helix grammar ocaml-interface
-    svelte:
-      embeds: hand
     vue:
-      embeds: hand
+      embeds: exception:vue-embeds
+    svelte:
+      embeds: exception:svelte-embeds

@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { applyExceptions, exceptionProblems } from "./exceptions.mjs";
+
+const entry = (over) => ({ id: "x-config", target: { kind: "linter", id: "x" }, set: { config: ["x.toml"] }, fact: "f", reason: "r", consumer: "a/b.rs", upstream_to_ask: "https://example.test", remove_when: { generated_has: "config" }, ...over });
+const file = (...entries) => ({ entries });
+const tables = () => ({ linter: [{ id: "x", package: "px" }, { id: "y", package: "px", runnable: false }], formatter: [{ id: "z", package: "px" }], server: [], debugger: [], interpreter: [] });
+
+test("a set field lands on the target and is tagged with its exception", () => {
+  const { tables: out, notes, problems } = applyExceptions(tables(), file(entry()), ["linter"]);
+  assert.deepEqual(problems, []);
+  assert.deepEqual(out.linter[0].config, ["x.toml"]);
+  assert.deepEqual(notes, [{ table: "linter", id: "x", field: "config", source: "exception:x-config" }]);
+});
+
+test("a field upstream now carries fails the entry", () => {
+  const input = tables();
+  input.linter[0].config = ["x.toml"];
+  assert.match(applyExceptions(input, file(entry()), ["linter"]).problems[0], /x-config sets config of linter x, which upstream now carries/);
+});
+
+test("a package target reaches every formatter and linter of the package", () => {
+  const { tables: out } = applyExceptions(tables(), file(entry({ target: { kind: "package", id: "px" } })), ["package"]);
+  assert.deepEqual([out.linter[0].config, out.linter[1].config, out.formatter[0].config], [["x.toml"], ["x.toml"], ["x.toml"]]);
+});
+
+test("a target upstream no longer generates fails the entry", () => {
+  assert.match(applyExceptions(tables(), file(entry({ target: { kind: "linter", id: "gone" } })), ["linter"]).problems[0], /no longer generates/);
+});
+
+test("an exclusion removes an unresolved tool and fails once it resolves", () => {
+  const exclusion = entry({ id: "y-gone", target: { kind: "linter", id: "y" }, set: undefined, exclude: { cause: "no-package" }, remove_when: { generated_resolves: true } });
+  const done = applyExceptions(tables(), file(exclusion), ["linter"]);
+  assert.deepEqual([done.problems, done.tables.linter.map((tool) => tool.id)], [[], ["x"]]);
+  assert.match(applyExceptions(tables(), file({ ...exclusion, target: { kind: "linter", id: "x" } }), ["linter"]).problems[0], /now resolves in full/);
+});
+
+test("the budget may neither be exceeded nor left above the count", () => {
+  const outputs = { tables: { linter: [{ id: "x", config: ["x.toml"] }] }, provenance: { linter: { x: { config: "exception:x-config" } } } };
+  assert.deepEqual(exceptionProblems({ schema_version: 3, max_entries: 1, entries: [entry()] }, outputs), []);
+  assert.match(exceptionProblems({ schema_version: 3, max_entries: 0, entries: [entry()] }, outputs)[0], /exceed max_entries/);
+  assert.match(exceptionProblems({ schema_version: 3, max_entries: 2, entries: [entry()] }, outputs)[0], /lower it/);
+});
+
+test("output without the provenance tag or with another value fails", () => {
+  const outputs = { tables: { linter: [{ id: "x", config: ["other"] }] }, provenance: { linter: {} } };
+  const problems = exceptionProblems({ schema_version: 3, max_entries: 1, entries: [entry()] }, outputs);
+  assert.equal(problems.length, 2);
+});
+
+test("an entry that holds both a set and an exclusion fails the schema", () => {
+  assert.ok(exceptionProblems({ schema_version: 3, max_entries: 1, entries: [entry({ exclude: { cause: "no-package" } })] }, { tables: {}, provenance: {} }).length > 0);
+});

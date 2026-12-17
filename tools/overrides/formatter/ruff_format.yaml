@@ -1,3 +1,0 @@
-config:
-  - ruff.toml
-  - .ruff.toml

@@ -15,7 +15,7 @@ There are eleven folders. Each holds its entries, the assets generated from them
 
 | Folder | Entries | Assets | Code |
 |---|---|---|---|
-| `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `overrides/<kind>/<id>.yaml` (only the gaps listed in `provenance.yaml`) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
+| `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `exceptions.yaml` (the one hand data file, every entry justified and checked) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
 | `clients/` | `<id>.yaml`: how to install a package of one type, or launch a binary through one runtime | | `schema.json`, `validate.mjs` |
 | `grammars/` | `sources.yaml`: the grammars `track` resolved from crates.io and the nvim-treesitter commit it read | `grammars.yaml` and `buildable.yaml` (generated), `queries/` | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `upstream.mjs`, `buildable.mjs`, `generate.mjs`, `validate.mjs` |
 | `skills/` | `<id>.yaml`: the repo, path and ref a skill tracks | | `schema.json`, `track.mjs`, `validate.mjs` |
@@ -73,7 +73,7 @@ Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`R
 
 ## Tools
 
-Only the gap overrides, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
+Only `exceptions.yaml`, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
 at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime and no download of any
 tool, and writes generic YAML. Every file has `schema_version: 3`, an `upstream` block naming the pin it
 was generated from (`source: hand maintained in registry` for the two hand written catalogs), and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
@@ -92,7 +92,7 @@ same bytes.
 | `entrypoints.yaml` | hand maintained in registry | a project manifest (`manifest`, `format`, `declarations` of entry points by `selector`, and the `implicit` paths a toolchain assumes) |
 | `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
 
-Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `grammar` is the Helix grammar name when the registry ships a grammar with that id, otherwise the registry grammar built from the same repository as the Helix grammar (`c-sharp` is `c_sharp`). A language with no such grammar has none and the generation report lists it. `tools/overrides/filetypes.yaml` only adds `embeds`.
+Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `grammar` is the Helix grammar name when the registry ships a grammar with that id, otherwise the registry grammar built from the same repository as the Helix grammar (`c-sharp` is `c_sharp`). A language with no such grammar has none and the generation report lists it. `embeds` come from `tools/exceptions.yaml`.
 
 `tools/provenance.yaml` is generated and says, for each entry, where a field did not come from the file's primary upstream: `root` from Helix `roots` or nvim-lspconfig `root_markers`, `grammar` found by repository, and `hand` for every field an override supplies.
 Every other source names languages its own way, so `tools/harmonize.mjs` resolves each name to one Helix language: an exact name, then Helix's `language-id` (the LSP id), then Helix's own
@@ -110,8 +110,8 @@ Besides the Mason packages, `tools/upstreams.yaml` can follow a GitHub release (
 
 All four are optional and say nothing a client may not ignore.
 
-- `filetypes[].markers`: a list of exact file names (no globs, no paths, never empty), set in
-  `tools/overrides/filetypes.yaml`. A language counts in a project only when one of them exists at any
+- `filetypes[].markers`: a list of exact file names (no globs, no paths, never empty), derived from the language
+  entry. A language counts in a project only when one of them exists at any
   depth, so a stray `.rb` file in a repository without a `Gemfile` does not bring Ruby tooling. A
   filetype without `markers` counts whenever it has files. `validate` rejects a marker on a filetype
   `filetypes.yaml` does not list and an empty marker.
@@ -171,9 +171,9 @@ declare one id differently.
 `servers[].peers[].init_options` are the initialization options of the peer's server. `{package_dir}` is the folder the
 declaring server is installed in, and no other placeholder is filled.
 
-### Overrides
+### Exceptions
 
-`tools/overrides/<kind>/<id>.yaml` is deep merged over the generated entry and holds only a gap: a fact no trusted upstream publishes as data. The allowed fields are listed in `HAND_FIELDS` in `tools/validate.mjs` (servers: `init_options`, `roles`, `peers`, `interpreter`; formatters: `config`, `remedies`; linters: those and the parser fields), and every one of them appears as `hand` in `tools/provenance.yaml`. `validate` rejects an override that names no generated entry, repeats a generated value, sets a field upstream provides or sets a field outside that list. Each gap is closed by deleting its override once an upstream carries it.
+`tools/exceptions.yaml` is the only place for a fact no trusted upstream publishes as data. `tools/schema/exceptions.json` drives it. An entry names a `target` (`server`, `formatter`, `linter`, `debugger`, `package`, `interpreter` or `language`), holds either a typed `set` or an `exclude` with a `cause`, and always carries a `fact`, a `reason`, the Jensen `consumer` file, an `upstream_to_ask` URL and a `remove_when` check. A `set` field is written only where the generated entry has none, a `package` target reaches every formatter and linter of that package, and no merge is deep. `generate` fails, naming the entry, when upstream now carries a field, when the target is gone or when an excluded tool now resolves in full. `max_entries` equals the entry count, so the file can only shrink. `provenance.yaml` tags every written field `exception:<id>`, and `validate --online` also checks that each `upstream_to_ask` answers.
 
 ### Hashes
 

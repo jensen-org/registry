@@ -1,4 +1,0 @@
-config:
-  - mypy.ini
-  - .mypy.ini
-  - setup.cfg

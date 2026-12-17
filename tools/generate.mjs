@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, dump, entryFiles, readYaml, sha256 } from "../lib.mjs";
+import { applyExceptions, loadExceptions } from "./exceptions.mjs";
 import { unverifiedInterpreterKeys } from "./interpreters.mjs";
 import { grammarResolver, harmonizer, reachable, resolveAll } from "./harmonize.mjs";
 import { readFormatters } from "./sources/conform.mjs";
@@ -17,27 +18,11 @@ import { buildNpmPackages } from "./sources/npmpins.mjs";
 import { buildReleasePackages } from "./sources/releases.mjs";
 
 export const SCHEMA_VERSION = 3;
-export const KINDS = { server: "servers", formatter: "formatters", linter: "linters", debugger: "debuggers" };
-export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources", "provenance", "gaps"].map((name) => `tools/${name}.yaml`);
 
-export const LANGUAGES_FILE = "tools/overrides/filetypes.yaml";
+export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources", "provenance"].map((name) => `tools/${name}.yaml`);
+
 export const HELIX_LICENSE = "MPL-2.0";
 export const HELIX_OUTPUTS = ["tools/servers.yaml", "tools/filetypes.yaml"];
-
-export function deepMerge(base, override) {
-  if (Array.isArray(override) || !override || typeof override !== "object") return override;
-  const out = { ...base };
-  for (const [key, value] of Object.entries(override)) out[key] = base && typeof base[key] === "object" && !Array.isArray(base[key]) ? deepMerge(base[key], value) : value;
-  return out;
-}
-
-export function loadOverrides() {
-  const overrides = {};
-  for (const kind of Object.keys(KINDS)) {
-    overrides[kind] = new Map(entryFiles(`tools/overrides/${kind}`).map((path) => [path.split("/").at(-1).slice(0, -".yaml".length), { path, value: readYaml(path) }]));
-  }
-  return overrides;
-}
 
 export function requiresOf(pkg, programs) {
   const found = new Set([programs.get(pkg.source), ...Object.values(pkg.bin ?? {}).map((bin) => programs.get(bin.client))].filter(Boolean));
@@ -136,15 +121,14 @@ export async function generate(upstreams, { repin = false } = {}) {
   const debuggerSet = harmonized(debuggers.debuggers, packages, resolve, evidence);
   const generated = { server: servers, formatter: formatterSet.kept, linter: linterSet.kept, debugger: debuggerSet.kept };
 
-  const overrides = loadOverrides();
-  const merged = Object.fromEntries(
-    Object.entries(generated).map(([kind, entries]) => [kind, entries.map((entry) => (overrides[kind].has(entry.id) ? deepMerge(entry, overrides[kind].get(entry.id).value) : entry))]),
-  );
-  const provenance = { server: {}, formatter: {}, linter: {}, debugger: {}, filetype: {} };
+  const exceptions = loadExceptions();
+  const first = applyExceptions({ ...generated, interpreter: [] }, exceptions, ["server", "formatter", "linter", "debugger", "package", "interpreter"]);
+  const provenance = { server: {}, formatter: {}, linter: {}, debugger: {}, interpreter: {}, filetype: {} };
   const note = (kind, id, field, source) => {
     provenance[kind][id] = { ...provenance[kind][id], [field]: source };
   };
-  for (const kind of Object.keys(overrides)) for (const [id, { value }] of overrides[kind]) for (const field of Object.keys(value)) note(kind, id, field, "hand");
+  for (const { table, id, field, source } of first.notes) note(table, id, field, source);
+  const { interpreter: interpreters, ...merged } = first.tables;
   const indexLua = archives.lspconfig.get(INDEX_PATH)?.toString("utf8");
   if (!indexLua) throw new Error(`nvim-lspconfig ${sources.lspconfig.sha} has no ${INDEX_PATH}`);
   const lspconfigOf = new Map(packages.filter((pkg) => pkg.lspconfig).map((pkg) => [pkg.id, pkg.lspconfig]));
@@ -170,9 +154,6 @@ export async function generate(upstreams, { repin = false } = {}) {
     return { ...entry, ...(root ? { root } : {}) };
   });
 
-  const homepageOf = new Map(packages.map((pkg) => [pkg.id, pkg.homepage]));
-  for (const entry of merged.server) if (entry.interpreter) note("server", entry.id, "interpreter", `hand, contribute the receiving key to ${homepageOf.get(entry.package)}`);
-
   const helixFiles = await repoFiles(sources.helix.repo, sources.helix.sha);
   const queryOf = (id) => {
     const path = `runtime/queries/${id}/highlights.scm`;
@@ -189,7 +170,6 @@ export async function generate(upstreams, { repin = false } = {}) {
     return chain.filter((ref, index) => chain.findIndex((other) => other.sha256 === ref.sha256) === index);
   };
   const serverIds = new Set(merged.server.map((entry) => entry.id));
-  const embedsOf = readYaml(LANGUAGES_FILE).filetypes;
   const grammarOf = grammarResolver(helix.grammars, ["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars));
   const grammarGaps = [];
   const markerGaps = [];
@@ -199,14 +179,13 @@ export async function generate(upstreams, { repin = false } = {}) {
     if (ids.length !== 1 || !["name", "language_id", "injection"].includes(how)) continue;
     aliasesOf.set(ids[0], union([...(aliasesOf.get(ids[0]) ?? []), ...names.filter((term) => term !== ids[0])]));
   }
-  const filetypes = helix.languages
+  const generatedFiletypes = helix.languages
     .map((language) => {
       const grammar = grammarOf(language.grammar);
       if (!grammar) grammarGaps.push(`${language.id}: ${language.grammar}`);
       else if (grammar.how !== "name") note("filetype", language.id, "grammar", `registry grammar sharing the repository of Helix grammar ${language.grammar}`);
       const plain = (language.roots ?? []).filter((marker) => !/[*?[]/.test(marker));
       for (const marker of (language.roots ?? []).filter((entry) => !plain.includes(entry))) markerGaps.push(`${language.id}: ${marker}`);
-      if (embedsOf[language.id]) note("filetype", language.id, "embeds", "hand");
       return compact({
         id: language.id,
         language_id: language.language_id,
@@ -217,11 +196,15 @@ export async function generate(upstreams, { repin = false } = {}) {
         servers: (language.servers ?? []).map((link) => link.id).filter((id) => serverIds.has(id)),
         highlights: highlightsOf(language.id),
         grammar: grammar?.id,
-        embeds: embedsOf[language.id]?.embeds,
         markers: plain,
       });
     })
     .sort((a, b) => byText(a.id, b.id));
+  const second = applyExceptions({ language: generatedFiletypes }, exceptions, ["language"]);
+  const filetypes = second.tables.language;
+  for (const { table, id, field, source } of second.notes) note(table, id, field, source);
+  const exceptionProblems = [...first.problems, ...second.problems];
+  if (exceptionProblems.length) throw new Error(exceptionProblems.join("\n"));
   const ids = new Set(filetypes.map((entry) => entry.id));
 
   const bins = new Map(packages.map((pkg) => [pkg.id, Object.keys(pkg.bin ?? {})]));
@@ -279,14 +262,13 @@ export async function generate(upstreams, { repin = false } = {}) {
   const upstream = (pin) => ({ schema_version: SCHEMA_VERSION, upstream: pin });
   const files = new Map([
     ["tools/packages.yaml", dump({ ...upstream({ repo: mason.repo, tag: mason.tag, sha256: mason.sha256 }), packages })],
-    ["tools/servers.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), servers: merged.server.map((entry) => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "filetypes"))) })],
+    ["tools/servers.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), interpreters: [...interpreters].sort((a, b) => byText(a.id, b.id)), servers: merged.server.map((entry) => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "filetypes"))) })],
     ["tools/formatters.yaml", dump({ ...upstream(sources.conform), formatters: merged.formatter })],
     ["tools/linters.yaml", dump({ ...upstream(sources.lint), linters: merged.linter })],
     ["tools/debuggers.yaml", dump({ ...upstream(sources.dap), debuggers: merged.debugger })],
     ["tools/settings_sources.yaml", dump({ ...upstream(sources.lspconfig), sources: [...settings.pins].sort(([a], [b]) => byText(a, b)).map(([url, pin]) => ({ url, commit: pin.commit, sha256: pin.sha256 })) })],
     ["tools/filetypes.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), filetypes })],
     ["tools/provenance.yaml", dump({ schema_version: SCHEMA_VERSION, sources: { mason: { repo: mason.repo, tag: mason.tag }, ...sources }, entries: provenance })],
-    ["tools/gaps.yaml", dump({ schema_version: SCHEMA_VERSION, gaps })],
   ]);
   const summary = {
     packages: { ...built.summary, released: released.length },
@@ -299,7 +281,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     unresolved: Object.fromEntries(Object.keys(required).map((kind) => [kind, unresolved.filter((entry) => entry.kind === kind).length])),
     dropped: { formatters: formatterSet.dropped, linters: linterSet.dropped, debuggers: debuggerSet.dropped },
     harmonization: { terms: terms.length, unresolved: harmonization },
-    gaps: { lspconfig_file_missing: rootGaps, grammar: grammarGaps, unmatchable_markers: markerGaps },
+    gaps: { ...gaps, lspconfig_file_missing: rootGaps, grammar: grammarGaps, unmatchable_markers: markerGaps },
   };
-  return { files, generated, merged, overrides, summary };
+  return { files, generated, merged, summary };
 }

@@ -6,29 +6,13 @@ import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
 import { interpreterKeyProblems } from "./interpreters.mjs";
 import { DUPLICATED, duplicationProblems, readBaseline, repeatedBlocks } from "./duplication.mjs";
-import { HELIX_LICENSE, HELIX_OUTPUTS, KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
+import { HELIX_LICENSE, HELIX_OUTPUTS, OUTPUTS, generate } from "./generate.mjs";
+import { exceptionProblems, exceptionUrlProblems, loadExceptions } from "./exceptions.mjs";
 
-export const HAND_FIELDS = {
-  server: ["peers", "interpreter"],
-  formatter: ["config"],
-  linter: ["config", "parser", "args", "stdin", "stream", "append_file", "ignore_exitcode"],
-  debugger: [],
-};
-const POLICY = new Set(["config", "peers", "interpreter"]);
-const WITH_PARSER = new Set(["args", "stdin", "stream", "append_file", "ignore_exitcode"]);
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
 const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints" };
 const FULL_SHA = /^[0-9a-f]{40}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
-
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-
-function leaves(value, path = []) {
-  if (value && typeof value === "object" && !Array.isArray(value)) return Object.entries(value).flatMap(([key, item]) => leaves(item, [...path, key]));
-  return [{ path, value }];
-}
-
-const at = (object, path) => path.reduce((node, key) => (node && typeof node === "object" ? node[key] : undefined), object);
 
 export function filetypeMarkerProblems(filetypes) {
   const problems = [];
@@ -93,15 +77,6 @@ export function licenceProblems(readHeader, outputs, license) {
   return problems;
 }
 
-export function languageFileProblems(languages, filetypeIds) {
-  const problems = [];
-  for (const [id, language] of Object.entries(languages ?? {})) {
-    if (!filetypeIds.has(id)) problems.push(`${LANGUAGES_FILE}: ${id} names no filetype in tools/filetypes.yaml`);
-    for (const marker of language.markers ?? []) if (typeof marker !== "string" || !marker.trim()) problems.push(`${LANGUAGES_FILE}: ${id} lists an empty marker`);
-  }
-  return problems;
-}
-
 export function peerProblems(servers, filetypes) {
   const problems = [];
   const served = new Set(filetypes.filter((entry) => entry.servers?.length).map((entry) => entry.id));
@@ -116,18 +91,22 @@ export function peerProblems(servers, filetypes) {
   return problems;
 }
 
-export function interpreterProblems(servers) {
+export function interpreterProblems(servers, interpreters) {
   const problems = [];
-  const declared = new Map();
+  const table = new Map(interpreters.map((kind) => [kind.id, kind]));
+  const used = new Set();
   for (const server of servers) {
-    const kind = server.interpreter;
-    if (!kind) continue;
-    if (!(kind.programs?.length || kind.marker || kind.active_env?.length)) problems.push(`tools/servers.yaml: ${server.id} declares the interpreter ${kind.id} with no programs, marker or active_env to find it`);
-    if ((kind.marker || kind.active_env?.length) && !kind.executable?.length) problems.push(`tools/servers.yaml: ${server.id} finds environments for ${kind.id} but names no executable inside them`);
-    if (kind.receives.value === "executable" && !kind.executable?.length && !kind.programs?.length) problems.push(`tools/servers.yaml: ${server.id} hands an executable to the server and names none for ${kind.id}`);
-    const previous = declared.get(kind.id);
-    if (previous && JSON.stringify({ ...previous.kind, receives: 0 }) !== JSON.stringify({ ...kind, receives: 0 })) problems.push(`tools/servers.yaml: ${server.id} and ${previous.server} declare the interpreter ${kind.id} differently`);
-    declared.set(kind.id, previous ?? { server: server.id, kind });
+    const use = server.interpreter;
+    if (!use) continue;
+    used.add(use.id);
+    const kind = table.get(use.id);
+    if (!kind) problems.push(`tools/servers.yaml: ${server.id} uses the interpreter ${use.id}, which the interpreters table does not define`);
+    else if (use.receives.value === "executable" && !kind.executable?.length && !kind.programs?.length) problems.push(`tools/servers.yaml: ${server.id} hands an executable to the server and ${kind.id} names none`);
+  }
+  for (const kind of interpreters) {
+    if (!used.has(kind.id)) problems.push(`tools/servers.yaml: the interpreter ${kind.id} is used by no server`);
+    if (!(kind.programs?.length || kind.marker || kind.active_env?.length)) problems.push(`tools/servers.yaml: the interpreter ${kind.id} has no programs, marker or active_env to find it`);
+    if ((kind.marker || kind.active_env?.length) && !kind.executable?.length) problems.push(`tools/servers.yaml: the interpreter ${kind.id} finds environments but names no executable inside them`);
   }
   return problems;
 }
@@ -169,27 +148,6 @@ export function packageRequirementProblems(packages) {
   return problems;
 }
 
-export function checkOverrides({ generated, overrides, problems, allowed }) {
-  for (const [kind, table] of Object.entries(overrides)) {
-    for (const [id, { path, value }] of table) {
-      const entry = generated[kind].find((candidate) => candidate.id === id);
-      if (!entry) {
-        problems.push(`${path}: names no generated ${kind}`);
-        continue;
-      }
-      for (const field of Object.keys(value)) {
-        if (!allowed[kind].has(field)) problems.push(`${path}: ${field} is not an allowed override field`);
-        else if (!POLICY.has(field) && entry[field] !== undefined && !(kind === "linter" && value.parser && entry.parser === undefined && WITH_PARSER.has(field))) {
-          problems.push(`${path}: ${field} is already provided by upstream`);
-        }
-      }
-      for (const leaf of leaves(value)) {
-        if (leaf.value !== undefined && same(at(entry, leaf.path), leaf.value)) problems.push(`${path}: ${leaf.path.join(".")} repeats the generated value`);
-      }
-    }
-  }
-}
-
 export function validateOffline({ problems }) {
   const upstreams = readYaml("tools/upstreams.yaml");
   if (upstreams.schema_version !== 3) problems.push("tools/upstreams.yaml: schema_version must be 3");
@@ -210,6 +168,7 @@ export function validateOffline({ problems }) {
       continue;
     }
     data[name] = value[key];
+    if (name === "servers") data.interpreters = value.interpreters ?? [];
     const seen = new Set();
     for (const entry of value[key]) {
       const identity = entry.kind ? `${entry.kind}:${entry.id}` : entry.id;
@@ -225,9 +184,9 @@ export function validateOffline({ problems }) {
   const conflictBaseline = JSON.parse(readFileSync(join(ROOT, CONFLICTS_FILE), "utf8"));
   problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes));
-  problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
+  problems.push(...filetypeMarkerProblems(data.filetypes));
   problems.push(...duplicationProblems(repeatedBlocks(Object.fromEntries(DUPLICATED.map((name) => [name, data[name]]))), readBaseline()));
-  problems.push(...rootProblems(data.servers), ...peerProblems(data.servers, data.filetypes), ...interpreterProblems(data.servers), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
+  problems.push(...rootProblems(data.servers), ...peerProblems(data.servers, data.filetypes), ...interpreterProblems(data.servers, data.interpreters), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name] ?? []) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);
@@ -243,24 +202,17 @@ export function validateOffline({ problems }) {
     if (!/\(\?P<(file|name)>/.test(entry.pattern)) problems.push(`tools/testrunners.yaml: ${entry.id} has a pattern that names neither a file nor a name group`);
   }
   validateClients({ problems, packages: data.packages });
-  const allowed = Object.fromEntries(Object.entries(HAND_FIELDS).map(([kind, fields]) => [kind, new Set(fields)]));
-  return { data, allowed };
+  const exceptions = loadExceptions();
+  const tables = { server: data.servers, formatter: data.formatters, linter: data.linters, debugger: data.debuggers, interpreter: data.interpreters, language: data.filetypes };
+  problems.push(...exceptionProblems(exceptions, { tables, provenance: readYaml("tools/provenance.yaml").entries }));
+  return { data, exceptions };
 }
 
 export async function validateTools({ problems, online }) {
   const offline = validateOffline({ problems });
-  if (!offline) return;
-  const overrides = loadOverrides();
-  for (const [kind, plural] of Object.entries(KINDS)) {
-    const ids = new Set(offline.data[plural].map((entry) => entry.id));
-    for (const [id, { path, value }] of overrides[kind]) {
-      if (!ids.has(id) && !online) problems.push(`${path}: names no ${kind} in tools/${plural}.yaml`);
-      for (const field of Object.keys(value)) if (!offline.allowed[kind].has(field)) problems.push(`${path}: ${field} is not an allowed override field`);
-    }
-  }
-  if (!online) return;
-  const { files, generated } = await generate(readYaml("tools/upstreams.yaml"));
-  checkOverrides({ generated, overrides, problems, allowed: offline.allowed });
+  if (!offline || !online) return;
+  problems.push(...(await exceptionUrlProblems(offline.exceptions)));
+  const { files } = await generate(readYaml("tools/upstreams.yaml"));
   for (const path of OUTPUTS) {
     if (readFileSync(join(ROOT, path), "utf8") !== files.get(path)) problems.push(`${path}: differs from what its pinned upstreams generate, run npm run track`);
   }

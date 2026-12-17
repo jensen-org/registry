@@ -3,6 +3,19 @@ upstream:
   repo: helix-editor/helix
   sha: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
   license: MPL-2.0
+interpreters:
+  - id: python
+    label: Python
+    programs:
+      - python3
+      - python
+    marker: "*/pyvenv.cfg"
+    active_env:
+      - VIRTUAL_ENV
+      - CONDA_PREFIX
+    executable:
+      - bin/python
+      - Scripts/python.exe
 servers:
   - id: actions-language-server
     package: gh-actions-language-server
@@ -5472,17 +5485,6 @@ servers:
         - setup.py
     interpreter:
       id: python
-      label: Python
-      programs:
-        - python3
-        - python
-      marker: "*/pyvenv.cfg"
-      active_env:
-        - VIRTUAL_ENV
-        - CONDA_PREFIX
-      executable:
-        - bin/python
-        - Scripts/python.exe
       receives:
         value: executable
         in: init_options
@@ -10633,17 +10635,6 @@ servers:
         - workflow/
     interpreter:
       id: python
-      label: Python
-      programs:
-        - python3
-        - python
-      marker: "*/pyvenv.cfg"
-      active_env:
-        - VIRTUAL_ENV
-        - CONDA_PREFIX
-      executable:
-        - bin/python
-        - Scripts/python.exe
       receives:
         value: executable
         in: settings
@@ -15039,17 +15030,6 @@ servers:
         - setup.py
     interpreter:
       id: python
-      label: Python
-      programs:
-        - python3
-        - python
-      marker: "*/pyvenv.cfg"
-      active_env:
-        - VIRTUAL_ENV
-        - CONDA_PREFIX
-      executable:
-        - bin/python
-        - Scripts/python.exe
       receives:
         value: executable
         in: settings

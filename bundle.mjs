@@ -6,7 +6,7 @@ import { ROOT, SCHEMA_VERSION, entryFiles, readYaml, sha256 } from "./lib.mjs";
 
 export const DIST_DIR = "dist";
 export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "tools"];
-const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints"];
+const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "exceptions"];
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
 
 const json = (value) => `${JSON.stringify(value)}\n`;
@@ -62,7 +62,7 @@ const LISTS = {
   plugins: ["plugins"],
   clients: ["clients"],
   grammars: ["installable.grammars", "buildable.grammars"],
-  tools: ["packages.packages", "servers.servers", "formatters.formatters", "linters.linters", "debuggers.debuggers"],
+  tools: ["packages.packages", "servers.servers", "formatters.formatters", "linters.linters", "debuggers.debuggers", "exceptions.entries"],
 };
 
 const at = (value, path) => path.split(".").reduce((found, key) => found?.[key], value);

@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jensen-org/registry/tools/schema/exceptions.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "max_entries",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 3
+    },
+    "max_entries": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "cause": {
+      "enum": [
+        "no-package",
+        "no-artifact",
+        "ambiguous-package",
+        "unreadable-module",
+        "untranslatable-parser",
+        "no-language",
+        "no-runnable-command"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "server",
+            "formatter",
+            "linter",
+            "debugger",
+            "package",
+            "interpreter",
+            "language"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "removeWhen": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "generated_has"
+          ],
+          "properties": {
+            "generated_has": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "generated_resolves"
+          ],
+          "properties": {
+            "generated_resolves": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "exclude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cause"
+      ],
+      "properties": {
+        "cause": {
+          "$ref": "#/$defs/cause"
+        }
+      }
+    },
+    "serverSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "peers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "servers.json#/$defs/peer"
+          }
+        },
+        "interpreter": {
+          "$ref": "servers.json#/$defs/interpreter"
+        }
+      }
+    },
+    "configSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "config": {
+          "$ref": "common.json#/$defs/config"
+        }
+      }
+    },
+    "linterSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "config": {
+          "$ref": "common.json#/$defs/config"
+        },
+        "parser": {
+          "$ref": "linters.json#/$defs/parser"
+        },
+        "args": {
+          "$ref": "common.json#/$defs/strings"
+        },
+        "stdin": {
+          "type": "boolean"
+        },
+        "stream": {
+          "enum": [
+            "stdout",
+            "stderr",
+            "both"
+          ]
+        },
+        "append_file": {
+          "type": "boolean"
+        },
+        "ignore_exitcode": {
+          "type": "boolean"
+        }
+      }
+    },
+    "languageSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "embeds": {
+          "$ref": "filetypes.json#/$defs/embeds"
+        }
+      }
+    },
+    "interpreterSet": {
+      "$ref": "servers.json#/$defs/interpreterEnv",
+      "unevaluatedProperties": false,
+      "type": "object"
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "target",
+        "fact",
+        "reason",
+        "consumer",
+        "upstream_to_ask",
+        "remove_when"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "set": {
+          "type": "object"
+        },
+        "exclude": {
+          "$ref": "#/$defs/exclude"
+        },
+        "fact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consumer": {
+          "type": "string",
+          "pattern": "^[a-z][^\\s]*\\.[a-z]+$"
+        },
+        "upstream_to_ask": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "remove_when": {
+          "$ref": "#/$defs/removeWhen"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "set"
+          ]
+        },
+        {
+          "required": [
+            "exclude"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "set"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "server"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "set": {
+                "$ref": "#/$defs/serverSet"
+              },
+              "remove_when": {
+                "type": "object",
+                "required": [
+                  "generated_has"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "set"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "formatter",
+                      "package"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "set": {
+                "$ref": "#/$defs/configSet"
+              },
+              "remove_when": {
+                "type": "object",
+                "required": [
+                  "generated_has"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "set"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "linter"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "set": {
+                "$ref": "#/$defs/linterSet"
+              },
+              "remove_when": {
+                "type": "object",
+                "required": [
+                  "generated_has"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "set"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "language"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "set": {
+                "$ref": "#/$defs/languageSet"
+              },
+              "remove_when": {
+                "type": "object",
+                "required": [
+                  "generated_has"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "set"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "interpreter"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "set": {
+                "$ref": "#/$defs/interpreterSet"
+              },
+              "remove_when": {
+                "type": "object",
+                "required": [
+                  "generated_has"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "set"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "debugger"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "set": false
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "exclude"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "server",
+                      "formatter",
+                      "linter",
+                      "debugger",
+                      "package"
+                    ]
+                  }
+                }
+              },
+              "remove_when": {
+                "type": "object",
+                "required": [
+                  "generated_resolves"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

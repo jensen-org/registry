@@ -3928,12 +3928,12 @@ filetypes:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/vue/highlights.scm
         sha256: 8c487f098c6a098c7be2300afd3443aa53a7fae21460c410737e1b6cc39ace80
     grammar: vue
+    markers:
+      - package.json
     embeds:
       - javascript
       - tsx
       - typescript
-    markers:
-      - package.json
   - id: wast
     language_id: wast
     file_types:
