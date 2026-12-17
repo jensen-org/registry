@@ -78,14 +78,18 @@ export const hashicorpDigests = (product, version) =>
     );
   });
 
-const SIDECAR_DIGEST = /^[0-9a-f]{64}\b/i;
+const SIDECAR_DIGEST = /(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])/gi;
+
+export function sidecarDigestOf(url, text) {
+  const found = [...new Set(text.match(SIDECAR_DIGEST)?.map((digest) => digest.toLowerCase()))];
+  if (found.length !== 1) throw new Error(`${url}.sha256 holds ${found.length} sha256 digests, expected exactly one`);
+  return found[0];
+}
 
 export const sidecarDigest = (url) =>
   once(`sidecar:${url}`, async () => {
     try {
-      const text = (await getBytes(`${url}.sha256`)).toString("utf8").trim();
-      if (!SIDECAR_DIGEST.test(text)) throw new Error(`${url}.sha256 does not start with a sha256 digest`);
-      return text.slice(0, 64).toLowerCase();
+      return sidecarDigestOf(url, (await getBytes(`${url}.sha256`)).toString("utf8"));
     } catch (error) {
       if (error.status === 404) return undefined;
       throw error;

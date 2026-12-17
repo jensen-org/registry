@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { sidecarDigestOf } from "./fetch.mjs";
 import { LONGEST_WAIT_SECONDS, fetchWithRetry, getJson, github, retryAfterSeconds } from "../../lib.mjs";
 
 const headers = (values) => ({ get: (name) => values[name] ?? null });
@@ -47,4 +48,12 @@ test("github refuses to read anonymously", async () => {
   } finally {
     if (token !== undefined) process.env.GITHUB_TOKEN = token;
   }
+});
+
+test("a sidecar digest is read from sha256sum and CertUtil layouts and refused when ambiguous", () => {
+  const digest = "c8cca7661d6f4ca27ece6d4c26c73a99a0ae89b6bcfb1dbeabbd2dece9545d30";
+  assert.equal(sidecarDigestOf("u", `${digest.toUpperCase()}  a.zip\n`), digest);
+  assert.equal(sidecarDigestOf("u", `SHA256 hash of a.zip:\r\n${digest}\r\nCertUtil: -hashfile command completed successfully.\r\n`), digest);
+  assert.throws(() => sidecarDigestOf("u", `${digest}\n${"0".repeat(64)}\n`), /expected exactly one/);
+  assert.throws(() => sidecarDigestOf("u", "not a digest"), /expected exactly one/);
 });
