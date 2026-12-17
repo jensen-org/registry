@@ -19,9 +19,6 @@ sources:
   dap:
     repo: jay-babu/mason-nvim-dap.nvim
     sha: 9a10e096703966335bd5c46c8c875d5b0690dade
-  neovim:
-    repo: neovim/neovim
-    sha: cb48904c49f95dab53579ccee5b6445ea6e58023
   linguist:
     repo: github-linguist/linguist
     sha: f6e9adfc7240b5b1f098bc9d4722cb6b3b210049

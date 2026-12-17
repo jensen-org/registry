@@ -94,8 +94,8 @@ same bytes.
 | `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root_markers`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
 
 Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `tools/overrides/filetypes.yaml` adds `markers`, `grammar` and `embeds` by language id.
-Every other source names languages its own way, so `tools/harmonize.mjs` resolves each name to one Helix language: an exact name, then Helix's own
-`injection-regex`, then the file types the name claims in its source (Neovim's filetype table or GitHub Linguist) against the file types Helix assigns.
+Every other source names languages its own way, so `tools/harmonize.mjs` resolves each name to one Helix language: an exact name, then Helix's `language-id` (the LSP id), then Helix's own
+`injection-regex`, then a file type that only one Helix language claims, then the file types the name claims in GitHub Linguist against the file types Helix assigns.
 A name that resolves to nothing or to several languages is left out, and the generation report lists it. A formatter, linter or debugger takes its
 `filetypes` from the names its package lists, resolved this way, and is left out when none resolves.
 

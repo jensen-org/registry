@@ -7,6 +7,12 @@ export const reachable = (language) => Boolean((language.file_types ?? []).lengt
 export function harmonizer(all) {
   const languages = all.filter(reachable);
   const names = new Map(languages.map((language) => [squash(language.id), language.id]));
+  const lspNames = new Map();
+  for (const language of languages) {
+    const key = squash(language.language_id ?? "");
+    if (!key || names.has(key)) continue;
+    lspNames.set(key, [...(lspNames.get(key) ?? []), language.id]);
+  }
   const owners = new Map();
   for (const language of languages) {
     for (const type of language.file_types ?? []) owners.set(type, [...(owners.get(type) ?? []), language.id]);
@@ -31,8 +37,12 @@ export function harmonizer(all) {
     }
     const exact = names.get(squash(term));
     if (exact) return { ids: [exact], how: "name" };
+    const lsp = lspNames.get(squash(term));
+    if (lsp?.length === 1) return { ids: lsp, how: "language_id" };
     const named = patterns.filter(({ test }) => test.test(String(term).toLowerCase())).map(({ id }) => id);
     if (named.length === 1) return { ids: named, how: "injection" };
+    const claimed = owners.get(String(term).toLowerCase());
+    if (claimed?.length === 1) return { ids: claimed, how: "file_type" };
     for (const source of sources) {
       const evidence = source(term);
       if (!evidence) continue;

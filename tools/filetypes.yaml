@@ -2902,6 +2902,8 @@ filetypes:
     file_types:
       - resource
       - robot
+    aliases:
+      - robotframework
     servers:
       - robotcode
       - robotframework_ls

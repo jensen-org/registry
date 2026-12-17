@@ -6,7 +6,6 @@ import { readFormatters } from "./sources/conform.mjs";
 import { bySource, byText, compact, packageForBin } from "./sources/common.mjs";
 import { readDebuggers } from "./sources/dap.mjs";
 import { downloadDigest, hashicorpDigests, masonRegistry, rawText, releaseDigests, repoFiles, sidecarDigest } from "./sources/fetch.mjs";
-import { readFiletypes } from "./sources/filetype.mjs";
 import { readHelixSource } from "./sources/helix.mjs";
 import { readLinters } from "./sources/lint.mjs";
 import { linguistLookup, linguistNames } from "./sources/linguist.mjs";
@@ -117,8 +116,7 @@ export async function generate(upstreams, { repin = false } = {}) {
   const resolve = harmonizer(helix.languages);
   const linguistText = await rawText(sources.linguist.repo, sources.linguist.sha, "lib/linguist/languages.yml");
   const linguist = linguistLookup(linguistText);
-  const { table } = readFiletypes(await rawText(sources.neovim.repo, sources.neovim.sha, "runtime/lua/vim/filetype.lua"));
-  const evidence = [(term) => table.get(term), (term) => linguist.get(String(term).toLowerCase())];
+  const evidence = [(term) => linguist.get(String(term).toLowerCase())];
 
   for (const pkg of packages) {
     const ids = union([...resolveAll(pkg.languages ?? [], resolve, ...evidence).resolved.values()]);
@@ -168,7 +166,7 @@ export async function generate(upstreams, { repin = false } = {}) {
   const aliasesOf = new Map();
   for (const { name, names } of linguistNames(linguistText)) {
     const { ids, how } = resolve(name, ...evidence);
-    if (ids.length !== 1 || !["name", "injection"].includes(how)) continue;
+    if (ids.length !== 1 || !["name", "language_id", "injection"].includes(how)) continue;
     aliasesOf.set(ids[0], union([...(aliasesOf.get(ids[0]) ?? []), ...names.filter((term) => term !== ids[0])]));
   }
   const filetypes = helix.languages
