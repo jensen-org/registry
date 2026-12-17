@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
 const folder = fileURLToPath(new URL("./.github/workflows/", import.meta.url));
+const localActions = readdirSync(fileURLToPath(new URL("./.github/actions/", import.meta.url))).map((name) => fileURLToPath(new URL(`./.github/actions/${name}/action.yml`, import.meta.url)));
 const load = (name) => parse(readFileSync(`${folder}${name}`, "utf8"), { strict: true, uniqueKeys: true });
 
 test("every workflow is valid yaml without duplicate keys", () => {
@@ -65,9 +66,9 @@ test("the release publishes the bundles from develop only, and nothing but the t
 });
 
 test("every action is pinned to a commit with its tag in a comment and no node version is typed", () => {
-  for (const name of readdirSync(folder).filter((file) => /\.ya?ml$/.test(file))) {
-    const text = readFileSync(`${folder}${name}`, "utf8");
-    for (const line of text.split("\n").filter((entry) => /^\s*-?\s*uses:/.test(entry))) {
+  for (const name of [...readdirSync(folder).filter((file) => /\.ya?ml$/.test(file)).map((file) => `${folder}${file}`), ...localActions]) {
+    const text = readFileSync(name, "utf8");
+    for (const line of text.split("\n").filter((entry) => /^\s*-?\s*uses: [^.]/.test(entry))) {
       assert.match(line, /uses: [^@\s]+@[0-9a-f]{40} # v?\d/, `${name}: ${line.trim()}`);
     }
     assert.doesNotMatch(text, /node-version: \d/, `${name} types a node version`);
@@ -126,4 +127,12 @@ test("a failed validation or release never replaces the published catalog", () =
   const run = steps.find((step) => /gh release create/.test(step.run ?? "")).run;
   assert.match(run, /set -euo pipefail/);
   assert.ok(run.indexOf("--draft") > 0 && run.indexOf("--draft=false --latest") > run.indexOf("diff expected.txt published.txt"), "the release stays a draft until its digests match");
+});
+
+test("every workflow sets up node and the dependencies through the one composite action", () => {
+  for (const name of ["validate.yml", "release.yml", "track.yml", "deps.yml"]) {
+    const steps = Object.values(load(name).jobs).flatMap((job) => job.steps);
+    assert.equal(steps.filter((step) => step.uses === "./.github/actions/setup").length, 1, name);
+    assert.ok(!steps.some((step) => step.uses?.startsWith("actions/setup-node@") || /npm ci/.test(step.run ?? "")), `${name} repeats the setup`);
+  }
 });

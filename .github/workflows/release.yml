@@ -22,10 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: develop
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: lts/*
-      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: ./.github/actions/setup
       - run: npm test
       - run: node registry.mjs validate --online
         env:
