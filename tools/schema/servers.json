@@ -11,6 +11,18 @@
   },
   "$defs": {
     "strings": { "type": "array", "items": { "type": "string" } },
+    "peer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "target", "command", "reply", "shape"],
+      "properties": {
+        "method": { "type": "string", "minLength": 1 },
+        "target": { "type": "string", "minLength": 1 },
+        "command": { "type": "string", "minLength": 1 },
+        "reply": { "type": "string", "minLength": 1 },
+        "shape": { "enum": ["tsserver"] }
+      }
+    },
     "entry": {
       "type": "object",
       "additionalProperties": false,
@@ -19,7 +31,9 @@
         "id": { "type": "string" },
         "package": { "type": "string" },
         "runnable": { "const": false },
-        "cmd": { "$ref": "#/$defs/strings" }, "filetypes": { "$ref": "#/$defs/strings" }, "root_markers": { "$ref": "#/$defs/strings" }, "workspace_required": { "type": "boolean" }, "settings": { "type": "object" }, "init_options": { "type": "object" }, "settings_schema": { "type": "object" }, "root_strategy": { "type": "string" }, "priority": { "type": "integer" }
+        "cmd": { "$ref": "#/$defs/strings" }, "filetypes": { "$ref": "#/$defs/strings" }, "root_markers": { "$ref": "#/$defs/strings" }, "workspace_required": { "type": "boolean" }, "settings": { "type": "object" }, "init_options": { "type": "object" }, "settings_schema": { "type": "object" }, "root_strategy": { "type": "string" }, "priority": { "type": "integer" },
+        "roles": { "$ref": "#/$defs/strings" },
+        "peers": { "type": "array", "items": { "$ref": "#/$defs/peer" } }
       }
     }
   }

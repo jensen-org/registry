@@ -1,1 +1,7 @@
 priority: 10
+peers:
+  - method: tsserver/request
+    target: typescript-server
+    command: typescript.tsserverRequest
+    reply: tsserver/response
+    shape: tsserver
