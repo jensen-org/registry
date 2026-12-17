@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
-import { DESCRIPTION_LIMIT, hoistRepeats, localized, nest, pinnedUrl, prune, readIndex, readSettingsSchemas, settingsSchema } from "./settings.mjs";
+import { DESCRIPTION_LIMIT, headCommit, hoistRepeats, localized, nest, pinnedUrl, prune, readIndex, readSettingsSchemas, settingsSchema } from "./settings.mjs";
 
 const lua = `local index = {
   rust_analyzer = 'https://raw.githubusercontent.com/rust-analyzer/rust-analyzer/master/editors/code/package.json',
@@ -161,4 +161,17 @@ test("a subtree repeated in one schema becomes one definition and the schema kee
   assert.deepEqual(out.$defs[name], big);
   assert.deepEqual(out.properties.three, { type: "string" });
   assert.equal(hoistRepeats({ type: "object", properties: { only: big } }).$defs, undefined);
+});
+
+test("a branch is resolved through the branches endpoint, which follows a renamed default branch", async () => {
+  const realFetch = globalThis.fetch;
+  const asked = [];
+  process.env.GITHUB_TOKEN ??= "test";
+  globalThis.fetch = async (url) => (asked.push(String(url)), new Response(JSON.stringify({ name: "main", commit: { sha: "a".repeat(40) } }), { status: 200, headers: { "content-type": "application/json" } }));
+  try {
+    assert.equal(await headCommit("https://raw.githubusercontent.com/bash-lsp/bash-language-server/master/vscode-client/package.json"), "a".repeat(40));
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  assert.deepEqual(asked, ["https://api.github.com/repos/bash-lsp/bash-language-server/branches/master"]);
 });

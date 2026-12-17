@@ -138,7 +138,7 @@ export function pinnedUrl(url, commit) {
 export async function headCommit(url) {
   const hit = RAW.exec(url);
   if (!hit) throw new Error(`${url} is not a raw.githubusercontent.com url`);
-  return (await github(`/repos/${hit[1]}/${hit[2]}/commits/${hit[3]}`)).sha;
+  return (await github(`/repos/${hit[1]}/${hit[2]}/branches/${encodeURIComponent(hit[3])}`)).commit.sha;
 }
 
 async function download(url, known, repin, { fetchBytes, resolveCommit }) {
