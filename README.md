@@ -90,6 +90,7 @@ same bytes.
 | `debuggers.yaml` | mason-nvim-dap | the adapter (`bin` names a package binary), its `filetypes` and its `configurations` |
 | `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, its `grammar`, its `highlights` (Helix's `runtime/queries/<id>/highlights.scm`, with inherited queries followed), and the `markers` and `embeds` from the overrides |
 | `entrypoints.yaml` | hand maintained in registry | a project manifest (`manifest`, `format`, `declarations` of entry points by `selector`, and the `implicit` paths a toolchain assumes) |
+| `noise.yaml` | hand maintained in registry | the folders that never matter to a watcher, per ecosystem: `markers` that name the ecosystem, `dirs` the graph skips and `editor`, the subset the editor hides too |
 | `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root_markers`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
 
 Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `tools/overrides/filetypes.yaml` adds `markers`, `grammar` and `embeds` by language id.
