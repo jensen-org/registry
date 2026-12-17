@@ -75,7 +75,8 @@ export async function buildReleasePackages(releases = {}) {
 
 export async function newestRelease(id, pin) {
   const release = await githubReleaseLatest(pin.repo);
-  if (!release || release.tag_name === pin.tag) return pin;
+  if (!release) throw new Error(`releases.${id}: ${pin.repo} has no release older than the cooldown`);
+  if (release.tag_name === pin.tag) return pin;
   const assets = {};
   for (const [target, asset] of Object.entries(pin.assets)) {
     const name = asset.name.replaceAll(pin.tag, release.tag_name);

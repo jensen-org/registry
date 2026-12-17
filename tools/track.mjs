@@ -34,7 +34,7 @@ export async function trackTools({ log = console.log, move = true } = {}) {
   if (move) writeText("tools/upstreams.yaml", dump(pins));
   const { files, summary } = await generate(pins, { repin: move || !settingsPinned() });
   for (const [path, text] of files) writeText(path, text);
-  const brief = (key, value) => (["template_misses", "unreadable", "untranslatable", "language_misses"].includes(key) && Array.isArray(value) ? { count: value.length, first: value.slice(0, 5) } : value);
+  const brief = (key, value) => value;
   log(JSON.stringify(summary, brief, 2));
   return summary;
 }

@@ -83,6 +83,10 @@ test("a document with no configuration fails loudly", () => {
   assert.throws(() => settingsSchema({ contributes: { configuration: { properties: {} } } }), /declares no settings/);
 });
 
+test("a translation key the nls table lacks fails instead of shipping the raw key", () => {
+  assert.throws(() => localized({ description: "%missing%" }, {}), /no translation/);
+});
+
 test("localized descriptions are looked up in the nls table", () => {
   const out = localized({ description: "%a.b%", nested: { markdownDescription: "%c%", other: "%keep%" } }, { "a.b": "Hello", c: { message: "World" } });
   assert.equal(out.description, "Hello");

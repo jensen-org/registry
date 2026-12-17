@@ -88,7 +88,9 @@ export function localized(node, table) {
   for (const [key, value] of Object.entries(node)) {
     if ((key === "description" || key === "markdownDescription") && typeof value === "string") {
       const hit = table[value.replaceAll("%", "")];
-      out[key] = typeof hit === "string" ? hit : typeof hit?.message === "string" ? hit.message : value;
+      const text = typeof hit === "string" ? hit : hit?.message;
+      if (typeof text !== "string" && /^%[^%]+%$/.test(value)) throw new Error(`${value} has no translation in the nls table`);
+      out[key] = typeof text === "string" ? text : value;
     } else out[key] = localized(value, table);
   }
   return out;
@@ -107,14 +109,7 @@ export function pinnedUrl(url, commit) {
 export async function headCommit(url) {
   const hit = RAW.exec(url);
   if (!hit) throw new Error(`${url} is not a raw.githubusercontent.com url`);
-  const repo = `/repos/${hit[1]}/${hit[2]}`;
-  try {
-    return (await github(`${repo}/commits/${hit[3]}`)).sha;
-  } catch (error) {
-    if (error.status !== 422 && error.status !== 404) throw error;
-    // raw.githubusercontent keeps serving a renamed default branch, the commits API does not
-    return (await github(`${repo}/commits/${(await github(repo)).default_branch}`)).sha;
-  }
+  return (await github(`/repos/${hit[1]}/${hit[2]}/commits/${hit[3]}`)).sha;
 }
 
 async function download(url, known, repin, { fetchBytes, resolveCommit }) {

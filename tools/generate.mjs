@@ -18,7 +18,7 @@ import { buildReleasePackages } from "./sources/releases.mjs";
 
 export const SCHEMA_VERSION = 3;
 export const KINDS = { server: "servers", formatter: "formatters", linter: "linters", debugger: "debuggers" };
-export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources", "provenance"].map((name) => `tools/${name}.yaml`);
+export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources", "provenance", "gaps"].map((name) => `tools/${name}.yaml`);
 
 export const LANGUAGES_FILE = "tools/overrides/filetypes.yaml";
 export const HELIX_LICENSE = "MPL-2.0";
@@ -65,14 +65,14 @@ const union = (lists) => [...new Set(lists.flat())].sort(byText);
 
 const rootOf = (markers) => (markers.length ? { markers } : undefined);
 
-export function serverEntries(helix, packages) {
+export function serverEntries(helix, packages, ambiguous = []) {
   const bins = bySource(packages);
   return helix.servers
     .map((server) => {
       const languages = helix.languages.filter((language) => (language.servers ?? []).some((link) => link.id === server.id));
       return compact({
         id: server.id,
-        package: packageForBin(bins, server.command, "LSP")?.id,
+        package: packageForBin(bins, server.command, "LSP", (text) => ambiguous.push(text))?.id,
         cmd: [server.command, ...(server.args ?? [])],
         filetypes: languages.map((language) => language.id).sort(byText),
         root: rootOf(union(languages.map((language) => language.roots ?? []))),
@@ -129,7 +129,8 @@ export async function generate(upstreams, { repin = false } = {}) {
   const formatters = readFormatters(archives.conform, packages);
   const linters = readLinters(archives.lint, packages);
   const debuggers = readDebuggers(archives.dap, packages);
-  const servers = serverEntries(helix, packages);
+  const ambiguousServers = [];
+  const servers = serverEntries(helix, packages, ambiguousServers);
   const formatterSet = harmonized(formatters.formatters, packages, resolve, evidence);
   const linterSet = harmonized(linters.linters, packages, resolve, evidence);
   const debuggerSet = harmonized(debuggers.debuggers, packages, resolve, evidence);
@@ -255,6 +256,24 @@ export async function generate(upstreams, { repin = false } = {}) {
 
   const terms = [...new Set([...formatters.formatters, ...linters.linters, ...debuggers.debuggers].flatMap((entry) => entry.filetypes ?? []))];
   const harmonization = resolveAll(terms, resolve, ...evidence).unresolved;
+  const fatal = [
+    ...[...formatters.summary.unreadable, ...linters.summary.unreadable].map((line) => `unreadable upstream file ${line}`),
+    ...formatters.summary.unknown_placeholders.map((token) => `conform placeholder ${token} has no equivalent`),
+    ...harmonization.map((entry) => `${entry.term} resolves to no language (${entry.how})`),
+    ...unresolved.filter((entry) => entry.kind === "server").map((entry) => `server ${entry.id} is not runnable, missing ${entry.missing.join(", ")}`),
+  ];
+  if (fatal.length) throw new Error(`the upstreams changed shape:\n${fatal.join("\n")}`);
+  const sorted = (list) => [...list].sort(byText);
+  const gaps = {
+    template_misses: sorted(built.summary.template_misses),
+    ambiguous_packages: sorted([...ambiguousServers, ...formatters.summary.ambiguous_packages, ...linters.summary.ambiguous_packages]),
+    unevaluated_modules: sorted([...formatters.summary.unevaluated, ...linters.summary.unevaluated]),
+    untranslatable_parsers: sorted(linters.summary.untranslatable),
+    servers_without_package: servers.filter((entry) => !entry.package).map((entry) => entry.id).sort(byText),
+    not_runnable: unresolved.map((entry) => `${entry.kind}:${entry.id} lacks ${entry.missing.join(", ")}`),
+    dropped_without_language: { formatters: sorted(formatterSet.dropped), linters: sorted(linterSet.dropped), debuggers: sorted(debuggerSet.dropped) },
+    unextractable: { formatters: formatters.summary.unextractable, linters: linters.summary.unextractable, debuggers: sorted(debuggers.summary.unextractable) },
+  };
   const upstream = (pin) => ({ schema_version: SCHEMA_VERSION, upstream: pin });
   const files = new Map([
     ["tools/packages.yaml", dump({ ...upstream({ repo: mason.repo, tag: mason.tag, sha256: mason.sha256 }), packages })],
@@ -265,6 +284,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     ["tools/settings_sources.yaml", dump({ ...upstream(sources.lspconfig), sources: [...settings.pins].sort(([a], [b]) => byText(a, b)).map(([url, pin]) => ({ url, commit: pin.commit, sha256: pin.sha256 })) })],
     ["tools/filetypes.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), filetypes })],
     ["tools/provenance.yaml", dump({ schema_version: SCHEMA_VERSION, sources: { mason: { repo: mason.repo, tag: mason.tag }, ...sources }, entries: provenance })],
+    ["tools/gaps.yaml", dump({ schema_version: SCHEMA_VERSION, gaps })],
   ]);
   const summary = {
     packages: { ...built.summary, released: released.length },

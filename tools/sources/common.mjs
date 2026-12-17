@@ -21,17 +21,22 @@ export function readEntries(files, directory, { onFile }) {
   const prefix = `${directory}/`;
   const names = [...files.keys()].filter((path) => path.startsWith(prefix) && path.endsWith(".lua") && !path.slice(prefix.length).includes("/")).sort(byText);
   const unreadable = [];
+  const unevaluated = [];
   const entries = [];
   for (const path of names) {
     const id = path.slice(prefix.length, -".lua".length);
     try {
       const { value, misses } = readModule(files.get(path).toString("utf8"));
-      if (value && typeof value === "object") entries.push(onFile(id, dropShiftedArrays(value, misses), misses));
+      if (!value || typeof value !== "object") {
+        unevaluated.push(`${path}: it does not return a table the reader can evaluate`);
+        continue;
+      }
+      entries.push(onFile(id, dropShiftedArrays(value, misses), misses));
     } catch (error) {
       unreadable.push(`${path}: ${error.message}`);
     }
   }
-  return { entries, unreadable };
+  return { entries, unreadable, unevaluated };
 }
 
 export function bySource(packages) {
@@ -45,7 +50,13 @@ export function bySource(packages) {
   return map;
 }
 
-export function packageForBin(map, bin, category) {
+export function packageForBin(map, bin, category, onAmbiguous) {
   const candidates = map.get(bin) ?? [];
-  return candidates.find((pkg) => pkg.categories?.includes(category)) ?? candidates[0];
+  const inCategory = candidates.filter((pkg) => pkg.categories?.includes(category));
+  const chosen = inCategory.length ? inCategory : candidates;
+  if (chosen.length > 1) {
+    onAmbiguous(`${bin} (${category}): ${chosen.map((pkg) => pkg.id).join(", ")}`);
+    return undefined;
+  }
+  return chosen[0];
 }
