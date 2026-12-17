@@ -1,3 +1,4 @@
+import pMap from "p-map";
 import semver from "semver";
 import { resolveDeep } from "./mason-template.mjs";
 
@@ -158,10 +159,9 @@ export async function buildPackages(registry, { digests, known = new Map(), conc
   const miss = (message) => misses.push(message);
   const live = registry.filter((pkg) => !pkg.deprecation).sort((a, b) => byText(a.name, b.name));
   const packages = live.map((pkg) => normalizePackage(pkg, { miss }));
-  let cursor = 0;
-  const worker = async () => {
-    while (cursor < packages.length) {
-      const pkg = packages[cursor++];
+  await pMap(
+    packages,
+    async (pkg) => {
       for (const artifact of pkg.artifacts ?? []) {
         for (const file of artifact.files ?? []) {
           if (!file.url) continue;
@@ -180,9 +180,9 @@ export async function buildPackages(registry, { digests, known = new Map(), conc
         }
       }
       if (pkg.artifacts) pkg.artifacts = pkg.artifacts.filter((artifact) => !artifact.gone);
-    }
-  };
-  await Promise.all(Array.from({ length: concurrency }, worker));
+    },
+    { concurrency },
+  );
   return {
     packages,
     summary: {
