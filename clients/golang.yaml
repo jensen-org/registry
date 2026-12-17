@@ -7,6 +7,8 @@ requires:
 hosts:
   - proxy.golang.org
   - sum.golang.org
+mirror_env:
+  - GOPROXY
 bin_root:
   unix: bin
   windows: bin

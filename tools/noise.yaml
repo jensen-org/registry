@@ -23,6 +23,8 @@ noise:
       - .turbo
     editor:
       - node_modules
+    inherit:
+      - node_modules
   - id: python
     markers:
       - pyproject.toml
@@ -40,10 +42,15 @@ noise:
     editor:
       - .venv
       - __pycache__
+    inherit:
+      - .venv
+      - venv
   - id: rust
     markers:
       - Cargo.toml
     dirs:
+      - target
+    outputs:
       - target
   - id: gradle
     markers:
@@ -63,10 +70,14 @@ noise:
       - vendor
     editor:
       - vendor
+    inherit:
+      - vendor
   - id: composer
     markers:
       - composer.json
     dirs:
       - vendor
     editor:
+      - vendor
+    inherit:
       - vendor

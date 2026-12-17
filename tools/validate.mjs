@@ -59,6 +59,7 @@ export function noiseProblems(groups) {
     if (seen.has(group.id)) problems.push(`tools/noise.yaml: ${group.id} is listed twice`);
     seen.add(group.id);
     for (const dir of group.editor ?? []) if (!group.dirs.includes(dir)) problems.push(`tools/noise.yaml: ${group.id} hides ${dir} from the editor but does not list it in dirs`);
+    for (const key of ["inherit", "outputs"]) for (const dir of group[key] ?? []) if (!group.dirs.includes(dir)) problems.push(`tools/noise.yaml: ${group.id} lists ${dir} under ${key} but not in dirs`);
     for (const dir of group.dirs) if (dir.includes("/")) problems.push(`tools/noise.yaml: ${group.id} names ${dir}, a folder name never holds a slash`);
   }
   return problems;
