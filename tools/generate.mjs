@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, dump, entryFiles, readYaml, sha256 } from "../lib.mjs";
+import { unverifiedInterpreterKeys } from "./interpreters.mjs";
 import { grammarResolver, harmonizer, reachable, resolveAll } from "./harmonize.mjs";
 import { readFormatters } from "./sources/conform.mjs";
 import { bySource, byText, compact, packageForBin } from "./sources/common.mjs";
@@ -169,6 +170,9 @@ export async function generate(upstreams, { repin = false } = {}) {
     return { ...entry, ...(root ? { root } : {}) };
   });
 
+  const homepageOf = new Map(packages.map((pkg) => [pkg.id, pkg.homepage]));
+  for (const entry of merged.server) if (entry.interpreter) note("server", entry.id, "interpreter", `hand, contribute the receiving key to ${homepageOf.get(entry.package)}`);
+
   const helixFiles = await repoFiles(sources.helix.repo, sources.helix.sha);
   const queryOf = (id) => {
     const path = `runtime/queries/${id}/highlights.scm`;
@@ -269,6 +273,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     servers_without_package: servers.filter((entry) => !entry.package).map((entry) => entry.id).sort(byText),
     not_runnable: unresolved.map((entry) => `${entry.kind}:${entry.id} lacks ${entry.missing.join(", ")}`),
     dropped_without_language: { formatters: sorted(formatterSet.dropped), linters: sorted(linterSet.dropped), debuggers: sorted(debuggerSet.dropped) },
+    interpreter_keys_unchecked: unverifiedInterpreterKeys(merged.server),
     unextractable: { formatters: formatters.summary.unextractable, linters: linters.summary.unextractable, debuggers: sorted(debuggers.summary.unextractable) },
   };
   const upstream = (pin) => ({ schema_version: SCHEMA_VERSION, upstream: pin });

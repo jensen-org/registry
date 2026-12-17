@@ -404,6 +404,9 @@ gaps:
       - zsh
     debuggers:
       - mock
+  interpreter_keys_unchecked:
+    - "jedi: init_options workspace.environmentPath has no upstream schema to check it against"
+    - "ty: settings ty.configuration.environment.python has no upstream schema to check it against"
   unextractable:
     formatters:
       args: 19

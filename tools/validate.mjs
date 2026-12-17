@@ -5,6 +5,7 @@ import { validateClients } from "../clients/validate.mjs";
 import { ROOT, readYaml, schemaProblem } from "../lib.mjs";
 import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
+import { interpreterKeyProblems } from "./interpreters.mjs";
 import { DUPLICATED, duplicationProblems, readBaseline, repeatedBlocks } from "./duplication.mjs";
 import { HELIX_LICENSE, HELIX_OUTPUTS, KINDS, LANGUAGES_FILE, OUTPUTS, generate, loadOverrides } from "./generate.mjs";
 
@@ -231,7 +232,7 @@ export function validateOffline({ problems }) {
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes));
   problems.push(...filetypeMarkerProblems(data.filetypes), ...languageFileProblems(readYaml(LANGUAGES_FILE).filetypes, filetypeIds));
   problems.push(...duplicationProblems(repeatedBlocks(Object.fromEntries(DUPLICATED.map((name) => [name, data[name]]))), readBaseline()));
-  problems.push(...rootProblems(data.servers), ...peerProblems(data.servers), ...interpreterProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
+  problems.push(...rootProblems(data.servers), ...peerProblems(data.servers), ...interpreterProblems(data.servers), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name] ?? []) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);

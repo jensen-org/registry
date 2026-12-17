@@ -24,16 +24,16 @@ sources:
 entries:
   server:
     jedi:
-      interpreter: hand
+      interpreter: hand, contribute the receiving key to https://github.com/pappasam/jedi-language-server
       root: helix
     pylsp:
-      interpreter: hand
+      interpreter: hand, contribute the receiving key to https://github.com/python-lsp/python-lsp-server
       root: helix
     rust-analyzer:
       init_options: hand
       root: helix
     ty:
-      interpreter: hand
+      interpreter: hand, contribute the receiving key to https://github.com/astral-sh/ty
       root: helix
     typescript-language-server:
       roles: hand
