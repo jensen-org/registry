@@ -311,5 +311,6 @@ export async function generate(upstreams, { repin = false } = {}) {
     harmonization: { terms: terms.length, unresolved: harmonization },
     gaps: { ...gaps, lspconfig_file_missing: rootGaps, grammar: grammarGaps, unmatchable_markers: markerGaps },
   };
-  return { files, generated, merged, summary };
+  const catalog = { servers: merged.server, formatters: merged.formatter, linters: merged.linter, debuggers: merged.debugger, packages, filetypes };
+  return { files, generated, merged, summary, catalog };
 }

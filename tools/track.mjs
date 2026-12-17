@@ -1,5 +1,6 @@
 import { dump, getBytes, readYaml, writeText } from "../lib.mjs";
 import { githubCommitLatest, githubReleaseLatest } from "../latest.mjs";
+import { censusOf, compare, publishedCatalog } from "./census.mjs";
 import { generate, settingsPinned } from "./generate.mjs";
 import { newestNpm } from "./sources/npmpins.mjs";
 import { newestRelease } from "./sources/releases.mjs";
@@ -31,10 +32,12 @@ async function newestPins(current) {
 
 export async function trackTools({ log = console.log, move = true } = {}) {
   const pins = move ? await newestPins(upstreams()) : upstreams();
+  const { files, summary, catalog } = await generate(pins, { repin: move || !settingsPinned() });
+  const { lines, problems } = compare(censusOf(catalog), censusOf(await publishedCatalog()));
+  log(JSON.stringify(summary, null, 2));
+  log(lines.join("\n"));
+  if (problems.length) throw new Error(`the run loses too much of what is published, nothing was written:\n${problems.join("\n")}`);
   if (move) writeText("tools/upstreams.yaml", dump(pins));
-  const { files, summary } = await generate(pins, { repin: move || !settingsPinned() });
   for (const [path, text] of files) writeText(path, text);
-  const brief = (key, value) => value;
-  log(JSON.stringify(summary, brief, 2));
   return summary;
 }
