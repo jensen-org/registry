@@ -1169,6 +1169,10 @@ servers:
               description: EXPERIMENTAL. Enables F# analyzers for custom code diagnostics. Requires restart.
               type: boolean
               default: false
+            enableTestingPlatform:
+              description: EXPERIMENTAL. Runs tests through the Microsoft.Testing.Platform server protocol for projects that set IsTestingPlatformApplication. Requires restart.
+              type: boolean
+              default: false
             enableMSBuildProjectGraph:
               description: EXPERIMENTAL. Enables support for loading workspaces with MsBuild's ProjectGraph. This can improve load times. Requires restart.
               type: boolean
@@ -1730,7 +1734,7 @@ servers:
               items:
                 type: string
             formatTool:
-              description: Specifies the tool for formatting Go code. The default is `default`, which uses the language server `gopls` as formatting provider. To configure gopls's formatting, see the 'gopls.formatting' settings. When a specific tool (e.g., `gofmt`, `goimports`) is selected, the extension will run it instead.
+              description: Specifies the tool for formatting Go code. The default is `default`, which uses the language server `gopls` as formatting provider. To configure gopls's formatting, see the 'gopls.formatting' settings. When a specific tool (e.g., `gofmt`, `goimports`) is selected, the extension will run it instead.…
               type: string
               default: default
               enum:
@@ -3465,7 +3469,7 @@ servers:
                   type: boolean
                   default: true
             ui.diagnostic.diagnosticsDelay:
-              description: (Advanced) diagnosticsDelay controls the amount of time that gopls waits after the most recent file modification before computing deep diagnostics. Simple diagnostics (parsing and type-checking) are always run immediately on recently modified packages. This option must be set to a valid duration st…
+              description: (Advanced) diagnosticsDelay controls the amount of time that gopls waits after the most recent file modification before computing deep diagnostics. Simple diagnostics (parsing and type-checking) are always run immediately on recently modified packages. When a file is opened (not modified), this del…
               type: string
               default: 1s
             ui.diagnostic.diagnosticsTrigger:
@@ -3507,14 +3511,6 @@ servers:
                 - false
                 - true
                 - gopls
-            ui.moveDeclaration:
-              description: (Experimental) moveDeclaration enables producing Move Declaration codeactions. The implementation is unfinished so we use this setting to gate its use.
-              type: boolean
-              default: false
-            ui.moveType:
-              description: (Experimental) moveType enables producing Move Type codeactions. The implementation is unfinished so we use this setting to gate its use.
-              type: boolean
-              default: false
             ui.navigation.importShortcut:
               description: importShortcut specifies whether import statements should link to documentation or go to definitions.
               type: string
@@ -3570,9 +3566,9 @@ servers:
               description: (Experimental) semanticTokenTypes configures the semantic token types. It allows disabling types by setting each value to false. By default, all types are enabled.
               type: object
             ui.semanticTokens:
-              description: (Experimental) semanticTokens determines whether gopls will return a SemanticTokensProvider at initialization, or respond to requests for semantic tokens. This setting being `false` won't necessary disable the client's calls for semantic tokens. If you want that, it would need to be configured in t…
+              description: (Experimental) semanticTokens determines whether gopls will return a SemanticTokensProvider at initialization, or respond to requests for semantic tokens. This applies to Go files and to template files whose extensions are configured by templateExtensions. This setting being `false` won't necessary…
               type: boolean
-              default: false
+              default: true
             verboseOutput:
               description: (For Debugging) verboseOutput enables additional debug logging.
               type: boolean
@@ -4923,7 +4919,7 @@ servers:
                   type: object
                   properties:
                     url:
-                      description: Specifies the url or file path to the [Eclipse formatter xml settings](https://github.com/redhat-developer/vscode-java/wiki/Formatter-settings).
+                      description: Specifies the url or file path to the [Eclipse formatter xml settings](https://github.com/redhat-developer/vscode-java/wiki/Formatter-settings). Don't have one yet? [Generate a starter file](command:java.open.formatter.settings) seeded from the current formatter settings.
                       type: string
                       default: null
                     profile:
@@ -6365,7 +6361,7 @@ servers:
                       enum:
                         $ref: "#/$defs/737c949811fe"
                     global-in-nil-env:
-                      description: Enable cannot use global variables （ `_ENV` is set to `nil`） diagnostics.
+                      description: Enable diagnostics for using global variables when `_ENV` is set to `nil`.
                       type: string
                       default: Any
                       enum:
@@ -6742,7 +6738,7 @@ servers:
                       enum:
                         $ref: "#/$defs/83dbfa77bf16"
                     global-in-nil-env:
-                      description: Enable cannot use global variables （ `_ENV` is set to `nil`） diagnostics.
+                      description: Enable diagnostics for using global variables when `_ENV` is set to `nil`.
                       type: string
                       default: Warning
                       enum:
@@ -7014,19 +7010,19 @@ servers:
               type: object
               properties:
                 packageName:
-                  description: Treat specific field names as package, e.g. `m_*` means `XXX.m_id` and `XXX.m_type` are package, witch can only be accessed in the file where the definition is located.
+                  description: Treat specific field names as package, e.g. `m_*` means `XXX.m_id` and `XXX.m_type` are package, which can only be accessed in the file where the definition is located.
                   type: array
                   default: []
                   items:
                     type: string
                 privateName:
-                  description: Treat specific field names as private, e.g. `m_*` means `XXX.m_id` and `XXX.m_type` are private, witch can only be accessed in the class where the definition is located.
+                  description: Treat specific field names as private, e.g. `m_*` means `XXX.m_id` and `XXX.m_type` are private, which can only be accessed in the class where the definition is located.
                   type: array
                   default: []
                   items:
                     type: string
                 protectedName:
-                  description: Treat specific field names as protected, e.g. `m_*` means `XXX.m_id` and `XXX.m_type` are protected, witch can only be accessed in the class where the definition is located and its subclasses.
+                  description: Treat specific field names as protected, e.g. `m_*` means `XXX.m_id` and `XXX.m_type` are protected, which can only be accessed in the class where the definition is located and its subclasses.
                   type: array
                   default: []
                   items:
@@ -8281,6 +8277,10 @@ servers:
           default: false
         enable_inlay_hints_optional_result:
           description: "Adds inlay hints for unhandled optional result value. (#optional_ok and #optional_allocator_error)"
+          type: boolean
+          default: false
+        enable_inlay_hints_variable_types:
+          description: Turn on inlay hints for inferred variable and constant types.
           type: boolean
           default: false
         enable_procedure_snippet:
@@ -11047,6 +11047,10 @@ servers:
               description: Show a notification for unlinked files, prompting the user to add the corresponding Cargo.toml to the linked projects setting.
               type: boolean
               default: true
+            showOutdatedToolchainNotification:
+              description: Show a notification when a workspace uses a toolchain older than the minimum version supported by rust-analyzer.
+              type: boolean
+              default: true
             showRequestFailedErrorNotification:
               description: Show error notifications when requests fail.
               type: boolean
@@ -12948,10 +12952,10 @@ servers:
                   description: "- You normally don't set this - Path to the language server executable. If you installed the \"svelte-language-server\" npm package, it's within there at \"bin/server.js\". Path can be either relative to your workspace root or absolute. Set this only if you want to use a custom version of the language …"
                   type: string
                 runtime-args:
-                  description: You normally don't set this. Additional arguments to pass to the node executable when spawning the language server. This is useful when you use something like Yarn PnP and need its loader arguments `["--loader", ".pnp.loader.mjs"]`.
+                  description: You normally don't set this. Additional arguments to pass to the node executable when spawning the language server. This is useful when you use something like Yarn PnP and need its loader arguments `["--loader", ".pnp.loader.mjs"]`. Ignored in Restricted Mode.
                   type: array
                 port:
-                  description: "- You normally don't set this - At which port to spawn the language server. Can be used for attaching to the process for debugging / profiling. If you experience crashes due to \"port already in use\", try setting the port. -1 = default port is used."
+                  description: "- You normally don't set this - At which port to spawn the language server. Can be used for attaching to the process for debugging / profiling. If you experience crashes due to \"port already in use\", try setting the port. -1 = default port is used. Ignored in Restricted Mode."
                   type: number
                   default: -1
                 debug:
@@ -16848,3 +16852,754 @@ servers:
         - pyproject.toml
         - pyrightconfig.json
         - setup.py
+  - id: air
+    package: air
+    cmd:
+      - air
+      - language-server
+    root:
+      markers:
+        - air.toml
+        - .air.toml
+        - .git
+      pick: nearest
+  - id: autotools-language-server
+    package: autotools-language-server
+    cmd:
+      - autotools-language-server
+  - id: bqls
+    package: bqls
+    cmd:
+      - bqls
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: cucumber-language-server
+    package: cucumber-language-server
+    cmd:
+      - cucumber-language-server
+      - --stdio
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: dbt
+    package: dbt
+    cmd:
+      - dbt
+      - lsp
+  - id: django-language-server
+    package: django-language-server
+    cmd:
+      - djls
+      - serve
+    root:
+      markers:
+        - manage.py
+        - pyproject.toml
+        - .git
+      pick: nearest
+  - id: django-template-lsp
+    package: django-template-lsp
+    cmd:
+      - djlsp
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: esbonio
+    package: esbonio
+    cmd:
+      - esbonio
+      - server
+    root:
+      markers:
+        - conf.py
+        - .git
+      pick: nearest
+  - id: ginko_ls
+    package: ginko_ls
+    cmd:
+      - ginko_ls
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: gn-language-server
+    package: gn-language-server
+    cmd:
+      - gn-language-server
+      - --stdio
+    root:
+      markers:
+        - .gn
+        - .git
+      pick: nearest
+  - id: gradle-language-server
+    package: gradle-language-server
+    cmd:
+      - gradle-language-server
+    root:
+      markers:
+        - settings.gradle
+        - build.gradle
+      pick: nearest
+  - id: groovy-language-server
+    package: groovy-language-server
+    cmd:
+      - groovy-language-server
+    root:
+      markers:
+        - Jenkinsfile
+        - .git
+      pick: nearest
+  - id: haxe-language-server
+    package: haxe-language-server
+    cmd:
+      - haxe-language-server
+    root:
+      markers:
+        - .git
+      pick: nearest
+      when_none: not-offered
+  - id: hoon-language-server
+    package: hoon-language-server
+    cmd:
+      - hoon-language-server
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: jinja-lsp
+    package: jinja-lsp
+    cmd:
+      - jinja-lsp
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: julia-lsp
+    package: julia-lsp
+    cmd:
+      - julia
+      - --startup-file=no
+      - --history-file=no
+      - -e
+      - "    # Load LanguageServer.jl: attempt to load from ~/.julia/environments/nvim-lspconfig
+
+        \    # with the regular load path as a fallback
+
+        \    ls_install_path = joinpath(
+
+        \        get(DEPOT_PATH, 1, joinpath(homedir(), \".julia\")),
+
+        \        \"environments\", \"nvim-lspconfig\"
+
+        \    )
+
+        \    pushfirst!(LOAD_PATH, ls_install_path)
+
+        \    using LanguageServer
+
+        \    popfirst!(LOAD_PATH)
+
+        \    @info \"Running language server\" VERSION pwd()
+
+        \    LanguageServer.runserver()
+
+        \  "
+    settings_schema:
+      type: object
+      properties:
+        julia:
+          type: object
+          properties:
+            executablePath:
+              description: Points to the Julia executable. This can either be an absolute path, an executable on your PATH, or a juliaup channel (valid formats `julia +$channel`, `+$channel`).
+              type: string
+              default: ""
+            environmentVariables:
+              description: Environment variables that are added to the Julia executable's environment for every Julia process started by this extension. Variables defined here will be merged with (and usually override) the default process environment, but various environment variables will get overridden for some processes f…
+              type: object
+              default: {}
+              additionalProperties:
+                type: string
+            juliaup:
+              type: object
+              properties:
+                install:
+                  type: object
+                  properties:
+                    hint:
+                      description: Show Juliaup install recommendation.
+                      type: boolean
+                      default: true
+                server:
+                  description: Juliaup mirror. Defaults to the official sources.
+                  type: string
+                customDepot:
+                  description: If enabled and a custom Juliaup server is set via `julia.juliaup.server`, Juliaup related configuration will be stored in a server-scoped directory. If the `JULIAUP_DEPOT_PATH` environment variable is set, this setting has no effect.
+                  type: boolean
+                  default: true
+            enableCrashReporter:
+              description: Enable crash reports to be sent to the julia VS Code extension developers.
+              type:
+                - boolean
+                - "null"
+              default: null
+            enableTelemetry:
+              description: Enable usage data and errors to be sent to the julia VS Code extension developers.
+              type:
+                - boolean
+                - "null"
+              default: null
+            trace:
+              type: object
+              properties:
+                server:
+                  description: Traces the communication between VS Code and the language server.
+                  type: string
+                  default: off
+                  enum:
+                    - off
+                    - messages
+                    - verbose
+            useRevise:
+              description: Load Revise.jl on startup of the REPL.
+              type: boolean
+              default: true
+            usePlotPane:
+              description: Display plots within VS Code. Might require a restart of the Julia process.
+              type: boolean
+              default: true
+            useCodeLens:
+              description: Enable CodeLens for showing run actions above cells delimited by `#julia.cellDelimiters#`.
+              type: boolean
+              default: true
+            cellCodeLens:
+              type: object
+              properties:
+                run:
+                  description: Show the `Run` CodeLens action for cells delimited by `#julia.cellDelimiters#`.
+                  type: boolean
+                  default: true
+                above:
+                  description: Show the `Above` CodeLens action for cells delimited by `#julia.cellDelimiters#`.
+                  type: boolean
+                  default: true
+                below:
+                  description: Show the `Below` CodeLens action for cells delimited by `#julia.cellDelimiters#`.
+                  type: boolean
+                  default: true
+                debug:
+                  description: Show the `Debug` CodeLens action for cells delimited by `#julia.cellDelimiters#`.
+                  type: boolean
+                  default: true
+            useCellHighlighting:
+              description: Enable highlighting of the current cell delimited by `#julia.cellDelimiters#`.
+              type: boolean
+              default: true
+            showRuntimeDiagnostics:
+              description: Enable display of runtime diagnostics. These diagnostics are provided by packages that overload a `show` method for the `application/vnd.julia-vscode.diagnostics` MIME type.
+              type: boolean
+              default: true
+            inlayHints:
+              type: object
+              properties:
+                runtime:
+                  type: object
+                  properties:
+                    enabled:
+                      description: Enable display of runtime inlay hints. These hints are provided by packages that overload a `show` method for the `application/vnd.julia-vscode.inlayHints` MIME type.
+                      type: boolean
+                      default: true
+                static:
+                  type: object
+                  properties:
+                    enabled:
+                      description: Enable display of static inlay hints.
+                      type: boolean
+                      default: false
+                    variableTypes:
+                      type: object
+                      properties:
+                        enabled:
+                          description: "Enable type hints for variable definitions: ```julia foo #=::Int64=# = 42 ```"
+                          type: boolean
+                          default: true
+                    parameterNames:
+                      type: object
+                      properties:
+                        enabled:
+                          description: "Enable name hints for function parameters: ```julia foo(#= bar: =# 42) ```"
+                          type: string
+                          default: literals
+                          enum:
+                            - none
+                            - literals
+                            - all
+            focusPlotNavigator:
+              description: Whether to automatically show the plot navigator when plotting.
+              type: boolean
+              default: false
+            useProgressFrontend:
+              description: Display [progress bars](https://github.com/JunoLab/ProgressLogging.jl) within VS Code.
+              type: boolean
+              default: true
+            additionalArgs:
+              description: Additional Julia arguments.
+              type: array
+              default: []
+            environmentPath:
+              description: Path to a julia environment. VS Code needs to be reloaded for changes to take effect. Explicitly supports substitution for the `${userHome}`, `${workspaceFolder}`, `${workspaceFolderBasename}`, `${workspaceFolder:<FOLDER_NAME>}`, `${pathSeparator}`, `${env:<ENVIRONMENT_VARIABLE>}`, `${config:<CONFI…
+              type:
+                - string
+                - "null"
+              default: null
+            symbolCacheDownload:
+              description: Download symbol server cache files from `julia.symbolserverUpstream`.
+              type:
+                - boolean
+                - "null"
+              default: null
+            symbolserverUpstream:
+              description: Symbol server cache download URL.
+              type: string
+              default: https://symbolcache.julialang.net
+            enableDynamicIndexing:
+              description: Whether to use local package indexing. Disable for potentially reduced functionality with lower resource usage.
+              type: boolean
+              default: true
+            maxConcurrentIndexingProcesses:
+              description: Maximum number of concurrently running environment-indexing child processes. Set to 0 for no limit.
+              type: integer
+              default: 4
+              minimum: 0
+            enableWorkspaceEnvironmentResolution:
+              description: Whether to auto-resolve environments in the workspace, for example a `docs/Project.toml` that has no Manifest.toml. Resolution runs Pkg in a background child process and may access the network. If false, only environments with a Manifest.toml are considered. Changing this requires a restart of the …
+              type: boolean
+              default: true
+            NumThreads:
+              description: Number of threads to use for Julia processes. A value of `auto` works on Julia versions that allow for `--threads=auto`.
+              type:
+                - integer
+                - string
+                - "null"
+              default: null
+            numTestProcesses:
+              description: Number of processes to use for testing.
+              type: integer
+              default: 1
+            editor:
+              description: Command to open files from the REPL (via setting the `JULIA_EDITOR` environment variable).
+              type: string
+              default: code
+            completionmode:
+              description: Sets the mode for completions.
+              type: string
+              default: qualify
+              enum:
+                - exportedonly
+                - import
+                - qualify
+            cellDelimiters:
+              description: Cell delimiter regular expressions for Julia files.
+              type: array
+              default:
+                - ^[ \t]?#[ \t]#+
+                - ^##(?!#)
+                - ^#([ \t]?)%%
+                - ^##([ \t]?)-
+                - ^##([ \t]?)\+
+            execution:
+              type: object
+              properties:
+                resultType:
+                  description: Specifies how to show inline execution results
+                  type: string
+                  default: both
+                  enum:
+                    - REPL
+                    - inline
+                    - inline, errors in REPL
+                    - both
+                codeInREPL:
+                  description: Print executed code in REPL and append it to the REPL history.
+                  type: boolean
+                  default: false
+                saveOnEval:
+                  description: Save file before execution
+                  type: boolean
+                  default: false
+                inlineResultsForCellEvaluation:
+                  description: Show separate inline results for all code blocks in a cell
+                  type: boolean
+                  default: false
+                module:
+                  description: Global override for the code execution module. Leave empty to automatically choose a context module.
+                  type: string
+                  default: ""
+            packageServer:
+              description: Julia package server. Sets the `JULIA_PKG_SERVER` environment variable *before* starting a Julia process. Leave this empty to use the systemwide default. Requires a restart of the Julia process.
+              type: string
+              default: ""
+            persistentSession:
+              type: object
+              properties:
+                enabled:
+                  description: "Experimental: Starts the interactive Julia session in a persistent `tmux` session. Note that `tmux` must be available in the shell defined with `#julia.persistentSession.shell#`."
+                  type: boolean
+                  default: false
+                shell:
+                  description: Shell used to start the persistent session.
+                  type: string
+                  default: /bin/sh
+                shellExecutionArgument:
+                  description: Argument to execute code in the configured shell, e.g. `-c` for sh-likes or `/c` for `cmd`. Can contain multiple arguments separated by spaces.
+                  type: string
+                  default: -c
+                tmuxSessionName:
+                  description: Name of the `tmux` session. Explicitly supports substitution for the `${userHome}`, `${workspaceFolder}`, `${workspaceFolderBasename}`, `${workspaceFolder:<FOLDER_NAME>}`, `${pathSeparator}`, `${env:<ENVIRONMENT_VARIABLE>}`, `${config:<CONFIG_VARIABLE>} tokens.
+                  type: string
+                  default: julia_vscode
+                closeStrategy:
+                  description: Behaviour when stopping a persistent session.
+                  type: string
+                  default: ask
+                  enum:
+                    - ask
+                    - close
+                    - disconnect
+                alwaysCopy:
+                  description: Always copy the command for connecting to an external REPL to the clipboard.
+                  type: boolean
+                  default: false
+            repl:
+              type: object
+              properties:
+                keepAlive:
+                  description: "Experimental: Keeps the terminal window around even if the underlying Julia process is terminated to help debugging of fatal errors. Try disabling this if you see rendering issues in the integrated Julia REPL."
+                  type: boolean
+                  default: false
+            deleteJuliaCovFiles:
+              description: Delete Julia .cov files when running tests with coverage, leaving only a .lcov file behind.
+              type: boolean
+              default: true
+            debuggerDefaultCompiled:
+              description: Functions or modules that are set to compiled mode when setting the defaults.
+              type: array
+              default:
+                - ALL_MODULES_EXCEPT_MAIN
+            runtimeCompletions:
+              description: Request runtime completions from the integrated REPL.
+              type: boolean
+              default: false
+            plots:
+              type: object
+              properties:
+                path:
+                  description: Default directory for saving plots. Can either be relative to the current workspace or absolute.
+                  type: string
+                defaultMimeType:
+                  description: Default MIME type for plots. Determines whether plots are rendered as PNG or SVG by default.
+                  type: string
+                  default: image/png
+                  enum:
+                    - image/png
+                    - image/svg+xml
+            workspace:
+              type: object
+              properties:
+                showModules:
+                  description: Show top-level modules in the workspace.
+                  type: boolean
+                  default: true
+            languageServerExecutablePath:
+              description: Points to the julia executable used to launch the language server process. This overwrites julia.executablePath for the language server launch if present.
+              type: string
+              default: ""
+            languageServerJuliaupChannel:
+              description: Juliaup channel to use for the language server (e.g., 'release', 'lts', 'beta'). Can be overridden by JULIA_VSCODE_LANGUAGESERVER_CHANNEL environment variable.
+              type: string
+              default: release
+    root:
+      markers:
+        - Project.toml
+        - JuliaProject.toml
+      pick: nearest
+    runnable: false
+    unavailable:
+      - cause: package_binary
+        detail: julia is not a binary of julia-lsp (julia-lsp)
+  - id: laravel-ls
+    package: laravel-ls
+    cmd:
+      - laravel-ls
+    root:
+      markers:
+        - artisan
+      pick: nearest
+  - id: laravel_lsp
+    package: laravel_lsp
+    cmd:
+      - laravel-lsp
+  - id: lemminx
+    package: lemminx
+    cmd:
+      - lemminx
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: matlab-language-server
+    package: matlab-language-server
+    cmd:
+      - matlab-language-server
+      - --stdio
+  - id: move-analyzer
+    package: move-analyzer
+    cmd:
+      - move-analyzer
+    root:
+      markers:
+        - Move.toml
+      pick: nearest
+  - id: panache
+    package: panache
+    cmd:
+      - panache
+      - lsp
+    root:
+      markers:
+        - .panache.toml
+        - panache.toml
+        - _quarto.yml
+        - _bookdown.yml
+        - .git
+      pick: nearest
+  - id: phpantom_lsp
+    package: phpantom_lsp
+    cmd:
+      - phpantom_lsp
+    root:
+      markers:
+        - .phpantom.toml
+        - .git
+        - composer.json
+      pick: nearest
+  - id: postgres-language-server
+    package: postgres-language-server
+    cmd:
+      - postgres-language-server
+      - lsp-proxy
+    root:
+      markers:
+        - postgres-language-server.jsonc
+      pick: nearest
+      when_none: not-offered
+  - id: prolog-lsp
+    package: prolog-lsp
+    cmd:
+      - swipl
+      - -g
+      - use_module(library(lsp_server)).
+      - -g
+      - lsp_server:main
+      - -t
+      - halt
+      - --
+      - stdio
+    root:
+      markers:
+        - pack.pl
+      pick: nearest
+    runnable: false
+    unavailable:
+      - cause: package_binary
+        detail: swipl is not a binary of prolog-lsp (prolog-lsp)
+  - id: r-languageserver
+    package: r-languageserver
+    cmd:
+      - R
+      - --no-echo
+      - -e
+      - languageserver::run()
+    settings_schema:
+      type: object
+      properties:
+        r:
+          type: object
+          properties:
+            rpath:
+              type: object
+              properties:
+                windows:
+                  description: Path to an R executable for Windows. Must be "vanilla" R, not radian etc.!
+                  type: string
+                  default: ""
+                mac:
+                  description: Path to an R executable for macOS. Must be "vanilla" R, not radian etc.!
+                  type: string
+                  default: ""
+                linux:
+                  description: Path to an R executable for Linux. Must be "vanilla" R, not radian etc.!
+                  type: string
+                  default: ""
+            lsp:
+              type: object
+              properties:
+                path:
+                  description: Path to R binary for launching Language Server
+                  type: string
+                  default: ""
+                args:
+                  description: The command line arguments to use when launching R Language Server
+                  type: array
+                  default: []
+                debug:
+                  description: Debug R Language Server
+                  type: boolean
+                  default: false
+                diagnostics:
+                  description: Enable Diagnostics
+                  type: boolean
+                  default: true
+                lang:
+                  description: Override default LANG environment variable
+                  type: string
+                  default: ""
+                use_stdio:
+                  description: Use STDIO connection instead of TCP. (Unix/macOS users only)
+                  type: boolean
+                  default: false
+    runnable: false
+    unavailable:
+      - cause: package_binary
+        detail: R is not a binary of r-languageserver (r-languageserver)
+  - id: rpm_lsp_server
+    package: rpm_lsp_server
+    cmd:
+      - rpm_lsp_server
+      - --stdio
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: smithy-language-server
+    package: smithy-language-server
+    cmd:
+      - cs
+      - launch
+      - --contrib
+      - smithy-language-server:0.8.0
+    root:
+      markers:
+        - smithy-build.json
+        - build.gradle
+        - build.gradle.kts
+        - .git
+      pick: nearest
+    runnable: false
+    unavailable:
+      - cause: package_binary
+        detail: cs is not a binary of smithy-language-server (smithy-language-server)
+  - id: snakeskin-cli
+    package: snakeskin-cli
+    cmd:
+      - snakeskin-cli
+      - lsp
+      - --stdio
+    root:
+      markers:
+        - package.json
+      pick: nearest
+  - id: sqlls
+    package: sqlls
+    cmd:
+      - sql-language-server
+      - up
+      - --method
+      - stdio
+    settings_schema:
+      type: object
+      properties:
+        sqlLanguageServer:
+          type: object
+          properties:
+            connections:
+              description: connection setting
+              type: array
+              default: []
+            lint:
+              description: lint setting
+              type: object
+              default: {}
+    root:
+      markers:
+        - .sqllsrc.json
+      pick: nearest
+  - id: sqls
+    package: sqls
+    cmd:
+      - sqls
+    root:
+      markers:
+        - config.yml
+      pick: nearest
+  - id: stimulus-language-server
+    package: stimulus-language-server
+    cmd:
+      - stimulus-language-server
+      - --stdio
+    root:
+      markers:
+        - Gemfile
+        - .git
+      pick: nearest
+  - id: tclint
+    package: tclint
+    cmd:
+      - tclsp
+    root:
+      markers:
+        - tclint.toml
+        - .tclint
+        - pyproject.toml
+        - .git
+      pick: nearest
+  - id: textlsp
+    package: textlsp
+    cmd:
+      - textlsp
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: thriftls
+    package: thriftls
+    cmd:
+      - thriftls
+    root:
+      markers:
+        - .thrift
+      pick: nearest
+  - id: twiggy-language-server
+    package: twiggy-language-server
+    cmd:
+      - twiggy-language-server
+      - --stdio
+    root:
+      markers:
+        - composer.json
+        - .git
+      pick: nearest
+  - id: vim-language-server
+    package: vim-language-server
+    cmd:
+      - vim-language-server
+      - --stdio
+    root:
+      markers:
+        - .git
+      pick: nearest

@@ -236,6 +236,11 @@ filetypes:
       - blade
     globs:
       - "*.blade.php"
+    servers:
+      - laravel-ls
+      - laravel_lsp
+      - phpantom_lsp
+      - stimulus-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/html/highlights.scm
         sha256: 383a832aaf3a4046f82f8c12c4c039979effe2bc6cc73e63afc031724cad5f68
@@ -655,6 +660,7 @@ filetypes:
       - dtsi
     servers:
       - dts-lsp
+      - ginko_ls
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/devicetree/highlights.scm
         sha256: f0df4cfdf45896bfab9b382f0757d1e98865e105cfd634c68303dcf487d73a6c
@@ -1140,6 +1146,8 @@ filetypes:
       - feature
     aliases:
       - cucumber
+    servers:
+      - cucumber-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gherkin/highlights.scm
         sha256: a0897d99ff368b371375a13f4b7383ef6d627b458ef7f4598c102589c241e225
@@ -1338,6 +1346,8 @@ filetypes:
     file_types:
       - gn
       - gni
+    servers:
+      - gn-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gn/highlights.scm
         sha256: f757477debefdd651bc35d7c0d80777087d5f5a8dbfc61728d0b5ae977f412a4
@@ -1456,6 +1466,9 @@ filetypes:
       - Jenkinsfile.*
     shebangs:
       - groovy
+    servers:
+      - gradle-language-server
+      - groovy-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/groovy/highlights.scm
         sha256: 5c7fdbca61cc381e8c66ca6cc556e1073ba9c997358f09891e1b096b91898907
@@ -1541,6 +1554,8 @@ filetypes:
     language_id: haxe
     file_types:
       - hx
+    servers:
+      - haxe-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/haxe/highlights.scm
         sha256: f168da0eba6916b2552b2dc4df0989d3ec44f0f48294ca012d653bf7e34b3b67
@@ -1620,6 +1635,8 @@ filetypes:
     language_id: hoon
     file_types:
       - hoon
+    servers:
+      - hoon-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/hoon/highlights.scm
         sha256: ea39a79937875620b4dac2bae36d9756860cbb92ba3e43bb8596bb082b208ddb
@@ -1827,6 +1844,10 @@ filetypes:
       - html+django
       - html+jinja
       - htmldjango
+    servers:
+      - django-language-server
+      - django-template-lsp
+      - jinja-lsp
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/jinja/highlights.scm
         sha256: 7e2a95c7eb832feb4196914eb9dabff1390b43472fbb7befbd6ced2a89fcbfb5
@@ -2023,6 +2044,7 @@ filetypes:
       - julia
     servers:
       - julia
+      - julia-lsp
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/julia/highlights.scm
         sha256: 85f8ffe07f565a9df15ff6156824de3b873e3411e2e6824c9a69ff893e336c32
@@ -2285,6 +2307,8 @@ filetypes:
       - bsdmake
       - makefile
       - mf
+    servers:
+      - autotools-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/make/highlights.scm
         sha256: 686232b19843f6a27e9279efe7c06ace7c07e73e3048a9ec83d576149aeed8e3
@@ -2338,6 +2362,8 @@ filetypes:
       - octave-cli
     aliases:
       - octave
+    servers:
+      - matlab-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/matlab/highlights.scm
         sha256: 41df7925bba36379d92d073e231c53a1690afa2fe819f05e2cb0819e54fce807
@@ -2434,6 +2460,8 @@ filetypes:
     language_id: move
     file_types:
       - move
+    servers:
+      - move-analyzer
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/move/highlights.scm
         sha256: ba4533e1da9faa2ff0ca3e93b8cda1fe8832c24e0b87f6339679b35ee8df2910
@@ -2639,6 +2667,8 @@ filetypes:
     language_id: org
     file_types:
       - org
+    servers:
+      - textlsp
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/org/highlights.scm
         sha256: 4c10c09ab2f8fe15c56ed8129ebb6138d447f0ce7347ff3bcf14ad3fa216fdb2
@@ -2872,6 +2902,7 @@ filetypes:
       - swipl
     servers:
       - swipl
+      - prolog-lsp
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/prolog/highlights.scm
         sha256: 2488eb230d58c14521a3b3a076862b45a2d5e832387c034ee52d75fceefef586
@@ -3013,6 +3044,9 @@ filetypes:
     language_id: qmd
     file_types:
       - qmd
+    servers:
+      - panache
+      - r-languageserver
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/markdown/highlights.scm
         sha256: 490b9548cfa757618c2c7daf17e5b05ec8457344c007452f85dbed7ddc82bc3a
@@ -3050,6 +3084,8 @@ filetypes:
       - splus
     servers:
       - r
+      - air
+      - r-languageserver
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/r/highlights.scm
         sha256: ea97010019a56a8fab10d0df06b6706fc8f0b25fe2347d5e9e78fca7ea9ce05a
@@ -3124,6 +3160,8 @@ filetypes:
       - rmd
     servers:
       - r
+      - panache
+      - r-languageserver
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/markdown/highlights.scm
         sha256: 490b9548cfa757618c2c7daf17e5b05ec8457344c007452f85dbed7ddc82bc3a
@@ -3171,6 +3209,8 @@ filetypes:
     aliases:
       - rpm spec
       - specfile
+    servers:
+      - rpm_lsp_server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/rpmspec/highlights.scm
         sha256: ff2a714ae5d6ec1b0a2c65767e0c01197c66adf2ad4a063ec7b55342560ebd88
@@ -3194,6 +3234,8 @@ filetypes:
     language_id: rst
     file_types:
       - rst
+    servers:
+      - esbonio
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/rst/highlights.scm
         sha256: e274aa54be36ec2e53a4725df1db80810a31582ae0b31f836eda079f720987dc
@@ -3320,6 +3362,8 @@ filetypes:
       - chicken
       - guile
       - scheme
+    servers:
+      - snakeskin-cli
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/scheme/highlights.scm
         sha256: 43153f8dd3cd57b1f4a88c4225f8b5e49402a0b56b75bb1d8349bb819d3db667
@@ -3397,6 +3441,7 @@ filetypes:
       - smithy
     servers:
       - cs
+      - smithy-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/smithy/highlights.scm
         sha256: a843d26234763ec7bff67a3a94014df8c6fcbaac3d7dfc043ca1d8c8baa1dd88
@@ -3486,6 +3531,12 @@ filetypes:
     file_types:
       - dsql
       - sql
+    servers:
+      - bqls
+      - dbt
+      - postgres-language-server
+      - sqlls
+      - sqls
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/sql/highlights.scm
         sha256: 7a7f767f28de9f8f3742800b891254f9dabd9e79be0f2df405fef870e9f29a0f
@@ -3693,6 +3744,8 @@ filetypes:
     aliases:
       - sdc
       - xdc
+    servers:
+      - tclint
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/tcl/highlights.scm
         sha256: 33e9a619ed1ae6e7688cc2d792fc195f22e8dff454a9eed9ea37ba684be614d1
@@ -3758,6 +3811,8 @@ filetypes:
     language_id: thrift
     file_types:
       - thrift
+    servers:
+      - thriftls
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/thrift/highlights.scm
         sha256: af6150779d3bb8c872f92a613d22e5f1f99f1b83fdefe47970164022a8def8ef
@@ -3877,6 +3932,8 @@ filetypes:
     language_id: twig
     file_types:
       - twig
+    servers:
+      - twiggy-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/twig/highlights.scm
         sha256: 0443340f0dd422bee33d89b1b9cd670f59baf2f144739d64c6ee372539920d31
@@ -4043,6 +4100,8 @@ filetypes:
       - .exrc
       - .nvimrc
       - .vimrc
+    servers:
+      - vim-language-server
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/vim/highlights.scm
         sha256: 9d68fcef23efd929adacb819eb71297130ee6b02e71f9c0bb9529553ab309af0
@@ -4261,6 +4320,8 @@ filetypes:
       - rss
       - wsdl
       - xsd
+    servers:
+      - lemminx
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/xml/highlights.scm
         sha256: 0a58347af1aebcedaf8b17256d1f4ae824ce254391ce8af4d8fb841622466208

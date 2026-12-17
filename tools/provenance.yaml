@@ -282,6 +282,70 @@ entries:
       root: helix
     zuban:
       root: helix
+    air:
+      root: lspconfig
+    bqls:
+      root: lspconfig
+    cucumber-language-server:
+      root: lspconfig
+    django-language-server:
+      root: lspconfig
+    django-template-lsp:
+      root: lspconfig
+    esbonio:
+      root: lspconfig
+    ginko_ls:
+      root: lspconfig
+    gn-language-server:
+      root: lspconfig
+    gradle-language-server:
+      root: lspconfig
+    groovy-language-server:
+      root: lspconfig
+    haxe-language-server:
+      root: lspconfig
+    hoon-language-server:
+      root: lspconfig
+    jinja-lsp:
+      root: lspconfig
+    julia-lsp:
+      root: lspconfig
+    laravel-ls:
+      root: lspconfig
+    lemminx:
+      root: lspconfig
+    move-analyzer:
+      root: lspconfig
+    panache:
+      root: lspconfig
+    phpantom_lsp:
+      root: lspconfig
+    postgres-language-server:
+      root: lspconfig
+    prolog-lsp:
+      root: lspconfig
+    rpm_lsp_server:
+      root: lspconfig
+    smithy-language-server:
+      root: lspconfig
+    snakeskin-cli:
+      root: lspconfig
+    sqlls:
+      root: lspconfig
+    sqls:
+      root: lspconfig
+    stimulus-language-server:
+      root: lspconfig
+    tclint:
+      root: lspconfig
+    textlsp:
+      root: lspconfig
+    thriftls:
+      root: lspconfig
+    twiggy-language-server:
+      root: lspconfig
+    vim-language-server:
+      root: lspconfig
   formatter:
     air:
       config: schemastore

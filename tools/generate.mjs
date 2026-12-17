@@ -8,6 +8,7 @@ import { readFormatters } from "./sources/conform.mjs";
 import { bySource, byText, compact, packageForBin } from "./sources/common.mjs";
 import { readDebuggers } from "./sources/dap.mjs";
 import { downloadDigest, hashicorpDigests, masonRegistry, rawText, releaseDigests, repoFiles, sidecarDigest } from "./sources/fetch.mjs";
+import { lspconfigServers } from "./sources/lspservers.mjs";
 import { quarantined } from "./quarantine.mjs";
 import { readHelixSource } from "./sources/helix.mjs";
 import { readLinters } from "./sources/lint.mjs";
@@ -122,6 +123,10 @@ export async function generate(upstreams, { repin = false } = {}) {
   const debuggers = readDebuggers(archives.dap, packages);
   const ambiguousServers = [];
   const servers = serverEntries(helix, packages, ambiguousServers);
+  const withPackage = new Set(servers.filter((entry) => entry.package).map((entry) => entry.id));
+  const installable = new Set(helix.languages.filter((language) => (language.servers ?? []).some((link) => withPackage.has(link.id))).map((language) => language.id));
+  const lsp = lspconfigServers({ files: archives.lspconfig, packages, linked: new Set(servers.map((entry) => entry.package).filter(Boolean)), taken: new Set(servers.map((entry) => entry.id)), installable, resolve, evidence });
+  servers.push(...lsp.servers);
   const nonels = readNonels(archives.nonels);
   const helixCommands = helixFormatterLanguages(helix.languages);
   const formatterTerms = new Map();
@@ -216,7 +221,7 @@ export async function generate(upstreams, { repin = false } = {}) {
         globs: language.globs,
         shebangs: language.shebangs,
         aliases: aliasesOf.get(language.id),
-        servers: (language.servers ?? []).map((link) => link.id).filter((id) => serverIds.has(id)),
+        servers: [...new Set([...(language.servers ?? []).map((link) => link.id), ...(lsp.links.get(language.id) ?? [])])].filter((id) => serverIds.has(id)),
         highlights: highlightsOf(language.id),
         grammar: grammar?.id,
         markers: plain,
@@ -296,7 +301,7 @@ export async function generate(upstreams, { repin = false } = {}) {
   const summary = {
     packages: { ...built.summary, released: released.length },
     languages: filetypes.length,
-    servers: { generated: servers.length, without_package: servers.filter((entry) => !entry.package).length },
+    servers: { generated: servers.length, without_package: servers.filter((entry) => !entry.package).length, from_lspconfig: lsp.servers.length, lspconfig_unreadable: lsp.unreadable, lspconfig_generic: lsp.generic, lspconfig_without_language: lsp.untied, lspconfig_same_id: lsp.named },
     settings_schemas: { built: settings.schemas.size, skipped: settings.skipped },
     formatters: formatters.summary,
     linters: linters.summary,

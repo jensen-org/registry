@@ -1,7 +1,7 @@
 {
   "debuggers.filetypes": 3,
   "filetypes.markers": 14,
-  "filetypes.servers": 24,
+  "filetypes.servers": 23,
   "filetypes.shebangs": 1,
   "formatters.args": 38,
   "formatters.config": 5,
@@ -13,5 +13,5 @@
   "linters.env": 1,
   "linters.filetypes": 41,
   "linters.parser": 2,
-  "servers.root": 40
+  "servers.root": 51
 }
