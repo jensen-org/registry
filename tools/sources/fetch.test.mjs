@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { sidecarDigestOf } from "./fetch.mjs";
+import { sidecarDigestOf, untar } from "./fetch.mjs";
 import { LONGEST_WAIT_SECONDS, fetchWithRetry, getJson, github, retryAfterSeconds } from "../../lib.mjs";
 
 const headers = (values) => ({ get: (name) => values[name] ?? null });
@@ -56,4 +56,16 @@ test("a sidecar digest is read from sha256sum and CertUtil layouts and refused w
   assert.equal(sidecarDigestOf("u", `SHA256 hash of a.zip:\r\n${digest}\r\nCertUtil: -hashfile command completed successfully.\r\n`), digest);
   assert.throws(() => sidecarDigestOf("u", `${digest}\n${"0".repeat(64)}\n`), /expected exactly one/);
   assert.throws(() => sidecarDigestOf("u", "not a digest"), /expected exactly one/);
+});
+
+test("untar drops the archive's top folder and keeps only the files asked for", async () => {
+  const { pack } = await import("tar-stream");
+  const { buffer } = await import("node:stream/consumers");
+  const archive = pack();
+  archive.entry({ name: "repo-abc/queries/a.scm" }, "(a) @b");
+  archive.entry({ name: "repo-abc/src/parser.c" }, "int x;");
+  archive.finalize();
+  const files = await untar(await buffer(archive), (name) => name.endsWith(".scm"));
+  assert.deepEqual([...files.keys()], ["queries/a.scm"]);
+  assert.equal(files.get("queries/a.scm").toString(), "(a) @b");
 });

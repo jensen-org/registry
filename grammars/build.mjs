@@ -29,7 +29,7 @@ export function cliVersion(cli = "tree-sitter") {
 export async function buildGrammar({ entry, cli = "tree-sitter", work = tmpdir() }) {
   const dir = mkdtempSync(join(work, `grammar-${entry.id}-`));
   try {
-    writeTree(untar(gunzipSync(await getBytes(archiveUrl(entry.source.repo, entry.source.revision)))), dir);
+    writeTree(await untar(gunzipSync(await getBytes(archiveUrl(entry.source.repo, entry.source.revision)))), dir);
     const folder = entry.source.location ? join(dir, entry.source.location) : dir;
     if (entry.source.generate) execFileSync(cli, ["generate"], { cwd: folder, stdio: "inherit" });
     const out = join(dir, wasmName(entry));

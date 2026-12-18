@@ -21,10 +21,10 @@ export function installableEntry(grammar, queries) {
   return { id: grammar.id, version: grammar.version, url: up.url, sha256: up.sha256, provenance: up.provenance, abi: up.abi, ...(up.attested ? { attested: up.attested } : {}), ...(up.computed ? { computed: up.computed } : {}), queries };
 }
 
-async function installableQueries({ sources, previous, gaps }) {
+async function installableQueries({ sources, gaps }) {
   const done = new Map();
   const own = new Map(
-    await pMap(sources.grammars, async (grammar) => [grammar.id, await collectQueries({ grammar, source: sourceOf(grammar), previous: previous.get(grammar.id)?.queries?.filter((query) => !query.vendor), gaps })], { concurrency: 8 }),
+    await pMap(sources.grammars, async (grammar) => [grammar.id, await collectQueries({ grammar, source: sourceOf(grammar), gaps })], { concurrency: 8 }),
   );
   const ordered = [...sources.grammars].sort((a, b) => (a.inherit_queries ? 1 : 0) - (b.inherit_queries ? 1 : 0));
   for (const grammar of ordered) {
@@ -33,7 +33,7 @@ async function installableQueries({ sources, previous, gaps }) {
       if (!done.has(id)) throw new Error(`${grammar.id} inherits queries from ${id}, which grammars/sources.yaml does not list`);
       return { id, queries: done.get(id) };
     });
-    const composed = parents.length ? await composeQueries({ grammar, queries: mine.filter((query) => !query.generated), parents }) : [];
+    const composed = parents.length ? composeQueries({ grammar, queries: mine.filter((query) => !query.generated), parents }) : [];
     done.set(grammar.id, [...mine.filter((query) => !composed.some((entry) => entry.name === query.name)), ...composed]);
   }
   return done;
@@ -49,7 +49,7 @@ export async function trackGrammars({ log = console.log } = {}) {
   const sources = await refreshSources({ sources: pinned, catalog, gaps });
   writeText(SOURCES_FILE, dump(sources));
   const previous = new Map(existsSync(join(ROOT, GRAMMARS_FILE)) ? (readYaml(GRAMMARS_FILE).grammars ?? []).map((entry) => [entry.id, entry]) : []);
-  const queries = await installableQueries({ sources, previous, gaps });
+  const queries = await installableQueries({ sources, gaps });
   const upstream = readYaml("tools/upstreams.yaml").sources;
   const trees = { helix: await repoFiles(upstream.helix.repo, upstream.helix.sha), nvimts: await repoFiles(upstream.nvimts.repo, upstream.nvimts.sha) };
   const vendor = { filetypes: filetypes.filetypes, trees, pins: upstream, scopes: scopesOf(trees.helix), gaps, report: { counts: {}, captures: {} } };

@@ -2,7 +2,7 @@ import { LANGUAGE_VERSION, Language, MIN_COMPATIBLE_VERSION, Parser, Query } fro
 import { isGrammarMismatch, queryError } from "./compiles.mjs";
 import { publishedDigest } from "../integrity.mjs";
 import { SCHEMA_VERSION, getBytes, readYaml, sha256 } from "../lib.mjs";
-import { PINS_FILE, pinsOnlineProblems, pinsFileProblems } from "./pins.mjs";
+import { PINS_FILE, pinsFileProblems } from "./pins.mjs";
 import { BUILT_FILE, REGISTRY_REPO, loadLedger } from "./built.mjs";
 import { SOURCES_FILE } from "./discover.mjs";
 import { bundleProblems, renderQueries, targetsOf } from "./render.mjs";
@@ -67,7 +67,7 @@ function pinProblems(grammar, entry) {
 async function queryTexts(entry, problems, rendered) {
   const texts = new Map();
   for (const query of entry.queries) {
-    const bytes = query.path ? rendered.get(query.path) : await getBytes(query.url);
+    const bytes = rendered.get(query.path);
     if (!bytes) continue;
     if (sha256(bytes) !== query.sha256) problems.push(`${GRAMMARS_FILE}: ${entry.id} ${query.name} does not match its sha256`);
     if (bytes.toString("utf8").trim() === "") problems.push(`${GRAMMARS_FILE}: ${entry.id} ${query.name} is empty`);
@@ -108,9 +108,6 @@ export async function validateGrammars({ check, problems, online }) {
   }
   for (const [kind, ids] of Object.entries(uncovered)) console.log(`${kind} queries: ${sources.grammars.length - ids.length} of ${sources.grammars.length} installable grammars covered${ids.length ? `, missing ${ids.join(", ")}` : ""}`);
   problems.push(...pinsFileProblems({ published: pinned, installedIds: new Set(sources.grammars.map((grammar) => grammar.id)) }));
-  if (online) {
-    problems.push(...(await pinsOnlineProblems({ published: pinned, label: GRAMMARS_FILE })));
-  }
 }
 
 async function builtProblems({ record, entry, online }) {

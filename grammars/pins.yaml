@@ -42,8 +42,12 @@ grammars:
       revision: b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/briot/tree-sitter-ada/b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0/queries/locals.scm
+        path: ada/b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0/locals.scm
         sha256: a4da6105c4304197738d97aeae9363e11d5588199aba338977c66ac6d2753328
+        upstream:
+          repo: https://github.com/briot/tree-sitter-ada
+          revision: b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0
+          path: queries/locals.scm
       - name: tags
         path: ada/b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0/tags.scm
         sha256: 70b6558d338bd5f4aca5098c82f26fa9fa2d360bce19c483b0d4cfa26ab7215e
@@ -171,8 +175,12 @@ grammars:
       revision: 38a8014ed5452cd6b7cf1399c00177a1f5374256
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/dlvandenberg/tree-sitter-angular/38a8014ed5452cd6b7cf1399c00177a1f5374256/queries/injections.scm
+        path: angular/38a8014ed5452cd6b7cf1399c00177a1f5374256/injections.scm
         sha256: 6928e1e9b85792862f41c8a0f92e872ff2d7a0c94b8f7c77fbac70bb3a01c1a2
+        upstream:
+          repo: https://github.com/dlvandenberg/tree-sitter-angular
+          revision: 38a8014ed5452cd6b7cf1399c00177a1f5374256
+          path: queries/injections.scm
       - name: metrics
         path: angular/38a8014ed5452cd6b7cf1399c00177a1f5374256/metrics.scm
         sha256: 9cee195fd1fb0d9e30a68d3c5ef7b1ace65382fa1ceeb87be3fc2470b5a22c64
@@ -203,11 +211,19 @@ grammars:
       location: apex
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/aheber/tree-sitter-sfapex/06b8d2dc9258066df4139592c876bf5c37ce9fe5/apex/queries/tags.scm
+        path: apex/06b8d2dc9258066df4139592c876bf5c37ce9fe5/tags.scm
         sha256: b76c43c8e92708aae20caccb77f2c893f76f8fe6cb65ff0ae714b499772a04b3
+        upstream:
+          repo: https://github.com/aheber/tree-sitter-sfapex
+          revision: 06b8d2dc9258066df4139592c876bf5c37ce9fe5
+          path: apex/queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/aheber/tree-sitter-sfapex/06b8d2dc9258066df4139592c876bf5c37ce9fe5/apex/queries/locals.scm
+        path: apex/06b8d2dc9258066df4139592c876bf5c37ce9fe5/locals.scm
         sha256: ff293647041add58c79298b7b41dd460ed4c9bd8b06a46fff0eb762809af009a
+        upstream:
+          repo: https://github.com/aheber/tree-sitter-sfapex
+          revision: 06b8d2dc9258066df4139592c876bf5c37ce9fe5
+          path: apex/queries/locals.scm
       - name: metrics
         path: apex/06b8d2dc9258066df4139592c876bf5c37ce9fe5/metrics.scm
         sha256: 8a6de64df49238478fe804a84ef63566b49e623f94376135938cf044afa9cf4b
@@ -236,8 +252,12 @@ grammars:
       revision: e47cf0c9ae03055aedcc086e62f41004a112e1a3
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/waddie/tree-sitter-applescript/e47cf0c9ae03055aedcc086e62f41004a112e1a3/queries/tags.scm
+        path: applescript/e47cf0c9ae03055aedcc086e62f41004a112e1a3/tags.scm
         sha256: 7707b6aa57b519c1d43fedb6cff1c3b3bf6dcb239275e2cf5706681434ad8fc4
+        upstream:
+          repo: https://github.com/waddie/tree-sitter-applescript
+          revision: e47cf0c9ae03055aedcc086e62f41004a112e1a3
+          path: queries/tags.scm
       - name: imports
         path: applescript/e47cf0c9ae03055aedcc086e62f41004a112e1a3/imports.scm
         sha256: 1d07eeb740cdd512adb25479380e148e8810f7e41cd65095e23aa09be04c8890
@@ -259,8 +279,12 @@ grammars:
       generate: true
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/cathaysia/tree-sitter-asciidoc/882e43173427b831cd0d98ab3525501bed6ea214/tree-sitter-asciidoc/queries/injections.scm
+        path: asciidoc/882e43173427b831cd0d98ab3525501bed6ea214/injections.scm
         sha256: 00857f1322c64e8c74f2c22a9e34517f9201be4bfdf514e5cb150a24565ab46a
+        upstream:
+          repo: https://github.com/cathaysia/tree-sitter-asciidoc
+          revision: 882e43173427b831cd0d98ab3525501bed6ea214
+          path: tree-sitter-asciidoc/queries/injections.scm
       - name: highlights
         path: asciidoc/882e43173427b831cd0d98ab3525501bed6ea214/highlights.scm
         sha256: 93c17cb4d7dbcb49175431f0553e3d6935376340dc39ded3e85abe05fb121cf2
@@ -290,8 +314,12 @@ grammars:
       revision: 213f6e6973d9b456c6e50e86f19f66877e7ef0ee
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/virchau13/tree-sitter-astro/213f6e6973d9b456c6e50e86f19f66877e7ef0ee/queries/injections.scm
+        path: astro/213f6e6973d9b456c6e50e86f19f66877e7ef0ee/injections.scm
         sha256: a4dd780cab4c6cb3b74934a19d3590b45b1519d91d76cc7f87366d524ffaa30c
+        upstream:
+          repo: https://github.com/virchau13/tree-sitter-astro
+          revision: 213f6e6973d9b456c6e50e86f19f66877e7ef0ee
+          path: queries/injections.scm
       - name: highlights
         path: astro/213f6e6973d9b456c6e50e86f19f66877e7ef0ee/highlights.scm
         sha256: 0f8a21b11d25d99248d234fd5649b47163c1f1513103b5bc81c6e3853290fca3
@@ -316,8 +344,12 @@ grammars:
       revision: 83e5c26a8687eb4688fe91d690c735cc3d21ad81
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/mleonidas/tree-sitter-authzed/83e5c26a8687eb4688fe91d690c735cc3d21ad81/queries/injections.scm
+        path: authzed/83e5c26a8687eb4688fe91d690c735cc3d21ad81/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+        upstream:
+          repo: https://github.com/mleonidas/tree-sitter-authzed
+          revision: 83e5c26a8687eb4688fe91d690c735cc3d21ad81
+          path: queries/injections.scm
       - name: imports
         path: authzed/83e5c26a8687eb4688fe91d690c735cc3d21ad81/imports.scm
         sha256: 752bedace45d74c8464cca101cbfb408511c7d8f06a3cddb805465e9aa933dad
@@ -337,8 +369,12 @@ grammars:
       revision: 9935af1fb3447c7eb07f71e16023fda95beafd08
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/victorhqc/tree-sitter-apache-avro/9935af1fb3447c7eb07f71e16023fda95beafd08/queries/locals.scm
+        path: avro/9935af1fb3447c7eb07f71e16023fda95beafd08/locals.scm
         sha256: 240a5217caebee1d6cc3403cb81ec55fec04b28bc46d22ed12badaeaee8bd871
+        upstream:
+          repo: https://github.com/victorhqc/tree-sitter-apache-avro
+          revision: 9935af1fb3447c7eb07f71e16023fda95beafd08
+          path: queries/locals.scm
       - name: tags
         path: avro/9935af1fb3447c7eb07f71e16023fda95beafd08/tags.scm
         sha256: 9eb3c356a1ff7c0d761d64f3773fea3e3abcc9e7ae1fa64ca353be9e3da2917e
@@ -404,8 +440,12 @@ grammars:
       generate: true
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/BoundaryML/baml/13dcc70b5b09b9f328c36293bc5a53d86e5c237d/typescript2/pkg-grammar-treesitter/queries/injections.scm
+        path: baml/13dcc70b5b09b9f328c36293bc5a53d86e5c237d/injections.scm
         sha256: 4369d2c01eb2f0157222db3393b7bf7dc59a3c243a9de51175d545ad4b8f9acc
+        upstream:
+          repo: https://github.com/BoundaryML/baml
+          revision: 13dcc70b5b09b9f328c36293bc5a53d86e5c237d
+          path: typescript2/pkg-grammar-treesitter/queries/injections.scm
       - name: highlights
         path: baml/13dcc70b5b09b9f328c36293bc5a53d86e5c237d/highlights.scm
         sha256: 21febe1894bb60bd576c24e2018d928fa5da425f67fc260ea5e6c360dda10751
@@ -421,8 +461,12 @@ grammars:
       revision: a98449c11d6c688b54c1ca132148a62d7e586a2a
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/Ra77a3l3-jar/tree-sitter-basic/a98449c11d6c688b54c1ca132148a62d7e586a2a/queries/tags.scm
+        path: basic/a98449c11d6c688b54c1ca132148a62d7e586a2a/tags.scm
         sha256: 7b861684ea38881976695cb873f8d7566abd252173affa18ac7d8a6487741ea4
+        upstream:
+          repo: https://github.com/Ra77a3l3-jar/tree-sitter-basic
+          revision: a98449c11d6c688b54c1ca132148a62d7e586a2a
+          path: queries/tags.scm
       - name: highlights
         path: basic/a98449c11d6c688b54c1ca132148a62d7e586a2a/highlights.scm
         sha256: d0e3e8575196e2c79bb7dae00581f4b291c2b2b71c506dd3321c6320dcd88c9a
@@ -446,11 +490,19 @@ grammars:
       revision: 28dc7059722be090d04cd751aed915b2fee2f89a
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/vito/tree-sitter-bass/28dc7059722be090d04cd751aed915b2fee2f89a/queries/locals.scm
+        path: bass/28dc7059722be090d04cd751aed915b2fee2f89a/locals.scm
         sha256: 2313b57d736633cf2859e0a52d7d6bb2bcdfd3f6e4878380ae9c93567bf8ed51
+        upstream:
+          repo: https://github.com/vito/tree-sitter-bass
+          revision: 28dc7059722be090d04cd751aed915b2fee2f89a
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/vito/tree-sitter-bass/28dc7059722be090d04cd751aed915b2fee2f89a/queries/injections.scm
+        path: bass/28dc7059722be090d04cd751aed915b2fee2f89a/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/vito/tree-sitter-bass
+          revision: 28dc7059722be090d04cd751aed915b2fee2f89a
+          path: queries/injections.scm
       - name: imports
         path: bass/28dc7059722be090d04cd751aed915b2fee2f89a/imports.scm
         sha256: 593f5b02f5e1e24e7e61ac713bf3d89e3d02b4b3ab659b4a8ab1ce5afa08a3b5
@@ -522,11 +574,19 @@ grammars:
       revision: 9e1af186266318c15899a35cb4f44feb3e1215dc
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-bitbake/9e1af186266318c15899a35cb4f44feb3e1215dc/queries/locals.scm
+        path: bitbake/9e1af186266318c15899a35cb4f44feb3e1215dc/locals.scm
         sha256: 8c5d21e98f138b19f0e2aeea549a915bb2462df3243628b87bec90ad2f9f1085
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-bitbake
+          revision: 9e1af186266318c15899a35cb4f44feb3e1215dc
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-bitbake/9e1af186266318c15899a35cb4f44feb3e1215dc/queries/injections.scm
+        path: bitbake/9e1af186266318c15899a35cb4f44feb3e1215dc/injections.scm
         sha256: 07566db2dced23f5012b57818c22f1307029467b1ce8155140573ed149874428
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-bitbake
+          revision: 9e1af186266318c15899a35cb4f44feb3e1215dc
+          path: queries/injections.scm
       - name: tags
         path: bitbake/9e1af186266318c15899a35cb4f44feb3e1215dc/tags.scm
         sha256: 82982858af760de1a2f0415b56cf95561d14c515fd64fcc7616e3373587a1fcc
@@ -562,8 +622,12 @@ grammars:
       revision: b5291d1ba207a8ebb8383b2ecb8a8a6535210a50
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/EmranMR/tree-sitter-blade/b5291d1ba207a8ebb8383b2ecb8a8a6535210a50/queries/injections.scm
+        path: blade/b5291d1ba207a8ebb8383b2ecb8a8a6535210a50/injections.scm
         sha256: 1e0bb900f1cfccbf37d79e2d12484dfc7950fb120ce4c073fc1f69faff4e879e
+        upstream:
+          repo: https://github.com/EmranMR/tree-sitter-blade
+          revision: b5291d1ba207a8ebb8383b2ecb8a8a6535210a50
+          path: queries/injections.scm
       - name: highlights
         path: blade/b5291d1ba207a8ebb8383b2ecb8a8a6535210a50/highlights.scm
         sha256: 2f45bd276fa3369e771b9da71f2feaa76fa127ef6df936d3bcc7284176d19f97
@@ -603,11 +667,19 @@ grammars:
       revision: 7fcdf705e70651ac4e767a88a6977f639ecad73a
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/ambroisie/tree-sitter-bp/7fcdf705e70651ac4e767a88a6977f639ecad73a/queries/locals.scm
+        path: bp/7fcdf705e70651ac4e767a88a6977f639ecad73a/locals.scm
         sha256: 6954926095f7e3a1302bba92e3caebff1d70c87bc1b993cdf79bd2307bf045e1
+        upstream:
+          repo: https://github.com/ambroisie/tree-sitter-bp
+          revision: 7fcdf705e70651ac4e767a88a6977f639ecad73a
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/ambroisie/tree-sitter-bp/7fcdf705e70651ac4e767a88a6977f639ecad73a/queries/injections.scm
+        path: bp/7fcdf705e70651ac4e767a88a6977f639ecad73a/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/ambroisie/tree-sitter-bp
+          revision: 7fcdf705e70651ac4e767a88a6977f639ecad73a
+          path: queries/injections.scm
       - name: highlights
         path: bp/7fcdf705e70651ac4e767a88a6977f639ecad73a/highlights.scm
         sha256: 4fc62a4e82fb05b906385ab2b0c8acab7feafea7b69528d7ccd1302152151844
@@ -631,8 +703,12 @@ grammars:
       revision: 0c534d56bb04778d0a3510bed5e720d1fe15cb76
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/ajdelcimmuto/tree-sitter-brightscript/0c534d56bb04778d0a3510bed5e720d1fe15cb76/queries/injections.scm
+        path: brightscript/0c534d56bb04778d0a3510bed5e720d1fe15cb76/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/ajdelcimmuto/tree-sitter-brightscript
+          revision: 0c534d56bb04778d0a3510bed5e720d1fe15cb76
+          path: queries/injections.scm
       - name: tags
         path: brightscript/0c534d56bb04778d0a3510bed5e720d1fe15cb76/tags.scm
         sha256: ca8922f89873f4437ec968e508114e27d6a27d15dfadd5777618d550f9a4d2c9
@@ -664,8 +740,12 @@ grammars:
       revision: 2686186edb61be47960431c93a204fb249681360
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/opa-oz/tree-sitter-caddy/2686186edb61be47960431c93a204fb249681360/queries/injections.scm
+        path: caddy/2686186edb61be47960431c93a204fb249681360/injections.scm
         sha256: 764a7722386cae5de3e48b1b42a925e3cc2be31ce92555630c236fbfd4bc39bb
+        upstream:
+          repo: https://github.com/opa-oz/tree-sitter-caddy
+          revision: 2686186edb61be47960431c93a204fb249681360
+          path: queries/injections.scm
       - name: highlights
         path: caddy/2686186edb61be47960431c93a204fb249681360/highlights.scm
         sha256: 0635d50f56cf89a0291f8e395da3ce40efa6c8650af7d5fc272d6713a1b1164d
@@ -689,11 +769,19 @@ grammars:
       revision: 15437433b7deec0f0431fb4a5bedb64ecae01513
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/caddyserver/tree-sitter-caddyfile/15437433b7deec0f0431fb4a5bedb64ecae01513/queries/locals.scm
+        path: caddyfile/15437433b7deec0f0431fb4a5bedb64ecae01513/locals.scm
         sha256: 6e245f49ef2103964fb5d2e546ac3ffcb1d4501f8f61e0921de83df477494713
+        upstream:
+          repo: https://github.com/caddyserver/tree-sitter-caddyfile
+          revision: 15437433b7deec0f0431fb4a5bedb64ecae01513
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/caddyserver/tree-sitter-caddyfile/15437433b7deec0f0431fb4a5bedb64ecae01513/queries/injections.scm
+        path: caddyfile/15437433b7deec0f0431fb4a5bedb64ecae01513/injections.scm
         sha256: abe3ade707660e76aecf9769642b5beb2de3468adc7c15391d0873a5e51652a0
+        upstream:
+          repo: https://github.com/caddyserver/tree-sitter-caddyfile
+          revision: 15437433b7deec0f0431fb4a5bedb64ecae01513
+          path: queries/injections.scm
       - name: highlights
         path: caddyfile/15437433b7deec0f0431fb4a5bedb64ecae01513/highlights.scm
         sha256: 08d4d390bbb1d877d7ba28b70d944e1875d6dd69894633a81957945f5e67f90e
@@ -717,11 +805,19 @@ grammars:
       revision: 6238f609bea233040fe927858156dee5515a0745
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-cairo/6238f609bea233040fe927858156dee5515a0745/queries/locals.scm
+        path: cairo/6238f609bea233040fe927858156dee5515a0745/locals.scm
         sha256: 3399c9d5e832d85ceca37a78646278d48e48ab85b8c8d50da14ed51856dd69ef
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-cairo
+          revision: 6238f609bea233040fe927858156dee5515a0745
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-cairo/6238f609bea233040fe927858156dee5515a0745/queries/injections.scm
+        path: cairo/6238f609bea233040fe927858156dee5515a0745/injections.scm
         sha256: e62a5e9fac60b319d3aeb12d563900d275a1831978d9b2d28b79cb3f239d5ac5
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-cairo
+          revision: 6238f609bea233040fe927858156dee5515a0745
+          path: queries/injections.scm
       - name: tags
         path: cairo/6238f609bea233040fe927858156dee5515a0745/tags.scm
         sha256: 6b4ce9679ecf8c36681904f964f69b941a4111e8047cecdc36f811414edeccb9
@@ -765,11 +861,19 @@ grammars:
       revision: 7b0883c03e5edd34ef7bcf703194204299d7099f
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-capnp/7b0883c03e5edd34ef7bcf703194204299d7099f/queries/locals.scm
+        path: capnp/7b0883c03e5edd34ef7bcf703194204299d7099f/locals.scm
         sha256: 12f4dfb31bd9d3a7c0b2c4a967e66583cf4c86c7676cc97527b79314b9462551
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-capnp
+          revision: 7b0883c03e5edd34ef7bcf703194204299d7099f
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-capnp/7b0883c03e5edd34ef7bcf703194204299d7099f/queries/injections.scm
+        path: capnp/7b0883c03e5edd34ef7bcf703194204299d7099f/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-capnp
+          revision: 7b0883c03e5edd34ef7bcf703194204299d7099f
+          path: queries/injections.scm
       - name: imports
         path: capnp/7b0883c03e5edd34ef7bcf703194204299d7099f/imports.scm
         sha256: a95ecc36ef495991221b658a14055c1816c0948b76798b1c00fbfa066a2fbafe
@@ -821,11 +925,19 @@ grammars:
       generate: true
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/cfmleditor/tree-sitter-cfml/eed57a84e07ed17d804aece79dea871dc74c345a/cfml/queries/tags.scm
+        path: cfml/eed57a84e07ed17d804aece79dea871dc74c345a/tags.scm
         sha256: 8dc81aadf7b5b128ad4484b4ad4591e29cd3109a2602d2d690296dc4055d2ec8
+        upstream:
+          repo: https://github.com/cfmleditor/tree-sitter-cfml
+          revision: eed57a84e07ed17d804aece79dea871dc74c345a
+          path: cfml/queries/tags.scm
       - name: injections
-        url: https://raw.githubusercontent.com/cfmleditor/tree-sitter-cfml/eed57a84e07ed17d804aece79dea871dc74c345a/cfml/queries/injections.scm
+        path: cfml/eed57a84e07ed17d804aece79dea871dc74c345a/injections.scm
         sha256: 00f39c98e0d4fad8bf8a31a2bce64fd9ee9f493b5901061717900a4c4f750b9a
+        upstream:
+          repo: https://github.com/cfmleditor/tree-sitter-cfml
+          revision: eed57a84e07ed17d804aece79dea871dc74c345a
+          path: cfml/queries/injections.scm
       - name: metrics
         path: cfml/eed57a84e07ed17d804aece79dea871dc74c345a/metrics.scm
         sha256: d93f411f97d037cc139b14e8ee89be519605940c1f68c6a7eaf7145611f32090
@@ -871,8 +983,12 @@ grammars:
       revision: 2b08e767722ba5474f5ae1d10158f78956602e2a
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/Decurity/tree-sitter-circom/2b08e767722ba5474f5ae1d10158f78956602e2a/queries/locals.scm
+        path: circom/2b08e767722ba5474f5ae1d10158f78956602e2a/locals.scm
         sha256: dd5eda70a1916a25ee372b1056e88f08b9f92f49e256170187e4db97025e7758
+        upstream:
+          repo: https://github.com/Decurity/tree-sitter-circom
+          revision: 2b08e767722ba5474f5ae1d10158f78956602e2a
+          path: queries/locals.scm
       - name: tags
         path: circom/2b08e767722ba5474f5ae1d10158f78956602e2a/tags.scm
         sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
@@ -964,8 +1080,12 @@ grammars:
       revision: a3ec2b2144daf7132e7ee824d8cab9610523d10f
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/uyha/tree-sitter-cmake/a3ec2b2144daf7132e7ee824d8cab9610523d10f/queries/injections.scm
+        path: cmake/a3ec2b2144daf7132e7ee824d8cab9610523d10f/injections.scm
         sha256: e1610c4b058fc5b3b646c4dffcc7327ceaa1a049cdd2058471eb845bd2f08d4d
+        upstream:
+          repo: https://github.com/uyha/tree-sitter-cmake
+          revision: a3ec2b2144daf7132e7ee824d8cab9610523d10f
+          path: queries/injections.scm
       - name: metrics
         path: cmake/a3ec2b2144daf7132e7ee824d8cab9610523d10f/metrics.scm
         sha256: 12e0b353b58bde374b4cd52016bf38a6bf7b14242ede311bf86d91cf722c420b
@@ -1025,8 +1145,12 @@ grammars:
       revision: 32323509b3d9fe96607d151c2da2c9009eb13a2f
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-commonlisp/32323509b3d9fe96607d151c2da2c9009eb13a2f/queries/tags.scm
+        path: commonlisp/32323509b3d9fe96607d151c2da2c9009eb13a2f/tags.scm
         sha256: 6800ea8d8b843730b56d9da5ce73192de212cb541f00385e49ffa2f8c1a6839b
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-commonlisp
+          revision: 32323509b3d9fe96607d151c2da2c9009eb13a2f
+          path: queries/tags.scm
       - name: imports
         path: commonlisp/32323509b3d9fe96607d151c2da2c9009eb13a2f/imports.scm
         sha256: 3997e23b9296d3200e24f8f1b8f99ba5211063df247a2820215d33fedb24b292
@@ -1054,8 +1178,12 @@ grammars:
       revision: 920ba23ea93af56b19dfc38fcddf80b3ddc62685
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/accordproject/concerto-tree-sitter/920ba23ea93af56b19dfc38fcddf80b3ddc62685/queries/locals.scm
+        path: concerto/920ba23ea93af56b19dfc38fcddf80b3ddc62685/locals.scm
         sha256: 0bed204e762d3516b94b33f69baef097c575b0ac4d0aaa6cf0a0d510e249f6f4
+        upstream:
+          repo: https://github.com/accordproject/concerto-tree-sitter
+          revision: 920ba23ea93af56b19dfc38fcddf80b3ddc62685
+          path: queries/locals.scm
       - name: tags
         path: concerto/920ba23ea93af56b19dfc38fcddf80b3ddc62685/tags.scm
         sha256: a3da48c06abcd2010273fe3686d49ece401ffdf155a0e8026a62392b47f2f5db
@@ -1097,8 +1225,12 @@ grammars:
       revision: 464654742cbfd3a3de560aba120998f1d5dfa844
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/jakestanger/tree-sitter-corn/464654742cbfd3a3de560aba120998f1d5dfa844/queries/locals.scm
+        path: corn/464654742cbfd3a3de560aba120998f1d5dfa844/locals.scm
         sha256: 2d10653a88fdaa3a620b9d25ce9377cc4db909927625800972f850a8044bab12
+        upstream:
+          repo: https://github.com/jakestanger/tree-sitter-corn
+          revision: 464654742cbfd3a3de560aba120998f1d5dfa844
+          path: queries/locals.scm
       - name: highlights
         path: corn/464654742cbfd3a3de560aba120998f1d5dfa844/highlights.scm
         sha256: 9a45304b874351af307df7fe085904450dd8658e79db67cfb6540e4ecb456196
@@ -1122,11 +1254,19 @@ grammars:
       revision: 594289eadfec719198e560f9d7fd243c4db678d5
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-cpon/594289eadfec719198e560f9d7fd243c4db678d5/queries/locals.scm
+        path: cpon/594289eadfec719198e560f9d7fd243c4db678d5/locals.scm
         sha256: 45585741cb17ff232d5c39ba3476eb0928e4477ae8b2755a3178f64df6ab379e
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-cpon
+          revision: 594289eadfec719198e560f9d7fd243c4db678d5
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-cpon/594289eadfec719198e560f9d7fd243c4db678d5/queries/injections.scm
+        path: cpon/594289eadfec719198e560f9d7fd243c4db678d5/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-cpon
+          revision: 594289eadfec719198e560f9d7fd243c4db678d5
+          path: queries/injections.scm
       - name: highlights
         path: cpon/594289eadfec719198e560f9d7fd243c4db678d5/highlights.scm
         sha256: 4896256c6abd338550d411830e13ee7d951ac65aaa4e1e175150a7c5c8480d54
@@ -1158,8 +1298,12 @@ grammars:
       revision: 50ca9e6fcfb16a2cbcad59203cfd8ad650e25c49
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/crystal-lang-tools/tree-sitter-crystal/50ca9e6fcfb16a2cbcad59203cfd8ad650e25c49/queries/injections.scm
+        path: crystal/50ca9e6fcfb16a2cbcad59203cfd8ad650e25c49/injections.scm
         sha256: 6e253567b5e0748352fe01afee82d838812809fe6cde1e3e60712b315dbf5734
+        upstream:
+          repo: https://github.com/crystal-lang-tools/tree-sitter-crystal
+          revision: 50ca9e6fcfb16a2cbcad59203cfd8ad650e25c49
+          path: queries/injections.scm
       - name: tags
         path: crystal/50ca9e6fcfb16a2cbcad59203cfd8ad650e25c49/tags.scm
         sha256: 3d381f5907530e6db2b236ef75eb4e72e94d52a0a5b19fc371f9add5e3586ad8
@@ -1210,11 +1354,19 @@ grammars:
       revision: eefee1c1ee76ccf0d7880814155b67c1738d5f89
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/eonpatapon/tree-sitter-cue/eefee1c1ee76ccf0d7880814155b67c1738d5f89/queries/locals.scm
+        path: cue/eefee1c1ee76ccf0d7880814155b67c1738d5f89/locals.scm
         sha256: 60332d6291f18468f490087877fcf5d52c4c57d3e725054da5d1987f0c0f5f80
+        upstream:
+          repo: https://github.com/eonpatapon/tree-sitter-cue
+          revision: eefee1c1ee76ccf0d7880814155b67c1738d5f89
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/eonpatapon/tree-sitter-cue/eefee1c1ee76ccf0d7880814155b67c1738d5f89/queries/injections.scm
+        path: cue/eefee1c1ee76ccf0d7880814155b67c1738d5f89/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/eonpatapon/tree-sitter-cue
+          revision: eefee1c1ee76ccf0d7880814155b67c1738d5f89
+          path: queries/injections.scm
       - name: metrics
         path: cue/eefee1c1ee76ccf0d7880814155b67c1738d5f89/metrics.scm
         sha256: 178045305fdcb1febbecc4e68d7c6af7470a273842b2184cc6f1289eb618b781
@@ -1246,8 +1398,12 @@ grammars:
       revision: 6d1d81137112299324b526477ce1db989ab58fb8
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/elliotfontaine/tree-sitter-cylc/6d1d81137112299324b526477ce1db989ab58fb8/queries/injections.scm
+        path: cylc/6d1d81137112299324b526477ce1db989ab58fb8/injections.scm
         sha256: 4684f7b3042f4e04df93d0a9fea6358b0662816f8777d07803154658e1c30e69
+        upstream:
+          repo: https://github.com/elliotfontaine/tree-sitter-cylc
+          revision: 6d1d81137112299324b526477ce1db989ab58fb8
+          path: queries/injections.scm
       - name: imports
         path: cylc/6d1d81137112299324b526477ce1db989ab58fb8/imports.scm
         sha256: a981bb289e503bb0d0a74f3f9736c7e75852fb95e3c21cc74fbd648b277c6130
@@ -1289,14 +1445,26 @@ grammars:
       revision: 62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/b0o/tree-sitter-cython/62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8/queries/tags.scm
+        path: cython/62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8/tags.scm
         sha256: d0f3e577878167bfabc30e526e497bce58d1699b9bcabf8ab3a50698efb5ca3e
+        upstream:
+          repo: https://github.com/b0o/tree-sitter-cython
+          revision: 62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/b0o/tree-sitter-cython/62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8/queries/locals.scm
+        path: cython/62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8/locals.scm
         sha256: c47ee9138de86991934fc93799330be4a941a8eb9aaddaf90efc926f8ac86c49
+        upstream:
+          repo: https://github.com/b0o/tree-sitter-cython
+          revision: 62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/b0o/tree-sitter-cython/62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8/queries/injections.scm
+        path: cython/62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8/injections.scm
         sha256: 6917cf43968549f2773b5c2c24f280480ca035afcad7839c577ec540ae8d7564
+        upstream:
+          repo: https://github.com/b0o/tree-sitter-cython
+          revision: 62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8
+          path: queries/injections.scm
       - name: metrics
         path: cython/62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8/metrics.scm
         sha256: 76edf3cc9b49fe3c1949c91ed012e1528ec8364ac6716d879a7e0e849f01100d
@@ -1328,11 +1496,19 @@ grammars:
       revision: 64f27931b4e6fdd75af1102c79bacbca68a8dacc
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/gdamore/tree-sitter-d/64f27931b4e6fdd75af1102c79bacbca68a8dacc/queries/tags.scm
+        path: d/64f27931b4e6fdd75af1102c79bacbca68a8dacc/tags.scm
         sha256: 1916c12c597801702a5056c84b2942bc1e941a7f41e3d14781f6e3d5a0d39923
+        upstream:
+          repo: https://github.com/gdamore/tree-sitter-d
+          revision: 64f27931b4e6fdd75af1102c79bacbca68a8dacc
+          path: queries/tags.scm
       - name: injections
-        url: https://raw.githubusercontent.com/gdamore/tree-sitter-d/64f27931b4e6fdd75af1102c79bacbca68a8dacc/queries/injections.scm
+        path: d/64f27931b4e6fdd75af1102c79bacbca68a8dacc/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+        upstream:
+          repo: https://github.com/gdamore/tree-sitter-d
+          revision: 64f27931b4e6fdd75af1102c79bacbca68a8dacc
+          path: queries/injections.scm
       - name: metrics
         path: d/64f27931b4e6fdd75af1102c79bacbca68a8dacc/metrics.scm
         sha256: 21c6e566437ccc3e6648fb9a6ffe45f078d530b7576038fd9b530839c44f4e9f
@@ -1372,8 +1548,12 @@ grammars:
       revision: 0038280b774b65c1b89ba7fec50624d8baed9fe1
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/UserNobody14/tree-sitter-dart/0038280b774b65c1b89ba7fec50624d8baed9fe1/queries/tags.scm
+        path: dart/0038280b774b65c1b89ba7fec50624d8baed9fe1/tags.scm
         sha256: 8fe038cc09d042897d6e7e927e44aca273821115f82b1ae74766936cc77738ba
+        upstream:
+          repo: https://github.com/UserNobody14/tree-sitter-dart
+          revision: 0038280b774b65c1b89ba7fec50624d8baed9fe1
+          path: queries/tags.scm
       - name: metrics
         path: dart/0038280b774b65c1b89ba7fec50624d8baed9fe1/metrics.scm
         sha256: afa9988f237b93f80fc485d691c3387e6775758443f695b1ed92bc97047d4e86
@@ -1441,8 +1621,12 @@ grammars:
       revision: 62013259b26ac210d5de1abf64cf1b047ef88000
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/jbellerb/tree-sitter-dhall/62013259b26ac210d5de1abf64cf1b047ef88000/queries/injections.scm
+        path: dhall/62013259b26ac210d5de1abf64cf1b047ef88000/injections.scm
         sha256: 94180efdc82f11dc3299cf38a47cea55ef71b8d1225c52f3ed76f844371b01c6
+        upstream:
+          repo: https://github.com/jbellerb/tree-sitter-dhall
+          revision: 62013259b26ac210d5de1abf64cf1b047ef88000
+          path: queries/injections.scm
       - name: highlights
         path: dhall/62013259b26ac210d5de1abf64cf1b047ef88000/highlights.scm
         sha256: a79ee18a810c251a9eeb6539ea967785d80d639167e588e15ab42e3891fe4df3
@@ -1480,11 +1664,19 @@ grammars:
       revision: 759a61896ccb2200a4becec4443e768638a21d58
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/treeman/tree-sitter-djot/759a61896ccb2200a4becec4443e768638a21d58/queries/locals.scm
+        path: djot/759a61896ccb2200a4becec4443e768638a21d58/locals.scm
         sha256: 75db4957d40249e6468291302d6e8103b16bf7af45a51f36977fd563dcca6912
+        upstream:
+          repo: https://github.com/treeman/tree-sitter-djot
+          revision: 759a61896ccb2200a4becec4443e768638a21d58
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/treeman/tree-sitter-djot/759a61896ccb2200a4becec4443e768638a21d58/queries/injections.scm
+        path: djot/759a61896ccb2200a4becec4443e768638a21d58/injections.scm
         sha256: bbe8056df7cad00b39db3bd59dc898db2bdc78f8071deffd951f8684ba06df49
+        upstream:
+          repo: https://github.com/treeman/tree-sitter-djot
+          revision: 759a61896ccb2200a4becec4443e768638a21d58
+          path: queries/injections.scm
       - name: highlights
         path: djot/759a61896ccb2200a4becec4443e768638a21d58/highlights.scm
         sha256: 1dbbb51cfbd95e609f71f48c7c3831acc4da85cb4badd065069244d3222324b8
@@ -1522,8 +1714,12 @@ grammars:
       revision: 80327abbba6f47530edeb0df9f11bd5d5c93c14d
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/rydesun/tree-sitter-dot/80327abbba6f47530edeb0df9f11bd5d5c93c14d/queries/injections.scm
+        path: dot/80327abbba6f47530edeb0df9f11bd5d5c93c14d/injections.scm
         sha256: aff62a5972446967a4ef407413bb11b2c289c174dfabae37f1c492802961c8fa
+        upstream:
+          repo: https://github.com/rydesun/tree-sitter-dot
+          revision: 80327abbba6f47530edeb0df9f11bd5d5c93c14d
+          path: queries/injections.scm
       - name: highlights
         path: dot/80327abbba6f47530edeb0df9f11bd5d5c93c14d/highlights.scm
         sha256: 6da4b4f2f31ed374add36b27d7738ad65c102c974122ecaf10851b39479154d8
@@ -1547,11 +1743,19 @@ grammars:
       revision: 18e44c6da639632a4e42264c7193df34be915f34
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/tingerrr/tree-sitter-doxyfile/18e44c6da639632a4e42264c7193df34be915f34/queries/tags.scm
+        path: doxyfile/18e44c6da639632a4e42264c7193df34be915f34/tags.scm
         sha256: 03accb2daa6e3ee04d8402c498c24aff3afa2fa7ffc5a1ad04b4b77c2e2c2032
+        upstream:
+          repo: https://github.com/tingerrr/tree-sitter-doxyfile
+          revision: 18e44c6da639632a4e42264c7193df34be915f34
+          path: queries/tags.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tingerrr/tree-sitter-doxyfile/18e44c6da639632a4e42264c7193df34be915f34/queries/injections.scm
+        path: doxyfile/18e44c6da639632a4e42264c7193df34be915f34/injections.scm
         sha256: 85c58b0bade6947c883afb4e25928d282cbbd0f49127d8640293856cf5f9d21e
+        upstream:
+          repo: https://github.com/tingerrr/tree-sitter-doxyfile
+          revision: 18e44c6da639632a4e42264c7193df34be915f34
+          path: queries/injections.scm
       - name: highlights
         path: doxyfile/18e44c6da639632a4e42264c7193df34be915f34/highlights.scm
         sha256: e7a2222d37a8914897e31f0b521969ed971076fdac56dce9e052612460e719d8
@@ -1575,8 +1779,12 @@ grammars:
       revision: 6069b1815b139080d6c562b5ff9ae2296cbc6602
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-doxygen/6069b1815b139080d6c562b5ff9ae2296cbc6602/queries/injections.scm
+        path: doxygen/6069b1815b139080d6c562b5ff9ae2296cbc6602/injections.scm
         sha256: 41d6b6fe6fb6761a0134243200a4cdb2b20ef0c5fc697019be9b59bc8b4f8a13
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-doxygen
+          revision: 6069b1815b139080d6c562b5ff9ae2296cbc6602
+          path: queries/injections.scm
       - name: highlights
         path: doxygen/6069b1815b139080d6c562b5ff9ae2296cbc6602/highlights.scm
         sha256: 3210415d667be2a4fa34b88b52644f80c0005da19cd93e6a2e73f36d9bae80d5
@@ -1628,8 +1836,12 @@ grammars:
       revision: 5baef88717ad0156fd29a8b12d0d8245bb1096a8
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/glehmann/tree-sitter-earthfile/5baef88717ad0156fd29a8b12d0d8245bb1096a8/queries/injections.scm
+        path: earthfile/5baef88717ad0156fd29a8b12d0d8245bb1096a8/injections.scm
         sha256: f8656c8913bef42cffe7097bd475ce5c8ef36ccbf8f55f08d6cc495eb8b3ba31
+        upstream:
+          repo: https://github.com/glehmann/tree-sitter-earthfile
+          revision: 5baef88717ad0156fd29a8b12d0d8245bb1096a8
+          path: queries/injections.scm
       - name: imports
         path: earthfile/5baef88717ad0156fd29a8b12d0d8245bb1096a8/imports.scm
         sha256: 78d22812faed49c8eb538ea6bd60c74b0631860c15b61b614a7986536207b143
@@ -1708,8 +1920,12 @@ grammars:
       revision: f742f2fe327463335e8671a87c0b9b396905d1d1
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/connorlay/tree-sitter-eex/f742f2fe327463335e8671a87c0b9b396905d1d1/queries/injections.scm
+        path: eex/f742f2fe327463335e8671a87c0b9b396905d1d1/injections.scm
         sha256: a7664b698f153de3ceea6d82bd9bb9af2858cc66de4a1da00b1f5722e0580867
+        upstream:
+          repo: https://github.com/connorlay/tree-sitter-eex
+          revision: f742f2fe327463335e8671a87c0b9b396905d1d1
+          path: queries/injections.scm
       - name: highlights
         path: eex/f742f2fe327463335e8671a87c0b9b396905d1d1/highlights.scm
         sha256: e4ffc43f42de5371fb34a8d309587a1c6738ca601b1db690c7d14bc46352757f
@@ -1747,8 +1963,12 @@ grammars:
       revision: 29b4e49275f4a947ce17c8533bc20a1f97768c70
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/Wilfred/tree-sitter-elisp/29b4e49275f4a947ce17c8533bc20a1f97768c70/queries/tags.scm
+        path: elisp/29b4e49275f4a947ce17c8533bc20a1f97768c70/tags.scm
         sha256: d1331d36a581b83cc7e7dfcb421bd3165767f77c5401d7fa4e92d5d5dfe6d8d3
+        upstream:
+          repo: https://github.com/Wilfred/tree-sitter-elisp
+          revision: 29b4e49275f4a947ce17c8533bc20a1f97768c70
+          path: queries/tags.scm
       - name: highlights
         path: elisp/29b4e49275f4a947ce17c8533bc20a1f97768c70/highlights.scm
         sha256: 74251591d2a88ce7eeed013ecbc2fbaa0ebeca3e91348c8021db8a0ea5c15108
@@ -1764,14 +1984,26 @@ grammars:
       revision: e1e8fea161a1e66f3997855d316be2a43e4e956f
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/elm-tooling/tree-sitter-elm/e1e8fea161a1e66f3997855d316be2a43e4e956f/queries/tags.scm
+        path: elm/e1e8fea161a1e66f3997855d316be2a43e4e956f/tags.scm
         sha256: d73d8b3a5a05b0dfd521df7ba53a807863e19b2be8f9248aa23a9e6e88815b0f
+        upstream:
+          repo: https://github.com/elm-tooling/tree-sitter-elm
+          revision: e1e8fea161a1e66f3997855d316be2a43e4e956f
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/elm-tooling/tree-sitter-elm/e1e8fea161a1e66f3997855d316be2a43e4e956f/queries/locals.scm
+        path: elm/e1e8fea161a1e66f3997855d316be2a43e4e956f/locals.scm
         sha256: 69b7186279618fcfbdc73ef9e50c32c6fc1ca7872128a9a9a616cd59d99aa48f
+        upstream:
+          repo: https://github.com/elm-tooling/tree-sitter-elm
+          revision: e1e8fea161a1e66f3997855d316be2a43e4e956f
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/elm-tooling/tree-sitter-elm/e1e8fea161a1e66f3997855d316be2a43e4e956f/queries/injections.scm
+        path: elm/e1e8fea161a1e66f3997855d316be2a43e4e956f/injections.scm
         sha256: fb2a7a9a27c47e41347b3eb596701201a7652abc35d1180a3286900e611e1f1b
+        upstream:
+          repo: https://github.com/elm-tooling/tree-sitter-elm
+          revision: e1e8fea161a1e66f3997855d316be2a43e4e956f
+          path: queries/injections.scm
       - name: highlights
         path: elm/e1e8fea161a1e66f3997855d316be2a43e4e956f/highlights.scm
         sha256: 0b8c6fd5aafdebe738725a33a0971cb7ab08670eb058fcef6f4c0361e4a200da
@@ -1795,11 +2027,19 @@ grammars:
       revision: 0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/glapa-grossklag/tree-sitter-elsa/0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7/queries/locals.scm
+        path: elsa/0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7/locals.scm
         sha256: 0575b25b0b7a0bbe54796fa757910da8ac60a17cd0d4059f7a7a25b97310a722
+        upstream:
+          repo: https://github.com/glapa-grossklag/tree-sitter-elsa
+          revision: 0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/glapa-grossklag/tree-sitter-elsa/0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7/queries/injections.scm
+        path: elsa/0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/glapa-grossklag/tree-sitter-elsa
+          revision: 0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7
+          path: queries/injections.scm
       - name: highlights
         path: elsa/0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7/highlights.scm
         sha256: 7050390b9a2ac350ff17c5985ee1904973a867eabc8ec956280f15a412f4b540
@@ -1823,8 +2063,12 @@ grammars:
       revision: 5e7210d945425b77f82cbaebc5af4dd3e1ad40f5
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/elves/tree-sitter-elvish/5e7210d945425b77f82cbaebc5af4dd3e1ad40f5/queries/injections.scm
+        path: elvish/5e7210d945425b77f82cbaebc5af4dd3e1ad40f5/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/elves/tree-sitter-elvish
+          revision: 5e7210d945425b77f82cbaebc5af4dd3e1ad40f5
+          path: queries/injections.scm
       - name: tags
         path: elvish/5e7210d945425b77f82cbaebc5af4dd3e1ad40f5/tags.scm
         sha256: 828096730d9ac46a0f16bdd2da79d6c4e81649ba59ca06c48e7586671e48cef3
@@ -1848,8 +2092,12 @@ grammars:
       revision: 5557a53f1f59a67cbd54c25bacd0c56d43158818
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/jobindex-open/tree-sitter-embedded-perl/5557a53f1f59a67cbd54c25bacd0c56d43158818/queries/injections.scm
+        path: embedded-perl/5557a53f1f59a67cbd54c25bacd0c56d43158818/injections.scm
         sha256: 9e97dd3777c3993370f40b9a35a6074129f78cd3939cbd78905186d7d898cc29
+        upstream:
+          repo: https://github.com/jobindex-open/tree-sitter-embedded-perl
+          revision: 5557a53f1f59a67cbd54c25bacd0c56d43158818
+          path: queries/injections.scm
       - name: highlights
         path: embedded-perl/5557a53f1f59a67cbd54c25bacd0c56d43158818/highlights.scm
         sha256: 4ad4df1b2ef3b8efd902fea4702a32f540f38574284cfb76629b7220864aac76
@@ -1921,8 +2169,12 @@ grammars:
       revision: e4bfd3e960de9f4b4648acb1c92e9b95b47d8cfb
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/FacilityApi/tree-sitter-facility/e4bfd3e960de9f4b4648acb1c92e9b95b47d8cfb/queries/injections.scm
+        path: facility/e4bfd3e960de9f4b4648acb1c92e9b95b47d8cfb/injections.scm
         sha256: 1e5a06d4f0e07fe87262667d562e96e2948da6df718d7af07ff5015156d641a0
+        upstream:
+          repo: https://github.com/FacilityApi/tree-sitter-facility
+          revision: e4bfd3e960de9f4b4648acb1c92e9b95b47d8cfb
+          path: queries/injections.scm
       - name: highlights
         path: facility/e4bfd3e960de9f4b4648acb1c92e9b95b47d8cfb/highlights.scm
         sha256: 1bd5ad8d567fc8c1ba5bc96ac90f0d850859b5b5be52c3f06cc62d80796f92fd
@@ -1946,11 +2198,19 @@ grammars:
       revision: 598a393136ac393839a328e5690c4879d8e040d3
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/khiner/tree-sitter-faust/598a393136ac393839a328e5690c4879d8e040d3/queries/locals.scm
+        path: faust/598a393136ac393839a328e5690c4879d8e040d3/locals.scm
         sha256: f5bdb98341ae3858ba4ac90b5baa09e6a3523bde3f0be519a49bbfe8a40eb7e7
+        upstream:
+          repo: https://github.com/khiner/tree-sitter-faust
+          revision: 598a393136ac393839a328e5690c4879d8e040d3
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/khiner/tree-sitter-faust/598a393136ac393839a328e5690c4879d8e040d3/queries/injections.scm
+        path: faust/598a393136ac393839a328e5690c4879d8e040d3/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/khiner/tree-sitter-faust
+          revision: 598a393136ac393839a328e5690c4879d8e040d3
+          path: queries/injections.scm
       - name: tags
         path: faust/598a393136ac393839a328e5690c4879d8e040d3/tags.scm
         sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
@@ -1992,8 +2252,12 @@ grammars:
       revision: ce72d1c484ba133a18e966d67be66bce85695451
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/matoous/tree-sitter-fga/ce72d1c484ba133a18e966d67be66bce85695451/queries/locals.scm
+        path: fga/ce72d1c484ba133a18e966d67be66bce85695451/locals.scm
         sha256: cb6b39ae81a22e1bf0b96ecdd9c7a41c9fd66f0e4d6ce4335b5e882c586b6328
+        upstream:
+          repo: https://github.com/matoous/tree-sitter-fga
+          revision: ce72d1c484ba133a18e966d67be66bce85695451
+          path: queries/locals.scm
       - name: tags
         path: fga/ce72d1c484ba133a18e966d67be66bce85695451/tags.scm
         sha256: 5b23a6054e367a353f0a2e6a37d0e1bb32ed9c9ba17d7c470790c6db28aadb01
@@ -2021,8 +2285,12 @@ grammars:
       revision: bd81f6429a1539b05f52a4344bc9f6ac11d73d1f
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/google/tree-sitter-fidl/bd81f6429a1539b05f52a4344bc9f6ac11d73d1f/queries/injections.scm
+        path: fidl/bd81f6429a1539b05f52a4344bc9f6ac11d73d1f/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/google/tree-sitter-fidl
+          revision: bd81f6429a1539b05f52a4344bc9f6ac11d73d1f
+          path: queries/injections.scm
       - name: tags
         path: fidl/bd81f6429a1539b05f52a4344bc9f6ac11d73d1f/tags.scm
         sha256: d33d7821e35c6fcfd1252da75fcf876edf828c6778ddd84f29245b2ff15d9e9e
@@ -2054,11 +2322,19 @@ grammars:
       revision: 8503d3a0fe0f9e427863cb0055699ff2d29ae5f5
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-firrtl/8503d3a0fe0f9e427863cb0055699ff2d29ae5f5/queries/locals.scm
+        path: firrtl/8503d3a0fe0f9e427863cb0055699ff2d29ae5f5/locals.scm
         sha256: 9f53bf172b3e9a92c241194af5b6d0479067fe3e0e8f6782f866e30ad428bba3
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-firrtl
+          revision: 8503d3a0fe0f9e427863cb0055699ff2d29ae5f5
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-firrtl/8503d3a0fe0f9e427863cb0055699ff2d29ae5f5/queries/injections.scm
+        path: firrtl/8503d3a0fe0f9e427863cb0055699ff2d29ae5f5/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-firrtl
+          revision: 8503d3a0fe0f9e427863cb0055699ff2d29ae5f5
+          path: queries/injections.scm
       - name: highlights
         path: firrtl/8503d3a0fe0f9e427863cb0055699ff2d29ae5f5/highlights.scm
         sha256: f2615a71ef1f1cb9bbb5f5b49ff3a6e50bcc374f970b3330de5bb539c5072f63
@@ -2141,11 +2417,19 @@ grammars:
       revision: f72e493dadcca6a334c113b4cbaf864460541de4
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/FoamScience/tree-sitter-foam/f72e493dadcca6a334c113b4cbaf864460541de4/queries/locals.scm
+        path: foam/f72e493dadcca6a334c113b4cbaf864460541de4/locals.scm
         sha256: 1b9bac4c08299fc239c5b2dbc4d807e2f0ae017ff5ed57a19dcccb45c96b10c2
+        upstream:
+          repo: https://github.com/FoamScience/tree-sitter-foam
+          revision: f72e493dadcca6a334c113b4cbaf864460541de4
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/FoamScience/tree-sitter-foam/f72e493dadcca6a334c113b4cbaf864460541de4/queries/injections.scm
+        path: foam/f72e493dadcca6a334c113b4cbaf864460541de4/injections.scm
         sha256: c19d1e95afd7ccce72c097b3a1680d3f5d7340e5354b35be9f4636a4081d72dd
+        upstream:
+          repo: https://github.com/FoamScience/tree-sitter-foam
+          revision: f72e493dadcca6a334c113b4cbaf864460541de4
+          path: queries/injections.scm
       - name: highlights
         path: foam/f72e493dadcca6a334c113b4cbaf864460541de4/highlights.scm
         sha256: 898b94b9d9e69142a8c7b487e346a6334599489c9aa19c9a052367a6394f960d
@@ -2191,11 +2475,19 @@ grammars:
       revision: d05165a6f0bd044ba1f89865927a752dd5168e66
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/stadelmanma/tree-sitter-fortran/d05165a6f0bd044ba1f89865927a752dd5168e66/queries/tags.scm
+        path: fortran/d05165a6f0bd044ba1f89865927a752dd5168e66/tags.scm
         sha256: bc7ed10f9531b51893453b35eb8f2d6075391dfb7b123c1378e276419ee4cb02
+        upstream:
+          repo: https://github.com/stadelmanma/tree-sitter-fortran
+          revision: d05165a6f0bd044ba1f89865927a752dd5168e66
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/stadelmanma/tree-sitter-fortran/d05165a6f0bd044ba1f89865927a752dd5168e66/queries/locals.scm
+        path: fortran/d05165a6f0bd044ba1f89865927a752dd5168e66/locals.scm
         sha256: 974a8ff44a1b85a333d4ea85e5515e7dfc095b79f2b927326b38d875b5617122
+        upstream:
+          repo: https://github.com/stadelmanma/tree-sitter-fortran
+          revision: d05165a6f0bd044ba1f89865927a752dd5168e66
+          path: queries/locals.scm
       - name: imports
         path: fortran/d05165a6f0bd044ba1f89865927a752dd5168e66/imports.scm
         sha256: 35b87fe4556e78f290009524e9f83cc2e67ca2c49116815b710c727c10554386
@@ -2231,8 +2523,12 @@ grammars:
       revision: dbf696adb4c0b9c020074e75043c90592981ee7f
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/Ra77a3l3-jar/tree-sitter-freebasic/dbf696adb4c0b9c020074e75043c90592981ee7f/queries/tags.scm
+        path: freebasic/dbf696adb4c0b9c020074e75043c90592981ee7f/tags.scm
         sha256: a59e8507546e8c56c7f6f3b7e316e62e4eb51a64ed8440e6bf72ca8817521d86
+        upstream:
+          repo: https://github.com/Ra77a3l3-jar/tree-sitter-freebasic
+          revision: dbf696adb4c0b9c020074e75043c90592981ee7f
+          path: queries/tags.scm
       - name: highlights
         path: freebasic/dbf696adb4c0b9c020074e75043c90592981ee7f/highlights.scm
         sha256: da3b477ed44bedc8098cca09bf4d19a5874d44b8f0550f297f4fa4af99c38170
@@ -2297,8 +2593,12 @@ grammars:
       generate: true
     queries:
       - name: locals
-        url: https://gitlab.com/jirgn/tree-sitter-fusion/-/raw/19db2f47ba4c3a0f6238d4ae0e2abfca16e61dd6/queries/locals.scm
+        path: fusion/19db2f47ba4c3a0f6238d4ae0e2abfca16e61dd6/locals.scm
         sha256: 2a80ce2919a03c702808457539a7f416db505c19093ca09bcd2406ec718a1f20
+        upstream:
+          repo: https://gitlab.com/jirgn/tree-sitter-fusion
+          revision: 19db2f47ba4c3a0f6238d4ae0e2abfca16e61dd6
+          path: queries/locals.scm
       - name: metrics
         path: fusion/19db2f47ba4c3a0f6238d4ae0e2abfca16e61dd6/metrics.scm
         sha256: 772e4996f1c12c48b30a83ba8f4aad4c119506796198dd59e782f407c23d143c
@@ -2318,11 +2618,19 @@ grammars:
       revision: 5d6c0a0b4d7b6f35913906ba922fe38064a9bede
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/sirius94/tree-sitter-gas/5d6c0a0b4d7b6f35913906ba922fe38064a9bede/queries/tags.scm
+        path: gas/5d6c0a0b4d7b6f35913906ba922fe38064a9bede/tags.scm
         sha256: bb36f3499f84a43bf05160929b63f4c407cb5b9fac935c50109daa6706c7a573
+        upstream:
+          repo: https://github.com/sirius94/tree-sitter-gas
+          revision: 5d6c0a0b4d7b6f35913906ba922fe38064a9bede
+          path: queries/tags.scm
       - name: injections
-        url: https://raw.githubusercontent.com/sirius94/tree-sitter-gas/5d6c0a0b4d7b6f35913906ba922fe38064a9bede/queries/injections.scm
+        path: gas/5d6c0a0b4d7b6f35913906ba922fe38064a9bede/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/sirius94/tree-sitter-gas
+          revision: 5d6c0a0b4d7b6f35913906ba922fe38064a9bede
+          path: queries/injections.scm
       - name: highlights
         path: gas/5d6c0a0b4d7b6f35913906ba922fe38064a9bede/highlights.scm
         sha256: c97b067c4d3f3c5033310ffe83e1d107ac474bc1a29468a1daf35a698230f77f
@@ -2380,11 +2688,19 @@ grammars:
       revision: 68268631c8b6dc093985f1246b099f81b30ea7d1
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/airblast-dev/tree-sitter-gdshader/68268631c8b6dc093985f1246b099f81b30ea7d1/queries/tags.scm
+        path: gdshader/68268631c8b6dc093985f1246b099f81b30ea7d1/tags.scm
         sha256: bcaccc357c5f68c35e0d4933b8b1c05af8eda09be9a7a72616aa64e19aa05793
+        upstream:
+          repo: https://github.com/airblast-dev/tree-sitter-gdshader
+          revision: 68268631c8b6dc093985f1246b099f81b30ea7d1
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/airblast-dev/tree-sitter-gdshader/68268631c8b6dc093985f1246b099f81b30ea7d1/queries/locals.scm
+        path: gdshader/68268631c8b6dc093985f1246b099f81b30ea7d1/locals.scm
         sha256: 121c80dde99cedc95b39830cd0e960647b46090032ce716e9b214d0a3bf07ec1
+        upstream:
+          repo: https://github.com/airblast-dev/tree-sitter-gdshader
+          revision: 68268631c8b6dc093985f1246b099f81b30ea7d1
+          path: queries/locals.scm
       - name: imports
         path: gdshader/68268631c8b6dc093985f1246b099f81b30ea7d1/imports.scm
         sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
@@ -2483,8 +2799,12 @@ grammars:
       revision: 55a265cf763ec15d6e2d96bb206e3f5e30d82bae
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/gbprod/tree-sitter-gitcommit/55a265cf763ec15d6e2d96bb206e3f5e30d82bae/queries/injections.scm
+        path: gitcommit/55a265cf763ec15d6e2d96bb206e3f5e30d82bae/injections.scm
         sha256: 92a4664baaeab72b8d19ea8eb71d9fc2328b3b9499c5ff424ea39696280290b7
+        upstream:
+          repo: https://github.com/gbprod/tree-sitter-gitcommit
+          revision: 55a265cf763ec15d6e2d96bb206e3f5e30d82bae
+          path: queries/injections.scm
       - name: highlights
         path: gitcommit/55a265cf763ec15d6e2d96bb206e3f5e30d82bae/highlights.scm
         sha256: 00ff1f983581b2286bd16525ac317f4a6e9fca778675f3492fce40ee1761befd
@@ -2514,14 +2834,26 @@ grammars:
       revision: fa6d0d94804f1b342e175865a3dbeb316ee5115e
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/gleam-lang/tree-sitter-gleam/fa6d0d94804f1b342e175865a3dbeb316ee5115e/queries/tags.scm
+        path: gleam/fa6d0d94804f1b342e175865a3dbeb316ee5115e/tags.scm
         sha256: 9987f53bf396e9cc410b4335ae83cb168a42bf8bb1d36fd613fd6b2d0a484e0f
+        upstream:
+          repo: https://github.com/gleam-lang/tree-sitter-gleam
+          revision: fa6d0d94804f1b342e175865a3dbeb316ee5115e
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/gleam-lang/tree-sitter-gleam/fa6d0d94804f1b342e175865a3dbeb316ee5115e/queries/locals.scm
+        path: gleam/fa6d0d94804f1b342e175865a3dbeb316ee5115e/locals.scm
         sha256: 55ac925bdca8b932d53517f641f2de83c75e1160a527db4851b5354b6299dc70
+        upstream:
+          repo: https://github.com/gleam-lang/tree-sitter-gleam
+          revision: fa6d0d94804f1b342e175865a3dbeb316ee5115e
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/gleam-lang/tree-sitter-gleam/fa6d0d94804f1b342e175865a3dbeb316ee5115e/queries/injections.scm
+        path: gleam/fa6d0d94804f1b342e175865a3dbeb316ee5115e/injections.scm
         sha256: b087205fd54bbac35357db680040fd8a477249535a1cc55b56a8ac84a2748272
+        upstream:
+          repo: https://github.com/gleam-lang/tree-sitter-gleam
+          revision: fa6d0d94804f1b342e175865a3dbeb316ee5115e
+          path: queries/injections.scm
       - name: metrics
         path: gleam/fa6d0d94804f1b342e175865a3dbeb316ee5115e/metrics.scm
         sha256: 4b3ed5d48116063a1a3993bc637eb9cf8bf680d31bf0d267ecbce330881d795d
@@ -2613,11 +2945,19 @@ grammars:
       revision: 12d98944c1d5077b957cbdb90d663a7c4d50118c
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/ember-tooling/tree-sitter-glimmer-typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/queries/tags.scm
+        path: glimmer-typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/tags.scm
         sha256: b391288bcc71b513a5df7c9bb232d8bc7418d7e274b125aa0aa4bdd6121a0338
+        upstream:
+          repo: https://github.com/ember-tooling/tree-sitter-glimmer-typescript
+          revision: 12d98944c1d5077b957cbdb90d663a7c4d50118c
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/ember-tooling/tree-sitter-glimmer-typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/queries/locals.scm
+        path: glimmer-typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/locals.scm
         sha256: f7bfd229809d1a6958889f132100818d2713776e59edac6e17a95fac53d96883
+        upstream:
+          repo: https://github.com/ember-tooling/tree-sitter-glimmer-typescript
+          revision: 12d98944c1d5077b957cbdb90d663a7c4d50118c
+          path: queries/locals.scm
       - name: metrics
         path: glimmer-typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/metrics.scm
         sha256: 79bc23b39478717eba774f42aa041be9018fe610e568c3522d8b22f64892bf5f
@@ -2690,11 +3030,19 @@ grammars:
       revision: 12d98944c1d5077b957cbdb90d663a7c4d50118c
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/NullVoxPopuli/tree-sitter-glimmer-typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/queries/tags.scm
+        path: glimmer_typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/tags.scm
         sha256: b391288bcc71b513a5df7c9bb232d8bc7418d7e274b125aa0aa4bdd6121a0338
+        upstream:
+          repo: https://github.com/NullVoxPopuli/tree-sitter-glimmer-typescript
+          revision: 12d98944c1d5077b957cbdb90d663a7c4d50118c
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/NullVoxPopuli/tree-sitter-glimmer-typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/queries/locals.scm
+        path: glimmer_typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/locals.scm
         sha256: f7bfd229809d1a6958889f132100818d2713776e59edac6e17a95fac53d96883
+        upstream:
+          repo: https://github.com/NullVoxPopuli/tree-sitter-glimmer-typescript
+          revision: 12d98944c1d5077b957cbdb90d663a7c4d50118c
+          path: queries/locals.scm
       - name: metrics
         path: glimmer_typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/metrics.scm
         sha256: 79bc23b39478717eba774f42aa041be9018fe610e568c3522d8b22f64892bf5f
@@ -2775,11 +3123,19 @@ grammars:
       revision: bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-gn/bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05/queries/locals.scm
+        path: gn/bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05/locals.scm
         sha256: 9f2594c96f593ef46aab5b435210e6d9932e9b3b48722a9e893a96dd229851cf
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-gn
+          revision: bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-gn/bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05/queries/injections.scm
+        path: gn/bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-gn
+          revision: bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05
+          path: queries/injections.scm
       - name: highlights
         path: gn/bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05/highlights.scm
         sha256: f757477debefdd651bc35d7c0d80777087d5f5a8dbfc61728d0b5ae977f412a4
@@ -2803,8 +3159,12 @@ grammars:
       revision: a29b0c5d4f6f67a7dd308810a9ef0dc4931a7bb3
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/dpezto/tree-sitter-gnuplot/a29b0c5d4f6f67a7dd308810a9ef0dc4931a7bb3/queries/injections.scm
+        path: gnuplot/a29b0c5d4f6f67a7dd308810a9ef0dc4931a7bb3/injections.scm
         sha256: f20fa03bf366294496a2d2ecdac0ef78f2c81486fe7619e45e266e098ada2c68
+        upstream:
+          repo: https://github.com/dpezto/tree-sitter-gnuplot
+          revision: a29b0c5d4f6f67a7dd308810a9ef0dc4931a7bb3
+          path: queries/injections.scm
       - name: metrics
         path: gnuplot/a29b0c5d4f6f67a7dd308810a9ef0dc4931a7bb3/metrics.scm
         sha256: d76a0e07d6bf0bc101cb5545d908ca1a7d10695b6ed32545e39c079b1d1da3ff
@@ -3004,11 +3364,19 @@ grammars:
       revision: cecd8ce9b18f1803d37682f33b6224978fd04d31
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/MaeBrooks/tree-sitter-gren/cecd8ce9b18f1803d37682f33b6224978fd04d31/queries/tags.scm
+        path: gren/cecd8ce9b18f1803d37682f33b6224978fd04d31/tags.scm
         sha256: d73d8b3a5a05b0dfd521df7ba53a807863e19b2be8f9248aa23a9e6e88815b0f
+        upstream:
+          repo: https://github.com/MaeBrooks/tree-sitter-gren
+          revision: cecd8ce9b18f1803d37682f33b6224978fd04d31
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/MaeBrooks/tree-sitter-gren/cecd8ce9b18f1803d37682f33b6224978fd04d31/queries/locals.scm
+        path: gren/cecd8ce9b18f1803d37682f33b6224978fd04d31/locals.scm
         sha256: 69b7186279618fcfbdc73ef9e50c32c6fc1ca7872128a9a9a616cd59d99aa48f
+        upstream:
+          repo: https://github.com/MaeBrooks/tree-sitter-gren
+          revision: cecd8ce9b18f1803d37682f33b6224978fd04d31
+          path: queries/locals.scm
       - name: highlights
         path: gren/cecd8ce9b18f1803d37682f33b6224978fd04d31/highlights.scm
         sha256: cb1fdf34f467d3c71b713788fe2f356a339e3a3342f685630bfb4f3ef887f5b9
@@ -3024,11 +3392,19 @@ grammars:
       revision: 2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/murtaza64/tree-sitter-groovy/2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c/queries/locals.scm
+        path: groovy/2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c/locals.scm
         sha256: fab40aa423f68e110e31446c4ae0880f847f327b8adf05b918d47d038c1bc58c
+        upstream:
+          repo: https://github.com/murtaza64/tree-sitter-groovy
+          revision: 2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/murtaza64/tree-sitter-groovy/2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c/queries/injections.scm
+        path: groovy/2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c/injections.scm
         sha256: a8c71750d30b2d4449bb0bbca7f3a5f69e11ff1c4c3339f6afa7c3b135f9bbee
+        upstream:
+          repo: https://github.com/murtaza64/tree-sitter-groovy
+          revision: 2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c
+          path: queries/injections.scm
       - name: tags
         path: groovy/2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c/tags.scm
         sha256: d461a05685bb03fb6c4f841f1bd36803c61ce2d4785d70d8ed5ec3dd0177b7d3
@@ -3100,11 +3476,19 @@ grammars:
       revision: eed7ddf6a66b596906aa8ca3d40521b8278adc6f
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-hare/eed7ddf6a66b596906aa8ca3d40521b8278adc6f/queries/locals.scm
+        path: hare/eed7ddf6a66b596906aa8ca3d40521b8278adc6f/locals.scm
         sha256: 836d3b6f63ae319c8c75a09e0223de16df121ba0448d1067ffa561e0092b3625
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-hare
+          revision: eed7ddf6a66b596906aa8ca3d40521b8278adc6f
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-hare/eed7ddf6a66b596906aa8ca3d40521b8278adc6f/queries/injections.scm
+        path: hare/eed7ddf6a66b596906aa8ca3d40521b8278adc6f/injections.scm
         sha256: f664a733061b1d93cc3fcab8ae17d2a2eeac7345c6c2dcd3de8b96738540ce14
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-hare
+          revision: eed7ddf6a66b596906aa8ca3d40521b8278adc6f
+          path: queries/injections.scm
       - name: tags
         path: hare/eed7ddf6a66b596906aa8ca3d40521b8278adc6f/tags.scm
         sha256: 61dc3d6750ca2d84c200b3ca8acb8641d84af171a32f0b29e4f53a67159f5579
@@ -3140,8 +3524,12 @@ grammars:
       revision: 8ad7bd1b1595f4cc1a4ccc775d4a3c460f43a596
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/LaurentRDC/tree-sitter-haskell-literate/8ad7bd1b1595f4cc1a4ccc775d4a3c460f43a596/queries/injections.scm
+        path: haskell-literate/8ad7bd1b1595f4cc1a4ccc775d4a3c460f43a596/injections.scm
         sha256: eb49f31ed02ac87d9eda90250763d5288805cd43cd08439b018605d01057a7bb
+        upstream:
+          repo: https://github.com/LaurentRDC/tree-sitter-haskell-literate
+          revision: 8ad7bd1b1595f4cc1a4ccc775d4a3c460f43a596
+          path: queries/injections.scm
       - name: highlights
         path: haskell-literate/8ad7bd1b1595f4cc1a4ccc775d4a3c460f43a596/highlights.scm
         sha256: bdaac0b0ac7fe0a11ec7285b8f624a8d06f5b5c6af587c392c5355002a154021
@@ -3183,11 +3571,19 @@ grammars:
       revision: f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/vantreeseba/tree-sitter-haxe/f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26/queries/locals.scm
+        path: haxe/f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26/locals.scm
         sha256: 0c9c38ae4ac8231bf399df31a4c4ada812908cfd23e389e14d18ab217213622c
+        upstream:
+          repo: https://github.com/vantreeseba/tree-sitter-haxe
+          revision: f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/vantreeseba/tree-sitter-haxe/f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26/queries/injections.scm
+        path: haxe/f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26/injections.scm
         sha256: 9b7bf49cac44bb0afc567582408d558c5cacd5c60faa42d6ddbfc1fc4604c46b
+        upstream:
+          repo: https://github.com/vantreeseba/tree-sitter-haxe
+          revision: f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26
+          path: queries/injections.scm
       - name: tags
         path: haxe/f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26/tags.scm
         sha256: fb8347573836a44cd36dd36897785e386b0148a39a4500e650fb0ca4560f8a0b
@@ -3229,8 +3625,12 @@ grammars:
       revision: 5842537f734d7c12685bf27d6005313e3e5a47a0
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/connorlay/tree-sitter-heex/5842537f734d7c12685bf27d6005313e3e5a47a0/queries/injections.scm
+        path: heex/5842537f734d7c12685bf27d6005313e3e5a47a0/injections.scm
         sha256: 4efb2187989bd51310b410cd6f6894fa342b278b216a86f32dc02af76e781f6a
+        upstream:
+          repo: https://github.com/connorlay/tree-sitter-heex
+          revision: 5842537f734d7c12685bf27d6005313e3e5a47a0
+          path: queries/injections.scm
       - name: highlights
         path: heex/5842537f734d7c12685bf27d6005313e3e5a47a0/highlights.scm
         sha256: 4b68eadff569a07264f0052b8bc54ffc393d51236722904c92f642790a9524bd
@@ -3410,8 +3810,12 @@ grammars:
       revision: a10318892603d9a0b925df7cc7771a840304b997
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/interdependence/tree-sitter-htmldjango/a10318892603d9a0b925df7cc7771a840304b997/queries/injections.scm
+        path: htmldjango/a10318892603d9a0b925df7cc7771a840304b997/injections.scm
         sha256: da98edce3f002dc9f0d80509e75fca9e0f1634765eb5b4ade1bcfabbd78a9fba
+        upstream:
+          repo: https://github.com/interdependence/tree-sitter-htmldjango
+          revision: a10318892603d9a0b925df7cc7771a840304b997
+          path: queries/injections.scm
       - name: highlights
         path: htmldjango/a10318892603d9a0b925df7cc7771a840304b997/highlights.scm
         sha256: 3fdd5792601ef45ec5539ab45a2a000c28663cc9fbc1d4fd11bc9102925fdd19
@@ -3435,8 +3839,12 @@ grammars:
       revision: db8b4398de90b6d0b6c780aba96aaa2cd8e9202c
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/rest-nvim/tree-sitter-http/db8b4398de90b6d0b6c780aba96aaa2cd8e9202c/queries/injections.scm
+        path: http/db8b4398de90b6d0b6c780aba96aaa2cd8e9202c/injections.scm
         sha256: b81573e3edf5352019b850a507787458a42b1dd09f5ec9b16c53e6bc56ffcede
+        upstream:
+          repo: https://github.com/rest-nvim/tree-sitter-http
+          revision: db8b4398de90b6d0b6c780aba96aaa2cd8e9202c
+          path: queries/injections.scm
       - name: highlights
         path: http/db8b4398de90b6d0b6c780aba96aaa2cd8e9202c/highlights.scm
         sha256: b44f668dfe9f03f55d62d2ba5b969017483e3b3a8773608872674e02eea1f020
@@ -3460,8 +3868,12 @@ grammars:
       revision: bba2a7b82ee5a6619463da9871adf4bdc7ff08c6
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/cathaysia/tree-sitter-idl/bba2a7b82ee5a6619463da9871adf4bdc7ff08c6/queries/injections.scm
+        path: idl/bba2a7b82ee5a6619463da9871adf4bdc7ff08c6/injections.scm
         sha256: f1cd8be4e40774a7949e6be12e1c15094b3962daabcc0219250a52c063df81c7
+        upstream:
+          repo: https://github.com/cathaysia/tree-sitter-idl
+          revision: bba2a7b82ee5a6619463da9871adf4bdc7ff08c6
+          path: queries/injections.scm
       - name: tags
         path: idl/bba2a7b82ee5a6619463da9871adf4bdc7ff08c6/tags.scm
         sha256: 8a8bf1ee9040739a5a1f2d576920ee47b4412bd1b2db9bc0ef3aa12999f9244b
@@ -3489,11 +3901,19 @@ grammars:
       revision: 5104c80fda9cb767f8d8000452c38ddf09ecb382
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/kayhide/tree-sitter-idris/5104c80fda9cb767f8d8000452c38ddf09ecb382/queries/locals.scm
+        path: idris/5104c80fda9cb767f8d8000452c38ddf09ecb382/locals.scm
         sha256: e18cdb062a75820d1781313ba8439fe6aa2ad23a4e28979b4cacabd73e3e2880
+        upstream:
+          repo: https://github.com/kayhide/tree-sitter-idris
+          revision: 5104c80fda9cb767f8d8000452c38ddf09ecb382
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/kayhide/tree-sitter-idris/5104c80fda9cb767f8d8000452c38ddf09ecb382/queries/injections.scm
+        path: idris/5104c80fda9cb767f8d8000452c38ddf09ecb382/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+        upstream:
+          repo: https://github.com/kayhide/tree-sitter-idris
+          revision: 5104c80fda9cb767f8d8000452c38ddf09ecb382
+          path: queries/injections.scm
       - name: imports
         path: idris/5104c80fda9cb767f8d8000452c38ddf09ecb382/imports.scm
         sha256: 8f0af28344e77d9959cc0e82a155b2ae7d8b6cbc6ba050a8540b9861a418377b
@@ -3521,8 +3941,12 @@ grammars:
       revision: 39f20bb51f502e32058684e893c0c0b00bb2332c
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/elixir-lang/tree-sitter-iex/39f20bb51f502e32058684e893c0c0b00bb2332c/queries/injections.scm
+        path: iex/39f20bb51f502e32058684e893c0c0b00bb2332c/injections.scm
         sha256: a4750e3316f78849796bb6396395068a5f52e9000bab7b47e869fb907758bac7
+        upstream:
+          repo: https://github.com/elixir-lang/tree-sitter-iex
+          revision: 39f20bb51f502e32058684e893c0c0b00bb2332c
+          path: queries/injections.scm
       - name: highlights
         path: iex/39f20bb51f502e32058684e893c0c0b00bb2332c/highlights.scm
         sha256: d66da93d46a89e5ad44f53ebf884076a6e607ca183cf5d9247f9e47d62b233d3
@@ -3560,11 +3984,19 @@ grammars:
       revision: 632072bab485ab4c705c39cb9aae9eaeac6893ba
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/wldmr/tree-sitter-ink/632072bab485ab4c705c39cb9aae9eaeac6893ba/queries/tags.scm
+        path: ink/632072bab485ab4c705c39cb9aae9eaeac6893ba/tags.scm
         sha256: 3a30b1b1ec17f935f4842c8a3d60ba82872c160372251366bd7269f6bd6cbd95
+        upstream:
+          repo: https://github.com/wldmr/tree-sitter-ink
+          revision: 632072bab485ab4c705c39cb9aae9eaeac6893ba
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/wldmr/tree-sitter-ink/632072bab485ab4c705c39cb9aae9eaeac6893ba/queries/locals.scm
+        path: ink/632072bab485ab4c705c39cb9aae9eaeac6893ba/locals.scm
         sha256: f6e3296c372455ae5f8f203839d0eaab054d299cabc7dfb9616ccb45650efde6
+        upstream:
+          repo: https://github.com/wldmr/tree-sitter-ink
+          revision: 632072bab485ab4c705c39cb9aae9eaeac6893ba
+          path: queries/locals.scm
       - name: imports
         path: ink/632072bab485ab4c705c39cb9aae9eaeac6893ba/imports.scm
         sha256: 4169b04a69247bd255f50938e32cb5030518ef93e8bc6b4004f220fe2384c35e
@@ -3592,8 +4024,12 @@ grammars:
       revision: ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-ispc/ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/queries/injections.scm
+        path: ispc/ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/injections.scm
         sha256: 320a457ff249acad8d31a8bce3e56645d04f0716f12eb93ba5d82de6c1509fc2
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-ispc
+          revision: ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447
+          path: queries/injections.scm
       - name: tags
         path: ispc/ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/tags.scm
         sha256: e1ae547db7f906f82633d651fcab8122ee7cf8f12ec4565dcaf6b73467b6f65c
@@ -3659,8 +4095,12 @@ grammars:
       generate: true
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/GrayJack/tree-sitter-janet/64db751b233ba44ce06fa6c729701bdf87779011/queries/locals.scm
+        path: janet/64db751b233ba44ce06fa6c729701bdf87779011/locals.scm
         sha256: 2d2e8c81cfbffce0088f08ccd2ea734b5ff911f2655fde5bf2f6b1cf16079a16
+        upstream:
+          repo: https://github.com/GrayJack/tree-sitter-janet
+          revision: 64db751b233ba44ce06fa6c729701bdf87779011
+          path: queries/locals.scm
       - name: tags
         path: janet/64db751b233ba44ce06fa6c729701bdf87779011/tags.scm
         sha256: 8fe9d32421c264170ff309b6a5c71986814b9ffbbf256beb7c4a233f33d61676
@@ -3715,8 +4155,12 @@ grammars:
       location: tree-sitter-jinja
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/cathaysia/tree-sitter-jinja/f46e979278123e3b6949381896f3917f378af068/tree-sitter-jinja/queries/injections.scm
+        path: jinja/f46e979278123e3b6949381896f3917f378af068/injections.scm
         sha256: b19f6712f5b454bcbf4d39ac72898a812265e8f90ad6585e4b8535bc417ee51e
+        upstream:
+          repo: https://github.com/cathaysia/tree-sitter-jinja
+          revision: f46e979278123e3b6949381896f3917f378af068
+          path: tree-sitter-jinja/queries/injections.scm
       - name: imports
         path: jinja/f46e979278123e3b6949381896f3917f378af068/imports.scm
         sha256: 519831b123dd1250d57cc6c030fbfa729a4647ddc0f75ca694f56ab4eb7eaea9
@@ -3834,8 +4278,12 @@ grammars:
       revision: ddd075f1939aed8147b7aa67f042eda3fce22790
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/sourcegraph/tree-sitter-jsonnet/ddd075f1939aed8147b7aa67f042eda3fce22790/queries/locals.scm
+        path: jsonnet/ddd075f1939aed8147b7aa67f042eda3fce22790/locals.scm
         sha256: 3ad0e92f6d7f11c49975c4893d3dd439bd2345dfad7d161626978810cfcb969c
+        upstream:
+          repo: https://github.com/sourcegraph/tree-sitter-jsonnet
+          revision: ddd075f1939aed8147b7aa67f042eda3fce22790
+          path: queries/locals.scm
       - name: metrics
         path: jsonnet/ddd075f1939aed8147b7aa67f042eda3fce22790/metrics.scm
         sha256: 09abdef25127fffa66eb3cae754e2781be2002c84e750fe4f257bfe14aa6f0fc
@@ -3901,8 +4349,12 @@ grammars:
       revision: 0e3eca6e786356bd37b1633f5e8b5a1c864333c1
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/OXY2DEV/tree-sitter-kitty/0e3eca6e786356bd37b1633f5e8b5a1c864333c1/queries/injections.scm
+        path: kitty/0e3eca6e786356bd37b1633f5e8b5a1c864333c1/injections.scm
         sha256: 2549dec113154fdf1a4e9fee66b0c67222e7e4f30833e710f8a1eb663841d46f
+        upstream:
+          repo: https://github.com/OXY2DEV/tree-sitter-kitty
+          revision: 0e3eca6e786356bd37b1633f5e8b5a1c864333c1
+          path: queries/injections.scm
       - name: imports
         path: kitty/0e3eca6e786356bd37b1633f5e8b5a1c864333c1/imports.scm
         sha256: 4169b04a69247bd255f50938e32cb5030518ef93e8bc6b4004f220fe2384c35e
@@ -3936,8 +4388,12 @@ grammars:
       revision: fd3b482274d6988349ba810ea5740e29153b1baf
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/koka-community/tree-sitter-koka/fd3b482274d6988349ba810ea5740e29153b1baf/queries/injections.scm
+        path: koka/fd3b482274d6988349ba810ea5740e29153b1baf/injections.scm
         sha256: 3e1b8f67758aa2d29ee900bde87054f6e13d1090c579362d22127e589e35225f
+        upstream:
+          repo: https://github.com/koka-community/tree-sitter-koka
+          revision: fd3b482274d6988349ba810ea5740e29153b1baf
+          path: queries/injections.scm
       - name: imports
         path: koka/fd3b482274d6988349ba810ea5740e29153b1baf/imports.scm
         sha256: 6d6298f2e06952a487e4e16b50563b852bdbcee33b7f2a63993187aa5f7349ee
@@ -3965,11 +4421,19 @@ grammars:
       revision: a7338629da17c5246dc2129cd2a493a6ee59e922
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/kos-lang/tree-sitter-kos/a7338629da17c5246dc2129cd2a493a6ee59e922/queries/locals.scm
+        path: kos/a7338629da17c5246dc2129cd2a493a6ee59e922/locals.scm
         sha256: 6cd954d2f2d0ccf7f8fe757c43e46db8d826cfb7327279a5ec9bb1b81fa1d6b5
+        upstream:
+          repo: https://github.com/kos-lang/tree-sitter-kos
+          revision: a7338629da17c5246dc2129cd2a493a6ee59e922
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/kos-lang/tree-sitter-kos/a7338629da17c5246dc2129cd2a493a6ee59e922/queries/injections.scm
+        path: kos/a7338629da17c5246dc2129cd2a493a6ee59e922/injections.scm
         sha256: 5ef338c75d9dc7e745f93ca4d74d7c96fa508eace58722e97e39367414ce2a70
+        upstream:
+          repo: https://github.com/kos-lang/tree-sitter-kos
+          revision: a7338629da17c5246dc2129cd2a493a6ee59e922
+          path: queries/injections.scm
       - name: imports
         path: kos/a7338629da17c5246dc2129cd2a493a6ee59e922/imports.scm
         sha256: 4828e4a530c7b71eb769812ebc1fa66e53332f93ec5ceb26fd128630bde62921
@@ -3997,8 +4461,12 @@ grammars:
       revision: d6af96d2e23ef0a8ff5ab512864378cf08fba311
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/fwcd/tree-sitter-kotlin/d6af96d2e23ef0a8ff5ab512864378cf08fba311/queries/tags.scm
+        path: kotlin/d6af96d2e23ef0a8ff5ab512864378cf08fba311/tags.scm
         sha256: 8e7a33f68e154cfff250089e2a6984c42e0c421f55d5d024a647058fe676e7f8
+        upstream:
+          repo: https://github.com/fwcd/tree-sitter-kotlin
+          revision: d6af96d2e23ef0a8ff5ab512864378cf08fba311
+          path: queries/tags.scm
       - name: metrics
         path: kotlin/d6af96d2e23ef0a8ff5ab512864378cf08fba311/metrics.scm
         sha256: 98967e84f0b50875875960727c9dad31bff80622aa858ac219dcafc828b407b6
@@ -4034,11 +4502,19 @@ grammars:
       revision: e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/koto-lang/tree-sitter-koto/e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7/queries/locals.scm
+        path: koto/e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7/locals.scm
         sha256: dea21980d198924e54a29ba1fcded6c6c1ae67ebf653d283274dea0ae066d3ad
+        upstream:
+          repo: https://github.com/koto-lang/tree-sitter-koto
+          revision: e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/koto-lang/tree-sitter-koto/e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7/queries/injections.scm
+        path: koto/e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/koto-lang/tree-sitter-koto
+          revision: e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7
+          path: queries/injections.scm
       - name: metrics
         path: koto/e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7/metrics.scm
         sha256: 4d4ac784fe3eb5ad1d2b754e10c0a7906df29bf998eb87edbc4fb3ce8fe67ea4
@@ -4096,11 +4572,19 @@ grammars:
       revision: 27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/traxys/tree-sitter-lalrpop/27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192/queries/locals.scm
+        path: lalrpop/27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192/locals.scm
         sha256: 1376de26d0627b7ee74cc3a0e09bc62f27d80d48665c69e6c59c21cb1de054e3
+        upstream:
+          repo: https://github.com/traxys/tree-sitter-lalrpop
+          revision: 27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/traxys/tree-sitter-lalrpop/27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192/queries/injections.scm
+        path: lalrpop/27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192/injections.scm
         sha256: 4bd9f17e202b7a8806edf4b65d9d16910e2d1e13f4c9a076d09f929fa2cb3823
+        upstream:
+          repo: https://github.com/traxys/tree-sitter-lalrpop
+          revision: 27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192
+          path: queries/injections.scm
       - name: highlights
         path: lalrpop/27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192/highlights.scm
         sha256: 0e9af8449c6cb3b5fd1b9939825ad1ea1ff0eb0e746508a8baea34087c76a62e
@@ -4155,8 +4639,12 @@ grammars:
       revision: 0e9695ae0ede47b8744a8e2ad44d4d40c5d4e4c9
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/mtoohey31/tree-sitter-ld/0e9695ae0ede47b8744a8e2ad44d4d40c5d4e4c9/queries/injections.scm
+        path: ld/0e9695ae0ede47b8744a8e2ad44d4d40c5d4e4c9/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/mtoohey31/tree-sitter-ld
+          revision: 0e9695ae0ede47b8744a8e2ad44d4d40c5d4e4c9
+          path: queries/injections.scm
       - name: highlights
         path: ld/0e9695ae0ede47b8744a8e2ad44d4d40c5d4e4c9/highlights.scm
         sha256: 417f875ceed65f59e84f93123c88c115d239ccc7d614462dae0d2b5b68568577
@@ -4242,8 +4730,12 @@ grammars:
       revision: 6bc5564917edacd070afc4d33cf5e2e677831ea9
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/r001/tree-sitter-leo/6bc5564917edacd070afc4d33cf5e2e677831ea9/queries/injections.scm
+        path: leo/6bc5564917edacd070afc4d33cf5e2e677831ea9/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+        upstream:
+          repo: https://github.com/r001/tree-sitter-leo
+          revision: 6bc5564917edacd070afc4d33cf5e2e677831ea9
+          path: queries/injections.scm
       - name: tags
         path: leo/6bc5564917edacd070afc4d33cf5e2e677831ea9/tags.scm
         sha256: d64a844883c8a46a2e3a61de7e6639ddef649af65d780e13d02b0b86962a106d
@@ -4293,11 +4785,19 @@ grammars:
       revision: f99011a3554213b654985a4b0a65b3b032ec4621
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-linkerscript/f99011a3554213b654985a4b0a65b3b032ec4621/queries/locals.scm
+        path: linkerscript/f99011a3554213b654985a4b0a65b3b032ec4621/locals.scm
         sha256: db97759bb2b1484e7d573b14cd22d9af3c518a8741b45056e08b0e27b031650e
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-linkerscript
+          revision: f99011a3554213b654985a4b0a65b3b032ec4621
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-linkerscript/f99011a3554213b654985a4b0a65b3b032ec4621/queries/injections.scm
+        path: linkerscript/f99011a3554213b654985a4b0a65b3b032ec4621/injections.scm
         sha256: 7ce1928a4dabd952de92bffcc681ca0692d792a5d0e8291d28aa27bdb28aa15e
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-linkerscript
+          revision: f99011a3554213b654985a4b0a65b3b032ec4621
+          path: queries/injections.scm
       - name: highlights
         path: linkerscript/f99011a3554213b654985a4b0a65b3b032ec4621/highlights.scm
         sha256: 9456404ac6da3049a950b5bbb17b01e13e92155586a9669ee831eed3b03120b6
@@ -4321,8 +4821,12 @@ grammars:
       revision: e45dbac8c5fa95b1f0e00e7e0c04bc8855823391
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/hankthetank27/tree-sitter-liquid/e45dbac8c5fa95b1f0e00e7e0c04bc8855823391/queries/injections.scm
+        path: liquid/e45dbac8c5fa95b1f0e00e7e0c04bc8855823391/injections.scm
         sha256: a55ac8e957c726be5676f82f807649b653a91afcdc72fd75845beea0e24fddeb
+        upstream:
+          repo: https://github.com/hankthetank27/tree-sitter-liquid
+          revision: e45dbac8c5fa95b1f0e00e7e0c04bc8855823391
+          path: queries/injections.scm
       - name: imports
         path: liquid/e45dbac8c5fa95b1f0e00e7e0c04bc8855823391/imports.scm
         sha256: d83dc7118826ec98073f47ffc0db7ab5d6e0a3add0e817e4ee60901c913dc8f7
@@ -4342,8 +4846,12 @@ grammars:
       revision: 270e01c2b590b79d48955df1e02b8431ae9d5356
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/savonet/tree-sitter-liquidsoap/270e01c2b590b79d48955df1e02b8431ae9d5356/queries/locals.scm
+        path: liquidsoap/270e01c2b590b79d48955df1e02b8431ae9d5356/locals.scm
         sha256: 60c834b8de8a0c8fb37669e96ef1fe2cb4e769631eeb484fd683549e226cefa7
+        upstream:
+          repo: https://github.com/savonet/tree-sitter-liquidsoap
+          revision: 270e01c2b590b79d48955df1e02b8431ae9d5356
+          path: queries/locals.scm
       - name: metrics
         path: liquidsoap/270e01c2b590b79d48955df1e02b8431ae9d5356/metrics.scm
         sha256: 2fd6767531478c940d6c0633dff7cdfeeec92658e69ef3e4753829109e1b5cca
@@ -4544,8 +5052,12 @@ grammars:
       revision: e4211fe541a13350275e4684de79adfebe9a91f8
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/markdoc-extra/tree-sitter-markdoc/e4211fe541a13350275e4684de79adfebe9a91f8/queries/injections.scm
+        path: markdoc/e4211fe541a13350275e4684de79adfebe9a91f8/injections.scm
         sha256: 17dde7508ffbef28a655af54a5fb9a703996fd81da5e41ccc6b684e153e91e3c
+        upstream:
+          repo: https://github.com/markdoc-extra/tree-sitter-markdoc
+          revision: e4211fe541a13350275e4684de79adfebe9a91f8
+          path: queries/injections.scm
       - name: highlights
         path: markdoc/e4211fe541a13350275e4684de79adfebe9a91f8/highlights.scm
         sha256: 5436d616f8747db91de51f14a1c10b77abbbfceee25b8dffcfa5eaa6f69e0ad5
@@ -4599,8 +5111,12 @@ grammars:
       revision: c627248d76a61be0bd8114f0b11e6320eb83666e
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/tmcgilchrist/tree-sitter-menhir/c627248d76a61be0bd8114f0b11e6320eb83666e/queries/injections.scm
+        path: menhir/c627248d76a61be0bd8114f0b11e6320eb83666e/injections.scm
         sha256: 599f21fdd672bfb4d841f9de4572753b1b9a330a09a3bc1e5814516277c809d9
+        upstream:
+          repo: https://github.com/tmcgilchrist/tree-sitter-menhir
+          revision: c627248d76a61be0bd8114f0b11e6320eb83666e
+          path: queries/injections.scm
       - name: highlights
         path: menhir/c627248d76a61be0bd8114f0b11e6320eb83666e/highlights.scm
         sha256: 74e6170458d69f5c8c96b1ee926089e7d9314400f4882790dbc0abb6f235f6dd
@@ -4668,11 +5184,19 @@ grammars:
       revision: d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d
     queries:
       - name: tags
-        url: https://git.sr.ht/~m4dh0rs3/tree-sitter-metamath/blob/d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d/queries/tags.scm
+        path: metamath/d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d/tags.scm
         sha256: cdd44587ff7fc9f516077b88f7e9468efc4073c721140b7dd95d003c18b10d2f
+        upstream:
+          repo: https://git.sr.ht/~m4dh0rs3/tree-sitter-metamath
+          revision: d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d
+          path: queries/tags.scm
       - name: locals
-        url: https://git.sr.ht/~m4dh0rs3/tree-sitter-metamath/blob/d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d/queries/locals.scm
+        path: metamath/d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d/locals.scm
         sha256: 27343de35c478c5c8199172165d2b9d257292e0eb72dedac7536f0b000d98cdd
+        upstream:
+          repo: https://git.sr.ht/~m4dh0rs3/tree-sitter-metamath
+          revision: d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d
+          path: queries/locals.scm
       - name: imports
         path: metamath/d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d/imports.scm
         sha256: b74ea67a7503eddb2ed4b11ef36c43ec8ea22f0f329e08d35cd7228e287d2562
@@ -4693,8 +5217,12 @@ grammars:
       generate: true
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/artagnon/tree-sitter-mlir/a07be11d7689880d6ad867c0dbe1d68e34ddc626/queries/locals.scm
+        path: mlir/a07be11d7689880d6ad867c0dbe1d68e34ddc626/locals.scm
         sha256: baea3d7032735e1dcfd28c9595ac95894b46968ee9b70b0554a928bc5175a083
+        upstream:
+          repo: https://github.com/artagnon/tree-sitter-mlir
+          revision: a07be11d7689880d6ad867c0dbe1d68e34ddc626
+          path: queries/locals.scm
       - name: metrics
         path: mlir/a07be11d7689880d6ad867c0dbe1d68e34ddc626/metrics.scm
         sha256: 71eb72aad6a7b677d4b1eedc6f309ee12e14d542795853115db25b61c33ff0db
@@ -4714,8 +5242,12 @@ grammars:
       revision: 3d7c53b8038f9ebbb57cd2e61296180aa5c1cf64
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/lsh/tree-sitter-mojo/3d7c53b8038f9ebbb57cd2e61296180aa5c1cf64/queries/tags.scm
+        path: mojo/3d7c53b8038f9ebbb57cd2e61296180aa5c1cf64/tags.scm
         sha256: d0f3e577878167bfabc30e526e497bce58d1699b9bcabf8ab3a50698efb5ca3e
+        upstream:
+          repo: https://github.com/lsh/tree-sitter-mojo
+          revision: 3d7c53b8038f9ebbb57cd2e61296180aa5c1cf64
+          path: queries/tags.scm
       - name: metrics
         path: mojo/3d7c53b8038f9ebbb57cd2e61296180aa5c1cf64/metrics.scm
         sha256: b23b74435173805fd04c9cf1810d3ce3e196a5e50fccf694cd0b8b8f3cde52ea
@@ -4748,14 +5280,26 @@ grammars:
       revision: 36191d7fe4ec4298c8c1f251af6a82939f8e9a67
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/moonbitlang/tree-sitter-moonbit/36191d7fe4ec4298c8c1f251af6a82939f8e9a67/queries/tags.scm
+        path: moonbit/36191d7fe4ec4298c8c1f251af6a82939f8e9a67/tags.scm
         sha256: c7d1d103a6a5f477221de82f79faed2c7a17b20742c8cea8472997eec24a4a3e
+        upstream:
+          repo: https://github.com/moonbitlang/tree-sitter-moonbit
+          revision: 36191d7fe4ec4298c8c1f251af6a82939f8e9a67
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/moonbitlang/tree-sitter-moonbit/36191d7fe4ec4298c8c1f251af6a82939f8e9a67/queries/locals.scm
+        path: moonbit/36191d7fe4ec4298c8c1f251af6a82939f8e9a67/locals.scm
         sha256: 882f584f5a1a11dbc7a77a7fdcb35bfeb8f06bdafaa53227ada7d6bd1c6c4314
+        upstream:
+          repo: https://github.com/moonbitlang/tree-sitter-moonbit
+          revision: 36191d7fe4ec4298c8c1f251af6a82939f8e9a67
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/moonbitlang/tree-sitter-moonbit/36191d7fe4ec4298c8c1f251af6a82939f8e9a67/queries/injections.scm
+        path: moonbit/36191d7fe4ec4298c8c1f251af6a82939f8e9a67/injections.scm
         sha256: 6f60a322b7e8d4065e0abd61031fb76a17334da334fccaf03d4dfc9b5fbc5a54
+        upstream:
+          repo: https://github.com/moonbitlang/tree-sitter-moonbit
+          revision: 36191d7fe4ec4298c8c1f251af6a82939f8e9a67
+          path: queries/injections.scm
       - name: imports
         path: moonbit/36191d7fe4ec4298c8c1f251af6a82939f8e9a67/imports.scm
         sha256: 298b9c58a5d63bbc1f9e291aa52d2d454a3f8e22278fe5a4563eb0539c5626fc
@@ -4833,8 +5377,12 @@ grammars:
       revision: d1b3638d017f2a8585e26dcfc66fe1df94185e30
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/naclsn/tree-sitter-nasm/d1b3638d017f2a8585e26dcfc66fe1df94185e30/queries/injections.scm
+        path: nasm/d1b3638d017f2a8585e26dcfc66fe1df94185e30/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/naclsn/tree-sitter-nasm
+          revision: d1b3638d017f2a8585e26dcfc66fe1df94185e30
+          path: queries/injections.scm
       - name: tags
         path: nasm/d1b3638d017f2a8585e26dcfc66fe1df94185e30/tags.scm
         sha256: 5f523d6cdcb4f432a2ffc0856917560c9a3c9534bdcc2bb32b7766dab93fde16
@@ -4872,8 +5420,12 @@ grammars:
       revision: 7cdf006ed1addef698fc680ae31721950f85e5e9
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/opa-oz/tree-sitter-nginx/7cdf006ed1addef698fc680ae31721950f85e5e9/queries/injections.scm
+        path: nginx/7cdf006ed1addef698fc680ae31721950f85e5e9/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/opa-oz/tree-sitter-nginx
+          revision: 7cdf006ed1addef698fc680ae31721950f85e5e9
+          path: queries/injections.scm
       - name: highlights
         path: nginx/7cdf006ed1addef698fc680ae31721950f85e5e9/highlights.scm
         sha256: ba89fb42277b193f51bd979e73b2a16ecbc4c0d579eac89a9928270afbc33c6f
@@ -4897,8 +5449,12 @@ grammars:
       revision: fd65591d3c7812b0e3e733506f3f08a354a38ea6
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/nickel-lang/tree-sitter-nickel/fd65591d3c7812b0e3e733506f3f08a354a38ea6/queries/injections.scm
+        path: nickel/fd65591d3c7812b0e3e733506f3f08a354a38ea6/injections.scm
         sha256: a5027cb1039046ff0a3cc89e31a110d1970c30213f635e8f6c42415cdb779a12
+        upstream:
+          repo: https://github.com/nickel-lang/tree-sitter-nickel
+          revision: fd65591d3c7812b0e3e733506f3f08a354a38ea6
+          path: queries/injections.scm
       - name: highlights
         path: nickel/fd65591d3c7812b0e3e733506f3f08a354a38ea6/highlights.scm
         sha256: 7049e29c7e65d5b91111862a201f0d79e15cbb663ebf6979423724ea68057a5e
@@ -5004,14 +5560,26 @@ grammars:
       revision: 5c5a01a977ff641f8a239fa543a0e1ef2b0c5511
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/nix-community/tree-sitter-nix/5c5a01a977ff641f8a239fa543a0e1ef2b0c5511/queries/tags.scm
+        path: nix/5c5a01a977ff641f8a239fa543a0e1ef2b0c5511/tags.scm
         sha256: 4b44f56c9a30e4c247961ac5d53bae0d1f27aa3523269ac03ed4f0bdb79aadfe
+        upstream:
+          repo: https://github.com/nix-community/tree-sitter-nix
+          revision: 5c5a01a977ff641f8a239fa543a0e1ef2b0c5511
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/nix-community/tree-sitter-nix/5c5a01a977ff641f8a239fa543a0e1ef2b0c5511/queries/locals.scm
+        path: nix/5c5a01a977ff641f8a239fa543a0e1ef2b0c5511/locals.scm
         sha256: 332228552cc15f01f6242a45189431c5282bef35c076612b01a14f4f2a87387a
+        upstream:
+          repo: https://github.com/nix-community/tree-sitter-nix
+          revision: 5c5a01a977ff641f8a239fa543a0e1ef2b0c5511
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/nix-community/tree-sitter-nix/5c5a01a977ff641f8a239fa543a0e1ef2b0c5511/queries/injections.scm
+        path: nix/5c5a01a977ff641f8a239fa543a0e1ef2b0c5511/injections.scm
         sha256: 738139a3fc2002e94c978c672350a6dadc5ef3615ffccfb565ff65f0dfdafa5a
+        upstream:
+          repo: https://github.com/nix-community/tree-sitter-nix
+          revision: 5c5a01a977ff641f8a239fa543a0e1ef2b0c5511
+          path: queries/injections.scm
       - name: metrics
         path: nix/5c5a01a977ff641f8a239fa543a0e1ef2b0c5511/metrics.scm
         sha256: ebb5a9e09a2407fb8968895b409a54e118c24d11f533371cfa28abe4ae9ab37e
@@ -5071,11 +5639,19 @@ grammars:
       revision: 14e6da1627aaef21d2b2aa0c37d04269766dcc1d
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-nqc/14e6da1627aaef21d2b2aa0c37d04269766dcc1d/queries/locals.scm
+        path: nqc/14e6da1627aaef21d2b2aa0c37d04269766dcc1d/locals.scm
         sha256: e721d3ecb16a6bb63c84329693d5756b63e1aa3d3732f03631921bfa0d13d536
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-nqc
+          revision: 14e6da1627aaef21d2b2aa0c37d04269766dcc1d
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-nqc/14e6da1627aaef21d2b2aa0c37d04269766dcc1d/queries/injections.scm
+        path: nqc/14e6da1627aaef21d2b2aa0c37d04269766dcc1d/injections.scm
         sha256: e721d3ecb16a6bb63c84329693d5756b63e1aa3d3732f03631921bfa0d13d536
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-nqc
+          revision: 14e6da1627aaef21d2b2aa0c37d04269766dcc1d
+          path: queries/injections.scm
       - name: tags
         path: nqc/14e6da1627aaef21d2b2aa0c37d04269766dcc1d/tags.scm
         sha256: 2b0f2c4c66fbba4874f36e35cbd194920135c01d2d500f46ad5192797e7b5547
@@ -5161,14 +5737,26 @@ grammars:
       revision: a1de3e748a185a335b446613aaeff1eb10e83cdf
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/novusnota/tree-sitter-ohm/a1de3e748a185a335b446613aaeff1eb10e83cdf/queries/tags.scm
+        path: ohm/a1de3e748a185a335b446613aaeff1eb10e83cdf/tags.scm
         sha256: bbe47e8245c5412afb37ad648441b2de531e13bf55ae039f540eade30bcc7546
+        upstream:
+          repo: https://github.com/novusnota/tree-sitter-ohm
+          revision: a1de3e748a185a335b446613aaeff1eb10e83cdf
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/novusnota/tree-sitter-ohm/a1de3e748a185a335b446613aaeff1eb10e83cdf/queries/locals.scm
+        path: ohm/a1de3e748a185a335b446613aaeff1eb10e83cdf/locals.scm
         sha256: 752bad4d127a5a05bcbc252ec39a78fb4e6193b94c109b926dc34fe875099a33
+        upstream:
+          repo: https://github.com/novusnota/tree-sitter-ohm
+          revision: a1de3e748a185a335b446613aaeff1eb10e83cdf
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/novusnota/tree-sitter-ohm/a1de3e748a185a335b446613aaeff1eb10e83cdf/queries/injections.scm
+        path: ohm/a1de3e748a185a335b446613aaeff1eb10e83cdf/injections.scm
         sha256: ca9b29961cd961e78f8bc0a979ad7bbe2b0b93801f1977141160210f66dbd7f1
+        upstream:
+          repo: https://github.com/novusnota/tree-sitter-ohm
+          revision: a1de3e748a185a335b446613aaeff1eb10e83cdf
+          path: queries/injections.scm
       - name: highlights
         path: ohm/a1de3e748a185a335b446613aaeff1eb10e83cdf/highlights.scm
         sha256: 7fe4c3b7f9e46e722111705586e7d9bd1f675aacb5133f31d1e41a71b7dc34de
@@ -5255,8 +5843,12 @@ grammars:
       revision: 3a274dce7346b7d5e3238ff7450e0a45c0701d78
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/Isopod/tree-sitter-pascal/3a274dce7346b7d5e3238ff7450e0a45c0701d78/queries/locals.scm
+        path: pascal/3a274dce7346b7d5e3238ff7450e0a45c0701d78/locals.scm
         sha256: 3a08fd858f30d89a7ba428fd3f92f1a30c185c9d97d830496130fbd2c3854e42
+        upstream:
+          repo: https://github.com/Isopod/tree-sitter-pascal
+          revision: 3a274dce7346b7d5e3238ff7450e0a45c0701d78
+          path: queries/locals.scm
       - name: metrics
         path: pascal/3a274dce7346b7d5e3238ff7450e0a45c0701d78/metrics.scm
         sha256: 8905951d9b97884f1ea068595d572447aff6b6d6b393fab959b38fce941e42a0
@@ -5320,8 +5912,12 @@ grammars:
       revision: d9368ff7f743b2ac2145a3342db13b1ad950cba5
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/klukaszek/tree-sitter-penrose/d9368ff7f743b2ac2145a3342db13b1ad950cba5/queries/injections.scm
+        path: penrose/d9368ff7f743b2ac2145a3342db13b1ad950cba5/injections.scm
         sha256: f701bda194b07d17dbf7a29809d0fbeb8d565306bed48faf4b2f212232d3714a
+        upstream:
+          repo: https://github.com/klukaszek/tree-sitter-penrose
+          revision: d9368ff7f743b2ac2145a3342db13b1ad950cba5
+          path: queries/injections.scm
       - name: highlights
         path: penrose/d9368ff7f743b2ac2145a3342db13b1ad950cba5/highlights.scm
         sha256: ee3b99550c64159e8da724ec1263ca80b7fa97cf2d3fefdf7672b7cf40589c55
@@ -5406,11 +6002,19 @@ grammars:
       revision: 438dc0ddd3785ffa4d173a91fa956e193957d022
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/apple/tree-sitter-pkl/438dc0ddd3785ffa4d173a91fa956e193957d022/queries/locals.scm
+        path: pkl/438dc0ddd3785ffa4d173a91fa956e193957d022/locals.scm
         sha256: cfadce6b97cbf3d0b4e30059050e2d4ac4ad686e4f8496458e7c980f4f7e052e
+        upstream:
+          repo: https://github.com/apple/tree-sitter-pkl
+          revision: 438dc0ddd3785ffa4d173a91fa956e193957d022
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/apple/tree-sitter-pkl/438dc0ddd3785ffa4d173a91fa956e193957d022/queries/injections.scm
+        path: pkl/438dc0ddd3785ffa4d173a91fa956e193957d022/injections.scm
         sha256: 4cc60ee2e81f1f08405a9023f9a16934b8184fc9f558129a77bed1dd99af2bb7
+        upstream:
+          repo: https://github.com/apple/tree-sitter-pkl
+          revision: 438dc0ddd3785ffa4d173a91fa956e193957d022
+          path: queries/injections.scm
       - name: highlights
         path: pkl/438dc0ddd3785ffa4d173a91fa956e193957d022/highlights.scm
         sha256: ce612cb60cd134b0fd71a391c6d7edbf89995fa27e96dd569433252bdcbe8c1d
@@ -5454,8 +6058,12 @@ grammars:
       revision: bd860a0f57f697162bf28e576674be9c1500db5e
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-po/bd860a0f57f697162bf28e576674be9c1500db5e/queries/injections.scm
+        path: po/bd860a0f57f697162bf28e576674be9c1500db5e/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-po
+          revision: bd860a0f57f697162bf28e576674be9c1500db5e
+          path: queries/injections.scm
       - name: highlights
         path: po/bd860a0f57f697162bf28e576674be9c1500db5e/highlights.scm
         sha256: 079b3686462bf0aece6e6d78cf1e8cde4a435302abbf6b6a0fec562be76ceddd
@@ -5479,14 +6087,26 @@ grammars:
       revision: 73ff874ae4c9e9b45462673cbc0a1e350e2522a7
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-pony/73ff874ae4c9e9b45462673cbc0a1e350e2522a7/queries/tags.scm
+        path: pony/73ff874ae4c9e9b45462673cbc0a1e350e2522a7/tags.scm
         sha256: eb2b8872891850b309a94f28e4a3ad1fd1251a657e7de5b8a736c00106be0836
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-pony
+          revision: 73ff874ae4c9e9b45462673cbc0a1e350e2522a7
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-pony/73ff874ae4c9e9b45462673cbc0a1e350e2522a7/queries/locals.scm
+        path: pony/73ff874ae4c9e9b45462673cbc0a1e350e2522a7/locals.scm
         sha256: 03af63d8407ae27cf1cd31c21d44b973f43c6813befdc807f291ab9b565e70e2
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-pony
+          revision: 73ff874ae4c9e9b45462673cbc0a1e350e2522a7
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-pony/73ff874ae4c9e9b45462673cbc0a1e350e2522a7/queries/injections.scm
+        path: pony/73ff874ae4c9e9b45462673cbc0a1e350e2522a7/injections.scm
         sha256: 6c8d85c2f1f79ead0a09c98f7a7b7219c9e5fa0f1a92d5f401e4e3583690403c
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-pony
+          revision: 73ff874ae4c9e9b45462673cbc0a1e350e2522a7
+          path: queries/injections.scm
       - name: metrics
         path: pony/73ff874ae4c9e9b45462673cbc0a1e350e2522a7/metrics.scm
         sha256: 13f73eb33fcaf03382726057a8d8919b5a93a2700d6cc092944337258d3f7b2d
@@ -5518,8 +6138,12 @@ grammars:
       revision: ef66b151bc2604f431b5668fcec4747db4290e11
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/mfelsche/tree-sitter-ponylang/ef66b151bc2604f431b5668fcec4747db4290e11/queries/locals.scm
+        path: ponylang/ef66b151bc2604f431b5668fcec4747db4290e11/locals.scm
         sha256: 3ed7067b9461473fe61c061d508cfd29400e698b1294220bc68483d826a58310
+        upstream:
+          repo: https://github.com/mfelsche/tree-sitter-ponylang
+          revision: ef66b151bc2604f431b5668fcec4747db4290e11
+          path: queries/locals.scm
       - name: metrics
         path: ponylang/ef66b151bc2604f431b5668fcec4747db4290e11/metrics.scm
         sha256: a08400a8274469896aedb7d7c5175423c9c0d45022d3c7153434df7aa87007c3
@@ -5616,8 +6240,12 @@ grammars:
       location: grammars/prolog
     queries:
       - name: injections
-        url: https://codeberg.org/foxy/tree-sitter-prolog/raw/commit/d8d415f6a1cf80ca138524bcc395810b176d40fa/queries/injections.scm
+        path: prolog/d8d415f6a1cf80ca138524bcc395810b176d40fa/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://codeberg.org/foxy/tree-sitter-prolog
+          revision: d8d415f6a1cf80ca138524bcc395810b176d40fa
+          path: queries/injections.scm
       - name: highlights
         path: prolog/d8d415f6a1cf80ca138524bcc395810b176d40fa/highlights.scm
         sha256: 2488eb230d58c14521a3b3a076862b45a2d5e832387c034ee52d75fceefef586
@@ -5689,8 +6317,12 @@ grammars:
       revision: 09e158cd3650581c0af4c49c2e5b10c4834c8646
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/PRQL/tree-sitter-prql/09e158cd3650581c0af4c49c2e5b10c4834c8646/queries/injections.scm
+        path: prql/09e158cd3650581c0af4c49c2e5b10c4834c8646/injections.scm
         sha256: aaa6a43d53278004cc704577e22259b5cf24c5bc24db00ab9854f08a564abba0
+        upstream:
+          repo: https://github.com/PRQL/tree-sitter-prql
+          revision: 09e158cd3650581c0af4c49c2e5b10c4834c8646
+          path: queries/injections.scm
       - name: tags
         path: prql/09e158cd3650581c0af4c49c2e5b10c4834c8646/tags.scm
         sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
@@ -5774,11 +6406,19 @@ grammars:
       revision: f541f95ffd6852fbbe88636317c613285bc105af
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/postsolar/tree-sitter-purescript/f541f95ffd6852fbbe88636317c613285bc105af/queries/locals.scm
+        path: purescript/f541f95ffd6852fbbe88636317c613285bc105af/locals.scm
         sha256: cde36fc650a7b46cd36a098182efd34ccdbef723ad6d42c744c01a548a59726b
+        upstream:
+          repo: https://github.com/postsolar/tree-sitter-purescript
+          revision: f541f95ffd6852fbbe88636317c613285bc105af
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/postsolar/tree-sitter-purescript/f541f95ffd6852fbbe88636317c613285bc105af/queries/injections.scm
+        path: purescript/f541f95ffd6852fbbe88636317c613285bc105af/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+        upstream:
+          repo: https://github.com/postsolar/tree-sitter-purescript
+          revision: f541f95ffd6852fbbe88636317c613285bc105af
+          path: queries/injections.scm
       - name: imports
         path: purescript/f541f95ffd6852fbbe88636317c613285bc105af/imports.scm
         sha256: 5b13cd44b72bca4effb1546cebe167e542f59f094d27f8620443f4543dc10e8d
@@ -5798,8 +6438,12 @@ grammars:
       revision: c57e00865a1a6f1cca83340d6dad91f13df55479
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-qmldir/c57e00865a1a6f1cca83340d6dad91f13df55479/queries/injections.scm
+        path: qmldir/c57e00865a1a6f1cca83340d6dad91f13df55479/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-qmldir
+          revision: c57e00865a1a6f1cca83340d6dad91f13df55479
+          path: queries/injections.scm
       - name: highlights
         path: qmldir/c57e00865a1a6f1cca83340d6dad91f13df55479/highlights.scm
         sha256: 685ad733c27f453dc3135ecbf3757f7cbae10067618e671cbe3b1e45678d4377
@@ -5815,8 +6459,12 @@ grammars:
       revision: de96ed62abded51fcdfcbeaaa120e0dd0d20c697
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/yuja/tree-sitter-qmljs/de96ed62abded51fcdfcbeaaa120e0dd0d20c697/queries/locals.scm
+        path: qmljs/de96ed62abded51fcdfcbeaaa120e0dd0d20c697/locals.scm
         sha256: e406a9ce72569e7a860af7d6cf3e64bbf5fad471354961e9d4d4ce7d55a24563
+        upstream:
+          repo: https://github.com/yuja/tree-sitter-qmljs
+          revision: de96ed62abded51fcdfcbeaaa120e0dd0d20c697
+          path: queries/locals.scm
       - name: tags
         path: qmljs/de96ed62abded51fcdfcbeaaa120e0dd0d20c697/tags.scm
         sha256: 9b73f59235b18c7e2a9a01c2033596875e837274c459231284d71a79e97dfd2f
@@ -5882,11 +6530,19 @@ grammars:
       revision: b3cbbde75ce2de3079e33c7fe90bd41b1d45be48
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/6cdh/tree-sitter-racket/b3cbbde75ce2de3079e33c7fe90bd41b1d45be48/queries/tags.scm
+        path: racket/b3cbbde75ce2de3079e33c7fe90bd41b1d45be48/tags.scm
         sha256: 511fbd38c63137017b1e4902c5bc8ce397afbc07cfd3f9771060b5f177345bc6
+        upstream:
+          repo: https://github.com/6cdh/tree-sitter-racket
+          revision: b3cbbde75ce2de3079e33c7fe90bd41b1d45be48
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/6cdh/tree-sitter-racket/b3cbbde75ce2de3079e33c7fe90bd41b1d45be48/queries/locals.scm
+        path: racket/b3cbbde75ce2de3079e33c7fe90bd41b1d45be48/locals.scm
         sha256: 5292c54f48a77037e73cdbdc96f3b6611d513933175f2f2a4a1cd257d36e84d4
+        upstream:
+          repo: https://github.com/6cdh/tree-sitter-racket
+          revision: b3cbbde75ce2de3079e33c7fe90bd41b1d45be48
+          path: queries/locals.scm
       - name: highlights
         path: racket/b3cbbde75ce2de3079e33c7fe90bd41b1d45be48/highlights.scm
         sha256: 3281e134c950260b0ef9cb5169e40dfe9cb24937490de3cbcedf5147ee8272ea
@@ -5910,8 +6566,12 @@ grammars:
       revision: f6d81bf7a4599c77388035439cf5801cd461ff77
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/alephium/tree-sitter-ralph/f6d81bf7a4599c77388035439cf5801cd461ff77/queries/injections.scm
+        path: ralph/f6d81bf7a4599c77388035439cf5801cd461ff77/injections.scm
         sha256: 8f60a015becd1e4b697518251ed79f6eaaf0717f0bd7f9a1b0cc5c94fb018f83
+        upstream:
+          repo: https://github.com/alephium/tree-sitter-ralph
+          revision: f6d81bf7a4599c77388035439cf5801cd461ff77
+          path: queries/injections.scm
       - name: tags
         path: ralph/f6d81bf7a4599c77388035439cf5801cd461ff77/tags.scm
         sha256: abec7fd0d18501aa7fd834795c3e020ec44bbd3876a444e52721822d9854e4cc
@@ -5931,8 +6591,12 @@ grammars:
       revision: e735c6881d8b475aaa4ef8f0a2bdfd825b438143
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/Fymyte/tree-sitter-rasi/e735c6881d8b475aaa4ef8f0a2bdfd825b438143/queries/locals.scm
+        path: rasi/e735c6881d8b475aaa4ef8f0a2bdfd825b438143/locals.scm
         sha256: 89f153ae0b10593128db0df8050916076a3f350b868b3d9643e3d9f4b481b61c
+        upstream:
+          repo: https://github.com/Fymyte/tree-sitter-rasi
+          revision: e735c6881d8b475aaa4ef8f0a2bdfd825b438143
+          path: queries/locals.scm
       - name: imports
         path: rasi/e735c6881d8b475aaa4ef8f0a2bdfd825b438143/imports.scm
         sha256: 79720b1ddeecaf3dd8187a5d48f1087875427f004ade01164fb79ea4315d45dd
@@ -5960,8 +6624,12 @@ grammars:
       revision: d4664e409caaea12f73c9525484e3cf88b1cf718
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/tris203/tree-sitter-razor/d4664e409caaea12f73c9525484e3cf88b1cf718/queries/injections.scm
+        path: razor/d4664e409caaea12f73c9525484e3cf88b1cf718/injections.scm
         sha256: 2108017d815becdcbfa380f91eb5b99876148b6b2032da4ee89601f7bdc846b2
+        upstream:
+          repo: https://github.com/tris203/tree-sitter-razor
+          revision: d4664e409caaea12f73c9525484e3cf88b1cf718
+          path: queries/injections.scm
       - name: tags
         path: razor/d4664e409caaea12f73c9525484e3cf88b1cf718/tags.scm
         sha256: 6150212275eac94f8db1c1ee259430656118df85962842be20f882512b108f2a
@@ -5998,8 +6666,12 @@ grammars:
       revision: ff2d91789c0edec421b5c51bad79f59a2abfa81e
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/joker1007/tree-sitter-rbs/ff2d91789c0edec421b5c51bad79f59a2abfa81e/queries/injections.scm
+        path: rbs/ff2d91789c0edec421b5c51bad79f59a2abfa81e/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+        upstream:
+          repo: https://github.com/joker1007/tree-sitter-rbs
+          revision: ff2d91789c0edec421b5c51bad79f59a2abfa81e
+          path: queries/injections.scm
       - name: metrics
         path: rbs/ff2d91789c0edec421b5c51bad79f59a2abfa81e/metrics.scm
         sha256: 7753ed64ce87361472dc36da4d6b0ae61f85d57dba70930103d598446d801f68
@@ -6031,11 +6703,19 @@ grammars:
       revision: c18a3c2f4b6665e35b7e50d6048ea3cff770c572
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-re2c/c18a3c2f4b6665e35b7e50d6048ea3cff770c572/queries/locals.scm
+        path: re2c/c18a3c2f4b6665e35b7e50d6048ea3cff770c572/locals.scm
         sha256: 71fac3124f6902fe41482fea2846b72ac141da752f6756382e4a390f1a570e8a
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-re2c
+          revision: c18a3c2f4b6665e35b7e50d6048ea3cff770c572
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-re2c/c18a3c2f4b6665e35b7e50d6048ea3cff770c572/queries/injections.scm
+        path: re2c/c18a3c2f4b6665e35b7e50d6048ea3cff770c572/injections.scm
         sha256: f5001c3895cf76198308a0bf19dc99b8365744b0f93a6ec9ec0dbce3c4f9fa20
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-re2c
+          revision: c18a3c2f4b6665e35b7e50d6048ea3cff770c572
+          path: queries/injections.scm
       - name: imports
         path: re2c/c18a3c2f4b6665e35b7e50d6048ea3cff770c572/imports.scm
         sha256: 37014b2baf910c9906b0a06501e18994f1cd8db4b61c4f269b1c1a0cd0cb2944
@@ -6063,8 +6743,12 @@ grammars:
       revision: 6b744c527aebd12e46a5ecb3aebdb8d621a8e83e
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-readline/6b744c527aebd12e46a5ecb3aebdb8d621a8e83e/queries/injections.scm
+        path: readline/6b744c527aebd12e46a5ecb3aebdb8d621a8e83e/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-readline
+          revision: 6b744c527aebd12e46a5ecb3aebdb8d621a8e83e
+          path: queries/injections.scm
       - name: imports
         path: readline/6b744c527aebd12e46a5ecb3aebdb8d621a8e83e/imports.scm
         sha256: 4ebdc0c623b54f5b31ba5f5bd4c62bcee0f394aaeac72fbeb2dd3fefecd43ab3
@@ -6094,11 +6778,19 @@ grammars:
       generate: true
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/Goldziher/tree-sitter-language-pack/ea13cc93ba9fd41d3af6aa8f00061df0ad255965/grammars/reason/queries/locals.scm
+        path: reason/ea13cc93ba9fd41d3af6aa8f00061df0ad255965/locals.scm
         sha256: 1b72fcf1e8157eb5d41d7abe718211716ad997a408afba1b7a7263d39b26d342
+        upstream:
+          repo: https://github.com/Goldziher/tree-sitter-language-pack
+          revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
+          path: grammars/reason/queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/Goldziher/tree-sitter-language-pack/ea13cc93ba9fd41d3af6aa8f00061df0ad255965/grammars/reason/queries/injections.scm
+        path: reason/ea13cc93ba9fd41d3af6aa8f00061df0ad255965/injections.scm
         sha256: ef6f7fbed43a398ca0bbe02839cafd1eb1f2e2f8990fbe714391d0e8609e0926
+        upstream:
+          repo: https://github.com/Goldziher/tree-sitter-language-pack
+          revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
+          path: grammars/reason/queries/injections.scm
       - name: highlights
         path: reason/ea13cc93ba9fd41d3af6aa8f00061df0ad255965/highlights.scm
         sha256: f3463724385ce870fab362150ab9ff3f388a88c0aa581af7d82f5400a5feadc5
@@ -6114,8 +6806,12 @@ grammars:
       revision: da2a1f63cd877efb05d56de61fe516e90012b9a7
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/FallenAngel97/tree-sitter-rego/da2a1f63cd877efb05d56de61fe516e90012b9a7/queries/locals.scm
+        path: rego/da2a1f63cd877efb05d56de61fe516e90012b9a7/locals.scm
         sha256: ea4ad98da142ab77ac094ea9780daa19f57a0eceb9a8b6614bd85063218d0c90
+        upstream:
+          repo: https://github.com/FallenAngel97/tree-sitter-rego
+          revision: da2a1f63cd877efb05d56de61fe516e90012b9a7
+          path: queries/locals.scm
       - name: highlights
         path: rego/da2a1f63cd877efb05d56de61fe516e90012b9a7/highlights.scm
         sha256: 610e253cd8988590187cfc88d23351dbb45310b809db4c2f39aa77bc654fa53b
@@ -6131,11 +6827,19 @@ grammars:
       revision: d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/rescript-lang/tree-sitter-rescript/d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7/queries/locals.scm
+        path: rescript/d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7/locals.scm
         sha256: 1b72fcf1e8157eb5d41d7abe718211716ad997a408afba1b7a7263d39b26d342
+        upstream:
+          repo: https://github.com/rescript-lang/tree-sitter-rescript
+          revision: d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/rescript-lang/tree-sitter-rescript/d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7/queries/injections.scm
+        path: rescript/d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7/injections.scm
         sha256: 71b604e8b31ca74b77ace81e22b942ad0a543bf417110868cb7e37081c972c89
+        upstream:
+          repo: https://github.com/rescript-lang/tree-sitter-rescript
+          revision: d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7
+          path: queries/injections.scm
       - name: metrics
         path: rescript/d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7/metrics.scm
         sha256: b7492f5035d557a9b7c358fa685bdd614baeda2d7128b0b1ab4609f207e630db
@@ -6182,11 +6886,19 @@ grammars:
       location: packages/tree-sitter
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/Ripple-TS/ripple/49762f0a63de0d1845fcd2e6632639c095995336/packages/tree-sitter/queries/locals.scm
+        path: ripple/49762f0a63de0d1845fcd2e6632639c095995336/locals.scm
         sha256: abae7729bf5bcaba46c451ba0feb6edf92052d72c4958c7fef84e1e74778c0ec
+        upstream:
+          repo: https://github.com/Ripple-TS/ripple
+          revision: 49762f0a63de0d1845fcd2e6632639c095995336
+          path: packages/tree-sitter/queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/Ripple-TS/ripple/49762f0a63de0d1845fcd2e6632639c095995336/packages/tree-sitter/queries/injections.scm
+        path: ripple/49762f0a63de0d1845fcd2e6632639c095995336/injections.scm
         sha256: 58a72fc0697d14f947236ddd5a8a8d843d9e5856acd3e8b4d2cda0937b9e1c5e
+        upstream:
+          repo: https://github.com/Ripple-TS/ripple
+          revision: 49762f0a63de0d1845fcd2e6632639c095995336
+          path: packages/tree-sitter/queries/injections.scm
       - name: tags
         path: ripple/49762f0a63de0d1845fcd2e6632639c095995336/tags.scm
         sha256: a392d195c9ed7f0c6d3840a782d44fa22434983dfb8738af77982d0c155f8e28
@@ -6214,8 +6926,12 @@ grammars:
       revision: 1a74dc0ed731ad07db39f063e2c5a6fe528cae7f
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/bamonroe/tree-sitter-rnoweb/1a74dc0ed731ad07db39f063e2c5a6fe528cae7f/queries/injections.scm
+        path: rnoweb/1a74dc0ed731ad07db39f063e2c5a6fe528cae7f/injections.scm
         sha256: 6921d14bd659151b43efd6307399c9dc602908f9bf59fdd4c9ef06950c33ea4c
+        upstream:
+          repo: https://github.com/bamonroe/tree-sitter-rnoweb
+          revision: 1a74dc0ed731ad07db39f063e2c5a6fe528cae7f
+          path: queries/injections.scm
       - name: highlights
         path: rnoweb/1a74dc0ed731ad07db39f063e2c5a6fe528cae7f/highlights.scm
         sha256: 7b03584eb02886621d8441d12c05845fd10db3154aee08bf334ef9f776b05d3c
@@ -6239,8 +6955,12 @@ grammars:
       revision: 0c066107e3548de79316a6a4ec771e2f7cf7c468
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/opa-oz/tree-sitter-robots-txt/0c066107e3548de79316a6a4ec771e2f7cf7c468/queries/injections.scm
+        path: robots_txt/0c066107e3548de79316a6a4ec771e2f7cf7c468/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/opa-oz/tree-sitter-robots-txt
+          revision: 0c066107e3548de79316a6a4ec771e2f7cf7c468
+          path: queries/injections.scm
       - name: highlights
         path: robots_txt/0c066107e3548de79316a6a4ec771e2f7cf7c468/highlights.scm
         sha256: 7811fd2c4e25eec4d7f7c42f116fa0c4b49db6a569c4121c6338fe1a6f5537d4
@@ -6256,14 +6976,26 @@ grammars:
       revision: 40e52f343f1b1f270d6ecb2ca898ca9b8cba6936
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/faldor20/tree-sitter-roc/40e52f343f1b1f270d6ecb2ca898ca9b8cba6936/queries/tags.scm
+        path: roc/40e52f343f1b1f270d6ecb2ca898ca9b8cba6936/tags.scm
         sha256: a3d0d63f1f449aa937c58e89e086e57c1e51f43c8c5988fee5d411ad6dbd7a6b
+        upstream:
+          repo: https://github.com/faldor20/tree-sitter-roc
+          revision: 40e52f343f1b1f270d6ecb2ca898ca9b8cba6936
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/faldor20/tree-sitter-roc/40e52f343f1b1f270d6ecb2ca898ca9b8cba6936/queries/locals.scm
+        path: roc/40e52f343f1b1f270d6ecb2ca898ca9b8cba6936/locals.scm
         sha256: ba9869a87c99d6d9af91a03d79610a0f291ac58b6f05e409cdcb16a90592142d
+        upstream:
+          repo: https://github.com/faldor20/tree-sitter-roc
+          revision: 40e52f343f1b1f270d6ecb2ca898ca9b8cba6936
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/faldor20/tree-sitter-roc/40e52f343f1b1f270d6ecb2ca898ca9b8cba6936/queries/injections.scm
+        path: roc/40e52f343f1b1f270d6ecb2ca898ca9b8cba6936/injections.scm
         sha256: 542f683f040768c314d80cba6e9bfde0f6c3363d496f72372e5fc9648babe69c
+        upstream:
+          repo: https://github.com/faldor20/tree-sitter-roc
+          revision: 40e52f343f1b1f270d6ecb2ca898ca9b8cba6936
+          path: queries/injections.scm
       - name: metrics
         path: roc/40e52f343f1b1f270d6ecb2ca898ca9b8cba6936/metrics.scm
         sha256: fe5a3cb9f050a4d39bb604219355323277ee52c99be26643b9d060d2ea3005c8
@@ -6283,11 +7015,19 @@ grammars:
       revision: 78938553b93075e638035f624973083451b29055
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-ron/78938553b93075e638035f624973083451b29055/queries/locals.scm
+        path: ron/78938553b93075e638035f624973083451b29055/locals.scm
         sha256: 2381e004f959ca64548c10611eee35b38979ed8c90759788fbebf193e0cd0653
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-ron
+          revision: 78938553b93075e638035f624973083451b29055
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-ron/78938553b93075e638035f624973083451b29055/queries/injections.scm
+        path: ron/78938553b93075e638035f624973083451b29055/injections.scm
         sha256: 6c8d85c2f1f79ead0a09c98f7a7b7219c9e5fa0f1a92d5f401e4e3583690403c
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-ron
+          revision: 78938553b93075e638035f624973083451b29055
+          path: queries/injections.scm
       - name: highlights
         path: ron/78938553b93075e638035f624973083451b29055/highlights.scm
         sha256: 422b8630c2a376b1dd7f389752c91d78e6dcc08669a46650f20b1f55606e7de5
@@ -6337,8 +7077,12 @@ grammars:
       revision: a1499c58d4692ec5bc0faed790b4e90ab0fb8996
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/rshtml/tree-sitter-rshtml/a1499c58d4692ec5bc0faed790b4e90ab0fb8996/queries/injections.scm
+        path: rshtml/a1499c58d4692ec5bc0faed790b4e90ab0fb8996/injections.scm
         sha256: 8d7ca287eb6d6faea12bc0325e732ba4523906b41ef8d3ed4fc646a0bb3972c7
+        upstream:
+          repo: https://github.com/rshtml/tree-sitter-rshtml
+          revision: a1499c58d4692ec5bc0faed790b4e90ab0fb8996
+          path: queries/injections.scm
       - name: imports
         path: rshtml/a1499c58d4692ec5bc0faed790b4e90ab0fb8996/imports.scm
         sha256: bfb1e9af0485f6b738249b5f2f8a8e7b7c9154f960b0e11c300338881e50c718
@@ -6383,8 +7127,12 @@ grammars:
       revision: cf85bbd5da0c5ad243301d889c7f84d790a4cae4
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/2004Scape/tree-sitter-runescript/cf85bbd5da0c5ad243301d889c7f84d790a4cae4/queries/injections.scm
+        path: runescript/cf85bbd5da0c5ad243301d889c7f84d790a4cae4/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://github.com/2004Scape/tree-sitter-runescript
+          revision: cf85bbd5da0c5ad243301d889c7f84d790a4cae4
+          path: queries/injections.scm
       - name: highlights
         path: runescript/cf85bbd5da0c5ad243301d889c7f84d790a4cae4/highlights.scm
         sha256: 1a1bacb0ea4467bd8531d1fddcb0ac191361e65d9d61dd379ecdd518aca52155
@@ -6531,8 +7279,12 @@ grammars:
       revision: ad3da4e8f7fd72dcc5e93a6b89822c59a7cd10ff
     queries:
       - name: injections
-        url: https://codeberg.org/kpbaks/tree-sitter-shellcheckrc/raw/commit/ad3da4e8f7fd72dcc5e93a6b89822c59a7cd10ff/queries/injections.scm
+        path: shellcheckrc/ad3da4e8f7fd72dcc5e93a6b89822c59a7cd10ff/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+        upstream:
+          repo: https://codeberg.org/kpbaks/tree-sitter-shellcheckrc
+          revision: ad3da4e8f7fd72dcc5e93a6b89822c59a7cd10ff
+          path: queries/injections.scm
       - name: imports
         path: shellcheckrc/ad3da4e8f7fd72dcc5e93a6b89822c59a7cd10ff/imports.scm
         sha256: d1ce5518f6a8b15f095b2eabf548f35057d7f47bea7b3ef0024406dbbd9dec92
@@ -6599,11 +7351,19 @@ grammars:
       revision: d4ff7e388eb271c04662f2176c08548c9c51078f
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/theoo/tree-sitter-slim/d4ff7e388eb271c04662f2176c08548c9c51078f/queries/locals.scm
+        path: slim/d4ff7e388eb271c04662f2176c08548c9c51078f/locals.scm
         sha256: e2789abc973c2c15266c6c1a5079cb9120a53063c1f13ad8e909dccf21dddea5
+        upstream:
+          repo: https://github.com/theoo/tree-sitter-slim
+          revision: d4ff7e388eb271c04662f2176c08548c9c51078f
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/theoo/tree-sitter-slim/d4ff7e388eb271c04662f2176c08548c9c51078f/queries/injections.scm
+        path: slim/d4ff7e388eb271c04662f2176c08548c9c51078f/injections.scm
         sha256: 82e3ef9e149a677fce70caa345ea84ea6fe6ae4f3ee8f1e1e7b75a7a3e287c74
+        upstream:
+          repo: https://github.com/theoo/tree-sitter-slim
+          revision: d4ff7e388eb271c04662f2176c08548c9c51078f
+          path: queries/injections.scm
       - name: highlights
         path: slim/d4ff7e388eb271c04662f2176c08548c9c51078f/highlights.scm
         sha256: 52897bfa8d97ca515e65b8f51ca00e6c5910e6a4f3db574316a52eb470d9cf20
@@ -6669,8 +7429,12 @@ grammars:
       revision: e14f62169145d9661c1ab16790f527770d157bb8
     queries:
       - name: tags
-        url: https://git.sr.ht/~xguerin/tree-sitter-slisp/blob/e14f62169145d9661c1ab16790f527770d157bb8/queries/tags.scm
+        path: slisp/e14f62169145d9661c1ab16790f527770d157bb8/tags.scm
         sha256: 769ef6ab5001e76de3138fdde2d81329ca7ffeff5f7ab15fbdf7ceadb4957348
+        upstream:
+          repo: https://git.sr.ht/~xguerin/tree-sitter-slisp
+          revision: e14f62169145d9661c1ab16790f527770d157bb8
+          path: queries/tags.scm
       - name: highlights
         path: slisp/e14f62169145d9661c1ab16790f527770d157bb8/highlights.scm
         sha256: 3dc29db7cd27e6f2edc074de06d35202ffc6eba762adc72761c775615862d140
@@ -6686,11 +7450,19 @@ grammars:
       revision: fdfa6a1febc43c7467aa7e937b87b607956f2346
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-smali/fdfa6a1febc43c7467aa7e937b87b607956f2346/queries/locals.scm
+        path: smali/fdfa6a1febc43c7467aa7e937b87b607956f2346/locals.scm
         sha256: 6410478a47636572aac95638d6232cedfb4c32ce0d7692b7bf621b7c22708458
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-smali
+          revision: fdfa6a1febc43c7467aa7e937b87b607956f2346
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-smali/fdfa6a1febc43c7467aa7e937b87b607956f2346/queries/injections.scm
+        path: smali/fdfa6a1febc43c7467aa7e937b87b607956f2346/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-smali
+          revision: fdfa6a1febc43c7467aa7e937b87b607956f2346
+          path: queries/injections.scm
       - name: imports
         path: smali/fdfa6a1febc43c7467aa7e937b87b607956f2346/imports.scm
         sha256: 8436c7cbf51ce7cb4aa3c6ed88918c8fe68983255face6f9f15f36acfe072635
@@ -6817,11 +7589,19 @@ grammars:
       revision: 048fe686cb1fde267243739b8bdbec8fc3a55272
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/JoranHonig/tree-sitter-solidity/048fe686cb1fde267243739b8bdbec8fc3a55272/queries/tags.scm
+        path: solidity/048fe686cb1fde267243739b8bdbec8fc3a55272/tags.scm
         sha256: 21057fc777d90cba70cb26f1f3df66214ac6f488e06ca17e0233e20678c3ece8
+        upstream:
+          repo: https://github.com/JoranHonig/tree-sitter-solidity
+          revision: 048fe686cb1fde267243739b8bdbec8fc3a55272
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/JoranHonig/tree-sitter-solidity/048fe686cb1fde267243739b8bdbec8fc3a55272/queries/locals.scm
+        path: solidity/048fe686cb1fde267243739b8bdbec8fc3a55272/locals.scm
         sha256: 4cb184ece9f6e725e2365451a119596768c8c6d1080bddacd07f6b50e5eacb31
+        upstream:
+          repo: https://github.com/JoranHonig/tree-sitter-solidity
+          revision: 048fe686cb1fde267243739b8bdbec8fc3a55272
+          path: queries/locals.scm
       - name: metrics
         path: solidity/048fe686cb1fde267243739b8bdbec8fc3a55272/metrics.scm
         sha256: 4a5f5482b48839c579a6e11dc04fe1fa2a5d799e9a948a93c35806fbdb9be2a9
@@ -6953,11 +7733,19 @@ grammars:
       revision: a4e4645651f86d6684c15dfa9931b7841dc52a66
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jzelinskie/tree-sitter-spicedb/a4e4645651f86d6684c15dfa9931b7841dc52a66/queries/tags.scm
+        path: spicedb/a4e4645651f86d6684c15dfa9931b7841dc52a66/tags.scm
         sha256: 552f491226aa4c4817514b25f5f329fd0f97ae54aa2b01316a75c89f044b7c2a
+        upstream:
+          repo: https://github.com/jzelinskie/tree-sitter-spicedb
+          revision: a4e4645651f86d6684c15dfa9931b7841dc52a66
+          path: queries/tags.scm
       - name: injections
-        url: https://raw.githubusercontent.com/jzelinskie/tree-sitter-spicedb/a4e4645651f86d6684c15dfa9931b7841dc52a66/queries/injections.scm
+        path: spicedb/a4e4645651f86d6684c15dfa9931b7841dc52a66/injections.scm
         sha256: 4cfc281d10fb61a1950e22f0b217d3540741e5754dad91f0adf520569d4c296c
+        upstream:
+          repo: https://github.com/jzelinskie/tree-sitter-spicedb
+          revision: a4e4645651f86d6684c15dfa9931b7841dc52a66
+          path: queries/injections.scm
       - name: highlights
         path: spicedb/a4e4645651f86d6684c15dfa9931b7841dc52a66/highlights.scm
         sha256: 265fae8e4ec155e4678ff9fd550cc2fc20e422f5b5f3cd213979d6085502a0db
@@ -7047,11 +7835,19 @@ grammars:
       revision: 072c969749e66f000dba35a33c387650e203e96e
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-squirrel/072c969749e66f000dba35a33c387650e203e96e/queries/locals.scm
+        path: squirrel/072c969749e66f000dba35a33c387650e203e96e/locals.scm
         sha256: c2d9261012bb774fb6c6a371ea8b1ec1f88906fbfcce8c60f433e3f91278c111
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-squirrel
+          revision: 072c969749e66f000dba35a33c387650e203e96e
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-squirrel/072c969749e66f000dba35a33c387650e203e96e/queries/injections.scm
+        path: squirrel/072c969749e66f000dba35a33c387650e203e96e/injections.scm
         sha256: af0c26479f7d14dbf7ca880cf394522742261ba6a3b8cec393d9d458021b6668
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-squirrel
+          revision: 072c969749e66f000dba35a33c387650e203e96e
+          path: queries/injections.scm
       - name: tags
         path: squirrel/072c969749e66f000dba35a33c387650e203e96e/tags.scm
         sha256: 2b36d595e46d5d1731b95124a3005868c516022fa0c33eba8c521ff2b6d1d938
@@ -7098,11 +7894,19 @@ grammars:
       location: grammars/stan
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/WardBrian/tree-sitter-stan/5cb0af258b56a422da16eb372b1bbe422f136e52/queries/tags.scm
+        path: stan/5cb0af258b56a422da16eb372b1bbe422f136e52/tags.scm
         sha256: 464137d84a0cc6f6cc7eb14bbda0d2d519f852414d67444387ba8bd42f11a8bc
+        upstream:
+          repo: https://github.com/WardBrian/tree-sitter-stan
+          revision: 5cb0af258b56a422da16eb372b1bbe422f136e52
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/WardBrian/tree-sitter-stan/5cb0af258b56a422da16eb372b1bbe422f136e52/queries/locals.scm
+        path: stan/5cb0af258b56a422da16eb372b1bbe422f136e52/locals.scm
         sha256: a810fdbc37d367d518c3dd9d95ed4eac8dcf8a26e17e944e3953a65cb654d7f7
+        upstream:
+          repo: https://github.com/WardBrian/tree-sitter-stan
+          revision: 5cb0af258b56a422da16eb372b1bbe422f136e52
+          path: queries/locals.scm
       - name: metrics
         path: stan/5cb0af258b56a422da16eb372b1bbe422f136e52/metrics.scm
         sha256: 23ac50cb000838a79507ef45814f05bd624666e352ea4e25a8eb333695fdd736
@@ -7140,11 +7944,19 @@ grammars:
       revision: bba07bd4d41835e3e5f456a9603ce601b1be1937
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/manueldiagostino/tree-sitter-strictdoc/bba07bd4d41835e3e5f456a9603ce601b1be1937/queries/tags.scm
+        path: strictdoc/bba07bd4d41835e3e5f456a9603ce601b1be1937/tags.scm
         sha256: 0b440c2aa98a023b28796d545eb2a4f3f8b84567e521e55475552bad81cf8a98
+        upstream:
+          repo: https://github.com/manueldiagostino/tree-sitter-strictdoc
+          revision: bba07bd4d41835e3e5f456a9603ce601b1be1937
+          path: queries/tags.scm
       - name: injections
-        url: https://raw.githubusercontent.com/manueldiagostino/tree-sitter-strictdoc/bba07bd4d41835e3e5f456a9603ce601b1be1937/queries/injections.scm
+        path: strictdoc/bba07bd4d41835e3e5f456a9603ce601b1be1937/injections.scm
         sha256: be6ad36e9837730d8881416f2f6f8b6b1a724d27d1f7d9ceff881b73452fb1be
+        upstream:
+          repo: https://github.com/manueldiagostino/tree-sitter-strictdoc
+          revision: bba07bd4d41835e3e5f456a9603ce601b1be1937
+          path: queries/injections.scm
       - name: highlights
         path: strictdoc/bba07bd4d41835e3e5f456a9603ce601b1be1937/highlights.scm
         sha256: e90d9ee666af256ea45e4ac218fc30b170d9c06b9d78599a457658161cd24747
@@ -7189,8 +8001,12 @@ grammars:
       location: crates/tree-sitter-styx
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/bearcove/styx/51feb2a67f211e806e5e2764bc5c06738a6c40d7/crates/tree-sitter-styx/queries/injections.scm
+        path: styx/51feb2a67f211e806e5e2764bc5c06738a6c40d7/injections.scm
         sha256: 77d0f23ab54e5168a537039e8e39e49a24665e5c2445c81597ed1fa9a0189df0
+        upstream:
+          repo: https://github.com/bearcove/styx
+          revision: 51feb2a67f211e806e5e2764bc5c06738a6c40d7
+          path: crates/tree-sitter-styx/queries/injections.scm
       - name: highlights
         path: styx/51feb2a67f211e806e5e2764bc5c06738a6c40d7/highlights.scm
         sha256: 394361c567f750a89f5a2665fd8b11b2a2641aa9af2fabc9d08eeda6ccf9b5f0
@@ -7214,11 +8030,19 @@ grammars:
       revision: 2b03ff49dd19b046add072d0861c4d1ca8a384c8
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/madskjeldgaard/tree-sitter-supercollider/2b03ff49dd19b046add072d0861c4d1ca8a384c8/queries/locals.scm
+        path: supercollider/2b03ff49dd19b046add072d0861c4d1ca8a384c8/locals.scm
         sha256: 145433cc1cab3af49d0ac1f10c000783e01d36eb5ee3a3f221a493f11d01967c
+        upstream:
+          repo: https://github.com/madskjeldgaard/tree-sitter-supercollider
+          revision: 2b03ff49dd19b046add072d0861c4d1ca8a384c8
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/madskjeldgaard/tree-sitter-supercollider/2b03ff49dd19b046add072d0861c4d1ca8a384c8/queries/injections.scm
+        path: supercollider/2b03ff49dd19b046add072d0861c4d1ca8a384c8/injections.scm
         sha256: 54e69a34df675a26262747c95a30ef305097b7d452c99c7cfb9ce6bedf50afc5
+        upstream:
+          repo: https://github.com/madskjeldgaard/tree-sitter-supercollider
+          revision: 2b03ff49dd19b046add072d0861c4d1ca8a384c8
+          path: queries/injections.scm
       - name: tags
         path: supercollider/2b03ff49dd19b046add072d0861c4d1ca8a384c8/tags.scm
         sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
@@ -7251,8 +8075,12 @@ grammars:
       location: tree-sitter-superhtml
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/kristoff-it/superhtml/b00f3d25e7e8103d18c08961ca39be7c282923ed/tree-sitter-superhtml/queries/injections.scm
+        path: superhtml/b00f3d25e7e8103d18c08961ca39be7c282923ed/injections.scm
         sha256: 6faa29537e952ee444aaa6ac00f72956d13f65616aade74bd665f5ac405f9c32
+        upstream:
+          repo: https://github.com/kristoff-it/superhtml
+          revision: b00f3d25e7e8103d18c08961ca39be7c282923ed
+          path: tree-sitter-superhtml/queries/injections.scm
       - name: highlights
         path: superhtml/b00f3d25e7e8103d18c08961ca39be7c282923ed/highlights.scm
         sha256: 9c58dffdf18189d218cdfcba9c2a3c8fa5100273a97ad5b6661fe46ac04cd467
@@ -7290,11 +8118,19 @@ grammars:
       revision: ae5199db47757f785e43a14b332118a5474de1a2
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-svelte/ae5199db47757f785e43a14b332118a5474de1a2/queries/locals.scm
+        path: svelte/ae5199db47757f785e43a14b332118a5474de1a2/locals.scm
         sha256: 6928e1e9b85792862f41c8a0f92e872ff2d7a0c94b8f7c77fbac70bb3a01c1a2
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-svelte
+          revision: ae5199db47757f785e43a14b332118a5474de1a2
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-svelte/ae5199db47757f785e43a14b332118a5474de1a2/queries/injections.scm
+        path: svelte/ae5199db47757f785e43a14b332118a5474de1a2/injections.scm
         sha256: 78cc392ede48e5dbc53e616372c395b35f143e7e9a4c48c6fc7b0dbc8a02d4d6
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-svelte
+          revision: ae5199db47757f785e43a14b332118a5474de1a2
+          path: queries/injections.scm
       - name: highlights
         path: svelte/ae5199db47757f785e43a14b332118a5474de1a2/highlights.scm
         sha256: a0a8162790d6747bb2a06115bc046d389a4ba0e9fb6ceddb9e0df1b8c79605d4
@@ -7327,11 +8163,19 @@ grammars:
       revision: 9b7845ce06ecb38b040c3940970b4fd0adc331d1
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/FuelLabs/tree-sitter-sway/9b7845ce06ecb38b040c3940970b4fd0adc331d1/queries/locals.scm
+        path: sway/9b7845ce06ecb38b040c3940970b4fd0adc331d1/locals.scm
         sha256: a063484697fc06f9005acca65627348403f8c9d4b0a5444cbef051f72bcc595e
+        upstream:
+          repo: https://github.com/FuelLabs/tree-sitter-sway
+          revision: 9b7845ce06ecb38b040c3940970b4fd0adc331d1
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/FuelLabs/tree-sitter-sway/9b7845ce06ecb38b040c3940970b4fd0adc331d1/queries/injections.scm
+        path: sway/9b7845ce06ecb38b040c3940970b4fd0adc331d1/injections.scm
         sha256: 7a2a5f9b28dbde596ea955639ab0905705940cf9c2dcc370b54e4f491172b97a
+        upstream:
+          repo: https://github.com/FuelLabs/tree-sitter-sway
+          revision: 9b7845ce06ecb38b040c3940970b4fd0adc331d1
+          path: queries/injections.scm
       - name: tags
         path: sway/9b7845ce06ecb38b040c3940970b4fd0adc331d1/tags.scm
         sha256: 0601b06b827f82d7738a35ac549946b1aaf7d1c7a7e4e21fca364bc1b3d11671
@@ -7397,11 +8241,19 @@ grammars:
       revision: a1aebaae2a5da123830152a37ebeeff02f9e8d3b
     queries:
       - name: tags
-        url: https://gitlab.com/nomograph/tree-sitter-sysml/-/raw/a1aebaae2a5da123830152a37ebeeff02f9e8d3b/queries/tags.scm
+        path: sysml/a1aebaae2a5da123830152a37ebeeff02f9e8d3b/tags.scm
         sha256: a0d21388c826c47d5bb61cfb1dbcf7485e37977b3464d6db026ced63e427cd6c
+        upstream:
+          repo: https://gitlab.com/nomograph/tree-sitter-sysml
+          revision: a1aebaae2a5da123830152a37ebeeff02f9e8d3b
+          path: queries/tags.scm
       - name: locals
-        url: https://gitlab.com/nomograph/tree-sitter-sysml/-/raw/a1aebaae2a5da123830152a37ebeeff02f9e8d3b/queries/locals.scm
+        path: sysml/a1aebaae2a5da123830152a37ebeeff02f9e8d3b/locals.scm
         sha256: ba3c5b4895245a3f2c28075e58edbbe25f0003d3bb4fbaee0aa6b715280612e4
+        upstream:
+          repo: https://gitlab.com/nomograph/tree-sitter-sysml
+          revision: a1aebaae2a5da123830152a37ebeeff02f9e8d3b
+          path: queries/locals.scm
       - name: highlights
         path: sysml/a1aebaae2a5da123830152a37ebeeff02f9e8d3b/highlights.scm
         sha256: 5cc3df68b354dfd93bf61df1987c253066ffdd7e4944ee0cbc0681713443c320
@@ -7428,8 +8280,12 @@ grammars:
       revision: f2b378a9af0b7e1192cff67a5fb45508c927205d
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/ok-ryoko/tree-sitter-systemtap/f2b378a9af0b7e1192cff67a5fb45508c927205d/queries/locals.scm
+        path: systemtap/f2b378a9af0b7e1192cff67a5fb45508c927205d/locals.scm
         sha256: 0668a56e04c7621d04046253c11b058a165e3288b981ecf5b8660117e6c4cb03
+        upstream:
+          repo: https://github.com/ok-ryoko/tree-sitter-systemtap
+          revision: f2b378a9af0b7e1192cff67a5fb45508c927205d
+          path: queries/locals.scm
       - name: tags
         path: systemtap/f2b378a9af0b7e1192cff67a5fb45508c927205d/tags.scm
         sha256: c8eb267984dec905cbf3da90f65dc43e67f0aade734be23783fa807cddc37ba6
@@ -7461,11 +8317,19 @@ grammars:
       revision: b1170880c61355aaf38fc06f4af7d3c55abdabc4
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-tablegen/b1170880c61355aaf38fc06f4af7d3c55abdabc4/queries/locals.scm
+        path: tablegen/b1170880c61355aaf38fc06f4af7d3c55abdabc4/locals.scm
         sha256: 0773f39c4e3d58403c322cb3bbb675429fc36336902c2b6aeeac58cf7da0bca0
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-tablegen
+          revision: b1170880c61355aaf38fc06f4af7d3c55abdabc4
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-tablegen/b1170880c61355aaf38fc06f4af7d3c55abdabc4/queries/injections.scm
+        path: tablegen/b1170880c61355aaf38fc06f4af7d3c55abdabc4/injections.scm
         sha256: 505900ff99a8dde345c00fff6b68f9c01242b3204805617d91ce1a44210be81e
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-tablegen
+          revision: b1170880c61355aaf38fc06f4af7d3c55abdabc4
+          path: queries/injections.scm
       - name: tags
         path: tablegen/b1170880c61355aaf38fc06f4af7d3c55abdabc4/tags.scm
         sha256: 8fe9d32421c264170ff309b6a5c71986814b9ffbbf256beb7c4a233f33d61676
@@ -7509,14 +8373,26 @@ grammars:
       revision: 1c689f0a8bbe5910db628a62bfc26d37f54bf9be
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/tact-lang/tree-sitter-tact/1c689f0a8bbe5910db628a62bfc26d37f54bf9be/queries/tags.scm
+        path: tact/1c689f0a8bbe5910db628a62bfc26d37f54bf9be/tags.scm
         sha256: ff30b731754a656d823cb3ad2dce00118552290bd9145cbaa6062bb994c28688
+        upstream:
+          repo: https://github.com/tact-lang/tree-sitter-tact
+          revision: 1c689f0a8bbe5910db628a62bfc26d37f54bf9be
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/tact-lang/tree-sitter-tact/1c689f0a8bbe5910db628a62bfc26d37f54bf9be/queries/locals.scm
+        path: tact/1c689f0a8bbe5910db628a62bfc26d37f54bf9be/locals.scm
         sha256: dfd3fb8522687da83a5fda5a1b6178ff67742123b9d8a3d413a9a1f74f37468b
+        upstream:
+          repo: https://github.com/tact-lang/tree-sitter-tact
+          revision: 1c689f0a8bbe5910db628a62bfc26d37f54bf9be
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tact-lang/tree-sitter-tact/1c689f0a8bbe5910db628a62bfc26d37f54bf9be/queries/injections.scm
+        path: tact/1c689f0a8bbe5910db628a62bfc26d37f54bf9be/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+        upstream:
+          repo: https://github.com/tact-lang/tree-sitter-tact
+          revision: 1c689f0a8bbe5910db628a62bfc26d37f54bf9be
+          path: queries/injections.scm
       - name: metrics
         path: tact/1c689f0a8bbe5910db628a62bfc26d37f54bf9be/metrics.scm
         sha256: 417d16ac50094c16fd8ab46fbc9fd92e72f0c463ed706be5ef3d6af8b41941b9
@@ -7639,11 +8515,19 @@ grammars:
       revision: 5fff1363a3e474765ee8dfd546630c2a8a7c6cc4
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/uncenter/tree-sitter-tera/5fff1363a3e474765ee8dfd546630c2a8a7c6cc4/queries/locals.scm
+        path: tera/5fff1363a3e474765ee8dfd546630c2a8a7c6cc4/locals.scm
         sha256: c42f78c56ced257b048ee6f08a919723783e56160010431efe8704d1bfb74e98
+        upstream:
+          repo: https://github.com/uncenter/tree-sitter-tera
+          revision: 5fff1363a3e474765ee8dfd546630c2a8a7c6cc4
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/uncenter/tree-sitter-tera/5fff1363a3e474765ee8dfd546630c2a8a7c6cc4/queries/injections.scm
+        path: tera/5fff1363a3e474765ee8dfd546630c2a8a7c6cc4/injections.scm
         sha256: 35e58083832679931dc32f6f9d692e40719f9e71a15380ba956c3eff0309dbd0
+        upstream:
+          repo: https://github.com/uncenter/tree-sitter-tera
+          revision: 5fff1363a3e474765ee8dfd546630c2a8a7c6cc4
+          path: queries/injections.scm
       - name: tags
         path: tera/5fff1363a3e474765ee8dfd546630c2a8a7c6cc4/tags.scm
         sha256: 081347afc424f13d817c7459c1d51a2e808b9b6aed87869c6ee886752e9d29c1
@@ -7697,11 +8581,19 @@ grammars:
       revision: 68fd0d80943a828d9e6f49c58a74be1e9ca142cf
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-thrift/68fd0d80943a828d9e6f49c58a74be1e9ca142cf/queries/locals.scm
+        path: thrift/68fd0d80943a828d9e6f49c58a74be1e9ca142cf/locals.scm
         sha256: 2d7b0cb52ee5bf126a9cf3ecb97c367ae8b3d45e0eee5f0fae81d115367dd7c2
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-thrift
+          revision: 68fd0d80943a828d9e6f49c58a74be1e9ca142cf
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-thrift/68fd0d80943a828d9e6f49c58a74be1e9ca142cf/queries/injections.scm
+        path: thrift/68fd0d80943a828d9e6f49c58a74be1e9ca142cf/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-thrift
+          revision: 68fd0d80943a828d9e6f49c58a74be1e9ca142cf
+          path: queries/injections.scm
       - name: tags
         path: thrift/68fd0d80943a828d9e6f49c58a74be1e9ca142cf/tags.scm
         sha256: 5ef06298d9c7836f70590158b0f219094ff062aa73be174f5a593079818ddf4d
@@ -7733,14 +8625,26 @@ grammars:
       revision: 4a77b2d7a004587646bddc4e854779044b6db459
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/ambroisie/tree-sitter-tiger/4a77b2d7a004587646bddc4e854779044b6db459/queries/tags.scm
+        path: tiger/4a77b2d7a004587646bddc4e854779044b6db459/tags.scm
         sha256: bbf5be1f002ef0f72254b1f3bcf0392627a4c0e342e0c3000a8b02905bd03676
+        upstream:
+          repo: https://github.com/ambroisie/tree-sitter-tiger
+          revision: 4a77b2d7a004587646bddc4e854779044b6db459
+          path: queries/tags.scm
       - name: locals
-        url: https://raw.githubusercontent.com/ambroisie/tree-sitter-tiger/4a77b2d7a004587646bddc4e854779044b6db459/queries/locals.scm
+        path: tiger/4a77b2d7a004587646bddc4e854779044b6db459/locals.scm
         sha256: bcfb0d1417da7d1521698a59be6ad6208490e5ad58453294ec24106e78c7ca8b
+        upstream:
+          repo: https://github.com/ambroisie/tree-sitter-tiger
+          revision: 4a77b2d7a004587646bddc4e854779044b6db459
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/ambroisie/tree-sitter-tiger/4a77b2d7a004587646bddc4e854779044b6db459/queries/injections.scm
+        path: tiger/4a77b2d7a004587646bddc4e854779044b6db459/injections.scm
         sha256: 34931080bd020fb8f5ef51f8547a512a92ab70ae798ae5e35a6871a5b08c3c6c
+        upstream:
+          repo: https://github.com/ambroisie/tree-sitter-tiger
+          revision: 4a77b2d7a004587646bddc4e854779044b6db459
+          path: queries/injections.scm
       - name: metrics
         path: tiger/4a77b2d7a004587646bddc4e854779044b6db459/metrics.scm
         sha256: da3173e5ad90b27b55c4ff963b72ca5d8bf5db8aeb6f5faabecd77991dd2af94
@@ -7772,8 +8676,12 @@ grammars:
       revision: add40814fda369f6efd989977b2c498aaddde984
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tlaplus-community/tree-sitter-tlaplus/add40814fda369f6efd989977b2c498aaddde984/queries/locals.scm
+        path: tlaplus/add40814fda369f6efd989977b2c498aaddde984/locals.scm
         sha256: a7ac94ddad671d2acd5e6acb9ac683537f6b680726f7d690ac90b64eb928c98d
+        upstream:
+          repo: https://github.com/tlaplus-community/tree-sitter-tlaplus
+          revision: add40814fda369f6efd989977b2c498aaddde984
+          path: queries/locals.scm
       - name: tags
         path: tlaplus/add40814fda369f6efd989977b2c498aaddde984/tags.scm
         sha256: d47d10600b8614f0bf03ce5fbe4b8f865db0f99575b943056cbf5833df1aef84
@@ -7806,8 +8714,12 @@ grammars:
       generate: true
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/Freed-Wu/tree-sitter-tmux/d974a14c2ca7b6303588c813e120864db0f7ab02/queries/injections.scm
+        path: tmux/d974a14c2ca7b6303588c813e120864db0f7ab02/injections.scm
         sha256: 2470e939b70c8b31d57dace3a5e1baef8e74cc7a90c7a57b34e02dcde5f2e999
+        upstream:
+          repo: https://github.com/Freed-Wu/tree-sitter-tmux
+          revision: d974a14c2ca7b6303588c813e120864db0f7ab02
+          path: queries/injections.scm
       - name: highlights
         path: tmux/d974a14c2ca7b6303588c813e120864db0f7ab02/highlights.scm
         sha256: 694864e71a3b0ed4729f5bf823ccc58e65d18c5081cf4ac6d6923b267de8266d
@@ -7919,8 +8831,12 @@ grammars:
       revision: 2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/gbprod/tree-sitter-twig/2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc/queries/injections.scm
+        path: twig/2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc/injections.scm
         sha256: da98edce3f002dc9f0d80509e75fca9e0f1634765eb5b4ade1bcfabbd78a9fba
+        upstream:
+          repo: https://github.com/gbprod/tree-sitter-twig
+          revision: 2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc
+          path: queries/injections.scm
       - name: imports
         path: twig/2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc/imports.scm
         sha256: 2875f3ac655df389465362a523295700bc06f5ee94207fa589685f7c45926f75
@@ -7940,8 +8856,12 @@ grammars:
       revision: 395bef1e1eb4dd18365401642beb534e8a244056
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/happenslol/tree-sitter-typespec/395bef1e1eb4dd18365401642beb534e8a244056/queries/injections.scm
+        path: typespec/395bef1e1eb4dd18365401642beb534e8a244056/injections.scm
         sha256: edfcbbed9177774167daa384193be4bcccb1ba163dd6bbfca886c2e12c85a0e1
+        upstream:
+          repo: https://github.com/happenslol/tree-sitter-typespec
+          revision: 395bef1e1eb4dd18365401642beb534e8a244056
+          path: queries/injections.scm
       - name: tags
         path: typespec/395bef1e1eb4dd18365401642beb534e8a244056/tags.scm
         sha256: 88be37cec4b7d7ba4d73e376a98294fa84dd1eea17da5e0547953cac18d55830
@@ -7973,8 +8893,12 @@ grammars:
       revision: b5d0162b328ec52cf300054a8a23d47f84f55cb4
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/Teddytrombone/tree-sitter-typoscript/b5d0162b328ec52cf300054a8a23d47f84f55cb4/queries/injections.scm
+        path: typoscript/b5d0162b328ec52cf300054a8a23d47f84f55cb4/injections.scm
         sha256: 8b8520e89fbb0da128dc246e7ed1c65375bfd059c2fea0ad3947f04cf13559a2
+        upstream:
+          repo: https://github.com/Teddytrombone/tree-sitter-typoscript
+          revision: b5d0162b328ec52cf300054a8a23d47f84f55cb4
+          path: queries/injections.scm
       - name: imports
         path: typoscript/b5d0162b328ec52cf300054a8a23d47f84f55cb4/imports.scm
         sha256: ebe27e25464f68e2c1cc027afa0295bc5ec0f3ea1268a96f0c1dfa4633785dc7
@@ -8028,11 +8952,19 @@ grammars:
       revision: 2fcb563a4d56a6b8e8c129252325fc6335e4acbf
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-udev/2fcb563a4d56a6b8e8c129252325fc6335e4acbf/queries/tags.scm
+        path: udev/2fcb563a4d56a6b8e8c129252325fc6335e4acbf/tags.scm
         sha256: d9421fa6f4ca4c467ed3604a2c6f434e3182504fd0f3e05678af37edd4f2b95a
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-udev
+          revision: 2fcb563a4d56a6b8e8c129252325fc6335e4acbf
+          path: queries/tags.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-udev/2fcb563a4d56a6b8e8c129252325fc6335e4acbf/queries/injections.scm
+        path: udev/2fcb563a4d56a6b8e8c129252325fc6335e4acbf/injections.scm
         sha256: ff753b0d3482106c1bc2d6a6f6691b5cd5c005fa28c2f5c11d97ea68bccb8dde
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-udev
+          revision: 2fcb563a4d56a6b8e8c129252325fc6335e4acbf
+          path: queries/injections.scm
       - name: highlights
         path: udev/2fcb563a4d56a6b8e8c129252325fc6335e4acbf/highlights.scm
         sha256: 3e7388f2a500eccb764c154edf808efe1b9d9da6b7621a2e75703f291c5d0d83
@@ -8048,11 +8980,19 @@ grammars:
       revision: debd26fed283d80456ebafa33a06957b0c52e451
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-ungrammar/debd26fed283d80456ebafa33a06957b0c52e451/queries/locals.scm
+        path: ungrammar/debd26fed283d80456ebafa33a06957b0c52e451/locals.scm
         sha256: 3dff71a6ddd705a69e283db9a064ca8b9a7eee94f5e125031e0f06b64c822582
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-ungrammar
+          revision: debd26fed283d80456ebafa33a06957b0c52e451
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-ungrammar/debd26fed283d80456ebafa33a06957b0c52e451/queries/injections.scm
+        path: ungrammar/debd26fed283d80456ebafa33a06957b0c52e451/injections.scm
         sha256: ce9af3052890292ae39865e6b3193d2f6e2d4db659d49c4327118165a7c7107f
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-ungrammar
+          revision: debd26fed283d80456ebafa33a06957b0c52e451
+          path: queries/injections.scm
       - name: highlights
         path: ungrammar/debd26fed283d80456ebafa33a06957b0c52e451/highlights.scm
         sha256: ca75e9d022a1a4164ca8723a688b1e406c6482eaf7a6fef0dbe772f87653cacb
@@ -8098,11 +9038,19 @@ grammars:
       revision: ad9b638b914095320de85d59c49ab271603af048
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-uxntal/ad9b638b914095320de85d59c49ab271603af048/queries/locals.scm
+        path: uxntal/ad9b638b914095320de85d59c49ab271603af048/locals.scm
         sha256: 9381d2a8253ee36783d8fb6becf9c838803fa3d69aa1137466cb68bbdbc13a6b
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-uxntal
+          revision: ad9b638b914095320de85d59c49ab271603af048
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-uxntal/ad9b638b914095320de85d59c49ab271603af048/queries/injections.scm
+        path: uxntal/ad9b638b914095320de85d59c49ab271603af048/injections.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-uxntal
+          revision: ad9b638b914095320de85d59c49ab271603af048
+          path: queries/injections.scm
       - name: highlights
         path: uxntal/ad9b638b914095320de85d59c49ab271603af048/highlights.scm
         sha256: bed0c3bc8cdd45bb86b9056d21f5c948088c5fffd7ba2ae7caa27dc05f0733e3
@@ -8169,8 +9117,12 @@ grammars:
       revision: dff1b1cf0c80ce625902b90359dbd50be6bfdbde
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/vala-lang/tree-sitter-vala/dff1b1cf0c80ce625902b90359dbd50be6bfdbde/queries/locals.scm
+        path: vala/dff1b1cf0c80ce625902b90359dbd50be6bfdbde/locals.scm
         sha256: 5a4a9017646585fa027843eb0a77dad618040c813d7fadc1b8ab255539a2988e
+        upstream:
+          repo: https://github.com/vala-lang/tree-sitter-vala
+          revision: dff1b1cf0c80ce625902b90359dbd50be6bfdbde
+          path: queries/locals.scm
       - name: tags
         path: vala/dff1b1cf0c80ce625902b90359dbd50be6bfdbde/tags.scm
         sha256: 95e68c422321e9e6a890c97b6c78b595d83abe82021ec3ce369cdf104466cd8c
@@ -8217,8 +9169,12 @@ grammars:
       revision: edd6596d4b0f392b87fc345dc26d84a6c32f7059
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/ventojs/tree-sitter-vento/edd6596d4b0f392b87fc345dc26d84a6c32f7059/queries/injections.scm
+        path: vento/edd6596d4b0f392b87fc345dc26d84a6c32f7059/injections.scm
         sha256: 5bfae8be2214b418b0b5b5a8753768f1e09bb8dd32933ebb696fd2a850b6286e
+        upstream:
+          repo: https://github.com/ventojs/tree-sitter-vento
+          revision: edd6596d4b0f392b87fc345dc26d84a6c32f7059
+          path: queries/injections.scm
       - name: metrics
         path: vento/edd6596d4b0f392b87fc345dc26d84a6c32f7059/metrics.scm
         sha256: 1e8ae2602e16c05e56a78617f63316854257d89460231583473809e34f914a93
@@ -8260,11 +9216,19 @@ grammars:
       revision: 8cf3be35891e366087c01bef55d3fe96750997a5
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/belltoy/tree-sitter-vrl/8cf3be35891e366087c01bef55d3fe96750997a5/queries/locals.scm
+        path: vrl/8cf3be35891e366087c01bef55d3fe96750997a5/locals.scm
         sha256: 5179b64ed055bd0b1fc12e8092e732182e9aba3f90ac802b4472a76fc73dd46b
+        upstream:
+          repo: https://github.com/belltoy/tree-sitter-vrl
+          revision: 8cf3be35891e366087c01bef55d3fe96750997a5
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/belltoy/tree-sitter-vrl/8cf3be35891e366087c01bef55d3fe96750997a5/queries/injections.scm
+        path: vrl/8cf3be35891e366087c01bef55d3fe96750997a5/injections.scm
         sha256: 59bf6dce4ee43ed88745c36fe9f6bbdab58662bf601579f9d7c41ed61d323849
+        upstream:
+          repo: https://github.com/belltoy/tree-sitter-vrl
+          revision: 8cf3be35891e366087c01bef55d3fe96750997a5
+          path: queries/injections.scm
       - name: metrics
         path: vrl/8cf3be35891e366087c01bef55d3fe96750997a5/metrics.scm
         sha256: 58f3167e1b51dde774efb2953ec7995364a6bdd37d840477eb9420247eec209a
@@ -8361,8 +9325,12 @@ grammars:
       revision: 5e2bca0cbe1e38c1ac334388f43c16fba5787f9b
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/stjude-rust-labs/tree-sitter-wdl/5e2bca0cbe1e38c1ac334388f43c16fba5787f9b/queries/injections.scm
+        path: wdl/5e2bca0cbe1e38c1ac334388f43c16fba5787f9b/injections.scm
         sha256: 3421b8d5e36aadbafbb6b34d4d6a6ed064fd7939f1cf05339f5cb0459dcf5455
+        upstream:
+          repo: https://github.com/stjude-rust-labs/tree-sitter-wdl
+          revision: 5e2bca0cbe1e38c1ac334388f43c16fba5787f9b
+          path: queries/injections.scm
       - name: imports
         path: wdl/5e2bca0cbe1e38c1ac334388f43c16fba5787f9b/imports.scm
         sha256: 3ffe346a6f51e7bf0f89c9a98207446aade28db2bd4b3a353c97f1ce8023b8aa
@@ -8396,11 +9364,19 @@ grammars:
       revision: 94ee6122680ef8ce2173853ca7c99f7aaeeda8ce
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/wgsl-tooling-wg/tree-sitter-wesl/94ee6122680ef8ce2173853ca7c99f7aaeeda8ce/queries/locals.scm
+        path: wesl/94ee6122680ef8ce2173853ca7c99f7aaeeda8ce/locals.scm
         sha256: 5c09456b28318a5002bb48b97e88647e9b3868b068536f2e40e032f10a183558
+        upstream:
+          repo: https://github.com/wgsl-tooling-wg/tree-sitter-wesl
+          revision: 94ee6122680ef8ce2173853ca7c99f7aaeeda8ce
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/wgsl-tooling-wg/tree-sitter-wesl/94ee6122680ef8ce2173853ca7c99f7aaeeda8ce/queries/injections.scm
+        path: wesl/94ee6122680ef8ce2173853ca7c99f7aaeeda8ce/injections.scm
         sha256: 7a2a5f9b28dbde596ea955639ab0905705940cf9c2dcc370b54e4f491172b97a
+        upstream:
+          repo: https://github.com/wgsl-tooling-wg/tree-sitter-wesl
+          revision: 94ee6122680ef8ce2173853ca7c99f7aaeeda8ce
+          path: queries/injections.scm
       - name: tags
         path: wesl/94ee6122680ef8ce2173853ca7c99f7aaeeda8ce/tags.scm
         sha256: d8b7afadc952af7cf074f7cd9e583ee0bec57861f470a13620772f88e79d1853
@@ -8498,8 +9474,12 @@ grammars:
       revision: 76e0c25844a66ebc6e866d690fcc5f4e90698947
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/winglang/tree-sitter-wing/76e0c25844a66ebc6e866d690fcc5f4e90698947/queries/locals.scm
+        path: wing/76e0c25844a66ebc6e866d690fcc5f4e90698947/locals.scm
         sha256: 48e24f2286b38e5cf960ab9b409cae8be82c8c4f1ed59166eb700a7d70d02555
+        upstream:
+          repo: https://github.com/winglang/tree-sitter-wing
+          revision: 76e0c25844a66ebc6e866d690fcc5f4e90698947
+          path: queries/locals.scm
       - name: tags
         path: wing/76e0c25844a66ebc6e866d690fcc5f4e90698947/tags.scm
         sha256: 746d17558c03a1182359f5cfd1f02feecc4894cc12acfa2dec7f01601cbbdfe8
@@ -8577,8 +9557,12 @@ grammars:
       revision: 1cc1761c8c11cacab5516dbe64e20ee689aa4428
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/BlockLune/tree-sitter-wxml/1cc1761c8c11cacab5516dbe64e20ee689aa4428/queries/injections.scm
+        path: wxml/1cc1761c8c11cacab5516dbe64e20ee689aa4428/injections.scm
         sha256: 414f8003cd46e10d3c16a2785bbd633cde4b7ed5ae91137c45f877d6cc9e9e50
+        upstream:
+          repo: https://github.com/BlockLune/tree-sitter-wxml
+          revision: 1cc1761c8c11cacab5516dbe64e20ee689aa4428
+          path: queries/injections.scm
       - name: imports
         path: wxml/1cc1761c8c11cacab5516dbe64e20ee689aa4428/imports.scm
         sha256: 33943782a589a08d2f1ffa9fd8738b50ccd17086fe73b8168ce5d903d11f1aee
@@ -8678,8 +9662,12 @@ grammars:
       revision: 2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/Hubro/tree-sitter-yang/2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502/queries/injections.scm
+        path: yang/2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502/injections.scm
         sha256: 18fca5dba0658f8fc433efa3b756cad89e3aed907de9103222067031845885b0
+        upstream:
+          repo: https://github.com/Hubro/tree-sitter-yang
+          revision: 2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502
+          path: queries/injections.scm
       - name: highlights
         path: yang/2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502/highlights.scm
         sha256: 7a36dc5265a9bb38a1f6a9234c76e4e9913e7d64092fbe4bd943fa552d4f78ba
@@ -8703,11 +9691,19 @@ grammars:
       revision: eb3ede203275c38000177f72ec0f9965312806ef
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/egibs/tree-sitter-yara/eb3ede203275c38000177f72ec0f9965312806ef/queries/locals.scm
+        path: yara/eb3ede203275c38000177f72ec0f9965312806ef/locals.scm
         sha256: 45771ee334e3f1c88d9b76c51a2650e02e3a74be3ac303effed5c4a6b53215c9
+        upstream:
+          repo: https://github.com/egibs/tree-sitter-yara
+          revision: eb3ede203275c38000177f72ec0f9965312806ef
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/egibs/tree-sitter-yara/eb3ede203275c38000177f72ec0f9965312806ef/queries/injections.scm
+        path: yara/eb3ede203275c38000177f72ec0f9965312806ef/injections.scm
         sha256: 8db8eba23a8109ab14901ca62e2bcb27e2c38d96cbe0362c02dc6f71fdafd28f
+        upstream:
+          repo: https://github.com/egibs/tree-sitter-yara
+          revision: eb3ede203275c38000177f72ec0f9965312806ef
+          path: queries/injections.scm
       - name: imports
         path: yara/eb3ede203275c38000177f72ec0f9965312806ef/imports.scm
         sha256: 5bf93d65c0a155eb55743c3826616e659af2e64f58c12d9cf1dce800c1cf3e10
@@ -8727,11 +9723,19 @@ grammars:
       revision: 6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-yuck/6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318/queries/locals.scm
+        path: yuck/6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318/locals.scm
         sha256: 55e31d38136811beab7799c274415a60f65b3d18fa8e9a3977e4695d0432b656
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-yuck
+          revision: 6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318
+          path: queries/locals.scm
       - name: injections
-        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-yuck/6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318/queries/injections.scm
+        path: yuck/6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318/injections.scm
         sha256: d8335e085152b4731167e62e48fbf02ac8cd39c71f91b2b19650ed2868976b28
+        upstream:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-yuck
+          revision: 6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318
+          path: queries/injections.scm
       - name: highlights
         path: yuck/6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318/highlights.scm
         sha256: 8ab89ac2a196fd5af903d61c90c7683cc5ffa10884b57f4cc9fc410b33fcf8f9

@@ -21,19 +21,14 @@
     "query": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "sha256"],
-      "oneOf": [{ "required": ["url"], "not": { "required": ["path"] } }, { "required": ["path"], "not": { "required": ["url"] } }],
+      "required": ["name", "path", "sha256"],
       "properties": {
         "name": { "enum": ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents"] },
-        "url": { "$ref": "#/$defs/https" },
         "path": { "type": "string", "pattern": "^[^/]+/[^/]+/[a-z]+\\.scm$" },
         "sha256": { "$ref": "#/$defs/sha256" },
         "generated": { "const": true },
-        "compose": {
-          "type": "array",
-          "minItems": 1,
-          "items": { "type": "object", "additionalProperties": false, "required": ["url", "sha256"], "properties": { "url": { "$ref": "#/$defs/https" }, "sha256": { "$ref": "#/$defs/sha256" } } }
-        },
+        "upstream": { "$ref": "#/$defs/queryFile" },
+        "compose": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/queryInput" } },
         "vendor": {
           "type": "object",
           "additionalProperties": false,
@@ -45,6 +40,18 @@
           }
         }
       }
+    },
+    "queryFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "revision", "path"],
+      "properties": { "repo": { "$ref": "#/$defs/https" }, "revision": { "$ref": "#/$defs/commit" }, "path": { "type": "string" } }
+    },
+    "queryInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "revision", "path", "sha256"],
+      "properties": { "repo": { "$ref": "#/$defs/https" }, "revision": { "$ref": "#/$defs/commit" }, "path": { "type": "string" }, "sha256": { "$ref": "#/$defs/sha256" } }
     },
     "attested": { "type": "object", "additionalProperties": false, "required": ["commit", "signer"], "properties": { "commit": { "$ref": "#/$defs/commit" }, "signer": { "$ref": "#/$defs/https" } } },
     "computed": {

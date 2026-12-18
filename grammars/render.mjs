@@ -29,12 +29,12 @@ export async function renderQueries({ targets, io = defaultIo }) {
     if (!memo.has(key)) memo.set(key, make());
     return memo.get(key);
   };
-  const raw = (repo, revision, path) =>
-    once(`${repo}@${revision}:${path}`, async () => {
-      const bytes = await io.raw(repoUrl(repo), revision, path);
-      if (bytes === null) throw new Error(`${repo} holds no ${path} at ${revision}`);
-      return bytes.toString("utf8");
-    });
+  const bytesOf = async (repo, revision, path) => {
+    const bytes = await io.raw(repoUrl(repo), revision, path);
+    if (bytes === null) throw new Error(`${repo} holds no ${path} at ${revision}`);
+    return bytes;
+  };
+  const raw = async (repo, revision, path) => (await bytesOf(repo, revision, path)).toString("utf8");
   const nodeTypes = (source) => once(`node-types:${source.repo}@${source.revision}/${source.location ?? ""}`, () => nodeTypesOf(source, io));
   const files = new Map();
   const problems = [];
@@ -55,14 +55,13 @@ export async function renderQueries({ targets, io = defaultIo }) {
           if (!types) throw new Error(`${source.repo} publishes no src/node-types.json at ${source.revision}`);
           return keep(job, generateQueries(types, [query.name])[query.name] ?? "");
         }
+        if (query.upstream) return keep(job, await bytesOf(query.upstream.repo, query.upstream.revision, query.upstream.path));
         const inputs = await Promise.all(
-          query.compose.map((input) =>
-            once(input.url, async () => {
-              const bytes = await io.url(input.url);
-              if (sha256(bytes) !== input.sha256) throw new Error(`${input.url} does not match its sha256`);
-              return bytes.toString("utf8");
-            }),
-          ),
+          query.compose.map(async (input) => {
+            const bytes = await bytesOf(input.repo, input.revision, input.path);
+            if (sha256(bytes) !== input.sha256) throw new Error(`${input.path} of ${input.repo} does not match its sha256`);
+            return bytes.toString("utf8");
+          }),
         );
         return keep(job, inputs.join("\n"));
       } catch (error) {

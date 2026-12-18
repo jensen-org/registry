@@ -1,4 +1,6 @@
+import { buffer } from "node:stream/consumers";
 import { gunzipSync, unzipSync } from "fflate";
+import { extract } from "tar-stream";
 import { getBytes, github, hashUrl, sha256 } from "../../lib.mjs";
 
 const memo = new Map();
@@ -10,24 +12,14 @@ const once = (key, make) => {
 export const rawText = (repo, sha, path) =>
   once(`raw:${repo}@${sha}:${path}`, async () => (await getBytes(`https://raw.githubusercontent.com/${repo}/${sha}/${path}`)).toString("utf8"));
 
-export function untar(bytes) {
+export async function untar(bytes, keep = () => true) {
   const files = new Map();
-  let offset = 0;
-  let longName = null;
-  while (offset + 512 <= bytes.length) {
-    const header = bytes.subarray(offset, offset + 512);
-    if (header.every((byte) => byte === 0)) break;
-    const field = (start, length) => Buffer.from(header.subarray(start, start + length)).toString("utf8").replace(/\0.*$/s, "");
-    const size = parseInt(field(124, 12).trim(), 8);
-    if (Number.isNaN(size)) throw new Error("a tar entry has no readable size");
-    const type = field(156, 1);
-    const prefix = field(345, 155);
-    let name = longName ?? (prefix ? `${prefix}/${field(0, 100)}` : field(0, 100));
-    longName = null;
-    const body = bytes.subarray(offset + 512, offset + 512 + size);
-    if (type === "L") longName = Buffer.from(body).toString("utf8").replace(/\0.*$/s, "");
-    else if (type === "0" || type === "") files.set(name.split("/").slice(1).join("/"), Buffer.from(body));
-    offset += 512 + Math.ceil(size / 512) * 512;
+  const archive = extract();
+  archive.end(Buffer.from(bytes));
+  for await (const entry of archive) {
+    const name = entry.header.name.split("/").slice(1).join("/");
+    if (entry.header.type === "file" && keep(name)) files.set(name, await buffer(entry));
+    else entry.resume();
   }
   return files;
 }
