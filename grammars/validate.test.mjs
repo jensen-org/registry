@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { before, test } from "node:test";
 import { Language, Parser } from "web-tree-sitter";
-import { metricsProblems } from "./validate.mjs";
+import { importsProblems, metricsProblems } from "./validate.mjs";
 
 let python;
 
@@ -24,4 +24,9 @@ test("a node type the grammar does not have is reported", () => {
 test("a capture outside the metrics set is reported, a leading underscore is a helper", () => {
   const found = metricsProblems('(boolean_operator operator: _ @_op (#any-of? @_op "and")) @boolean\n(function_definition) @other', python, "q");
   assert.deepEqual(found, ["q captures @other, which is not a metrics capture"]);
+});
+
+test("an imports query needs the statement and the leaf captures", () => {
+  assert.deepEqual(importsProblems("(import_statement) @import.statement\n(import_statement name: (dotted_name) @import.leaf)", python, "q"), []);
+  assert.deepEqual(importsProblems("(import_statement) @import.statement", python, "q"), ["q has no @import.leaf capture"]);
 });

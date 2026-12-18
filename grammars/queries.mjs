@@ -5,7 +5,7 @@ import { dirname, join, posix } from "node:path";
 import { gunzipSync } from "fflate";
 import { ROOT, getBytes, sha256 } from "../lib.mjs";
 import { untar } from "../tools/sources/fetch.mjs";
-import { GENERATED_NAMES, generateQueries, isGenerated } from "./generate.mjs";
+import { GENERATED_NAMES, generateImports, generateQueries, hasImportLeaf, isGenerated } from "./generate.mjs";
 import { get } from "node:https";
 import { setTimeout as sleep } from "node:timers/promises";
 import { archiveUrl } from "./hosts.mjs";
@@ -95,16 +95,23 @@ export async function grammarJsonOf(source, io = defaultIo) {
 }
 
 async function generatedQueries(grammar, source, upstream, io, gaps) {
+  const unavailable = [];
   const missing = GENERATED_NAMES.filter((name) => !upstream.some((query) => query.name === name));
   const nodeTypes = missing.length ? await nodeTypesOf(source, io) : null;
   if (missing.length && !nodeTypes) gaps.push(`${grammar.id}: ${source.repo} publishes no src/node-types.json at ${source.revision}, so ${missing.join(", ")} cannot be generated`);
   if (nodeTypes) for (const [name, text] of Object.entries(generateQueries(nodeTypes, missing))) writeQuery(grammar, name, text);
-  return queryEntries(grammar).filter((query) => missing.includes(query.name));
+  if (nodeTypes && missing.includes("imports") && generateImports(nodeTypes) && !hasImportLeaf(generateImports(nodeTypes))) {
+    const detail = `node-types.json of ${grammar.id} has import statements but no shape that yields one imported name node per capture, so no imports query is published`;
+    gaps.push(`${grammar.id}: ${detail}`);
+    unavailable.push({ name: "imports", cause: "missing_field", detail });
+  }
+  return { queries: queryEntries(grammar).filter((query) => missing.includes(query.name)), unavailable };
 }
 
 export async function collectQueries({ grammar, source, io = defaultIo, gaps = [] }) {
   const upstream = await upstreamQueries(grammar, source, io);
-  return [...upstream, ...(await generatedQueries(grammar, source, upstream, io, gaps))];
+  const generated = await generatedQueries(grammar, source, upstream, io, gaps);
+  return { queries: [...upstream, ...generated.queries], unavailable: generated.unavailable };
 }
 
 const inputOf = (query) => {

@@ -31,7 +31,7 @@ export async function pinEntries({ catalog, installedIds, io = defaultIo, log = 
         return void left.push(`${id}: ${error.message}`);
       }
       const location = source.location;
-      const queries = await collectQueries({ grammar: { id, version: revision }, source: { repo: source.url, revision, location }, io, gaps });
+      const { queries } = await collectQueries({ grammar: { id, version: revision }, source: { repo: source.url, revision, location }, io, gaps });
       return { id, version: revision, source: { repo: source.url, revision, ...(location ? { location } : {}), ...(source.generate ? { generate: true } : {}) }, queries };
     },
     { concurrency: 8 },

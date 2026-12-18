@@ -13,7 +13,7 @@
       "additionalProperties": false,
       "required": ["name", "cause", "detail"],
       "properties": {
-        "name": { "enum": ["highlights"] },
+        "name": { "enum": ["highlights", "imports"] },
         "cause": { "$ref": "../tools/schema/common.json#/$defs/cause" },
         "detail": { "type": "string", "minLength": 1 }
       }

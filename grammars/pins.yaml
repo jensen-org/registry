@@ -29,7 +29,7 @@ grammars:
         generated: true
       - name: imports
         path: actionscript/24919034fc78fdf9bedaac6616b6a60af20ab9b5/imports.scm
-        sha256: 679b596bf90c79c0624f1a94c7979a9b847e3df9b9d3097ccd39cc4f14e81466
+        sha256: 85c95347ac38b47712b668e69adaeb5545af71d2bc81259c3150e4ec13dcbe0e
         generated: true
     unavailable:
       - name: highlights
@@ -54,7 +54,7 @@ grammars:
         generated: true
       - name: imports
         path: ada/b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0/imports.scm
-        sha256: ed2b2ba0f993281386015fdbcba4b6f3e6eebe4591fdae7dbcc93a9bd6def4e8
+        sha256: 30845ae9ccdb5d430bfc80750cc03197f3a0eccff57ff7490fe6a50d04c4a46f
         generated: true
       - name: highlights
         path: ada/b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0/highlights.scm
@@ -80,7 +80,7 @@ grammars:
     queries:
       - name: imports
         path: adl/2787d04beadfbe154d3f2da6e98dc45a1b134bbf/imports.scm
-        sha256: a7f2cb97307e34c822f5b565b836f8f382ca4acf24be2ae3fb9751e4754d5732
+        sha256: 0aecaa3decd020b42656a15f1061c5b912219fd1dbc9f57e4bfa13ddf9b4aa6b
         generated: true
       - name: highlights
         path: adl/2787d04beadfbe154d3f2da6e98dc45a1b134bbf/highlights.scm
@@ -110,7 +110,7 @@ grammars:
         generated: true
       - name: imports
         path: aiken/229c5fa484468e0fd13f6264710a7f6cbb7436f1/imports.scm
-        sha256: 5b13cd44b72bca4effb1546cebe167e542f59f094d27f8620443f4543dc10e8d
+        sha256: b183b2936075e53d5e3234f007780aef78d8d90272e0a0a2d8c80a8f343fc183
         generated: true
       - name: highlights
         path: aiken/229c5fa484468e0fd13f6264710a7f6cbb7436f1/highlights.scm
@@ -150,7 +150,7 @@ grammars:
         generated: true
       - name: imports
         path: amber/107c6d4a420fb0c5962b62ebd9347b7eb0015957/imports.scm
-        sha256: 08f7c2bb471e33c36bab9a87fdf92cc40f9d07a33bccab5c92b2c166b42d7f49
+        sha256: 0d305b681ebe825ae4b12d3acb3397d13c4746fc5321f86ce2c034d4b1f1ec2e
         generated: true
       - name: highlights
         path: amber/107c6d4a420fb0c5962b62ebd9347b7eb0015957/highlights.scm
@@ -260,7 +260,7 @@ grammars:
           path: queries/tags.scm
       - name: imports
         path: applescript/e47cf0c9ae03055aedcc086e62f41004a112e1a3/imports.scm
-        sha256: 1d07eeb740cdd512adb25479380e148e8810f7e41cd65095e23aa09be04c8890
+        sha256: 5baa5f5ad6944cfa26a36c21df18ee0bff67bfe5bf5bd78e9196d0f81def414b
         generated: true
       - name: highlights
         path: applescript/e47cf0c9ae03055aedcc086e62f41004a112e1a3/highlights.scm
@@ -352,7 +352,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: authzed/83e5c26a8687eb4688fe91d690c735cc3d21ad81/imports.scm
-        sha256: 752bedace45d74c8464cca101cbfb408511c7d8f06a3cddb805465e9aa933dad
+        sha256: c5d15720c44e8fab5f51cba2dd872ce0439f4facdbfd1ef3f18f595e97bfd730
         generated: true
       - name: highlights
         path: authzed/83e5c26a8687eb4688fe91d690c735cc3d21ad81/highlights.scm
@@ -381,7 +381,7 @@ grammars:
         generated: true
       - name: imports
         path: avro/9935af1fb3447c7eb07f71e16023fda95beafd08/imports.scm
-        sha256: e30a5d18c2651d3c11a750bd61a3cf788e355e4eb09004f67f6ead9c860f1ff8
+        sha256: 6abe4c593084b4b004930e3aba46d365b7d5e817548bca973a36de9153e839fa
         generated: true
       - name: highlights
         path: avro/9935af1fb3447c7eb07f71e16023fda95beafd08/highlights.scm
@@ -505,7 +505,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: bass/28dc7059722be090d04cd751aed915b2fee2f89a/imports.scm
-        sha256: 593f5b02f5e1e24e7e61ac713bf3d89e3d02b4b3ab659b4a8ab1ce5afa08a3b5
+        sha256: 85dabe64c38315dcbcf8fab1c596e4166eb54d8299a569a74126487177586e44
         generated: true
       - name: highlights
         path: bass/28dc7059722be090d04cd751aed915b2fee2f89a/highlights.scm
@@ -597,7 +597,7 @@ grammars:
         generated: true
       - name: imports
         path: bitbake/9e1af186266318c15899a35cb4f44feb3e1215dc/imports.scm
-        sha256: 6d625558556d0231d48c7cc6d708f9cc0c0e1040c8fb964f349ff4f1517d69a2
+        sha256: 5084ffee976d290d5f3ab1574991a032eda81ddc678d312c1b5ba82f50b9f42f
         generated: true
       - name: highlights
         path: bitbake/9e1af186266318c15899a35cb4f44feb3e1215dc/highlights.scm
@@ -828,7 +828,7 @@ grammars:
         generated: true
       - name: imports
         path: cairo/6238f609bea233040fe927858156dee5515a0745/imports.scm
-        sha256: 32016731b5d45484495ac7e3e51ffa05674af9fefdbc818da4a70307fd3282aa
+        sha256: a331295bcea2451b739fa83a396e81b062567e85641029defbd3aebb587081f8
         generated: true
       - name: highlights
         path: cairo/6238f609bea233040fe927858156dee5515a0745/highlights.scm
@@ -876,7 +876,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: capnp/7b0883c03e5edd34ef7bcf703194204299d7099f/imports.scm
-        sha256: a95ecc36ef495991221b658a14055c1816c0948b76798b1c00fbfa066a2fbafe
+        sha256: 21c695ccf71139294cb1b98bb8db5f5be67e5a381da491a6a86a8c9465f31295
         generated: true
       - name: highlights
         path: capnp/7b0883c03e5edd34ef7bcf703194204299d7099f/highlights.scm
@@ -944,7 +944,7 @@ grammars:
         generated: true
       - name: imports
         path: cfml/eed57a84e07ed17d804aece79dea871dc74c345a/imports.scm
-        sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
+        sha256: 32213d4db4236be8db234f1598b40c83206521cea6f4253a0770f3ca51f8c94e
         generated: true
       - name: highlights
         path: cfml/eed57a84e07ed17d804aece79dea871dc74c345a/highlights.scm
@@ -999,7 +999,7 @@ grammars:
         generated: true
       - name: imports
         path: circom/2b08e767722ba5474f5ae1d10158f78956602e2a/imports.scm
-        sha256: 2a992e3ecbaf3c67d34ac1708459205d0ef7b6895c3f4a31b7bac57e19c4de10
+        sha256: 95b4ff44a97cbf3c44c9f1503fea6c4c0cd8551c3bd977a3b35e779765260e33
         generated: true
       - name: highlights
         path: circom/2b08e767722ba5474f5ae1d10158f78956602e2a/highlights.scm
@@ -1153,7 +1153,7 @@ grammars:
           path: queries/tags.scm
       - name: imports
         path: commonlisp/32323509b3d9fe96607d151c2da2c9009eb13a2f/imports.scm
-        sha256: 3997e23b9296d3200e24f8f1b8f99ba5211063df247a2820215d33fedb24b292
+        sha256: fbc100fe11873adc030ca6f70f8fd77ba3aa48e961d76aad0843ba54c34e7961
         generated: true
       - name: highlights
         path: commonlisp/32323509b3d9fe96607d151c2da2c9009eb13a2f/highlights.scm
@@ -1312,10 +1312,6 @@ grammars:
         path: crystal/50ca9e6fcfb16a2cbcad59203cfd8ad650e25c49/metrics.scm
         sha256: a72e13de4e4c9469da52f4cb738339c4c826d501621727dbfb6b7aebc9121433
         generated: true
-      - name: imports
-        path: crystal/50ca9e6fcfb16a2cbcad59203cfd8ad650e25c49/imports.scm
-        sha256: c8e34007d09f5474ded0e82eb3575744cc6682deb54739afd6306f71362753c9
-        generated: true
       - name: highlights
         path: crystal/50ca9e6fcfb16a2cbcad59203cfd8ad650e25c49/highlights.scm
         sha256: 839513f6c574c371d01c02494e2993718be675044c477a111d1ab5a91232c6a1
@@ -1373,7 +1369,7 @@ grammars:
         generated: true
       - name: imports
         path: cue/eefee1c1ee76ccf0d7880814155b67c1738d5f89/imports.scm
-        sha256: 6a17e4ba707dc19e07aceaaf27052c866fcb2772ec18d91463e20ae95f3a7076
+        sha256: 953ab8905ccec0f8603b8723a1b1810e1a7f0257dbf501055650da32b8b67f73
         generated: true
       - name: highlights
         path: cue/eefee1c1ee76ccf0d7880814155b67c1738d5f89/highlights.scm
@@ -1406,7 +1402,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: cylc/6d1d81137112299324b526477ce1db989ab58fb8/imports.scm
-        sha256: a981bb289e503bb0d0a74f3f9736c7e75852fb95e3c21cc74fbd648b277c6130
+        sha256: 4a6e57408da6253cd7da36b13a398e3ca365246d117a6a47dcd30b580b975137
         generated: true
       - name: highlights
         path: cylc/6d1d81137112299324b526477ce1db989ab58fb8/highlights.scm
@@ -1471,7 +1467,7 @@ grammars:
         generated: true
       - name: imports
         path: cython/62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8/imports.scm
-        sha256: 4140410c90b580566b5175165516dc58db05b7baf804e391f865039a7b366e9e
+        sha256: 1b80ec323ef947bc0e3d2f8ba71eba26846e32da4cdfe3a721142d157bf0290c
         generated: true
       - name: highlights
         path: cython/62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8/highlights.scm
@@ -1515,7 +1511,7 @@ grammars:
         generated: true
       - name: imports
         path: d/64f27931b4e6fdd75af1102c79bacbca68a8dacc/imports.scm
-        sha256: 134b6b6172951bb25488160e4705a9621de543a5ee4b933f1473768b219e9f51
+        sha256: bb4d94a2e986736e8146b2344bfe3d8aec941dc9692431a3645e28975c13140c
         generated: true
       - name: highlights
         path: d/64f27931b4e6fdd75af1102c79bacbca68a8dacc/highlights.scm
@@ -1844,7 +1840,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: earthfile/5baef88717ad0156fd29a8b12d0d8245bb1096a8/imports.scm
-        sha256: 78d22812faed49c8eb538ea6bd60c74b0631860c15b61b614a7986536207b143
+        sha256: 75d7c6f39c861c8c8940dd6706146ed2591d545f0ced0d8edf1428b1f035e01d
         generated: true
       - name: highlights
         path: earthfile/5baef88717ad0156fd29a8b12d0d8245bb1096a8/highlights.scm
@@ -2075,7 +2071,7 @@ grammars:
         generated: true
       - name: imports
         path: elvish/5e7210d945425b77f82cbaebc5af4dd3e1ad40f5/imports.scm
-        sha256: ebe27e25464f68e2c1cc027afa0295bc5ec0f3ea1268a96f0c1dfa4633785dc7
+        sha256: 1488c7590939303d8643b7e25f5b12bcc22ea778d8a53271ac7c74b9d206e4cd
         generated: true
       - name: highlights
         path: elvish/5e7210d945425b77f82cbaebc5af4dd3e1ad40f5/highlights.scm
@@ -2152,7 +2148,7 @@ grammars:
         generated: true
       - name: imports
         path: esdl/c824fe2bbbed6b29e50c694420aa2b377782f80a/imports.scm
-        sha256: df58ac3fa0809d0d1e53b92eb0e600c36a2f835ea02bdf7ee100d6f4a91b7281
+        sha256: 5a20c58be2488589ed93d29bb96cf69ee7d762f78b8df87e5089e54b75196160
         generated: true
       - name: highlights
         path: esdl/c824fe2bbbed6b29e50c694420aa2b377782f80a/highlights.scm
@@ -2297,7 +2293,7 @@ grammars:
         generated: true
       - name: imports
         path: fidl/bd81f6429a1539b05f52a4344bc9f6ac11d73d1f/imports.scm
-        sha256: 743b22145a9aa670ca0c55cfc7e1b20e0093740195fa4ab14566a139abf587bb
+        sha256: 8d5cbc2b0b9570b92a16173869646576bc692548cade69bbfe24ffecc904b9ad
         generated: true
       - name: highlights
         path: fidl/bd81f6429a1539b05f52a4344bc9f6ac11d73d1f/highlights.scm
@@ -2490,7 +2486,7 @@ grammars:
           path: queries/locals.scm
       - name: imports
         path: fortran/d05165a6f0bd044ba1f89865927a752dd5168e66/imports.scm
-        sha256: 35b87fe4556e78f290009524e9f83cc2e67ca2c49116815b710c727c10554386
+        sha256: 30a72016ed6ba3f43f6c7bbcb0f0218e3299195a26c650428822791b9aac358b
         generated: true
       - name: highlights
         path: fortran/d05165a6f0bd044ba1f89865927a752dd5168e66/highlights.scm
@@ -2573,10 +2569,6 @@ grammars:
         path: func/f780ca55e65e7d7360d0229331763e16c452fc98/metrics.scm
         sha256: d6dfcd34baf24e79507e598ec1997e253dbc9f3ec86d813a7ba3e239a46a14cb
         generated: true
-      - name: imports
-        path: func/f780ca55e65e7d7360d0229331763e16c452fc98/imports.scm
-        sha256: 7fb881c75fe631355ba30ef60a9efc751bdee39f34e402e5bbd573eb588324d7
-        generated: true
       - name: highlights
         path: func/f780ca55e65e7d7360d0229331763e16c452fc98/highlights.scm
         sha256: 3cdd1ee38987da48d528023eae1cf15218f86acf549b904f7198448296e5dc10
@@ -2655,7 +2647,7 @@ grammars:
         generated: true
       - name: imports
         path: gdscript/9686853b696db07118ad110e440d6de0ca6498b4/imports.scm
-        sha256: abe19316b0f8268ee3cc7710bc0913ab2375f1dc983823c972f148a9435ae3b2
+        sha256: 8834a475f16e7fa76301e220c3f66ca79c06a79060e03e2b0b6de4a087c9ee0f
         generated: true
       - name: highlights
         path: gdscript/9686853b696db07118ad110e440d6de0ca6498b4/highlights.scm
@@ -2703,7 +2695,7 @@ grammars:
           path: queries/locals.scm
       - name: imports
         path: gdshader/68268631c8b6dc093985f1246b099f81b30ea7d1/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: c8af8eba261cc9bcfa95c7442c4b01c7baa1eab60f56675494f7312fecd71329
         generated: true
       - name: highlights
         path: gdshader/68268631c8b6dc093985f1246b099f81b30ea7d1/highlights.scm
@@ -2860,7 +2852,7 @@ grammars:
         generated: true
       - name: imports
         path: gleam/fa6d0d94804f1b342e175865a3dbeb316ee5115e/imports.scm
-        sha256: 5b13cd44b72bca4effb1546cebe167e542f59f094d27f8620443f4543dc10e8d
+        sha256: 81725b42dc8783c15ddc57b2e97f6aacb9a46657931ea49eee888ed61a2b1101
         generated: true
       - name: highlights
         path: gleam/fa6d0d94804f1b342e175865a3dbeb316ee5115e/highlights.scm
@@ -2916,7 +2908,7 @@ grammars:
         generated: true
       - name: imports
         path: glimmer-javascript/d9cf7a2f1dad3c6b660148eaf77e955d418fdb8b/imports.scm
-        sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
+        sha256: 32213d4db4236be8db234f1598b40c83206521cea6f4253a0770f3ca51f8c94e
         generated: true
       - name: highlights
         path: glimmer-javascript/d9cf7a2f1dad3c6b660148eaf77e955d418fdb8b/highlights.scm
@@ -2964,7 +2956,7 @@ grammars:
         generated: true
       - name: imports
         path: glimmer-typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/imports.scm
-        sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
+        sha256: a7ccfdd258be1d3c24b3431f9f28f63cc286165d7c94848badc8053cbb8bacca
         generated: true
       - name: highlights
         path: glimmer-typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/highlights.scm
@@ -3003,7 +2995,7 @@ grammars:
         generated: true
       - name: imports
         path: glimmer_javascript/d9cf7a2f1dad3c6b660148eaf77e955d418fdb8b/imports.scm
-        sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
+        sha256: 32213d4db4236be8db234f1598b40c83206521cea6f4253a0770f3ca51f8c94e
         generated: true
       - name: highlights
         path: glimmer_javascript/d9cf7a2f1dad3c6b660148eaf77e955d418fdb8b/highlights.scm
@@ -3049,7 +3041,7 @@ grammars:
         generated: true
       - name: imports
         path: glimmer_typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/imports.scm
-        sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
+        sha256: a7ccfdd258be1d3c24b3431f9f28f63cc286165d7c94848badc8053cbb8bacca
         generated: true
       - name: highlights
         path: glimmer_typescript/12d98944c1d5077b957cbdb90d663a7c4d50118c/highlights.scm
@@ -3087,7 +3079,7 @@ grammars:
         generated: true
       - name: imports
         path: glsl/24a6c8ef698e4480fecf8340d771fbcb5de8fbb4/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: fd9c9436820e55b544c1676b789639fc81de339961598daa03949a7cc45e20d0
         generated: true
       - name: highlights
         path: glsl/24a6c8ef698e4480fecf8340d771fbcb5de8fbb4/highlights.scm
@@ -3249,10 +3241,6 @@ grammars:
       repo: https://github.com/camdencheek/tree-sitter-go-mod
       revision: 2e886870578eeba1927a2dc4bd2e2b3f598c5f9a
     queries:
-      - name: imports
-        path: gomod/2e886870578eeba1927a2dc4bd2e2b3f598c5f9a/imports.scm
-        sha256: 5eb389d7133183eb22e5d904c5b87af8cefcb36fafc87de4c96f9eb1892c959e
-        generated: true
       - name: highlights
         path: gomod/2e886870578eeba1927a2dc4bd2e2b3f598c5f9a/highlights.scm
         sha256: 8e62b3b05a8f1daea2ba2192bb98653763a3291f0ab7fe599827e8c8b2e327c0
@@ -3303,10 +3291,6 @@ grammars:
       repo: https://github.com/omertuc/tree-sitter-go-work
       revision: 949a8a470559543857a62102c84700d291fc984c
     queries:
-      - name: imports
-        path: gowork/949a8a470559543857a62102c84700d291fc984c/imports.scm
-        sha256: 93d57333d0cbe2fdac93d7cfb7c73a117d70280ba0d70642a0892427c5b8d7f6
-        generated: true
       - name: highlights
         path: gowork/949a8a470559543857a62102c84700d291fc984c/highlights.scm
         sha256: cafd8575b4702859fd355a4e20a303f362d5b5efa4268f8a218002d09f89a6cd
@@ -3463,7 +3447,7 @@ grammars:
         generated: true
       - name: imports
         path: hack/1a7ded90288189746c54861ac144ede97df95081/imports.scm
-        sha256: 7e217f2329262219b6c960891625c86f3f55446d2a8d1e6ccf39bd6838e9ed61
+        sha256: d8be612c40f2c1d714b4c734e53b896ef25b77496126797dd2621406ccd998d0
         generated: true
       - name: highlights
         path: hack/1a7ded90288189746c54861ac144ede97df95081/highlights.scm
@@ -3503,7 +3487,7 @@ grammars:
         generated: true
       - name: imports
         path: hare/eed7ddf6a66b596906aa8ca3d40521b8278adc6f/imports.scm
-        sha256: e8212a91792f4faae92a32da6e4a8a17a4aca69542ce26b8db9560b5f5d6df60
+        sha256: 0118d28488b8743888a1bfe12b72ae57063f7029e65cc579238b92a3e6e5dc13
         generated: true
       - name: highlights
         path: hare/eed7ddf6a66b596906aa8ca3d40521b8278adc6f/highlights.scm
@@ -3550,7 +3534,7 @@ grammars:
     queries:
       - name: imports
         path: haskell_persistent/577259b4068b2c281c9ebf94c109bd50a74d5857/imports.scm
-        sha256: 1b291dffac5712f57082eff163e448753a83b7531431fbb3b0f898d438120c78
+        sha256: 6f6ac0ce4b6449888549738eed2f31f8ac72068190a72430dcd9511f6a90d4d1
         generated: true
       - name: highlights
         path: haskell_persistent/577259b4068b2c281c9ebf94c109bd50a74d5857/highlights.scm
@@ -3598,7 +3582,7 @@ grammars:
         generated: true
       - name: imports
         path: haxe/f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26/imports.scm
-        sha256: 726ad26f8b085c55c1bd2325754ca37edbc0466ed23b36171f8d74998f521667
+        sha256: 18b287515ccb0ab39459e812194521e94fb2f7020ac196522b45b1934b8bbe83
         generated: true
       - name: highlights
         path: haxe/f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26/highlights.scm
@@ -3715,7 +3699,7 @@ grammars:
         generated: true
       - name: imports
         path: hlsl/bab9111922d53d43668fabb61869bec51bbcb915/imports.scm
-        sha256: d193fa7ff9a62ef8efb05da148b47b57aab1e9a1633866ec12a28f116a719149
+        sha256: a031759939fa20d63c9c7b7f4331a3d28e1bd3b51f528b10a53be2fb7c9cc7bc
         generated: true
       - name: highlights
         path: hlsl/bab9111922d53d43668fabb61869bec51bbcb915/highlights.scm
@@ -3743,10 +3727,6 @@ grammars:
       repo: https://github.com/antosha417/tree-sitter-hocon
       revision: c390f10519ae69fdb03b3e5764f5592fb6924bcc
     queries:
-      - name: imports
-        path: hocon/c390f10519ae69fdb03b3e5764f5592fb6924bcc/imports.scm
-        sha256: 2dd1817d0abac270d8d8622bdcfcf808204de60a1726cc703abff44aef0bb797
-        generated: true
       - name: highlights
         path: hocon/c390f10519ae69fdb03b3e5764f5592fb6924bcc/highlights.scm
         sha256: f94f89c31373b9ea4693d5f83cb24b5cd253b5e849004db9f472f4702e00e707
@@ -3888,7 +3868,7 @@ grammars:
         generated: true
       - name: imports
         path: idl/bba2a7b82ee5a6619463da9871adf4bdc7ff08c6/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: fd9c9436820e55b544c1676b789639fc81de339961598daa03949a7cc45e20d0
         generated: true
       - name: highlights
         path: idl/bba2a7b82ee5a6619463da9871adf4bdc7ff08c6/highlights.scm
@@ -3920,7 +3900,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: idris/5104c80fda9cb767f8d8000452c38ddf09ecb382/imports.scm
-        sha256: 8f0af28344e77d9959cc0e82a155b2ae7d8b6cbc6ba050a8540b9861a418377b
+        sha256: 0acdd4890d30cb0a9692ae4116c7833a0cfae32380cc0002874b90f039ccfc84
         generated: true
       - name: highlights
         path: idris/5104c80fda9cb767f8d8000452c38ddf09ecb382/highlights.scm
@@ -4001,10 +3981,6 @@ grammars:
           repo: https://github.com/wldmr/tree-sitter-ink
           revision: 632072bab485ab4c705c39cb9aae9eaeac6893ba
           path: queries/locals.scm
-      - name: imports
-        path: ink/632072bab485ab4c705c39cb9aae9eaeac6893ba/imports.scm
-        sha256: 4169b04a69247bd255f50938e32cb5030518ef93e8bc6b4004f220fe2384c35e
-        generated: true
       - name: highlights
         path: ink/632072bab485ab4c705c39cb9aae9eaeac6893ba/highlights.scm
         sha256: b7aa5d9b571224f9edf81f09b1f1957f352b10fce55258074d063f45971e6b84
@@ -4044,7 +4020,7 @@ grammars:
         generated: true
       - name: imports
         path: ispc/ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: fd9c9436820e55b544c1676b789639fc81de339961598daa03949a7cc45e20d0
         generated: true
       - name: highlights
         path: ispc/ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/highlights.scm
@@ -4081,7 +4057,7 @@ grammars:
         generated: true
       - name: imports
         path: jai/3f8ee754d6531a1672d9e36cd54e81580fcec02c/imports.scm
-        sha256: efe2ff6c249d6f4e03016602f75a9ae8eb744ec52e25ec1e19fd7b6af9f6fed7
+        sha256: b0e4dcf8607ec2d94d1192e72a7b9e9a5c0093e77d59adfe1ad12c0d694828db
         generated: true
       - name: highlights
         path: jai/3f8ee754d6531a1672d9e36cd54e81580fcec02c/highlights.scm
@@ -4167,7 +4143,7 @@ grammars:
           path: tree-sitter-jinja/queries/injections.scm
       - name: imports
         path: jinja/f46e979278123e3b6949381896f3917f378af068/imports.scm
-        sha256: 519831b123dd1250d57cc6c030fbfa729a4647ddc0f75ca694f56ab4eb7eaea9
+        sha256: ddc276176aef1e556098217d3c46d4c0972cace9600be981bb03013f3adacedf
         generated: true
       - name: highlights
         path: jinja/f46e979278123e3b6949381896f3917f378af068/highlights.scm
@@ -4201,7 +4177,7 @@ grammars:
     queries:
       - name: imports
         path: jinja_inline/f46e979278123e3b6949381896f3917f378af068/imports.scm
-        sha256: 519831b123dd1250d57cc6c030fbfa729a4647ddc0f75ca694f56ab4eb7eaea9
+        sha256: ddc276176aef1e556098217d3c46d4c0972cace9600be981bb03013f3adacedf
         generated: true
       - name: highlights
         path: jinja_inline/f46e979278123e3b6949381896f3917f378af068/highlights.scm
@@ -4292,10 +4268,6 @@ grammars:
         path: jsonnet/ddd075f1939aed8147b7aa67f042eda3fce22790/metrics.scm
         sha256: 09abdef25127fffa66eb3cae754e2781be2002c84e750fe4f257bfe14aa6f0fc
         generated: true
-      - name: imports
-        path: jsonnet/ddd075f1939aed8147b7aa67f042eda3fce22790/imports.scm
-        sha256: ebe27e25464f68e2c1cc027afa0295bc5ec0f3ea1268a96f0c1dfa4633785dc7
-        generated: true
       - name: highlights
         path: jsonnet/ddd075f1939aed8147b7aa67f042eda3fce22790/highlights.scm
         sha256: 815eb6cf80a1cde1482f202d4cd32a982950e10881bfaa2ef09baa27e1460a99
@@ -4318,10 +4290,6 @@ grammars:
       repo: https://github.com/IndianBoy42/tree-sitter-just
       revision: 5685543a6e64f66335e25518c9ae8ffa1dae3d01
     queries:
-      - name: imports
-        path: just/5685543a6e64f66335e25518c9ae8ffa1dae3d01/imports.scm
-        sha256: ebe27e25464f68e2c1cc027afa0295bc5ec0f3ea1268a96f0c1dfa4633785dc7
-        generated: true
       - name: highlights
         path: just/5685543a6e64f66335e25518c9ae8ffa1dae3d01/highlights.scm
         sha256: 348be0b64c60817a9875b24d25baed7a72419a7ea5c5dabb6e0635aaa36adcad
@@ -4361,7 +4329,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: kitty/0e3eca6e786356bd37b1633f5e8b5a1c864333c1/imports.scm
-        sha256: 4169b04a69247bd255f50938e32cb5030518ef93e8bc6b4004f220fe2384c35e
+        sha256: a62bce5f486eca4017af1badf9d1a9bcabbb215fdadb636634e22fddfc10ef81
         generated: true
       - name: highlights
         path: kitty/0e3eca6e786356bd37b1633f5e8b5a1c864333c1/highlights.scm
@@ -4400,7 +4368,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: koka/fd3b482274d6988349ba810ea5740e29153b1baf/imports.scm
-        sha256: 6d6298f2e06952a487e4e16b50563b852bdbcee33b7f2a63993187aa5f7349ee
+        sha256: 5023e607bf53ceca696b8d7c8e6dc9826127bb609e37984ba19a19ca625fdd00
         generated: true
       - name: highlights
         path: koka/fd3b482274d6988349ba810ea5740e29153b1baf/highlights.scm
@@ -4440,7 +4408,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: kos/a7338629da17c5246dc2129cd2a493a6ee59e922/imports.scm
-        sha256: 4828e4a530c7b71eb769812ebc1fa66e53332f93ec5ceb26fd128630bde62921
+        sha256: f89ae8d79d5e9c805beb4a06720fa850650e7ee32836cae33326c4fe2070b51c
         generated: true
       - name: highlights
         path: kos/a7338629da17c5246dc2129cd2a493a6ee59e922/highlights.scm
@@ -4525,7 +4493,7 @@ grammars:
         generated: true
       - name: imports
         path: koto/e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7/imports.scm
-        sha256: 11093ead6a87ad601cff5ea7a3422ce5dfde3775eb241d11ae778a3ee388f201
+        sha256: b0fb57b0da11f814b1f6b0c4f3f779e2532d733e49b046bd16d7d8c81e947e66
         generated: true
       - name: highlights
         path: koto/e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7/highlights.scm
@@ -4559,7 +4527,7 @@ grammars:
     queries:
       - name: imports
         path: kusto/8353a1296607d6ba33db7c7e312226e5fc83e8ce/imports.scm
-        sha256: be96ad5ef3952931d1760e9123b1c7de42b6240ed0fd03ef2b8462840d52b329
+        sha256: 17e599f2b539bc97edeb4b6c19e86534353f70191857b8fa5142ea7fee8b2347
         generated: true
       - name: highlights
         path: kusto/8353a1296607d6ba33db7c7e312226e5fc83e8ce/highlights.scm
@@ -4695,7 +4663,7 @@ grammars:
         generated: true
       - name: imports
         path: lean/d98426109258b266e1e92358c5f11716d2e8f638/imports.scm
-        sha256: 5b13cd44b72bca4effb1546cebe167e542f59f094d27f8620443f4543dc10e8d
+        sha256: 72e68fd70a72b865831945399e0a5f997261d113df326f1eaacd51dc58a842fa
         generated: true
       - name: highlights
         path: lean/d98426109258b266e1e92358c5f11716d2e8f638/highlights.scm
@@ -4764,7 +4732,7 @@ grammars:
     queries:
       - name: imports
         path: less/e5ae6245f841b5778c79ac93b28fa4f56b679c5d/imports.scm
-        sha256: 8faa51407761540c1d72047f5038ae17d2b720f4d643a27edb6d380af3514659
+        sha256: 4d397ccd18c7d221e7013dc00389cf51757ad4825e37f16313c9de1ab1819f6f
         generated: true
       - name: highlights
         path: less/e5ae6245f841b5778c79ac93b28fa4f56b679c5d/highlights.scm
@@ -4833,7 +4801,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: liquid/e45dbac8c5fa95b1f0e00e7e0c04bc8855823391/imports.scm
-        sha256: d83dc7118826ec98073f47ffc0db7ab5d6e0a3add0e817e4ee60901c913dc8f7
+        sha256: 0dbff83f3e0133219b3b3b7475aff8daa7cc206f115526681d8a61c8452ffa6c
         generated: true
       - name: highlights
         path: liquid/e45dbac8c5fa95b1f0e00e7e0c04bc8855823391/highlights.scm
@@ -4996,10 +4964,6 @@ grammars:
         path: m68k/ab9f2ad96db56619d05a6474a52e3dbdd705a637/tags.scm
         sha256: df3619f2e43fef9a88ef087d3c9c336a06923d890c58d467ae8d67b3d6a738b9
         generated: true
-      - name: imports
-        path: m68k/ab9f2ad96db56619d05a6474a52e3dbdd705a637/imports.scm
-        sha256: 4169b04a69247bd255f50938e32cb5030518ef93e8bc6b4004f220fe2384c35e
-        generated: true
       - name: highlights
         path: m68k/ab9f2ad96db56619d05a6474a52e3dbdd705a637/highlights.scm
         sha256: eb8d4228d58cc26edd1c7ce312cfc02acd30e9016f7df06f76d5af4f82c59507
@@ -5029,7 +4993,7 @@ grammars:
         generated: true
       - name: imports
         path: magik/ed72470ac75542bf4b6e6ba683a3f4489d75c647/imports.scm
-        sha256: a1da66773025b2471cedd9471b19075ad2fe350c429ae10693b8ed883024a72b
+        sha256: 4c86bd7acfc40069c4e6ce350f005cce97de0946c0c6a4670ad4968d9b14de50
         generated: true
       - name: highlights
         path: magik/ed72470ac75542bf4b6e6ba683a3f4489d75c647/highlights.scm
@@ -5207,7 +5171,7 @@ grammars:
           path: queries/locals.scm
       - name: imports
         path: metamath/d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d/imports.scm
-        sha256: b74ea67a7503eddb2ed4b11ef36c43ec8ea22f0f329e08d35cd7228e287d2562
+        sha256: cc09ec80341d4de2af40821daf0c5b426e8791cd1342169b44b2bd8c4b493bb1
         generated: true
       - name: highlights
         path: metamath/d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d/highlights.scm
@@ -5262,7 +5226,7 @@ grammars:
         generated: true
       - name: imports
         path: mojo/3d7c53b8038f9ebbb57cd2e61296180aa5c1cf64/imports.scm
-        sha256: a295bf478907953b4be4ec3ea650f7630a9cae9ff5eafd9284a40384535be7c3
+        sha256: e5e269bedfd68511c2ff42295e6669e5049f8ba0ad22889d52fab633f310d137
         generated: true
       - name: highlights
         path: mojo/3d7c53b8038f9ebbb57cd2e61296180aa5c1cf64/highlights.scm
@@ -5308,10 +5272,6 @@ grammars:
           repo: https://github.com/moonbitlang/tree-sitter-moonbit
           revision: 36191d7fe4ec4298c8c1f251af6a82939f8e9a67
           path: queries/injections.scm
-      - name: imports
-        path: moonbit/36191d7fe4ec4298c8c1f251af6a82939f8e9a67/imports.scm
-        sha256: 298b9c58a5d63bbc1f9e291aa52d2d454a3f8e22278fe5a4563eb0539c5626fc
-        generated: true
       - name: highlights
         path: moonbit/36191d7fe4ec4298c8c1f251af6a82939f8e9a67/highlights.scm
         sha256: ba99f85a030d99ee8ab5ca61f9c9bf20a241dbcc81cb8df82929b9454760c398
@@ -5360,7 +5320,7 @@ grammars:
         generated: true
       - name: imports
         path: move/8bc0d1692caa8763fef54d48068238d9bf3c0264/imports.scm
-        sha256: 163f0ef0fd31190134e6676e9bcc6f05a343bc4fc048968c01a0b616bb8d06ee
+        sha256: 98ffe741f23b09187807068ef76d11637f41a810f2ecc5aedf13594185f3d907
         generated: true
       - name: highlights
         path: move/8bc0d1692caa8763fef54d48068238d9bf3c0264/highlights.scm
@@ -5397,7 +5357,7 @@ grammars:
         generated: true
       - name: imports
         path: nasm/d1b3638d017f2a8585e26dcfc66fe1df94185e30/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: c8af8eba261cc9bcfa95c7442c4b01c7baa1eab60f56675494f7312fecd71329
         generated: true
       - name: highlights
         path: nasm/d1b3638d017f2a8585e26dcfc66fe1df94185e30/highlights.scm
@@ -5495,7 +5455,7 @@ grammars:
         generated: true
       - name: imports
         path: nim/ac72ba30d16edf0be021588a9301ede4accd6cf4/imports.scm
-        sha256: c97db6a0a06ed994f21e5cd642eca4e39adcce11e7361cbcd6032138446d34ce
+        sha256: 781980ff109491f7574b47621785be2dbe2d581e0e948355224d099f959055be
         generated: true
       - name: highlights
         path: nim/ac72ba30d16edf0be021588a9301ede4accd6cf4/highlights.scm
@@ -5543,7 +5503,7 @@ grammars:
     queries:
       - name: imports
         path: ninja/0a95cfdc0745b6ae82f60d3a339b37f19b7b9267/imports.scm
-        sha256: e771e8dd5a2277e330223c2532e9d22be50aa0d64050b43a3486bc74c36d758c
+        sha256: 69ac9cceb2dbdcdac53e0159e4d3dd5cdfaac53646528d453df2b81485d2affb
         generated: true
       - name: highlights
         path: ninja/0a95cfdc0745b6ae82f60d3a339b37f19b7b9267/highlights.scm
@@ -5670,7 +5630,7 @@ grammars:
         generated: true
       - name: imports
         path: nqc/14e6da1627aaef21d2b2aa0c37d04269766dcc1d/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: fd9c9436820e55b544c1676b789639fc81de339961598daa03949a7cc45e20d0
         generated: true
       - name: highlights
         path: nqc/14e6da1627aaef21d2b2aa0c37d04269766dcc1d/highlights.scm
@@ -5797,7 +5757,7 @@ grammars:
         generated: true
       - name: imports
         path: opencl/8e1d24a57066b3cd1bb9685bbc1ca9de5c1b78fb/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: fd9c9436820e55b544c1676b789639fc81de339961598daa03949a7cc45e20d0
         generated: true
       - name: highlights
         path: opencl/8e1d24a57066b3cd1bb9685bbc1ca9de5c1b78fb/highlights.scm
@@ -6121,7 +6081,7 @@ grammars:
         generated: true
       - name: imports
         path: pony/73ff874ae4c9e9b45462673cbc0a1e350e2522a7/imports.scm
-        sha256: 3067a39704f0b7b2be318cca2cbdfaaa38849301fd991776953a833af55a00a9
+        sha256: 3cddd9b942902dd0d55686e914ff980350e19216e8b885cd50441a55e1e9ab63
         generated: true
       - name: highlights
         path: pony/73ff874ae4c9e9b45462673cbc0a1e350e2522a7/highlights.scm
@@ -6158,7 +6118,7 @@ grammars:
         generated: true
       - name: imports
         path: ponylang/ef66b151bc2604f431b5668fcec4747db4290e11/imports.scm
-        sha256: fc82e55522ffbd06afb9352c3b2eecfea4e59f49a945a3da4a3ca4030c1385ca
+        sha256: 085a524bcc0353b0478adbd263144ca931e769774e9b7986fed9866ac985a450
         generated: true
       - name: highlights
         path: ponylang/ef66b151bc2604f431b5668fcec4747db4290e11/highlights.scm
@@ -6397,7 +6357,7 @@ grammars:
     queries:
       - name: imports
         path: pug/13e9195370172c86a8b88184cc358b23b677cc46/imports.scm
-        sha256: 280f77e9ac09859b5acca39b6244fe81920f0882e40de5497de16186482f9a85
+        sha256: 8855dc7f2eee05d0349fc45f86f31ec3cdd7f7d99a7176d232a85af315fa4103
         generated: true
       - name: highlights
         path: pug/13e9195370172c86a8b88184cc358b23b677cc46/highlights.scm
@@ -6429,7 +6389,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: purescript/f541f95ffd6852fbbe88636317c613285bc105af/imports.scm
-        sha256: 5b13cd44b72bca4effb1546cebe167e542f59f094d27f8620443f4543dc10e8d
+        sha256: 92c9ac0579fe52486350a92ea27afa1019a57ae195be544cc9becc02b5bce3a3
         generated: true
       - name: highlights
         path: purescript/f541f95ffd6852fbbe88636317c613285bc105af/highlights.scm
@@ -6483,7 +6443,7 @@ grammars:
         generated: true
       - name: imports
         path: qmljs/de96ed62abded51fcdfcbeaaa120e0dd0d20c697/imports.scm
-        sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
+        sha256: a7ccfdd258be1d3c24b3431f9f28f63cc286165d7c94848badc8053cbb8bacca
         generated: true
       - name: highlights
         path: qmljs/de96ed62abded51fcdfcbeaaa120e0dd0d20c697/highlights.scm
@@ -6521,7 +6481,7 @@ grammars:
         generated: true
       - name: imports
         path: quint/eebbd01edfeff6404778c92efe5554e42e506a18/imports.scm
-        sha256: 71c464505f9673e71a6d2b0b9902ab10577af3a2a41b81d113b3d66be84893e9
+        sha256: bfc177065a6d91334c4833549f4c597e500295af32990b82dd75579bb84b44fb
         generated: true
       - name: highlights
         path: quint/eebbd01edfeff6404778c92efe5554e42e506a18/highlights.scm
@@ -6607,7 +6567,7 @@ grammars:
           path: queries/locals.scm
       - name: imports
         path: rasi/e735c6881d8b475aaa4ef8f0a2bdfd825b438143/imports.scm
-        sha256: 79720b1ddeecaf3dd8187a5d48f1087875427f004ade01164fb79ea4315d45dd
+        sha256: de5ce8194f1036f175d9d96c747139173612358fd74c09d51c5b49f29b3f72f8
         generated: true
       - name: highlights
         path: rasi/e735c6881d8b475aaa4ef8f0a2bdfd825b438143/highlights.scm
@@ -6648,7 +6608,7 @@ grammars:
         generated: true
       - name: imports
         path: razor/d4664e409caaea12f73c9525484e3cf88b1cf718/imports.scm
-        sha256: 6fdb0f02b448d5bb2d9cae18254f99f16af6b3ac7a850507841a2118f4445151
+        sha256: da9ca3f07b8f45094d1e996cec66f6944737816fcf9357040ed1184693f12105
         generated: true
       - name: highlights
         path: razor/d4664e409caaea12f73c9525484e3cf88b1cf718/highlights.scm
@@ -6686,7 +6646,7 @@ grammars:
         generated: true
       - name: imports
         path: rbs/ff2d91789c0edec421b5c51bad79f59a2abfa81e/imports.scm
-        sha256: 68a825ef8a9a47141b8b638c38c658a31a10bd9d9b41ca06e27ad3dbb5777afb
+        sha256: 7ed15991219e1e20bf3a75cfc86671c516a037c0cf250c88bcd89106234c7a01
         generated: true
       - name: highlights
         path: rbs/ff2d91789c0edec421b5c51bad79f59a2abfa81e/highlights.scm
@@ -6726,7 +6686,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: re2c/c18a3c2f4b6665e35b7e50d6048ea3cff770c572/imports.scm
-        sha256: 37014b2baf910c9906b0a06501e18994f1cd8db4b61c4f269b1c1a0cd0cb2944
+        sha256: a571e13486cfdd92728a051f32c6b36f7b4131f3c2f90fbcffe9c572ef13d7bc
         generated: true
       - name: highlights
         path: re2c/c18a3c2f4b6665e35b7e50d6048ea3cff770c572/highlights.scm
@@ -6757,10 +6717,6 @@ grammars:
           repo: https://github.com/tree-sitter-grammars/tree-sitter-readline
           revision: 6b744c527aebd12e46a5ecb3aebdb8d621a8e83e
           path: queries/injections.scm
-      - name: imports
-        path: readline/6b744c527aebd12e46a5ecb3aebdb8d621a8e83e/imports.scm
-        sha256: 4ebdc0c623b54f5b31ba5f5bd4c62bcee0f394aaeac72fbeb2dd3fefecd43ab3
-        generated: true
       - name: highlights
         path: readline/6b744c527aebd12e46a5ecb3aebdb8d621a8e83e/highlights.scm
         sha256: 7b42cd34e5e0d7b64d985324426ddc7f22831fdde71c189402a4f6ee106397d0
@@ -6854,7 +6810,7 @@ grammars:
         generated: true
       - name: imports
         path: rescript/d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7/imports.scm
-        sha256: 6159987b1bd557f9a831c917f26e3a9af04f4b01f90c751e79b10b42a61749a9
+        sha256: d6f9733ead03cf428d46003bd492697f6dc108d089ed81d881a8018d22286012
         generated: true
       - name: highlights
         path: rescript/d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7/highlights.scm
@@ -6917,7 +6873,7 @@ grammars:
         generated: true
       - name: imports
         path: ripple/49762f0a63de0d1845fcd2e6632639c095995336/imports.scm
-        sha256: 57c20cefcf76fc355af8de6238c72f4dbe5ea1ece28169f472c627ac34c44eb3
+        sha256: e858a6ae0e88a0bfdeceb0fd739f81cd77143f2e9e7ebf13bb37d8bf6e819b55
         generated: true
       - name: highlights
         path: ripple/49762f0a63de0d1845fcd2e6632639c095995336/highlights.scm
@@ -7091,10 +7047,6 @@ grammars:
           repo: https://github.com/rshtml/tree-sitter-rshtml
           revision: a1499c58d4692ec5bc0faed790b4e90ab0fb8996
           path: queries/injections.scm
-      - name: imports
-        path: rshtml/a1499c58d4692ec5bc0faed790b4e90ab0fb8996/imports.scm
-        sha256: bfb1e9af0485f6b738249b5f2f8a8e7b7c9154f960b0e11c300338881e50c718
-        generated: true
       - name: highlights
         path: rshtml/a1499c58d4692ec5bc0faed790b4e90ab0fb8996/highlights.scm
         sha256: 36663eba9941dbbf79e9dd726f88d4a4fa9cbcdbbb84d034a178cf54108641e2
@@ -7219,7 +7171,7 @@ grammars:
         generated: true
       - name: imports
         path: scss/c478c6868648eff49eb04a4df90d703dc45b312a/imports.scm
-        sha256: ff08a7d0a65868d2ed829faf70bcf34603278e0ec6a5a7d931100e75e7fe38ce
+        sha256: 8ce41dfe9f71b8afaff4c57937c4fbed1ed987828da2d5461afe1959e81fd41e
         generated: true
       - name: highlights
         path: scss/c478c6868648eff49eb04a4df90d703dc45b312a/highlights.scm
@@ -7299,7 +7251,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: shellcheckrc/ad3da4e8f7fd72dcc5e93a6b89822c59a7cd10ff/imports.scm
-        sha256: d1ce5518f6a8b15f095b2eabf548f35057d7f47bea7b3ef0024406dbbd9dec92
+        sha256: 726924fc6dfc1e8ddc2188f249a6319cc8cb4b56d248bdbbba78f9dacc4e2948
         generated: true
       - name: highlights
         path: shellcheckrc/ad3da4e8f7fd72dcc5e93a6b89822c59a7cd10ff/highlights.scm
@@ -7325,7 +7277,7 @@ grammars:
         generated: true
       - name: imports
         path: slang/1dbcc4abc7b3cdd663eb03d93031167d6ed19f56/imports.scm
-        sha256: 46c0b6fbaae94aaf5a36528c7986286d854cf611f5b07c71e5ac05ee605ec50f
+        sha256: eed93b19fdbeacaf1122f27ce17f735284abc15b3ba186fa94628f53ec5fec10
         generated: true
       - name: highlights
         path: slang/1dbcc4abc7b3cdd663eb03d93031167d6ed19f56/highlights.scm
@@ -7408,7 +7360,7 @@ grammars:
         generated: true
       - name: imports
         path: slint/68b25244cec6eb9d7f8f790ef781c29c822d8f84/imports.scm
-        sha256: a79453fb784ed28623929b096f2f14f3c480b6fbe2c691112f06d363b1a6f34c
+        sha256: 24ac437ea75bfb1b7126fa252e762041307dc7756ce136edbb16d14062c52cf2
         generated: true
       - name: highlights
         path: slint/68b25244cec6eb9d7f8f790ef781c29c822d8f84/highlights.scm
@@ -7475,10 +7427,6 @@ grammars:
           repo: https://github.com/tree-sitter-grammars/tree-sitter-smali
           revision: fdfa6a1febc43c7467aa7e937b87b607956f2346
           path: queries/injections.scm
-      - name: imports
-        path: smali/fdfa6a1febc43c7467aa7e937b87b607956f2346/imports.scm
-        sha256: 8436c7cbf51ce7cb4aa3c6ed88918c8fe68983255face6f9f15f36acfe072635
-        generated: true
       - name: highlights
         path: smali/fdfa6a1febc43c7467aa7e937b87b607956f2346/highlights.scm
         sha256: ef6a2db6b0a8ec01f92f3342e53093cbe22402e28ca4ee58cc57ca485bc751d0
@@ -7565,7 +7513,7 @@ grammars:
         generated: true
       - name: imports
         path: snakemake/68010430c3e51c0e84c1ce21c6551df0e2469f51/imports.scm
-        sha256: a295bf478907953b4be4ec3ea650f7630a9cae9ff5eafd9284a40384535be7c3
+        sha256: e5e269bedfd68511c2ff42295e6669e5049f8ba0ad22889d52fab633f310d137
         generated: true
       - name: highlights
         path: snakemake/68010430c3e51c0e84c1ce21c6551df0e2469f51/highlights.scm
@@ -7620,7 +7568,7 @@ grammars:
         generated: true
       - name: imports
         path: solidity/048fe686cb1fde267243739b8bdbec8fc3a55272/imports.scm
-        sha256: b9b5afc82878b540c2259e5468be1855e3c49958952703bdf58333a2adca7369
+        sha256: df91eba308418369cb2f375591a6e2922f4ac6231d9e8831d7c4d6581e044d4d
         generated: true
       - name: highlights
         path: solidity/048fe686cb1fde267243739b8bdbec8fc3a55272/highlights.scm
@@ -7694,7 +7642,7 @@ grammars:
         generated: true
       - name: imports
         path: spade/4eb2fc0173e48564421721f8e4f25a0fde89ac70/imports.scm
-        sha256: 00c412c77190179c82e8879b458435fa56ea8eb8911bbe8d14134a5a09eb26d2
+        sha256: 3b55d19c34a283af9b063a547619d74e6c19a5244c17f8d526c8cf2b6b5a7aab
         generated: true
       - name: highlights
         path: spade/4eb2fc0173e48564421721f8e4f25a0fde89ac70/highlights.scm
@@ -7720,7 +7668,7 @@ grammars:
     queries:
       - name: imports
         path: sparql/1ef52d35a73a2a5f2e433ecfd1c751c1360a923b/imports.scm
-        sha256: ee52c765dde606275c6e8ac1f1385685fa00f6111c957a558919e539b6c2d42e
+        sha256: a92b67e53a0a2a71399741b302fb5945030363db40952a2f69ab10d913d047fd
         generated: true
       - name: highlights
         path: sparql/1ef52d35a73a2a5f2e433ecfd1c751c1360a923b/highlights.scm
@@ -7923,10 +7871,6 @@ grammars:
         path: stan/5cb0af258b56a422da16eb372b1bbe422f136e52/metrics.scm
         sha256: 23ac50cb000838a79507ef45814f05bd624666e352ea4e25a8eb333695fdd736
         generated: true
-      - name: imports
-        path: stan/5cb0af258b56a422da16eb372b1bbe422f136e52/imports.scm
-        sha256: 7ef8c20c9d936d05159ee734b2a0700d71d0cb4e3769f512c736a58263bdab3f
-        generated: true
       - name: highlights
         path: stan/5cb0af258b56a422da16eb372b1bbe422f136e52/highlights.scm
         sha256: b757a25a838c65efeac95f9beafc346de18ad2e4683bd81c2474acf539b13907
@@ -7985,7 +7929,7 @@ grammars:
     queries:
       - name: imports
         path: styled/319cdcaa0346ba6db668a222d938e5c3569e2a51/imports.scm
-        sha256: a79453fb784ed28623929b096f2f14f3c480b6fbe2c691112f06d363b1a6f34c
+        sha256: 71b8a60e741a7b20995966f406b2c94dcc809e009522157845835965b2d7ba0c
         generated: true
       - name: highlights
         path: styled/319cdcaa0346ba6db668a222d938e5c3569e2a51/highlights.scm
@@ -8198,7 +8142,7 @@ grammars:
         generated: true
       - name: imports
         path: sway/9b7845ce06ecb38b040c3940970b4fd0adc331d1/imports.scm
-        sha256: 61bd82d4d1dd9e1cd057276b3199b318ab099961688a692746f224ed8bccaa12
+        sha256: 9c8b764880aea2c1e61d7f7e007d24c8331fe24066b6e3ebbef607df0020c8b0
         generated: true
       - name: highlights
         path: sway/9b7845ce06ecb38b040c3940970b4fd0adc331d1/highlights.scm
@@ -8350,10 +8294,6 @@ grammars:
         path: tablegen/b1170880c61355aaf38fc06f4af7d3c55abdabc4/metrics.scm
         sha256: e6908f205e721a7aa2cf79851869717cb2521f9db11dab2554884b35d7e5b9a2
         generated: true
-      - name: imports
-        path: tablegen/b1170880c61355aaf38fc06f4af7d3c55abdabc4/imports.scm
-        sha256: 9110595ad6317046ac409ff0dff8c5d6a0ab2dfcc0d067de78b1d11cac668e2e
-        generated: true
       - name: highlights
         path: tablegen/b1170880c61355aaf38fc06f4af7d3c55abdabc4/highlights.scm
         sha256: 39c18f6d7adc5ca683ce168a800257fec0ae859c342f1c32f0e1fb9a4a3e8428
@@ -8411,7 +8351,7 @@ grammars:
         generated: true
       - name: imports
         path: tact/1c689f0a8bbe5910db628a62bfc26d37f54bf9be/imports.scm
-        sha256: 535706bafd0213e16a71113b432669ba250434933c0464f8f12a4a5c3f1eeb37
+        sha256: 021e4bd89a5d9d2143ed78776f27a8e361c21b0b9bde3d8e4dc7f2c8e86d0ca2
         generated: true
       - name: highlights
         path: tact/1c689f0a8bbe5910db628a62bfc26d37f54bf9be/highlights.scm
@@ -8501,7 +8441,7 @@ grammars:
         generated: true
       - name: imports
         path: templ/825362ec1c6974e5403bf1a9f8773a6ad1ecd492/imports.scm
-        sha256: 6a17e4ba707dc19e07aceaaf27052c866fcb2772ec18d91463e20ae95f3a7076
+        sha256: f637f7cd21b062da5312b2b76b5234a8ffe7aab586ad0eda930fb2e3d021b5f7
         generated: true
       - name: highlights
         path: templ/825362ec1c6974e5403bf1a9f8773a6ad1ecd492/highlights.scm
@@ -8546,7 +8486,7 @@ grammars:
         generated: true
       - name: imports
         path: tera/5fff1363a3e474765ee8dfd546630c2a8a7c6cc4/imports.scm
-        sha256: 09487f08a8583a75039cade8a0b670e2c57412f6ed2a864c6e01c410655c0bba
+        sha256: 152368462386f9f4753b50703a71d7cd81d1c7faa97d7144554f2dbc93eaf3cc
         generated: true
       - name: highlights
         path: tera/5fff1363a3e474765ee8dfd546630c2a8a7c6cc4/highlights.scm
@@ -8610,10 +8550,6 @@ grammars:
         path: thrift/68fd0d80943a828d9e6f49c58a74be1e9ca142cf/tags.scm
         sha256: 5ef06298d9c7836f70590158b0f219094ff062aa73be174f5a593079818ddf4d
         generated: true
-      - name: imports
-        path: thrift/68fd0d80943a828d9e6f49c58a74be1e9ca142cf/imports.scm
-        sha256: ce4af655f541da9b48cf0c29da41388a1230ffca19ee0aff331b895d26d20f61
-        generated: true
       - name: highlights
         path: thrift/68fd0d80943a828d9e6f49c58a74be1e9ca142cf/highlights.scm
         sha256: 54b1387baa278a8bf773fe61ef0ab9498184da45930c78bef2a130ae39f3afab
@@ -8663,7 +8599,7 @@ grammars:
         generated: true
       - name: imports
         path: tiger/4a77b2d7a004587646bddc4e854779044b6db459/imports.scm
-        sha256: 17ad54963be130e1d2cc156eb1f23361003507fe44d96ecb974a2420b8c046a3
+        sha256: fb140730a9881774ba7844f7857e72ae994e5b82088382efef16af3e389fe580
         generated: true
       - name: highlights
         path: tiger/4a77b2d7a004587646bddc4e854779044b6db459/highlights.scm
@@ -8771,7 +8707,7 @@ grammars:
         generated: true
       - name: imports
         path: tolk/e90dbb89f8ec8fbf8a16b61a31d6cc19a840de4f/imports.scm
-        sha256: 72b4a0532fe25b6c1717d18ba741166c88dbe1579df09dceca396651b7ac59a2
+        sha256: 121c351c499980cfeeab391a77502adf3fbdf9c53e36bfac673f34ddfc818c5f
         generated: true
       - name: highlights
         path: tolk/e90dbb89f8ec8fbf8a16b61a31d6cc19a840de4f/highlights.scm
@@ -8851,7 +8787,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: twig/2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc/imports.scm
-        sha256: 2875f3ac655df389465362a523295700bc06f5ee94207fa589685f7c45926f75
+        sha256: 2165441eb3abbbc3345ce8b878a68db78e0cc10763422a8e84ef68bfea4fb849
         generated: true
       - name: highlights
         path: twig/2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc/highlights.scm
@@ -8877,10 +8813,6 @@ grammars:
       - name: tags
         path: typespec/395bef1e1eb4dd18365401642beb534e8a244056/tags.scm
         sha256: 88be37cec4b7d7ba4d73e376a98294fa84dd1eea17da5e0547953cac18d55830
-        generated: true
-      - name: imports
-        path: typespec/395bef1e1eb4dd18365401642beb534e8a244056/imports.scm
-        sha256: 9a15859860da340a47c1b14143f3494b93d0c58d03b9200ed8a3f9ebc0c8f358
         generated: true
       - name: highlights
         path: typespec/395bef1e1eb4dd18365401642beb534e8a244056/highlights.scm
@@ -8911,10 +8843,6 @@ grammars:
           repo: https://github.com/Teddytrombone/tree-sitter-typoscript
           revision: b5d0162b328ec52cf300054a8a23d47f84f55cb4
           path: queries/injections.scm
-      - name: imports
-        path: typoscript/b5d0162b328ec52cf300054a8a23d47f84f55cb4/imports.scm
-        sha256: ebe27e25464f68e2c1cc027afa0295bc5ec0f3ea1268a96f0c1dfa4633785dc7
-        generated: true
       - name: highlights
         path: typoscript/b5d0162b328ec52cf300054a8a23d47f84f55cb4/highlights.scm
         sha256: 7aa91ac58ebe9b2df9c0a0d14b203a24334df31e9867ed7b987a7d14f1fa0485
@@ -8937,10 +8865,6 @@ grammars:
       repo: https://github.com/uben0/tree-sitter-typst
       revision: 46cf4ded12ee974a70bf8457263b67ad7ee0379d
     queries:
-      - name: imports
-        path: typst/46cf4ded12ee974a70bf8457263b67ad7ee0379d/imports.scm
-        sha256: 2dd1817d0abac270d8d8622bdcfcf808204de60a1726cc703abff44aef0bb797
-        generated: true
       - name: highlights
         path: typst/46cf4ded12ee974a70bf8457263b67ad7ee0379d/highlights.scm
         sha256: 9f7f328214c30db189661c32012151333e45f5081b39d6fd7cf574fcf8d6d9c3
@@ -9096,7 +9020,7 @@ grammars:
         generated: true
       - name: imports
         path: v/1edcc6f0a634c6943cbd9df748fb3c6d5b94c467/imports.scm
-        sha256: 37e5a760609e6cd931ea0de9217ecac7ada2e8a6045aed048f942b3f8424b845
+        sha256: 753158bd8ac721b480050f90ca3dcbc1f8029dcb4f3234944b7f9aa36e9b2dcf
         generated: true
       - name: highlights
         path: v/1edcc6f0a634c6943cbd9df748fb3c6d5b94c467/highlights.scm
@@ -9193,7 +9117,7 @@ grammars:
         generated: true
       - name: imports
         path: vento/edd6596d4b0f392b87fc345dc26d84a6c32f7059/imports.scm
-        sha256: 405ef3d21dd14c801ad5201318ace5d4d4b4ad0747bac625bb12dec91c5a04e1
+        sha256: 49e12e22eb3c3e2dc19968defc94d32a32353edcb42f4a326e7c51b871bc2b86
         generated: true
       - name: highlights
         path: vento/edd6596d4b0f392b87fc345dc26d84a6c32f7059/highlights.scm
@@ -9209,10 +9133,6 @@ grammars:
       repo: https://github.com/charmbracelet/tree-sitter-vhs
       revision: 0c6fae9d2cfc5b217bfd1fe84a7678f5917116db
     queries:
-      - name: imports
-        path: vhs/0c6fae9d2cfc5b217bfd1fe84a7678f5917116db/imports.scm
-        sha256: f2a76a16d026c5a5866cf9748d495dbae41040d9be2e488361be1d93ac87a586
-        generated: true
       - name: highlights
         path: vhs/0c6fae9d2cfc5b217bfd1fe84a7678f5917116db/highlights.scm
         sha256: 498727c01791bd28a9082830a09099da9d32fea37c1f5db44ce2399e4e6db2b5
@@ -9300,7 +9220,7 @@ grammars:
     queries:
       - name: imports
         path: wast/2ca28a9f9d709847bf7a3de0942a84e912f59088/imports.scm
-        sha256: b7a25c19654f899f84bce45827ebad8a6e084b890dee67aac399b052a83dea37
+        sha256: 4e1eec7f0917726529f5a881050cfc000f40d6caee0a0ddaf51fbf318eb755f3
         generated: true
       - name: highlights
         path: wast/2ca28a9f9d709847bf7a3de0942a84e912f59088/highlights.scm
@@ -9320,7 +9240,7 @@ grammars:
     queries:
       - name: imports
         path: wat/2ca28a9f9d709847bf7a3de0942a84e912f59088/imports.scm
-        sha256: b7a25c19654f899f84bce45827ebad8a6e084b890dee67aac399b052a83dea37
+        sha256: 4e1eec7f0917726529f5a881050cfc000f40d6caee0a0ddaf51fbf318eb755f3
         generated: true
       - name: highlights
         path: wat/2ca28a9f9d709847bf7a3de0942a84e912f59088/highlights.scm
@@ -9345,7 +9265,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: wdl/5e2bca0cbe1e38c1ac334388f43c16fba5787f9b/imports.scm
-        sha256: 3ffe346a6f51e7bf0f89c9a98207446aade28db2bd4b3a353c97f1ce8023b8aa
+        sha256: e0b2bc04dea8c4efa5ba9c235c6c59c3796f231ba95baa6c6e6d312741746dbd
         generated: true
       - name: highlights
         path: wdl/5e2bca0cbe1e38c1ac334388f43c16fba5787f9b/highlights.scm
@@ -9399,7 +9319,7 @@ grammars:
         generated: true
       - name: imports
         path: wesl/94ee6122680ef8ce2173853ca7c99f7aaeeda8ce/imports.scm
-        sha256: 5396cf4a4fc46a92378bd159a02756f82870ce6758a709bc73217400a2be55c7
+        sha256: 9ea86b94c81d62027969606c2115a25d0f487569093168371476c4633953f4e8
         generated: true
       - name: highlights
         path: wesl/94ee6122680ef8ce2173853ca7c99f7aaeeda8ce/highlights.scm
@@ -9498,7 +9418,7 @@ grammars:
         generated: true
       - name: imports
         path: wing/76e0c25844a66ebc6e866d690fcc5f4e90698947/imports.scm
-        sha256: a9078a8036f637a7bf0b47667462eb19698eccb601cf02344b52f790138006fa
+        sha256: cf504ec535a7184dc5d227da4c2a13904bdc7e374e89041925d0973473d09ab4
         generated: true
       - name: highlights
         path: wing/76e0c25844a66ebc6e866d690fcc5f4e90698947/highlights.scm
@@ -9544,7 +9464,7 @@ grammars:
         generated: true
       - name: imports
         path: wren/6748694be32f11e7ec6b5faeb1b48ca6156d4e06/imports.scm
-        sha256: 4370539f52809f58ec4c1d8962f1c8f169445879b45a88fbb467f118a2c6db11
+        sha256: 8940ca830f38fd5a8115188b56aa367acbfcad03758e425fd9a0742e1c1af24e
         generated: true
       - name: highlights
         path: wren/6748694be32f11e7ec6b5faeb1b48ca6156d4e06/highlights.scm
@@ -9577,7 +9497,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: wxml/1cc1761c8c11cacab5516dbe64e20ee689aa4428/imports.scm
-        sha256: 33943782a589a08d2f1ffa9fd8738b50ccd17086fe73b8168ce5d903d11f1aee
+        sha256: 08d29addea5f2ec0ed7fe82e7ce91fea4c6aa21bb6de5645049b0b37a89c399b
         generated: true
       - name: highlights
         path: wxml/1cc1761c8c11cacab5516dbe64e20ee689aa4428/highlights.scm
@@ -9718,7 +9638,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: yara/eb3ede203275c38000177f72ec0f9965312806ef/imports.scm
-        sha256: 5bf93d65c0a155eb55743c3826616e659af2e64f58c12d9cf1dce800c1cf3e10
+        sha256: 2dc81aecb85efb482a15788a1e60fe7d6edad1260a0bbbc94c6c1dd7890ae307
         generated: true
       - name: highlights
         path: yara/eb3ede203275c38000177f72ec0f9965312806ef/highlights.scm

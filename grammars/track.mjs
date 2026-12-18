@@ -23,9 +23,8 @@ export function installableEntry(grammar, queries) {
 
 async function installableQueries({ sources, gaps }) {
   const done = new Map();
-  const own = new Map(
-    await pMap(sources.grammars, async (grammar) => [grammar.id, await collectQueries({ grammar, source: sourceOf(grammar), gaps })], { concurrency: 8 }),
-  );
+  const collected = new Map(await pMap(sources.grammars, async (grammar) => [grammar.id, await collectQueries({ grammar, source: sourceOf(grammar), gaps })], { concurrency: 8 }));
+  const own = new Map([...collected].map(([id, found]) => [id, found.queries]));
   const ordered = [...sources.grammars].sort((a, b) => (a.inherit_queries ? 1 : 0) - (b.inherit_queries ? 1 : 0));
   for (const grammar of ordered) {
     const mine = own.get(grammar.id);
@@ -36,7 +35,7 @@ async function installableQueries({ sources, gaps }) {
     const composed = parents.length ? composeQueries({ grammar, queries: mine.filter((query) => !query.generated), parents }) : [];
     done.set(grammar.id, [...mine.filter((query) => !composed.some((entry) => entry.name === query.name)), ...composed]);
   }
-  return done;
+  return { done, unavailable: new Map([...collected].map(([id, found]) => [id, found.unavailable])) };
 }
 
 export async function trackGrammars({ log = console.log } = {}) {
@@ -49,7 +48,7 @@ export async function trackGrammars({ log = console.log } = {}) {
   const sources = await refreshSources({ sources: pinned, catalog, gaps });
   writeText(SOURCES_FILE, dump(sources));
   const previous = new Map(existsSync(join(ROOT, GRAMMARS_FILE)) ? (readYaml(GRAMMARS_FILE).grammars ?? []).map((entry) => [entry.id, entry]) : []);
-  const queries = await installableQueries({ sources, gaps });
+  const { done: queries, unavailable: leafless } = await installableQueries({ sources, gaps });
   const upstream = readYaml("tools/upstreams.yaml").sources;
   const trees = { helix: await repoFiles(upstream.helix.repo, upstream.helix.sha), nvimts: await repoFiles(upstream.nvimts.repo, upstream.nvimts.sha) };
   const vendor = { filetypes: filetypes.filetypes, trees, pins: upstream, scopes: scopesOf(trees.helix), gaps, report: { counts: {}, captures: {} } };
@@ -58,7 +57,10 @@ export async function trackGrammars({ log = console.log } = {}) {
     sources.grammars,
     async (grammar) => {
       const { entries: found, unavailable } = await vendored(grammar, sourceOf(grammar), await compilerFor({ id: grammar.id, url: grammar.upstream_wasm.url, sha256: grammar.upstream_wasm.sha256 }));
-      return { ...installableEntry(grammar, [...queries.get(grammar.id), ...found]), ...(unavailable ? { unavailable } : {}) };
+      const own = [...queries.get(grammar.id), ...found];
+      const lacking = own.some((query) => query.name === "imports") ? [] : leafless.get(grammar.id);
+      const reasons = [...lacking, ...(unavailable ?? [])];
+      return { ...installableEntry(grammar, own), ...(reasons.length ? { unavailable: reasons } : {}) };
     },
     { concurrency: 8 },
   );

@@ -41,7 +41,7 @@ export function tagsProblems(text, language, label) {
 
 export function importsProblems(text, language, label) {
   const problems = [];
-  if (!/@import\b/.test(text)) problems.push(`${label} has no @import capture`);
+  for (const capture of ["@import.statement", "@import.leaf"]) if (!text.includes(capture)) problems.push(`${label} has no ${capture} capture`);
   try {
     new Query(language, text).delete();
   } catch (error) {

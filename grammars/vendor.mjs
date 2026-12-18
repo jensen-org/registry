@@ -106,9 +106,11 @@ export async function vendorEntries({ grammar, source, filetypes, trees, pins, s
 }
 
 export function withUnavailable(entry) {
-  const { unavailable, ...rest } = entry;
-  if (rest.queries.some((query) => query.name === "highlights")) return rest;
-  return { ...rest, unavailable: unavailable?.length ? unavailable : [{ name: "highlights", cause: "no_upstream_query", detail: `none of ${VENDOR_OF.highlights.join(", ")} publishes a highlights query for the grammar ${rest.id}` }] };
+  const { unavailable = [], ...rest } = entry;
+  const hasHighlights = rest.queries.some((query) => query.name === "highlights");
+  const noHighlights = !hasHighlights && !unavailable.some((item) => item.name === "highlights");
+  const all = [...unavailable.filter((item) => !(hasHighlights && item.name === "highlights")), ...(noHighlights ? [{ name: "highlights", cause: "no_upstream_query", detail: `none of ${VENDOR_OF.highlights.join(", ")} publishes a highlights query for the grammar ${rest.id}` }] : [])];
+  return all.length ? { ...rest, unavailable: all } : rest;
 }
 
 export const scopesOf = (helixFiles) => {

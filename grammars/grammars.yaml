@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/schema.json#/$defs/installableFile
 schema_version: 5
 queries_bundle:
-  url: https://github.com/jensen-org/registry/releases/download/queries-07b56f60531e/queries.zip
-  sha256: 07b56f60531e8361bd43dd9f76191a9c49d8695b679c9e334599b75fe5733a45
+  url: https://github.com/jensen-org/registry/releases/download/queries-6f06b49ccdee/queries.zip
+  sha256: 6f06b49ccdee98063f60874b456a213bc47ec619d796eba93f09389693dbaa8b
 grammars:
   - id: abl
     version: 0.0.54
@@ -21,7 +21,7 @@ grammars:
         generated: true
       - name: imports
         path: abl/0.0.54/imports.scm
-        sha256: 243168a9a4ca4278d412d038159baa517bf80a1ef378457cf3394df2932fff08
+        sha256: 5df3bd64df4d1fd0714f8f1f27bb1aa0c5d6834e5778f89e4196577c7f899a67
         generated: true
       - name: highlights
         path: abl/0.0.54/highlights.scm
@@ -44,7 +44,7 @@ grammars:
     queries:
       - name: imports
         path: agda/1.3.3/imports.scm
-        sha256: 476f8b01bf03e0ade28b67b717fdbbeccde2290ad9579c63db903acb4a57fedb
+        sha256: 07f7cde520b7aa8290f41e71ca58de29abb69053e8dc97b117ce44ba97a78655
         generated: true
       - name: highlights
         path: agda/1.3.3/highlights.scm
@@ -115,7 +115,7 @@ grammars:
         generated: true
       - name: imports
         path: arduino/0.24.0/imports.scm
-        sha256: 04d8bf97af5c1c2de7d04085e87c4cdd0adf23a57d103c0dea29a7888021b42f
+        sha256: 5b9fc3752e1b199f31ad04763bd8ba0827a73bb870163ad9189d9ee113285da4
         generated: true
       - name: highlights
         path: arduino/0.24.0/highlights.scm
@@ -183,10 +183,6 @@ grammars:
     provenance: github-digest
     abi: 15
     queries:
-      - name: imports
-        path: beancount/2.5.1/imports.scm
-        sha256: 2dd1817d0abac270d8d8622bdcfcf808204de60a1726cc703abff44aef0bb797
-        generated: true
       - name: highlights
         path: beancount/2.5.1/highlights.scm
         sha256: c41b4d6d1df78ea177e36237c0ac84add4ab6409914b572b3836335b2d4ef3aa
@@ -203,6 +199,10 @@ grammars:
           revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/beancount/folds.scm
+    unavailable:
+      - name: imports
+        cause: missing_field
+        detail: node-types.json of beancount has import statements but no shape that yields one imported name node per capture, so no imports query is published
   - id: bicep
     version: 1.1.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-bicep/releases/download/v1.1.0/tree-sitter-bicep.wasm
@@ -233,7 +233,7 @@ grammars:
         generated: true
       - name: imports
         path: bicep/1.1.0/imports.scm
-        sha256: 048586c45cb16495389907e77dbb50ad003859dfe2c5dcdf16feadcb328a83f9
+        sha256: 656bb285f0cfddbbf7627d29609ca567ad5c8b354dacd774699154ab3b0cecb6
         generated: true
       - name: highlights
         path: bicep/1.1.0/highlights.scm
@@ -269,10 +269,6 @@ grammars:
         path: bpftrace/0.6.1/tags.scm
         sha256: 8de841faafc4b34965267a5012b71ecc6b838c012a5261aa0bffbf10b8fea598
         generated: true
-      - name: imports
-        path: bpftrace/0.6.1/imports.scm
-        sha256: 82ec7a3d886279bec6416a60be9579e16f8b48c0cdd563b7ff0391480f1cd608
-        generated: true
       - name: highlights
         path: bpftrace/0.6.1/highlights.scm
         sha256: 9565868e643a20743cf673ba10a469d904a2b259ad77258aa365085a4e9c4299
@@ -281,6 +277,10 @@ grammars:
           revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/bpftrace/highlights.scm
+    unavailable:
+      - name: imports
+        cause: missing_field
+        detail: node-types.json of bpftrace has import statements but no shape that yields one imported name node per capture, so no imports query is published
   - id: bsl
     version: 0.1.6
     url: https://github.com/alkoleft/tree-sitter-bsl/releases/download/v0.1.6/tree-sitter-bsl.wasm
@@ -323,7 +323,7 @@ grammars:
         generated: true
       - name: imports
         path: c/0.24.3/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: fd9c9436820e55b544c1676b789639fc81de339961598daa03949a7cc45e20d0
         generated: true
       - name: highlights
         path: c/0.24.3/highlights.scm
@@ -373,7 +373,7 @@ grammars:
         generated: true
       - name: imports
         path: c3/0.13.1/imports.scm
-        sha256: 9e5e0905343bd863e94f6329de876e8ce331fbe0e72b7b97776139b2e0f851b7
+        sha256: 0d4a6b8534a0f395d95fd83f35065fbc64455f465065fd0448cfe753836f2c42
         generated: true
       - name: highlights
         path: c3/0.13.1/highlights.scm
@@ -411,7 +411,7 @@ grammars:
         generated: true
       - name: imports
         path: c_sharp/0.24.0/imports.scm
-        sha256: 6fdb0f02b448d5bb2d9cae18254f99f16af6b3ac7a850507841a2118f4445151
+        sha256: da9ca3f07b8f45094d1e996cec66f6944737816fcf9357040ed1184693f12105
         generated: true
       - name: highlights
         path: c_sharp/0.24.0/highlights.scm
@@ -545,7 +545,7 @@ grammars:
         generated: true
       - name: imports
         path: cpp/0.23.4/imports.scm
-        sha256: 04d8bf97af5c1c2de7d04085e87c4cdd0adf23a57d103c0dea29a7888021b42f
+        sha256: 5b9fc3752e1b199f31ad04763bd8ba0827a73bb870163ad9189d9ee113285da4
         generated: true
       - name: highlights
         path: cpp/0.23.4/highlights.scm
@@ -583,7 +583,7 @@ grammars:
     queries:
       - name: imports
         path: css/0.25.0/imports.scm
-        sha256: a79453fb784ed28623929b096f2f14f3c480b6fbe2c691112f06d363b1a6f34c
+        sha256: 71b8a60e741a7b20995966f406b2c94dcc809e009522157845835965b2d7ba0c
         generated: true
       - name: highlights
         path: css/0.25.0/highlights.scm
@@ -641,7 +641,7 @@ grammars:
         generated: true
       - name: imports
         path: cuda/0.21.2/imports.scm
-        sha256: d193fa7ff9a62ef8efb05da148b47b57aab1e9a1633866ec12a28f116a719149
+        sha256: c05e6580c5406570f34d5d946286fbc5b1968f2b766928155e6d472ad0846878
         generated: true
       - name: highlights
         path: cuda/0.21.2/highlights.scm
@@ -725,7 +725,7 @@ grammars:
         generated: true
       - name: imports
         path: devicetree/0.15.0/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: fd9c9436820e55b544c1676b789639fc81de339961598daa03949a7cc45e20d0
         generated: true
       - name: highlights
         path: devicetree/0.15.0/highlights.scm
@@ -860,7 +860,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: elixir/0.3.5/imports.scm
-        sha256: e3ba66f63945ae2362df565f5172d12a13cb6b945af73c022b27fe89a5204c43
+        sha256: f69e3434d2fb6b0d16344e265adce18df9350a465459322122cb548efc870741
         generated: true
       - name: highlights
         path: elixir/0.3.5/highlights.scm
@@ -1156,7 +1156,7 @@ grammars:
         generated: true
       - name: imports
         path: go/0.25.0/imports.scm
-        sha256: 6a17e4ba707dc19e07aceaaf27052c866fcb2772ec18d91463e20ae95f3a7076
+        sha256: f637f7cd21b062da5312b2b76b5234a8ffe7aab586ad0eda930fb2e3d021b5f7
         generated: true
       - name: highlights
         path: go/0.25.0/highlights.scm
@@ -1250,7 +1250,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: haskell/0.24.1/imports.scm
-        sha256: 5b13cd44b72bca4effb1546cebe167e542f59f094d27f8620443f4543dc10e8d
+        sha256: a3ab8fdca1ede8e9f3ea63673ef532b40cebd1694d9a52b584ffe728277b3bf8
         generated: true
       - name: highlights
         path: haskell/0.24.1/highlights.scm
@@ -1388,10 +1388,6 @@ grammars:
       commit: d0441fd4b883ecc0e70140723a1cf5907992639a
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
-      - name: imports
-        path: hyprlang/3.1.0/imports.scm
-        sha256: 09a44b38c103a582a8aab6204ca9adad1b7158740c0b9e3121d21c9ded7df8e7
-        generated: true
       - name: highlights
         path: hyprlang/3.1.0/highlights.scm
         sha256: 3a0122cb6341c616510f81839b20da20a5468594fb083a9daaa7520a6b18e28d
@@ -1416,6 +1412,10 @@ grammars:
           revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/hyprlang/folds.scm
+    unavailable:
+      - name: imports
+        cause: missing_field
+        detail: node-types.json of hyprlang has import statements but no shape that yields one imported name node per capture, so no imports query is published
   - id: inko
     version: 0.9.0
     url: https://github.com/inko-lang/tree-sitter-inko/releases/download/v0.9.0/tree-sitter-inko.wasm
@@ -1429,7 +1429,7 @@ grammars:
         generated: true
       - name: imports
         path: inko/0.9.0/imports.scm
-        sha256: 4828e4a530c7b71eb769812ebc1fa66e53332f93ec5ceb26fd128630bde62921
+        sha256: 850c5512eb53b26ba79d5130f2d6552f886c5e1d4408d8722df4341b88162e57
         generated: true
       - name: highlights
         path: inko/0.9.0/highlights.scm
@@ -1478,7 +1478,7 @@ grammars:
         generated: true
       - name: imports
         path: java/0.23.5/imports.scm
-        sha256: 867b24025753361a7173d84c22b65c037fad791b6e811a97a7e2d97a9c5cb855
+        sha256: bd407778d3753183cf5af00157d49bcac52fda3d734a71f61293c8f6a426261b
         generated: true
       - name: highlights
         path: java/0.23.5/highlights.scm
@@ -1560,7 +1560,7 @@ grammars:
         generated: true
       - name: imports
         path: javascript/0.25.0/imports.scm
-        sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
+        sha256: 32213d4db4236be8db234f1598b40c83206521cea6f4253a0770f3ca51f8c94e
         generated: true
       - name: highlights
         path: javascript/0.25.0/highlights.scm
@@ -1693,7 +1693,7 @@ grammars:
         generated: true
       - name: imports
         path: julia/0.25.0/imports.scm
-        sha256: 1269a955804ac60a542097a7c664bc2e9f10d0d5f22fa8c825ab949f46ae33b6
+        sha256: ddfc18db0b3f956b4369a49fa60140d6d203973ca447ea8c6d406d878ce38204
         generated: true
       - name: highlights
         path: julia/0.25.0/highlights.scm
@@ -1739,7 +1739,7 @@ grammars:
         generated: true
       - name: imports
         path: kcl/0.2.0/imports.scm
-        sha256: 58be326a0f691d87c1fa6fd8886a58b2a4e3d3b3dfb8372959362c188e4a14b4
+        sha256: a93b73799b11691d05d0c7fb59d6ae84cefdb3f1c087f8f37c680dc84890e837
         generated: true
       - name: highlights
         path: kcl/0.2.0/highlights.scm
@@ -1781,10 +1781,6 @@ grammars:
           repo: https://github.com/tree-sitter-grammars/tree-sitter-kconfig
           revision: 9934ff456d867d0d0f98ef365a0de410ff4e6705
           path: queries/injections.scm
-      - name: imports
-        path: kconfig/1.3.0/imports.scm
-        sha256: 09a44b38c103a582a8aab6204ca9adad1b7158740c0b9e3121d21c9ded7df8e7
-        generated: true
       - name: highlights
         path: kconfig/1.3.0/highlights.scm
         sha256: 1dc155d716ffae22ed2164d677a062bece1a2e963486ee459d1ca34b21b612e0
@@ -1809,6 +1805,10 @@ grammars:
           revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/kconfig/folds.scm
+    unavailable:
+      - name: imports
+        cause: missing_field
+        detail: node-types.json of kconfig has import statements but no shape that yields one imported name node per capture, so no imports query is published
   - id: kdl
     version: 2.0.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-kdl/releases/download/v2.0.0/tree-sitter-kdl.wasm
@@ -2083,7 +2083,7 @@ grammars:
         generated: true
       - name: imports
         path: netlinx/1.0.4/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: 9eb8cd6663326070656f3950b0b334bf65ac29fc945fe9abcb66fa6aea66f170
         generated: true
     unavailable:
       - name: highlights
@@ -2123,7 +2123,7 @@ grammars:
         generated: true
       - name: imports
         path: objc/3.0.2/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: fd9c9436820e55b544c1676b789639fc81de339961598daa03949a7cc45e20d0
         generated: true
       - name: highlights
         path: objc/3.0.2/highlights.scm
@@ -2291,7 +2291,7 @@ grammars:
         generated: true
       - name: imports
         path: odin/1.3.0/imports.scm
-        sha256: 86157a55aada0830007f2d76d9ac73113dad1abf7495dfdd8fdd1ac9d9b3be4d
+        sha256: 9b63b941691d2358279528e60087da86d300a71596d5140d3b604ceefe3ec31a
         generated: true
       - name: highlights
         path: odin/1.3.0/highlights.scm
@@ -2339,10 +2339,6 @@ grammars:
         path: openscad/0.6.2/metrics.scm
         sha256: 80ee1d4e08d17e9d6d26fc74e3b200a74119df8f47ba7f65ab93c3ec95018e0d
         generated: true
-      - name: imports
-        path: openscad/0.6.2/imports.scm
-        sha256: 62cbed3b8ea2105c7d7031a95e402a2a699d54872846fd044c9bc55f4b3de4ba
-        generated: true
       - name: highlights
         path: openscad/0.6.2/highlights.scm
         sha256: 2c3a7d0cbe27d2ca7a85155517dd466dec97e87541cd6f023da944065b1e6ddc
@@ -2351,6 +2347,10 @@ grammars:
           revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
           paths:
             - runtime/queries/openscad/highlights.scm
+    unavailable:
+      - name: imports
+        cause: missing_field
+        detail: node-types.json of openscad has import statements but no shape that yields one imported name node per capture, so no imports query is published
   - id: perl
     version: 2.1.3
     url: https://github.com/tree-sitter-perl/tree-sitter-perl/releases/download/v2.1.3/tree-sitter-perl.wasm
@@ -2416,7 +2416,7 @@ grammars:
         generated: true
       - name: imports
         path: php/0.25.2/imports.scm
-        sha256: 318032e130524745e8e71d7269ff44bca9b1c4e2b697b5cf5964b7a19b537586
+        sha256: a05d46458f1dc307cb93730b85356d75e518ff8ae68588d1de345fa20b8b9842
         generated: true
       - name: highlights
         path: php/0.25.2/highlights.scm
@@ -2470,7 +2470,7 @@ grammars:
         generated: true
       - name: imports
         path: php_only/0.25.2/imports.scm
-        sha256: 318032e130524745e8e71d7269ff44bca9b1c4e2b697b5cf5964b7a19b537586
+        sha256: a05d46458f1dc307cb93730b85356d75e518ff8ae68588d1de345fa20b8b9842
         generated: true
       - name: highlights
         path: php_only/0.25.2/highlights.scm
@@ -2648,7 +2648,7 @@ grammars:
           path: queries/injections.scm
       - name: imports
         path: proto/0.6.1/imports.scm
-        sha256: 4828e4a530c7b71eb769812ebc1fa66e53332f93ec5ceb26fd128630bde62921
+        sha256: 9eedc50c7838a14bba5b411729fbf9686cb5357bc3c2a46ca3b09b8f399d3248
         generated: true
       - name: highlights
         path: proto/0.6.1/highlights.scm
@@ -2708,7 +2708,7 @@ grammars:
         generated: true
       - name: imports
         path: puppet/1.3.0/imports.scm
-        sha256: 9b6e987cfef98762986db07ff5f557bbed900ad3b6e7abd1b132deae33818113
+        sha256: d20896b8fc1f25971c538309a8d57e91b2f5445f77e584c3d253e40626607cda
         generated: true
       - name: highlights
         path: puppet/1.3.0/highlights.scm
@@ -2769,7 +2769,7 @@ grammars:
         generated: true
       - name: imports
         path: python/0.25.0/imports.scm
-        sha256: a295bf478907953b4be4ec3ea650f7630a9cae9ff5eafd9284a40384535be7c3
+        sha256: e5e269bedfd68511c2ff42295e6669e5049f8ba0ad22889d52fab633f310d137
         generated: true
       - name: highlights
         path: python/0.25.0/highlights.scm
@@ -3032,7 +3032,7 @@ grammars:
         generated: true
       - name: imports
         path: rust/0.24.2/imports.scm
-        sha256: 8f34faa44ece5edd4d2257b44f2e1d4e84ddbce2a4d1b118a8b5c3c8e18bd30e
+        sha256: f55ad9433225c6483a0b5481752e0b98cb50c650d80123dc401760f2d285ec7a
         generated: true
       - name: highlights
         path: rust/0.24.2/highlights.scm
@@ -3074,7 +3074,7 @@ grammars:
           path: queries/tags.scm
       - name: imports
         path: sas/0.4.2/imports.scm
-        sha256: d63b8897655e619395934bd1815ae6424f4336da6da60313049e674ecb8cc835
+        sha256: ed84b756612886be3d3fe2e2b9f11201737e3da307a293d37315a6c2a737bdad
         generated: true
       - name: highlights
         path: sas/0.4.2/highlights.scm
@@ -3111,7 +3111,7 @@ grammars:
         generated: true
       - name: imports
         path: scala/0.26.14/imports.scm
-        sha256: fdde3739ce26c8b0f5125efb2a6d14f9422a154b1f42acebf2434ff7e21369aa
+        sha256: baceaf557d74107867339f8b7f330be5ad5975104d37f0236414527b6e95467b
         generated: true
       - name: highlights
         path: scala/0.26.14/highlights.scm
@@ -3157,7 +3157,7 @@ grammars:
         generated: true
       - name: imports
         path: snl/0.2.1/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: fd9c9436820e55b544c1676b789639fc81de339961598daa03949a7cc45e20d0
         generated: true
       - name: highlights
         path: snl/0.2.1/highlights.scm
@@ -3209,7 +3209,7 @@ grammars:
         generated: true
       - name: imports
         path: sourcepawn/0.8.0/imports.scm
-        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        sha256: fd9c9436820e55b544c1676b789639fc81de339961598daa03949a7cc45e20d0
         generated: true
       - name: highlights
         path: sourcepawn/0.8.0/highlights.scm
@@ -3331,7 +3331,7 @@ grammars:
         generated: true
       - name: imports
         path: swift/0.7.3/imports.scm
-        sha256: e30a5d18c2651d3c11a750bd61a3cf788e355e4eb09004f67f6ead9c860f1ff8
+        sha256: 9314c041998400850e6dd0bf6453f0592459df342a2583ae3d7a48c663453e80
         generated: true
       - name: highlights
         path: swift/0.7.3/highlights.scm
@@ -3374,7 +3374,7 @@ grammars:
         generated: true
       - name: imports
         path: systemverilog/0.5.0/imports.scm
-        sha256: 8beff874901941c282bcbb00d06f69d82670d9f5d525fe25b7d0d00d631ef84e
+        sha256: 745aeb5f7ce94ea86e7a27188c9a1f4a210fd81056e52a231f2128238a205c97
         generated: true
       - name: highlights
         path: systemverilog/0.5.0/highlights.scm
@@ -3598,7 +3598,7 @@ grammars:
         generated: true
       - name: imports
         path: tsx/0.23.2/imports.scm
-        sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
+        sha256: a7ccfdd258be1d3c24b3431f9f28f63cc286165d7c94848badc8053cbb8bacca
         generated: true
       - name: tags
         path: tsx/0.23.2/tags.scm
@@ -3673,7 +3673,7 @@ grammars:
         generated: true
       - name: imports
         path: typescript/0.23.2/imports.scm
-        sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
+        sha256: a7ccfdd258be1d3c24b3431f9f28f63cc286165d7c94848badc8053cbb8bacca
         generated: true
       - name: tags
         path: typescript/0.23.2/tags.scm
@@ -3745,7 +3745,7 @@ grammars:
         generated: true
       - name: imports
         path: unison/2.1.3/imports.scm
-        sha256: d54a6ea925793db9875e8fb7a6c0132ef4b69ffc99f8e54181595f367fe12568
+        sha256: f7b85dded87c1e5f2c104385a52fec3abc76f02a80c7b1e160eb850ce2beb335
         generated: true
       - name: highlights
         path: unison/2.1.3/highlights.scm
@@ -3826,10 +3826,6 @@ grammars:
         path: vhdl/2.1.0/tags.scm
         sha256: b008963d85bc5f09eac710cf950e2154f824bd8fd0ac25b56eb607c1a2adfccf
         generated: true
-      - name: imports
-        path: vhdl/2.1.0/imports.scm
-        sha256: df4008b7fdfa7e1ed979843877ad9a7132850aab67e0fc57343d525cce436a07
-        generated: true
       - name: highlights
         path: vhdl/2.1.0/highlights.scm
         sha256: cda5a95f182a60c78a039455b76c1c51eb963be107d3534ec89862f0e3fe9294
@@ -3846,6 +3842,10 @@ grammars:
           revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/vhdl/folds.scm
+    unavailable:
+      - name: imports
+        cause: missing_field
+        detail: node-types.json of vhdl has import statements but no shape that yields one imported name node per capture, so no imports query is published
   - id: vim
     version: 0.8.1
     url: https://github.com/tree-sitter-grammars/tree-sitter-vim/releases/download/v0.8.1/tree-sitter-vim.wasm
@@ -3863,7 +3863,7 @@ grammars:
         generated: true
       - name: imports
         path: vim/0.8.1/imports.scm
-        sha256: f9a95c1733e0e0c055406a9bb92e4a21ec5b7322907b04fb7dcd5170feee9de3
+        sha256: cfe9cc07b45d6b31cc75eefb2b6a43edf473713c92991b8129788304e931b14e
         generated: true
       - name: highlights
         path: vim/0.8.1/highlights.scm
@@ -3938,7 +3938,7 @@ grammars:
         generated: true
       - name: imports
         path: wit/1.4.0/imports.scm
-        sha256: ca3b05ffde1658b74ea85f4c95fbe74b3777eeb726820a27e21279a8450facaa
+        sha256: 947659fbd0f8d9668e6e01616700135ae9a9290dc87a4ddcf1ffa5dd92344c2a
         generated: true
       - name: highlights
         path: wit/1.4.0/highlights.scm
@@ -4022,7 +4022,7 @@ grammars:
     queries:
       - name: imports
         path: xresources/1.0.0/imports.scm
-        sha256: f987c343e2e9e62b1eb74bf1ad6f6b89771d71448295443c3ab63c2fcf3580a5
+        sha256: c9219b169a1b644b8f859838695262caf4c7fcb67eec55f72d3569b1860a462d
         generated: true
       - name: highlights
         path: xresources/1.0.0/highlights.scm
