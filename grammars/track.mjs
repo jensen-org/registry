@@ -8,6 +8,7 @@ import { BUILT_FILE, builtEntry, loadLedger, recordFor } from "./built.mjs";
 import { SOURCES_FILE, loadCatalog } from "./discover.mjs";
 import { latestParsersPin, refreshSources, requireCatalog } from "./refresh.mjs";
 import { collectQueries, composeQueries, pruneQueries } from "./queries.mjs";
+import { compilerFor } from "./compiles.mjs";
 import { scopesOf, vendorEntries, withUnavailable } from "./vendor.mjs";
 import { repoFiles } from "../tools/sources/fetch.mjs";
 import { ROOT, SCHEMA_VERSION, dump, readYaml, schemaHeader, writeText } from "../lib.mjs";
@@ -39,7 +40,7 @@ async function installableQueries({ sources, previous, gaps }) {
   return done;
 }
 
-export async function trackGrammars() {
+export async function trackGrammars({ log = console.log } = {}) {
   const filetypes = readYaml("tools/filetypes.yaml");
   const pinned = await latestParsersPin(readYaml(SOURCES_FILE));
   const { catalog, conflicts } = await loadCatalog({ sources: pinned, filetypes });
@@ -52,9 +53,19 @@ export async function trackGrammars() {
   const upstream = readYaml("tools/upstreams.yaml").sources;
   const trees = { helix: await repoFiles(upstream.helix.repo, upstream.helix.sha), nvimts: await repoFiles(upstream.nvimts.repo, upstream.nvimts.sha) };
   const vendor = { filetypes: filetypes.filetypes, trees, pins: upstream, scopes: scopesOf(trees.helix), gaps, report: { counts: {}, captures: {} } };
-  const entries = sources.grammars.map((grammar) => installableEntry(grammar, [...queries.get(grammar.id), ...vendorEntries({ grammar, ...vendor })]));
+  const vendored = async (grammar, source, compile) => vendorEntries({ grammar, source, ...vendor, compile });
+  const entries = await pMap(
+    sources.grammars,
+    async (grammar) => {
+      const { entries: found, unavailable } = await vendored(grammar, sourceOf(grammar), await compilerFor({ id: grammar.id, url: grammar.upstream_wasm.url, sha256: grammar.upstream_wasm.sha256 }));
+      return { ...installableEntry(grammar, [...queries.get(grammar.id), ...found]), ...(unavailable ? { unavailable } : {}) };
+    },
+    { concurrency: 8 },
+  );
+  const withoutHighlights = (grammars) => grammars.filter((grammar) => !grammar.queries.some((query) => query.name === "highlights")).length;
+  log(`installable grammars with no highlights query: ${withoutHighlights([...previous.values()])} before, ${withoutHighlights(entries)} after`);
   const unfinished = await trackPins({ catalog, installed: entries, gaps });
-  const sourceOnly = unfinished.map((entry) => ({ ...entry, queries: [...entry.queries, ...vendorEntries({ grammar: entry, ...vendor })] }));
+  const sourceOnly = await pMap(unfinished, async (entry) => ({ ...entry, queries: [...entry.queries, ...(await vendored(entry, entry.source)).entries] }), { concurrency: 8 });
   const ledger = loadLedger();
   writeText(BUILT_FILE, schemaHeader("grammars", "builtFile") + dump({ schema_version: SCHEMA_VERSION, grammars: ledger }));
   const built = sourceOnly.filter((entry) => recordFor(ledger, entry)).map((entry) => builtEntry(recordFor(ledger, entry), entry));

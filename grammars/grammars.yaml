@@ -23,10 +23,15 @@ grammars:
         path: grammars/queries/abl/0.0.54/imports.scm
         sha256: 243168a9a4ca4278d412d038159baa517bf80a1ef378457cf3394df2932fff08
         generated: true
-    unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar abl
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/abl/0.0.54/highlights.scm
+        path: grammars/queries/abl/0.0.54/highlights.scm
+        sha256: 6045d648984aa848fbcebd35b565e15207f528402ac15633f376cd5d9d280c29
+        vendor:
+          repo: https://github.com/usagi-coffee/tree-sitter-abl
+          revision: 7f77bb15a458f36a5f918969de24076ff8b03553
+          paths:
+            - queries/highlights.scm
   - id: agda
     version: 1.3.3
     url: https://github.com/tree-sitter/tree-sitter-agda/releases/download/v1.3.3/tree-sitter-agda.wasm
@@ -79,10 +84,15 @@ grammars:
         path: grammars/queries/al/5.4.0/metrics.scm
         sha256: ced164dc57199d2f59b0b1da5658aa83653a3b143acbed8fee4264a874d95861
         generated: true
-    unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar al
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/al/5.4.0/highlights.scm
+        path: grammars/queries/al/5.4.0/highlights.scm
+        sha256: d5be2a95dcd7323c7611ee1d206ff1fde34505c70292aa2d9b04909bd60ded2b
+        vendor:
+          repo: https://github.com/SShadowS/tree-sitter-al
+          revision: 88bb6871b60dcbead9853557f3da969250215f66
+          paths:
+            - queries/highlights.scm
   - id: arduino
     version: 0.24.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-arduino/releases/download/v0.24.0/tree-sitter-arduino.wasm
@@ -282,7 +292,7 @@ grammars:
     unavailable:
       - name: highlights
         cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar bsl
+        detail: none of helix, nvimts, grammar publishes a highlights query for the grammar bsl
   - id: c
     version: 0.24.3
     url: https://github.com/tree-sitter-grammars/tree-sitter-c/releases/download/v0.24.3/tree-sitter-c.wasm
@@ -366,10 +376,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c3/0.13.1/highlights.scm
         path: grammars/queries/c3/0.13.1/highlights.scm
-        sha256: 98117853e1233e48732e39647df11eccc8c163efb37f06c98b0b234cfe48be71
+        sha256: a95e0bea6cd6186cdcb3b2bb67829cf3cd619bf2e2d257047eaf4a685d4f12f7
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/c3/highlights.scm
       - name: folds
@@ -438,10 +448,15 @@ grammars:
       - name: tags
         url: https://raw.githubusercontent.com/SwornSystems/tree-sitter-cedar/112e886c976951095b43ad91929269f9c1cca17d/cedar/queries/tags.scm
         sha256: e304ff7715b1a005e9548075270d1bc247e1955f96cece217e6911bad599fe67
-    unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar cedar
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cedar/0.12.0/highlights.scm
+        path: grammars/queries/cedar/0.12.0/highlights.scm
+        sha256: 320920ca1ca5bd4f7b3560d8dc582220becd82be43ee6f6da522468f56bb5a65
+        vendor:
+          repo: https://github.com/SwornSystems/tree-sitter-cedar
+          revision: 112e886c976951095b43ad91929269f9c1cca17d
+          paths:
+            - cedar/queries/highlights.scm
   - id: cedarschema
     version: 0.12.0
     url: https://github.com/SwornSystems/tree-sitter-cedar/releases/download/v0.12.0/tree-sitter-cedarschema.wasm
@@ -452,10 +467,15 @@ grammars:
       - name: tags
         url: https://raw.githubusercontent.com/SwornSystems/tree-sitter-cedar/112e886c976951095b43ad91929269f9c1cca17d/cedarschema/queries/tags.scm
         sha256: db75f39f206765e741696c192473716cc5627bd6408fe8e05fe1a50a06a54e30
-    unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar cedarschema
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cedarschema/0.12.0/highlights.scm
+        path: grammars/queries/cedarschema/0.12.0/highlights.scm
+        sha256: 2352e3248939908e984e060b0114e0969e9356a7a73aab005d540c630bfb6c3b
+        vendor:
+          repo: https://github.com/SwornSystems/tree-sitter-cedar
+          revision: 112e886c976951095b43ad91929269f9c1cca17d
+          paths:
+            - cedarschema/queries/highlights.scm
   - id: chatito
     version: 0.5.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-chatito/releases/download/v0.5.0/tree-sitter-chatito.wasm
@@ -518,10 +538,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cpp/0.23.4/highlights.scm
         path: grammars/queries/cpp/0.23.4/highlights.scm
-        sha256: 92ac709a8c869e3a90aae41284f8f8e57833f44a85bbfe8ff76aebef6afd83bd
+        sha256: b6ba29961b4a3a62c554ab783fa72e32232b2805478cd8e857bc8b313985f8f1
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/c/highlights.scm
             - runtime/queries/cpp/highlights.scm
@@ -590,11 +610,16 @@ grammars:
     sha256: e9665d2d59c9db9c68ee82831f157effa759aac9477c2dbab79c982b591823cb
     provenance: github-digest
     abi: 15
-    queries: []
-    unavailable:
+    queries:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar cst
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cst/0.1.0/highlights.scm
+        path: grammars/queries/cst/0.1.0/highlights.scm
+        sha256: 9d08bfc08f78f2eab9dc6aa167b4b49d97afb5b2a9b4f20160cb556b06c82a3d
+        vendor:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-cst
+          revision: d58f8a6a4fb60789fab750e86b1976cffc1528e1
+          paths:
+            - queries/highlights.scm
   - id: cuda
     version: 0.21.2
     url: https://github.com/tree-sitter-grammars/tree-sitter-cuda/releases/download/v0.21.2/tree-sitter-cuda.wasm
@@ -654,10 +679,15 @@ grammars:
         path: grammars/queries/d2/0.7.2/tags.scm
         sha256: 99402e64b3f692b1b0435f7e5623cece47b9a72ea35436aab8f4e6330ee4718a
         generated: true
-    unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar d2
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/d2/0.7.2/highlights.scm
+        path: grammars/queries/d2/0.7.2/highlights.scm
+        sha256: f73edf216bf6417b63658a0626950a7d409bcee0d15c56f2e23a92c1fb64a66f
+        vendor:
+          repo: https://github.com/ravsii/tree-sitter-d2
+          revision: d552b17bf3e4c29b3f090a4a02f61ed2c4a67b3b
+          paths:
+            - queries/highlights.scm
   - id: desktop
     version: 1.1.1
     url: https://github.com/ValdezFOmar/tree-sitter-desktop/releases/download/v1.1.1/tree-sitter-desktop.wasm
@@ -752,11 +782,16 @@ grammars:
     sha256: c71a0aeb9c5739f7f9b83c382b0d37befa860320570d2399bccc4c661e9cce24
     provenance: github-digest
     abi: 15
-    queries: []
-    unavailable:
+    queries:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar dotenv
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/dotenv/1.1.3/highlights.scm
+        path: grammars/queries/dotenv/1.1.3/highlights.scm
+        sha256: 88bc6a16b9bb35f8edfaa190e7135ae44d051986398ffb12758917dbd5d28ef9
+        vendor:
+          repo: https://github.com/pnx/tree-sitter-dotenv
+          revision: b4f0b0d154a348d4ae57dfc4d37f128559fbde6d
+          paths:
+            - queries/highlights.scm
   - id: dtd
     version: 0.7.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-xml/releases/download/v0.7.0/tree-sitter-dtd.wasm
@@ -770,10 +805,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/dtd/0.7.0/highlights.scm
         path: grammars/queries/dtd/0.7.0/highlights.scm
-        sha256: 606063e643e475526e57f2a364c215aa30eab4963b197d8f9bb7106f468f4d8c
+        sha256: 6a584be7461c477814e522e52b1ea570b1cac99227c37fb900a6c7e961fe4d1e
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/dtd/highlights.scm
       - name: folds
@@ -956,10 +991,15 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/ionide/tree-sitter-fsharp/12ed86cfef3ed8c7106a6e599dafe5de911d01b3/queries/injections.scm
         sha256: 12fd940546eab37406ca1a479db48dd0ce6115bd34e37759017181cfe96f5c69
-    unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar fsharp_signature
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/fsharp_signature/0.3.13/highlights.scm
+        path: grammars/queries/fsharp_signature/0.3.13/highlights.scm
+        sha256: ebf11de587aa5843057bc2e0cf8e511d27c247557b4e5373af47b37b1f42ceef
+        vendor:
+          repo: https://github.com/ionide/tree-sitter-fsharp
+          revision: 12ed86cfef3ed8c7106a6e599dafe5de911d01b3
+          paths:
+            - fsharp_signature/queries/highlights.scm
   - id: gap
     version: 0.3.1
     url: https://github.com/gap-system/tree-sitter-gap/releases/download/v0.3.1/tree-sitter-gap.wasm
@@ -1042,10 +1082,15 @@ grammars:
         path: grammars/queries/gcode/0.1.1/metrics.scm
         sha256: 092340b9b3fb1711afa489e5dac6fd64be2265a417da5e2efd26bf724eb063f6
         generated: true
-    unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar gcode
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gcode/0.1.1/highlights.scm
+        path: grammars/queries/gcode/0.1.1/highlights.scm
+        sha256: f4a37474ba6df8da8caa5495f10c53922fd38f84afbbc79adb5f168dec016b6f
+        vendor:
+          repo: https://github.com/ChocolateNao/tree-sitter-gcode
+          revision: 4c1afe6d2cc3c9946ad188fc74e17bb474d0e5c2
+          paths:
+            - queries/highlights.scm
   - id: git_rebase
     version: 1.0.0
     url: https://github.com/the-mikedavis/tree-sitter-git-rebase/releases/download/v1.0.0/tree-sitter-git_rebase.wasm
@@ -1144,10 +1189,15 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/vitallium/tree-sitter-haml/ef9d881dddfd8d2d3b07b3e4f74353142476edc1/queries/injections.scm
         sha256: 6bd84fff1e74951d342bc638707ae6ba73d349727a300bf6e90a211431cb117c
-    unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar haml
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/haml/0.1.2/highlights.scm
+        path: grammars/queries/haml/0.1.2/highlights.scm
+        sha256: 044946ed2a5342aa5f626a44a7a40b3ad625aa8fd55ad3a896f2116db929e261
+        vendor:
+          repo: https://github.com/vitallium/tree-sitter-haml
+          revision: ef9d881dddfd8d2d3b07b3e4f74353142476edc1
+          paths:
+            - queries/highlights.scm
   - id: haskell
     version: 0.24.1
     url: https://github.com/tree-sitter/tree-sitter-haskell/releases/download/v0.24.1/tree-sitter-haskell.wasm
@@ -1271,10 +1321,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/hurl/1.8.0/highlights.scm
         path: grammars/queries/hurl/1.8.0/highlights.scm
-        sha256: ca6634853ced74399468466043967700c82cfc9475ff0016f8649c9e170e049a
+        sha256: 8295ad889e8252cddbe7f40d92450e48c06e87053435eec1139934f031818751
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/hurl/highlights.scm
       - name: indents
@@ -1521,10 +1571,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/jjdescription/1.0.3/highlights.scm
         path: grammars/queries/jjdescription/1.0.3/highlights.scm
-        sha256: 7b174f69abfb5246ec1a4977ea2ae0f6762fdbac42d7a2e9bb91b8f5da585758
+        sha256: 435ecff7af24b8195f72b8def5cc8005da04c65c78553c05092b35ebe8083bff
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/jjdescription/highlights.scm
   - id: jsdoc
@@ -1652,10 +1702,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/kcl/0.2.0/highlights.scm
         path: grammars/queries/kcl/0.2.0/highlights.scm
-        sha256: 315852b1898bc96679ac6f314fe5cb10d5e8a1eb48be5c74849c09784e2c6423
+        sha256: 73d9a1aa8f9fd8f8f697e7bda3b2e7a6ed2fdda2f1dc4a62b9130ce796f876c6
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/kcl/highlights.scm
       - name: folds
@@ -1832,10 +1882,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/luau/1.2.0/highlights.scm
         path: grammars/queries/luau/1.2.0/highlights.scm
-        sha256: ec662ae8dd49b89fd24e83af031309f1aa58e77f80a133073b5bfbadf762f125
+        sha256: 1b2ab5dd280ef4408737a67de8e551ea5525a94866e415bf08c0eee415485323
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/luau/highlights.scm
       - name: indents
@@ -1935,12 +1985,12 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/markdown_inline/0.5.4/highlights.scm
         path: grammars/queries/markdown_inline/0.5.4/highlights.scm
-        sha256: 7db9147da61de7491ede9155e554dc033d6a1b86ecd1b21f6849c018be9ac875
+        sha256: 9a88072f0ce54972c32fe7952ccb2d29254b6a7228bda1c7babc18df15cba797
         vendor:
-          repo: nvim-treesitter/nvim-treesitter
-          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-markdown
+          revision: 41ff24a6c775492c543b09228aeb98d1cd2b3a0f
           paths:
-            - runtime/queries/markdown_inline/highlights.scm
+            - tree-sitter-markdown-inline/queries/highlights.scm
   - id: netlinx
     version: 1.0.4
     url: https://github.com/Norgate-AV/tree-sitter-netlinx/releases/download/v1.0.4/tree-sitter-netlinx.wasm
@@ -1969,8 +2019,8 @@ grammars:
         generated: true
     unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar netlinx
+        cause: invalid_upstream_query
+        detail: 'every highlights query found for the grammar netlinx fails to compile against its wasm: grammar: Arguments to `#is?` predicate must be strings.".'
   - id: objc
     version: 3.0.2
     url: https://github.com/tree-sitter-grammars/tree-sitter-objc/releases/download/v3.0.2/tree-sitter-objc.wasm
@@ -2427,10 +2477,15 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/gmr/tree-sitter-postgres/83c0cc2f4401d5e5944834a09d3f8c24184398fa/postgres/queries/injections.scm
         sha256: a254575b1dc0b841f352c0536b8ce3560cba4045190dc6b6798266493f014e38
-    unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar postgres
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/postgres/19.0.0/highlights.scm
+        path: grammars/queries/postgres/19.0.0/highlights.scm
+        sha256: c7f4a3bbb51276e995fcd8531be513f28c27d5e131bbae90e16415a7e177b2c0
+        vendor:
+          repo: https://github.com/gmr/tree-sitter-postgres
+          revision: 83c0cc2f4401d5e5944834a09d3f8c24184398fa
+          paths:
+            - postgres/queries/highlights.scm
   - id: printf
     version: 0.5.1
     url: https://github.com/tree-sitter-grammars/tree-sitter-printf/releases/download/v0.5.1/tree-sitter-printf.wasm
@@ -2490,12 +2545,12 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/proto/0.6.1/highlights.scm
         path: grammars/queries/proto/0.6.1/highlights.scm
-        sha256: ca4ec562b03ede89702370318e48b73b4fb9dd10e550fa547628fde20063e641
+        sha256: 8378fe7c34a28808cbbd92bc5d3555aa75da58008ab571e29268d73ae8499871
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
-            - runtime/queries/protobuf/highlights.scm
+            - runtime/queries/proto/highlights.scm
       - name: indents
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/proto/0.6.1/indents.scm
         path: grammars/queries/proto/0.6.1/indents.scm
@@ -2712,10 +2767,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/r/1.3.0/highlights.scm
         path: grammars/queries/r/1.3.0/highlights.scm
-        sha256: b08a4d180e5f695cb876615eda2add5488db681d4f4f1cf1f7c2aaf63f6400cd
+        sha256: e230ee7d1732694dd805143417865442170717c6c1e7a776d45288bbd2fbb207
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/r/highlights.scm
       - name: indents
@@ -2906,10 +2961,15 @@ grammars:
         path: grammars/queries/sas/0.4.2/imports.scm
         sha256: d63b8897655e619395934bd1815ae6424f4336da6da60313049e674ecb8cc835
         generated: true
-    unavailable:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar sas
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/sas/0.4.2/highlights.scm
+        path: grammars/queries/sas/0.4.2/highlights.scm
+        sha256: 14c0991659d15055f56eb2051179c8130369bdf2dcc1ea0bc1be9a047094a24c
+        vendor:
+          repo: https://github.com/ix-infrastructure/tree-sitter-sas
+          revision: 975034cc87a74447bfd49e2f4d208716c37850f2
+          paths:
+            - queries/highlights.scm
   - id: scala
     version: 0.26.14
     url: https://github.com/tree-sitter/tree-sitter-scala/releases/download/v0.26.14/tree-sitter-scala.wasm
@@ -2936,10 +2996,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/scala/0.26.14/highlights.scm
         path: grammars/queries/scala/0.26.14/highlights.scm
-        sha256: 09625b0d48d20a3ad9b9ebcf9862b6c34e97a702d934807dfcaa98348ff0ec54
+        sha256: f739d4ce8c58b5e325a7614359df2f5da3cf7ed77188daac75d259c7ebda9193
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/scala/highlights.scm
       - name: indents
@@ -3222,10 +3282,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/t32/10.0.0/highlights.scm
         path: grammars/queries/t32/10.0.0/highlights.scm
-        sha256: 1ad312c2a96499c6a13cff5de6c1f24885a5df2df6cb8218e72a68e304785aeb
+        sha256: 088f750ceca902eb0bd194f2b4662351c440c470c0b8e7f194778ee25bf0952a
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/t32/highlights.scm
       - name: folds
@@ -3311,11 +3371,16 @@ grammars:
     sha256: 2330be1c868fefe3e7bdd2330dff2d8dbb21ceff2ba185a6fa5a6513e6152f5f
     provenance: github-digest
     abi: 15
-    queries: []
-    unavailable:
+    queries:
       - name: highlights
-        cause: no_upstream_query
-        detail: neither helix nor nvimts publishes a highlights query for the grammar test
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/test/0.3.0/highlights.scm
+        path: grammars/queries/test/0.3.0/highlights.scm
+        sha256: e98ef474b1da832b3d940b42714ce760f00ab928313adaf69bdb1ce7919f667a
+        vendor:
+          repo: https://github.com/tree-sitter-grammars/tree-sitter-test
+          revision: 66e286145ee4058f2df7d21a789c84342ebfa1b7
+          paths:
+            - queries/test/highlights.scm
   - id: toml
     version: 0.7.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-toml/releases/download/v0.7.0/tree-sitter-toml.wasm
@@ -3595,15 +3660,10 @@ grammars:
         path: grammars/queries/verilog/1.0.3/metrics.scm
         sha256: 79ac19ea7c43d2e3c637285a546787ee95ce44d2122efabc7cda7a9a45900ea0
         generated: true
+    unavailable:
       - name: highlights
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/verilog/1.0.3/highlights.scm
-        path: grammars/queries/verilog/1.0.3/highlights.scm
-        sha256: 9f45036c557d854e7eecb331a769ebc14ebfb5415635dc7c14b48f1b966794f5
-        vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
-          paths:
-            - runtime/queries/verilog/highlights.scm
+        cause: invalid_upstream_query
+        detail: "every highlights query found for the grammar verilog fails to compile against its wasm: helix: Bad node name 'config'"
   - id: vhdl
     version: 2.1.0
     url: https://github.com/jpt13653903/tree-sitter-vhdl/releases/download/v2.1.0/tree-sitter-vhdl.wasm
@@ -3689,12 +3749,12 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/vimdoc/4.0.2/highlights.scm
         path: grammars/queries/vimdoc/4.0.2/highlights.scm
-        sha256: f6b19b1bc47e5a4ba8b143a70c0970a0d535a1b9c3466a6d2a994799ec48a65e
+        sha256: d8479088a658e50475af16b1e320d6af3e68b2c76529ec3ecd205cea6c368295
         vendor:
-          repo: nvim-treesitter/nvim-treesitter
-          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          repo: https://github.com/neovim/tree-sitter-vimdoc
+          revision: 1cf949678153b63a280dabff92567752563d65f4
           paths:
-            - runtime/queries/vimdoc/highlights.scm
+            - queries/vimdoc/highlights.scm
   - id: wikitext
     version: 0.1.3
     url: https://github.com/wikimedia/tree-sitter-wikitext/releases/download/v0.1.3/tree-sitter-wikitext.wasm
@@ -3737,10 +3797,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/wit/1.4.0/highlights.scm
         path: grammars/queries/wit/1.4.0/highlights.scm
-        sha256: d5cd0ca1f6956fd469e09969b5de1b454b92f370aaeb2dae29a67f7eca10a13f
+        sha256: 974ec6b0c0844a9c921057d5bba7e4013a64f50e6747fc457aeac4fceca56548
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/wit/highlights.scm
       - name: indents
@@ -3790,10 +3850,10 @@ grammars:
       - name: highlights
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/xml/0.7.0/highlights.scm
         path: grammars/queries/xml/0.7.0/highlights.scm
-        sha256: 0a58347af1aebcedaf8b17256d1f4ae824ce254391ce8af4d8fb841622466208
+        sha256: e3fb22e8840e0991b698cd87756ee28dcbb322c9657f0043070a94b9cc93cfc9
         vendor:
-          repo: helix-editor/helix
-          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
           paths:
             - runtime/queries/xml/highlights.scm
       - name: indents

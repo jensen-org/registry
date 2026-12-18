@@ -1,14 +1,16 @@
-//! Hosts the highlights, indents and folds queries of each grammar, flattened from one pinned vendor tree per kind, and reports the capture names no vocabulary key matches.
+//! Hosts the highlights, indents and folds queries of each grammar from the pinned vendor trees, for highlights then from the grammar repository itself, keeps a highlights query only when it compiles against the grammar's wasm, and reports the capture names no vocabulary key matches.
 
 import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, sha256 } from "../lib.mjs";
 import { flattenedQuery } from "../tools/sources/editorqueries.mjs";
-import { queryPath, queryUrl, writeQuery } from "./queries.mjs";
+import { defaultIo, queryPath, queryUrl, writeQuery } from "./queries.mjs";
 
-export const VENDOR_OF = { highlights: ["helix", "nvimts"], indents: ["helix"], folds: ["nvimts"] };
+const OWN = "grammar";
+export const VENDOR_OF = { highlights: ["helix", "nvimts", OWN], indents: ["helix"], folds: ["nvimts"] };
 export const VENDOR_NAMES = Object.keys(VENDOR_OF);
 const THEMES_FILE = "book/src/themes.md";
+const INHERITS = /^;\s*inherits:/m;
 const SKIPPED = /^(_|local\.)/;
 
 export function helixScopes(markdown) {
@@ -39,38 +41,76 @@ export function helixLanguageFor(grammarId, filetypes, hasQuery) {
   return withQuery.length > 1 ? { ambiguous: withQuery } : {};
 }
 
-export function vendorEntries({ grammar, filetypes, trees, pins, scopes, gaps, report }) {
+export const ownHighlights = async ({ grammar, source, gaps, io }) => {
+  const config = await io.raw(source.repo, source.revision, "tree-sitter.json");
+  const declared = config ? (JSON.parse(config.toString("utf8")).grammars ?? []) : [];
+  const entry = declared.find((candidate) => candidate.name === grammar.id) ?? (declared.length === 1 ? declared[0] : undefined);
+  const listed = entry?.highlights ? [entry.highlights].flat() : [source.location && `${source.location}/queries/highlights.scm`, "queries/highlights.scm"].filter(Boolean);
+  const files = [];
+  for (const listedPath of listed) {
+    const inGrammarDir = entry?.highlights && entry.path ? `${entry.path}/${listedPath}` : null;
+    let path = listedPath;
+    let bytes = await io.raw(source.repo, source.revision, path);
+    if (bytes === null && inGrammarDir) {
+      bytes = await io.raw(source.repo, source.revision, inGrammarDir);
+      if (bytes !== null) {
+        path = inGrammarDir;
+        gaps.push(`${grammar.id}: tree-sitter.json in ${source.repo} lists ${listedPath}, which exists only inside the grammar folder ${entry.path}, and the tree-sitter CLI resolves it from the repository root`);
+      }
+    }
+    if (bytes !== null) files.push({ path, text: bytes.toString("utf8") });
+    else if (entry?.highlights) gaps.push(`${grammar.id}: tree-sitter.json in ${source.repo} lists ${listedPath}, which the repository does not hold at ${source.revision}`);
+    if (files.length && !entry?.highlights) break;
+  }
+  const text = files.map((file) => file.text.trim()).filter(Boolean).join("\n\n");
+  if (INHERITS.test(text)) gaps.push(`${grammar.id}: the highlights of ${source.repo} inherit from another language, which only Helix and nvim-treesitter trees resolve`);
+  return text ? { text: `${text}\n`, paths: files.map((file) => file.path), missing: [] } : undefined;
+};
+
+export async function vendorEntries({ grammar, source, filetypes, trees, pins, scopes, gaps, report, compile, io = defaultIo }) {
   const entries = [];
+  let unavailable;
   for (const name of VENDOR_NAMES) {
-    let found;
-    let vendor;
+    const rejected = [];
+    let chosen;
     for (const candidate of VENDOR_OF[name]) {
-      const files = trees[candidate];
-      const language = candidate === "helix" ? helixLanguageFor(grammar.id, filetypes, (id) => files.has(`runtime/queries/${id}/${name}.scm`)) : { id: grammar.id };
-      if (language.ambiguous) gaps.push(`${grammar.id}: ${name} exists for ${language.ambiguous.join(", ")} in ${candidate}, none is named like the grammar`);
-      found = language.id ? flattenedQuery(files, language.id, name) : undefined;
-      vendor = candidate;
-      if (found) break;
+      let found;
+      if (candidate === OWN) found = await ownHighlights({ grammar, source, gaps, io });
+      else {
+        const files = trees[candidate];
+        const language = candidate === "helix" ? helixLanguageFor(grammar.id, filetypes, (id) => files.has(`runtime/queries/${id}/${name}.scm`)) : { id: grammar.id };
+        if (language.ambiguous) gaps.push(`${grammar.id}: ${name} exists for ${language.ambiguous.join(", ")} in ${candidate}, none is named like the grammar`);
+        found = language.id ? flattenedQuery(files, language.id, name) : undefined;
+      }
+      const error = found && name === "highlights" && compile ? await compile(found.text) : null;
+      if (error) {
+        rejected.push(`${candidate}: ${error}`);
+        gaps.push(`${grammar.id}: the ${name} query of ${candidate} does not compile against the wasm, ${error}`);
+      } else if (found) {
+        chosen = { found, vendor: candidate === OWN ? { repo: source.repo, revision: source.revision } : { repo: pins[candidate].repo, revision: pins[candidate].sha } };
+        break;
+      }
     }
     const path = join(ROOT, queryPath(grammar, name));
-    if (!found) {
-      if (name === "highlights") gaps.push(`${grammar.id}: no highlights query in ${VENDOR_OF[name].join(" or ")}`);
+    if (!chosen) {
       if (existsSync(path)) rmSync(path);
+      if (name === "highlights" && rejected.length) unavailable = [{ name, cause: "invalid_upstream_query", detail: `every highlights query found for the grammar ${grammar.id} fails to compile against its wasm: ${rejected.join("; ")}` }];
       continue;
     }
+    const { found, vendor } = chosen;
     gaps.push(...found.missing.map((line) => `${grammar.id}: ${line}`));
     writeQuery(grammar, name, found.text);
     if (name === "highlights") for (const capture of unresolvedCaptures(found.text, scopes)) (report.captures[capture] ??= []).push(grammar.id);
     report.counts[name] = (report.counts[name] ?? 0) + 1;
-    entries.push({ name, url: queryUrl(grammar, name), path: queryPath(grammar, name), sha256: sha256(Buffer.from(found.text)), vendor: { repo: pins[vendor].repo, revision: pins[vendor].sha, paths: found.paths } });
+    entries.push({ name, url: queryUrl(grammar, name), path: queryPath(grammar, name), sha256: sha256(Buffer.from(found.text)), vendor: { ...vendor, paths: found.paths } });
   }
-  return entries;
+  return { entries, unavailable };
 }
 
 export function withUnavailable(entry) {
   const { unavailable, ...rest } = entry;
   if (rest.queries.some((query) => query.name === "highlights")) return rest;
-  return { ...rest, unavailable: [{ name: "highlights", cause: "no_upstream_query", detail: `neither ${VENDOR_OF.highlights.join(" nor ")} publishes a highlights query for the grammar ${rest.id}` }] };
+  return { ...rest, unavailable: unavailable?.length ? unavailable : [{ name: "highlights", cause: "no_upstream_query", detail: `none of ${VENDOR_OF.highlights.join(", ")} publishes a highlights query for the grammar ${rest.id}` }] };
 }
 
 export const scopesOf = (helixFiles) => {

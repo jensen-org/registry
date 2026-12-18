@@ -1,13 +1,13 @@
-(identifier) @variable
+; Lower priority to prefer @variable.parameter when identifier appears in parameter_declaration.
+((identifier) @variable
+  (#set! priority 95))
 
-((identifier) @constant
-  (#match? @constant "^[A-Z][A-Z\\d_]*$"))
+(preproc_def
+  (preproc_arg) @variable)
 
 [
-  "sizeof"
-  "offsetof"
-  "alignof"
-  "_Alignof"
+  "default"
+  "goto"
   "asm"
   "__asm__"
 ] @keyword
@@ -15,176 +15,317 @@
 [
   "enum"
   "struct"
-  "typedef"
   "union"
-] @keyword.storage.type
+  "typedef"
+] @keyword.type
 
 [
-  (type_qualifier)
-  (storage_class_specifier)
-] @keyword.storage.modifier
+  "sizeof"
+  "offsetof"
+] @keyword.operator
+
+(alignof_expression
+  .
+  _ @keyword.operator)
+
+"return" @keyword.return
 
 [
-  "goto"
-  "break"
-  "continue"
-] @keyword.control
-
-[
-  "do"
-  "for"
   "while"
-] @keyword.control.repeat
+  "for"
+  "do"
+  "continue"
+  "break"
+] @keyword.repeat
 
 [
   "if"
   "else"
-  "switch"
   "case"
-  "default"
-] @keyword.control.conditional
-
-"return" @keyword.control.return
+  "switch"
+] @keyword.conditional
 
 [
-  "defined"
-  "#define"
-  "#elif"
-  "#else"
-  "#endif"
   "#if"
   "#ifdef"
   "#ifndef"
+  "#else"
+  "#elif"
+  "#endif"
   "#elifdef"
   "#elifndef"
-  "#include"
   (preproc_directive)
 ] @keyword.directive
 
-"..." @punctuation
+"#define" @keyword.directive.define
 
-["," "." ":" "::" ";" "->"] @punctuation.delimiter
-
-["(" ")" "[" "]" "{" "}" "[[" "]]"] @punctuation.bracket
+"#include" @keyword.import
 
 [
-  "+"
+  ";"
+  ":"
+  ","
+  "."
+  "::"
+] @punctuation.delimiter
+
+"..." @punctuation.special
+
+[
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+] @punctuation.bracket
+
+[
+  "="
   "-"
   "*"
   "/"
-  "++"
-  "--"
+  "+"
   "%"
-  "=="
-  "!="
-  ">"
-  "<"
-  ">="
-  "<="
-  "&&"
-  "||"
-  "!"
-  "&"
-  "|"
-  "^"
   "~"
+  "|"
+  "&"
+  "^"
   "<<"
   ">>"
-  "="
-  "+="
+  "->"
+  "<"
+  "<="
+  ">="
+  ">"
+  "=="
+  "!="
+  "!"
+  "&&"
+  "||"
   "-="
+  "+="
   "*="
   "/="
   "%="
-  "<<="
-  ">>="
+  "|="
   "&="
   "^="
-  "|="
-  "?"
+  ">>="
+  "<<="
+  "--"
+  "++"
 ] @operator
 
-(conditional_expression ":" @operator) ; After punctuation
+; Make sure the comma operator is given a highlight group after the comma
+; punctuator so the operator is highlighted properly.
+(comma_expression
+  "," @operator)
 
-(pointer_declarator "*" @type.builtin) ; After Operators
-(abstract_pointer_declarator "*" @type.builtin)
+[
+  (true)
+  (false)
+] @boolean
 
-
-[(true) (false)] @constant.builtin.boolean
-
-; C enumerators are integer constants; colour the definition the same as a use
-; site (a SCREAMING_SNAKE reference resolves to @constant above), not as a
-; distinct enum variant. C++ overrides this to keep @type.enum.variant.
-(enumerator name: (identifier) @constant)
+(conditional_expression
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
 
 (string_literal) @string
+
 (system_lib_string) @string
 
+(escape_sequence) @string.escape
+
 (null) @constant.builtin
-(number_literal) @constant.numeric
-(char_literal) @constant.character
-(escape_sequence) @constant.character.escape
 
-(field_identifier) @variable.other.member
+(number_literal) @number
+
+(char_literal) @character
+
+(preproc_defined) @function.macro
+
+((field_expression
+  (field_identifier) @property) @_parent
+  (#not-has-parent? @_parent function_declarator call_expression))
+
+(field_designator) @property
+
+((field_identifier) @property
+  (#has-ancestor? @property field_declaration)
+  (#not-has-ancestor? @property function_declarator))
+
 (statement_identifier) @label
-(type_identifier) @type
-(primitive_type) @type.builtin
-(sized_type_specifier) @type.builtin
 
-; `typedef ... Name;` — the introduced name
+(declaration
+  type: (type_identifier) @_type
+  declarator: (identifier) @label
+  (#eq? @_type "__label__"))
+
+[
+  (type_identifier)
+  (type_descriptor)
+] @type
+
+(storage_class_specifier) @keyword.modifier
+
+[
+  (type_qualifier)
+  (gnu_asm_qualifier)
+  "__extension__"
+] @keyword.modifier
+
+(linkage_specification
+  "extern" @keyword.modifier)
+
 (type_definition
   declarator: (type_identifier) @type.definition)
 
-(call_expression
-  function: (identifier) @function)
-(call_expression
-  function: (field_expression
-    field: (field_identifier) @function))
-(call_expression (argument_list (identifier) @variable))
-(function_declarator
-  declarator: [(identifier) (field_identifier)] @function)
+(primitive_type) @type.builtin
 
-; GCC builtins, e.g. __builtin_expect
+(sized_type_specifier
+  _ @type.builtin
+  type: _?)
+
+((identifier) @constant
+  (#lua-match? @constant "^[A-Z][A-Z0-9_]+$"))
+
+(preproc_def
+  (preproc_arg) @constant
+  (#lua-match? @constant "^[A-Z][A-Z0-9_]+$"))
+
+(enumerator
+  name: (identifier) @constant)
+
+(case_statement
+  value: (identifier) @constant)
+
+((identifier) @constant.builtin
+  ; format-ignore
+  (#any-of? @constant.builtin
+    "stderr" "stdin" "stdout"
+    "__FILE__" "__LINE__" "__DATE__" "__TIME__"
+    "__STDC__" "__STDC_VERSION__" "__STDC_HOSTED__"
+    "__cplusplus" "__OBJC__" "__ASSEMBLER__"
+    "__BASE_FILE__" "__FILE_NAME__" "__INCLUDE_LEVEL__"
+    "__TIMESTAMP__" "__clang__" "__clang_major__"
+    "__clang_minor__" "__clang_patchlevel__"
+    "__clang_version__" "__clang_literal_encoding__"
+    "__clang_wide_literal_encoding__"
+    "__FUNCTION__" "__func__" "__PRETTY_FUNCTION__"
+    "__VA_ARGS__" "__VA_OPT__"))
+
+(preproc_def
+  (preproc_arg) @constant.builtin
+  ; format-ignore
+  (#any-of? @constant.builtin
+    "stderr" "stdin" "stdout"
+    "__FILE__" "__LINE__" "__DATE__" "__TIME__"
+    "__STDC__" "__STDC_VERSION__" "__STDC_HOSTED__"
+    "__cplusplus" "__OBJC__" "__ASSEMBLER__"
+    "__BASE_FILE__" "__FILE_NAME__" "__INCLUDE_LEVEL__"
+    "__TIMESTAMP__" "__clang__" "__clang_major__"
+    "__clang_minor__" "__clang_patchlevel__"
+    "__clang_version__" "__clang_literal_encoding__"
+    "__clang_wide_literal_encoding__"
+    "__FUNCTION__" "__func__" "__PRETTY_FUNCTION__"
+    "__VA_ARGS__" "__VA_OPT__"))
+
+(attribute_specifier
+  (argument_list
+    (identifier) @variable.builtin))
+
+(attribute_specifier
+  (argument_list
+    (call_expression
+      function: (identifier) @variable.builtin)))
+
 ((call_expression
   function: (identifier) @function.builtin)
- (#match? @function.builtin "^__builtin_"))
+  (#lua-match? @function.builtin "^__builtin_"))
 
-; Up to 6 layers of declarators
-(parameter_declaration
-  declarator: (identifier) @variable.parameter)
-(parameter_declaration
-  (_
-    (identifier) @variable.parameter))
-(parameter_declaration
-  (_
-    (_
-      (identifier) @variable.parameter)))
-(parameter_declaration
-  (_
-    (_
-      (_
-        (identifier) @variable.parameter))))
-(parameter_declaration
-  (_
-    (_
-      (_
-        (_
-          (identifier) @variable.parameter)))))
-(parameter_declaration
-  (_
-    (_
-      (_
-        (_
-          (_
-            (identifier) @variable.parameter))))))
+((call_expression
+  function: (identifier) @function.builtin)
+  (#has-ancestor? @function.builtin attribute_specifier))
+
+; Preproc def / undef
+(preproc_def
+  name: (_) @constant.macro)
+
+(preproc_call
+  directive: (preproc_directive) @_u
+  argument: (_) @constant.macro
+  (#eq? @_u "#undef"))
+
+(preproc_ifdef
+  name: (identifier) @constant.macro)
+
+(preproc_elifdef
+  name: (identifier) @constant.macro)
+
+(preproc_defined
+  (identifier) @constant.macro)
+
+(call_expression
+  function: (identifier) @function.call)
+
+(call_expression
+  function: (field_expression
+    field: (field_identifier) @function.call))
+
+(function_declarator
+  declarator: (identifier) @function)
+
+(function_declarator
+  declarator: (parenthesized_declarator
+    (pointer_declarator
+      declarator: (field_identifier) @function)))
 
 (preproc_function_def
-  name: (identifier) @function.special)
+  name: (identifier) @function.macro)
 
-(attribute
-  name: (identifier) @attribute)
+(comment) @comment @spell
 
-; GNU / MSVC attributes and calling conventions
+((comment) @comment.documentation
+  (#lua-match? @comment.documentation "^/[*][*][^*].*[*]/$"))
+
+; Parameters
+(parameter_declaration
+  declarator: (identifier) @variable.parameter)
+
+(parameter_declaration
+  declarator: (array_declarator) @variable.parameter)
+
+(parameter_declaration
+  declarator: (pointer_declarator) @variable.parameter)
+
+; K&R functions
+; To enable support for K&R functions,
+; add the following lines to your own query config and uncomment them.
+; They are commented out as they'll conflict with C++
+; Note that you'll need to have `; extends` at the top of your query file.
+;
+; (parameter_list (identifier) @variable.parameter)
+;
+; (function_definition
+;   declarator: _
+;   (declaration
+;     declarator: (identifier) @variable.parameter))
+;
+; (function_definition
+;   declarator: _
+;   (declaration
+;     declarator: (array_declarator) @variable.parameter))
+;
+; (function_definition
+;   declarator: _
+;   (declaration
+;     declarator: (pointer_declarator) @variable.parameter))
+(preproc_params
+  (identifier) @variable.parameter)
+
 [
   "__attribute__"
   "__declspec"
@@ -195,207 +336,278 @@
   "__fastcall"
   "__thiscall"
   "__vectorcall"
+  (ms_pointer_modifier)
+  (attribute_declaration)
 ] @attribute
 
-; Builtin/predefined constants and macros.
-((identifier) @constant.builtin
- (#any-of? @constant.builtin
-   "stderr" "stdin" "stdout"
-   "__FILE__" "__LINE__" "__DATE__" "__TIME__" "__func__"
-   "__FUNCTION__" "__PRETTY_FUNCTION__" "__BASE_FILE__"
-   "__STDC__" "__STDC_VERSION__" "__STDC_HOSTED__"
-   "__VA_ARGS__" "__VA_OPT__" "__cplusplus"))
+((identifier) @variable.member
+  (#lua-match? @variable.member "^m_.*$"))
 
-(comment) @comment
+(parameter_declaration
+  declarator: (reference_declarator) @variable.parameter)
 
-; Constants
+; function(Foo ...foo)
+(variadic_parameter_declaration
+  declarator: (variadic_declarator
+    (_) @variable.parameter))
 
-(this) @variable.builtin
-(null) @constant.builtin
+; int foo = 0
+(optional_parameter_declaration
+  declarator: (_) @variable.parameter)
 
-; Types
+;(field_expression) @variable.parameter ;; How to highlight this?
+((field_expression
+  (field_identifier) @function.method) @_parent
+  (#has-parent? @_parent template_method function_declarator))
 
-(using_declaration ("using" "namespace" (identifier) @namespace))
-(using_declaration ("using" "namespace" (qualified_identifier name: (identifier) @namespace)))
-; Only a Capitalised qualified leaf (`Color::Red`) is an enum variant; a
-; lowercase one (`std::cout`) is a value/member and falls through to @variable.
-((qualified_identifier name: (identifier) @type.enum.variant)
- (#match? @type.enum.variant "^[A-Z]"))
-; C colours enumerator definitions @constant (see c/highlights.scm); C++ resolves
-; enum values through the qualified path above as @type.enum.variant, so keep the
-; definition matching that.
-(enumerator name: (identifier) @type.enum.variant)
-(namespace_definition name: (namespace_identifier) @namespace)
-(namespace_identifier) @namespace
+(field_declaration
+  (field_identifier) @variable.member)
 
-; Type-introducing declarations
-(concept_definition name: (identifier) @type.definition)
-(alias_declaration name: (type_identifier) @type.definition)
+(field_initializer
+  (field_identifier) @property)
+
+(function_declarator
+  declarator: (field_identifier) @function.method)
+
+(concept_definition
+  name: (identifier) @type.definition)
+
+(alias_declaration
+  name: (type_identifier) @type.definition)
 
 (auto) @type.builtin
 
-(ref_qualifier ["&" "&&"] @type.builtin)
-(reference_declarator ["&" "&&"] @type.builtin)
-(abstract_reference_declarator ["&" "&&"] @type.builtin)
+(namespace_identifier) @module
 
-; -------
-; Functions
-; -------
-; Support up to 4 levels of nesting of qualifiers
-; i.e. a::b::c::d::func();
+((namespace_identifier) @type
+  (#lua-match? @type "^[%u]"))
+
+(case_statement
+  value: (qualified_identifier
+    (identifier) @constant))
+
+(using_declaration
+  .
+  "using"
+  .
+  "namespace"
+  .
+  [
+    (qualified_identifier)
+    (identifier)
+  ] @module)
+
+(destructor_name
+  (identifier) @function.method)
+
+; functions
+(function_declarator
+  (qualified_identifier
+    (identifier) @function))
+
+(function_declarator
+  (qualified_identifier
+    (qualified_identifier
+      (identifier) @function)))
+
+(function_declarator
+  (qualified_identifier
+    (qualified_identifier
+      (qualified_identifier
+        (identifier) @function))))
+
+((qualified_identifier
+  (qualified_identifier
+    (qualified_identifier
+      (qualified_identifier
+        (identifier) @function)))) @_parent
+  (#has-ancestor? @_parent function_declarator))
+
+(function_declarator
+  (template_function
+    (identifier) @function))
+
+(operator_name) @function
+
+"operator" @function
+
+"static_assert" @function.builtin
+
 (call_expression
-  function: (qualified_identifier
-    name: (identifier) @function))
+  (qualified_identifier
+    (identifier) @function.call))
+
 (call_expression
-  function: (qualified_identifier
-    name: (qualified_identifier
-      name: (identifier) @function)))
+  (qualified_identifier
+    (qualified_identifier
+      (identifier) @function.call)))
+
 (call_expression
-  function: (qualified_identifier
-    name: (qualified_identifier
-      name: (qualified_identifier
-        name: (identifier) @function))))
+  (qualified_identifier
+    (qualified_identifier
+      (qualified_identifier
+        (identifier) @function.call))))
+
+((qualified_identifier
+  (qualified_identifier
+    (qualified_identifier
+      (qualified_identifier
+        (identifier) @function.call)))) @_parent
+  (#has-ancestor? @_parent call_expression))
+
 (call_expression
+  (template_function
+    (identifier) @function.call))
+
+(call_expression
+  (qualified_identifier
+    (template_function
+      (identifier) @function.call)))
+
+(call_expression
+  (qualified_identifier
+    (qualified_identifier
+      (template_function
+        (identifier) @function.call))))
+
+(call_expression
+  (qualified_identifier
+    (qualified_identifier
+      (qualified_identifier
+        (template_function
+          (identifier) @function.call)))))
+
+((qualified_identifier
+  (qualified_identifier
+    (qualified_identifier
+      (qualified_identifier
+        (template_function
+          (identifier) @function.call))))) @_parent
+  (#has-ancestor? @_parent call_expression))
+
+; methods
+(function_declarator
+  (template_method
+    (field_identifier) @function.method))
+
+(call_expression
+  (field_expression
+    (field_identifier) @function.method.call))
+
+(call_expression
+  (field_expression
+    (template_method
+      (field_identifier) @function.method.call)))
+
+; constructors
+((function_declarator
+  (qualified_identifier
+    (identifier) @constructor))
+  (#lua-match? @constructor "^%u"))
+
+((call_expression
+  function: (identifier) @constructor)
+  (#lua-match? @constructor "^%u"))
+
+((call_expression
   function: (qualified_identifier
-    name: (qualified_identifier
-      name: (qualified_identifier
-        name: (qualified_identifier
-          name: (identifier) @function)))))
+    name: (identifier) @constructor))
+  (#lua-match? @constructor "^%u"))
 
-(template_function
-  name: (identifier) @function)
+((call_expression
+  function: (field_expression
+    field: (field_identifier) @constructor))
+  (#lua-match? @constructor "^%u"))
 
-(template_method
-  name: (field_identifier) @function)
+; constructing a type in an initializer list: Constructor ():  **SuperType (1)**
+((field_initializer
+  (field_identifier) @constructor
+  (argument_list))
+  (#lua-match? @constructor "^%u"))
 
-; Support up to 4 levels of nesting of qualifiers
-; i.e. a::b::c::d::func();
-(function_declarator
-  declarator: (qualified_identifier
-    name: (identifier) @function))
-(function_declarator
-  declarator: (qualified_identifier
-    name: (qualified_identifier
-      name: (identifier) @function)))
-(function_declarator
-  declarator: (qualified_identifier
-    name: (qualified_identifier
-      name: (qualified_identifier
-        name: (identifier) @function))))
-(function_declarator
-  declarator: (qualified_identifier
-    name: (qualified_identifier
-      name: (qualified_identifier
-        name: (qualified_identifier
-          name: (identifier) @function)))))
+; Constants
+(this) @variable.builtin
 
-(function_declarator
-  declarator: (field_identifier) @function)
+(null
+  "nullptr" @constant.builtin)
 
-; Constructors
+(true) @boolean
 
-(class_specifier
-  (type_identifier) @type
-  (field_declaration_list
-    (function_definition
-      (function_declarator
-        (identifier) @constructor)))
-        (#eq? @type @constructor)) 
-(destructor_name "~" @constructor
-  (identifier) @constructor)
+(false) @boolean
 
-; Parameters
-
-(parameter_declaration
-  declarator: (reference_declarator (identifier) @variable.parameter))
-(optional_parameter_declaration
-  declarator: (identifier) @variable.parameter)
+; Literals
+(raw_string_literal) @string
 
 ; Keywords
-
-(template_argument_list (["<" ">"] @punctuation.bracket))
-(template_parameter_list (["<" ">"] @punctuation.bracket))
-(default_method_clause "default" @keyword)
-
-"static_assert" @function.special
-
 [
-  "<=>"
-  "[]"
-  "()"
-  "^^" ; C++26 reflection operator (reflect_expression)
-] @operator
-
-; C++26 splice brackets `[: reflection :]` (splice_specifier / splice_type_specifier).
-(splice_specifier ["[:" ":]"] @punctuation.bracket)
-
-
-; These casts are parsed as function calls, but are not.
-((identifier) @keyword (#eq? @keyword "static_cast"))
-((identifier) @keyword (#eq? @keyword "dynamic_cast"))
-((identifier) @keyword (#eq? @keyword "reinterpret_cast"))
-((identifier) @keyword (#eq? @keyword "const_cast"))
-
-[
-  "co_await"
-  "co_return"
-  "co_yield"
-  "concept"
-  "delete"
-  "new"
-  "operator"
-  "requires"
-  "using"
-] @keyword
-
-[
+  "try"
   "catch"
   "noexcept"
   "throw"
-  "try"
-] @keyword.control.exception
+] @keyword.exception
 
-
-[
-  "and"
-  "and_eq"
-  "bitor"
-  "bitand"
-  "not"
-  "not_eq"
-  "or"
-  "or_eq"
-  "xor"
-  "xor_eq"
-] @keyword.operator
-
-[
-  "class"  
-  "namespace"
-  "typename"
-  "template"
-] @keyword.storage.type
-
-[
-  "constexpr"
-  "constinit"
-  "consteval"
-  "mutable"
-] @keyword.storage.modifier
-
-; Modifiers that aren't plausibly type/storage related.
 [
   "decltype"
   "explicit"
   "friend"
-  "virtual"
-  (virtual_specifier) ; override/final
-  "private"
-  "protected"
-  "public"
-  "inline" ; C++ meaning differs from C!
+  "override"
+  "using"
+  "requires"
+  "constexpr"
 ] @keyword
 
-; Strings
+[
+  "class"
+  "namespace"
+  "template"
+  "typename"
+  "concept"
+] @keyword.type
 
-(raw_string_literal) @string
+[
+  "co_await"
+  "co_yield"
+  "co_return"
+] @keyword.coroutine
+
+[
+  "public"
+  "private"
+  "protected"
+  "final"
+  "virtual"
+] @keyword.modifier
+
+[
+  "new"
+  "delete"
+  "xor"
+  "bitand"
+  "bitor"
+  "compl"
+  "not"
+  "xor_eq"
+  "and_eq"
+  "or_eq"
+  "not_eq"
+  "and"
+  "or"
+] @keyword.operator
+
+"<=>" @operator
+
+"::" @punctuation.delimiter
+
+(template_argument_list
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(template_parameter_list
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(literal_suffix) @operator

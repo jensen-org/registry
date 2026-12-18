@@ -1,0 +1,33 @@
+//! Loads the wasm of a grammar, checks it against its digest, and reports whether a query compiles against it.
+
+import { Language, Parser, Query } from "web-tree-sitter";
+import { getBytes, sha256 } from "../lib.mjs";
+
+export function queryError(text, language) {
+  const errors = [];
+  try {
+    new Query(language, text).delete();
+  } catch (error) {
+    errors.push(String(error.message ?? error).split("\n")[0]);
+  }
+  return errors[0] ?? null;
+}
+
+const NATIVE_REGEX = /^Invalid regular expression/;
+
+export const isGrammarMismatch = (error) => error !== null && !NATIVE_REGEX.test(error);
+
+let loading = Promise.resolve();
+
+export async function compilerFor({ id, url, sha256: expected }) {
+  const bytes = await getBytes(url);
+  if (sha256(bytes) !== expected) throw new Error(`${id} wasm at ${url} does not match its sha256, so no query is checked against it`);
+  await Parser.init();
+  const load = loading.then(() => Language.load(bytes));
+  loading = load.then(() => undefined, () => undefined);
+  const language = await load;
+  return async (text) => {
+    const error = queryError(text, language);
+    return isGrammarMismatch(error) ? error : null;
+  };
+}

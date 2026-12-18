@@ -1,64 +1,78 @@
-; highlights.scm
-
-(identifier) @variable
-
-; Member access: the name after `$`/`@` (`obj$field`, `s4@slot`).
-(extract_operator rhs: (identifier) @variable.other.member)
-
 ; Literals
+(integer) @number
 
-[
-  (integer)
-  (complex)
-] @constant.numeric.integer
+(float) @number.float
 
-[
-  (float)
-  (nan)
-  (inf)
-] @constant.numeric.float
-
-[
-  (true)
-  (false)
-] @constant.builtin.boolean
-
-[
-  (na)
-  (null)
-  (dots)
-  (dot_dot_i)
-] @constant.builtin
+(complex) @number
 
 (string) @string
-(string (string_content (escape_sequence) @constant.character.escape))
+
+(string
+  (string_content
+    (escape_sequence) @string.escape))
 
 ; Comments
+(comment) @comment @spell
 
-(comment) @comment
+((program
+  .
+  (comment) @keyword.directive @nospell)
+  (#lua-match? @keyword.directive "^#!/"))
 
 ; Operators
-
 [
-  "!" "!=" "$" "&" "&&" "*" "**" "+" "-" "->" "->>" "/" ":" ":::" ":::" ":=" "<"
-  "<-" "<<-" "<=" "=" "==" ">" ">=" "?" "@" "^" "special" "|" "|>" "||" "~"
+  "?"
+  ":="
+  "="
+  "<-"
+  "<<-"
+  "->"
+  "->>"
+  "~"
+  "|>"
+  "||"
+  "|"
+  "&&"
+  "&"
+  "<"
+  "<="
+  ">"
+  ">="
+  "=="
+  "!="
+  "+"
+  "-"
+  "*"
+  "/"
+  "::"
+  ":::"
+  "**"
+  "^"
+  "$"
+  "@"
+  ":"
+  "!"
+  "special"
 ] @operator
 
-(function_definition name: "\\" @operator)
-
 ; Punctuation
-
 [
-  "(" ")"
-  "[" "]"
-  "{" "}"
-  "[[" "]]"
+  "("
+  ")"
+  "{"
+  "}"
+  "["
+  "]"
+  "[["
+  "]]"
 ] @punctuation.bracket
 
 (comma) @punctuation.delimiter
 
-; Functions
+; Variables
+(identifier) @variable
 
+; Functions
 (binary_operator
   lhs: (identifier) @function
   operator: "<-"
@@ -70,38 +84,66 @@
   rhs: (function_definition))
 
 ; Calls
+(call
+  function: (identifier) @function.call)
 
-(call function: (identifier) @function)
-(call function: (namespace_operator rhs: (identifier) @function))
+(extract_operator
+  rhs: (identifier) @variable.member)
+
+function: (extract_operator
+  rhs: (identifier) @function.method.call)
 
 ; Parameters
+(parameters
+  (parameter
+    name: (identifier) @variable.parameter))
 
-(parameters (parameter name: (identifier) @variable.parameter))
-(arguments (argument name: (identifier) @variable.parameter))
+(arguments
+  (argument
+    name: (identifier) @variable.parameter))
 
-; Namespaces
+; Namespace
+(namespace_operator
+  lhs: (identifier) @module)
 
-(namespace_operator lhs: (identifier) @namespace)
+(call
+  function: (namespace_operator
+    rhs: (identifier) @function))
 
 ; Keywords
+(function_definition
+  name: "function" @keyword.function)
 
-[
-  "in"
-  (next)
-  (break)
-] @keyword
+(function_definition
+  name: "\\" @operator)
 
-(return) @keyword.control.return
+((identifier) @keyword.return
+  (#eq? @keyword.return "return"))
 
 [
   "if"
   "else"
-] @keyword.control.conditional
+] @keyword.conditional
 
 [
   "while"
   "repeat"
   "for"
-] @keyword.control.repeat
+  "in"
+  (break)
+  (next)
+] @keyword.repeat
 
-"function" @keyword.function
+[
+  (true)
+  (false)
+] @boolean
+
+[
+  (null)
+  (inf)
+  (nan)
+  (na)
+  (dots)
+  (dot_dot_i)
+] @constant.builtin

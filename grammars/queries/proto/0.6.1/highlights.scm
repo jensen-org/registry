@@ -1,54 +1,97 @@
+(full_ident
+  (identifier) @variable)
+
+(full_ident
+  (identifier)
+  (identifier) @variable.member)
+
+(field
+  (identifier) @property)
+
+(field_option
+  (identifier) @property)
+
+(enum_value_option
+  (identifier) @property)
+
+(block_lit
+  (identifier) @property)
+
 [
+  "extend"
+  "extensions"
+  "oneof"
+  "option"
+  "reserved"
   "syntax"
   "edition"
-  "package"
-  "option"
-  "import"
+  "to"
+  "max"
+] @keyword
+
+[
+  "enum"
+  "group"
   "service"
-  "rpc"
-  "returns"
   "message"
   "map"
-  "enum"
-  "oneof"
-  "repeated"
+] @keyword.type
+
+"rpc" @keyword.function
+
+"returns" @keyword.return
+
+[
+  "export"
+  "local"
   "optional"
+  "repeated"
   "required"
-  "reserved"
-  "to"
   "stream"
-  "extend"
-] @keyword
+  "weak"
+  "public"
+] @keyword.modifier
+
+[
+  "package"
+  "import"
+] @keyword.import
 
 [
   (key_type)
   (type)
-  (message_or_enum_type)
-] @type.builtin
-
-[
-  (enum_name)
   (message_name)
+  (enum_name)
   (service_name)
   (rpc_name)
+  (message_or_enum_type)
 ] @type
 
-[
-  (field_name)
-  (option_name)
-] @variable.other.member
-(enum_variant_name) @type.enum.variant
+(enum_field
+  (identifier) @constant)
 
-(full_ident) @namespace
-
-(int_lit) @constant.numeric.integer
-(float_lit) @constant.numeric.float
-(bool) @constant.builtin.boolean
 (string) @string
 
-(block_lit) @constant
+(reserved_identifier) @string
 
-(comment) @comment
+(syntax
+  version: (string) @string.special)
+
+(escape_sequence) @string.escape
+
+(int_lit) @number
+
+(float_lit) @number.float
+
+[
+  (true)
+  (false)
+] @boolean
+
+(comment) @comment @spell
+
+((comment) @comment.documentation
+  (#lua-match? @comment.documentation "^/[*][*][^*].*[*]/$"))
 
 [
   "("
@@ -57,8 +100,19 @@
   "]"
   "{"
   "}"
-]  @punctuation.bracket
+  "<"
+  ">"
+] @punctuation.bracket
 
-"=" @operator
+[
+  ";"
+  ","
+  "."
+  ":"
+] @punctuation.delimiter
 
-";" @punctuation.delimiter
+[
+  "="
+  "-"
+  "+"
+] @operator

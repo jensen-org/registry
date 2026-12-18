@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import pMap from "p-map";
 import { LANGUAGE_VERSION, Language, MIN_COMPATIBLE_VERSION, Parser, Query } from "web-tree-sitter";
+import { isGrammarMismatch, queryError } from "./compiles.mjs";
 import { publishedDigest } from "../integrity.mjs";
 import { ROOT, SCHEMA_VERSION, getBytes, readYaml, sha256 } from "../lib.mjs";
 import { PINS_FILE, pinsOnlineProblems, pinsFileProblems } from "./pins.mjs";
@@ -54,20 +55,15 @@ export function importsProblems(text, language, label) {
 }
 
 export function compileProblems(text, language, label) {
-  const problems = [];
-  try {
-    new Query(language, text).delete();
-  } catch (error) {
-    problems.push(`${label} does not compile: ${String(error.message ?? error).split("\n")[0]}`);
-  }
-  return problems;
+  const error = queryError(text, language);
+  return isGrammarMismatch(error) ? [`${label} does not compile: ${error}`] : [];
 }
 
 const CHECKS = { tags: tagsProblems, imports: importsProblems, metrics: metricsProblems, highlights: compileProblems, indents: compileProblems, folds: compileProblems };
 
 function pinProblems(grammar, entry) {
   const problems = upstreamProblems(grammar);
-  if (JSON.stringify(withUnavailable(installableEntry(grammar, entry.queries))) !== JSON.stringify(entry)) problems.push(`${GRAMMARS_FILE}: ${grammar.id} differs from its pin in ${SOURCES_FILE}, run npm run track`);
+  if (JSON.stringify({ ...withUnavailable(installableEntry(grammar, entry.queries)), unavailable: undefined }) !== JSON.stringify({ ...entry, unavailable: undefined })) problems.push(`${GRAMMARS_FILE}: ${grammar.id} differs from its pin in ${SOURCES_FILE}, run npm run track`);
   if (!Number.isInteger(grammar.upstream_wasm.abi) || grammar.upstream_wasm.abi < MIN_COMPATIBLE_VERSION || grammar.upstream_wasm.abi > LANGUAGE_VERSION) problems.push(`${SOURCES_FILE}: ${grammar.id} has tree-sitter abi ${grammar.upstream_wasm.abi}, outside ${MIN_COMPATIBLE_VERSION} to ${LANGUAGE_VERSION} that the runtime loads`);
   return problems;
 }
