@@ -47,6 +47,16 @@ entries:
     vuels:
       peers: exception:vuels-tsserver-bridge
       root: helix
+    vscode-json-language-server:
+      schema_delivery: exception:json-schema-delivery
+      root: lspconfig
+    yaml-language-server:
+      schema_delivery: exception:yaml-schema-delivery
+      settings: exception:yaml-schema-delivery
+      root: helix
+    taplo:
+      schema_delivery: exception:taplo-schema-delivery
+      root: lspconfig
     ada-gpr-language-server:
       root: helix
     ada-language-server:
@@ -247,8 +257,6 @@ entries:
       root: helix
     svlangserver:
       root: lspconfig
-    taplo:
-      root: lspconfig
     teal-language-server:
       root: helix
     templ:
@@ -281,12 +289,8 @@ entries:
       root: helix
     vscode-html-language-server:
       root: helix
-    vscode-json-language-server:
-      root: lspconfig
     wgsl-analyzer:
       root: lspconfig
-    yaml-language-server:
-      root: helix
     zls:
       root: helix
     zuban:
@@ -2315,6 +2319,7 @@ entries:
       configuration.surroundingPairs: vscode
       configuration.indent: helix
       configuration.folding: vscode
+      features: exception:pug-emmet
     dunstrc:
       configuration.comments: helix
       configuration.brackets: highlights

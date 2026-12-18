@@ -180,6 +180,9 @@
         "root_ref": {
           "type": "string",
           "minLength": 1
+        },
+        "schema_delivery": {
+          "$ref": "#/$defs/schemaDelivery"
         }
       },
       "dependentRequired": {
@@ -253,6 +256,31 @@
       },
       "$ref": "#/$defs/interpreterEnv",
       "unevaluatedProperties": false
+    },
+    "schemaDelivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "shape"
+      ],
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "shape": {
+          "enum": [
+            "file_match_list",
+            "url_to_globs",
+            "pattern_to_url"
+          ]
+        }
+      }
     }
   }
 }

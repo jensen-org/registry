@@ -2436,6 +2436,8 @@ filetypes:
       indentationRules:
         increaseIndentPattern: (^.*\{[^}]*$)
         decreaseIndentPattern: ^\s*\}
+    features:
+      emmet: true
     fence_names:
       - css
   - id: csv
@@ -6056,6 +6058,8 @@ filetypes:
           close: "}"
       comments:
         unavailable: no upstream source states it and no quoted evidence supports a hand written value
+    features:
+      emmet: true
     fence_names:
       - haml
   - id: hare
@@ -6648,6 +6652,8 @@ filetypes:
             flags: i
           action:
             indent: indent
+    features:
+      emmet: true
     fence_names:
       - html
       - volt
@@ -8187,6 +8193,8 @@ filetypes:
           action:
             indent: none
             appendText: "// "
+    features:
+      emmet: true
     fence_names:
       - javascriptreact
       - jsx
@@ -9159,6 +9167,8 @@ filetypes:
           action:
             indent: none
             appendText: "// "
+    features:
+      emmet: true
     fence_names:
       - less
       - less-css
@@ -11482,6 +11492,8 @@ filetypes:
           action:
             indent: none
             appendText: "// "
+    features:
+      emmet: true
     fence_names:
       - inc
       - php
@@ -12249,6 +12261,8 @@ filetypes:
         tabSize: 2
       folding:
         offSide: true
+    features:
+      emmet: true
     fence_names:
       - pug
   - id: puppet
@@ -13864,6 +13878,8 @@ filetypes:
           action:
             indent: none
             appendText: "/// "
+    features:
+      emmet: true
     fence_names:
       - scss
   - id: sflog
@@ -14009,6 +14025,8 @@ filetypes:
           close: "}"
       comments:
         unavailable: no upstream source states it and no quoted evidence supports a hand written value
+    features:
+      emmet: true
     fence_names:
       - slim
   - id: slint
@@ -16112,6 +16130,8 @@ filetypes:
           action:
             indent: none
             appendText: "// "
+    features:
+      emmet: true
     fence_names:
       - tsx
       - typescriptreact
@@ -17591,6 +17611,8 @@ filetypes:
         markers:
           start: ^\s*<!--\s*#region\b\s*(?<label>.*?)\s*-->
           end: ^\s*<!--\s*#endregion\b.*-->
+    features:
+      emmet: true
     fence_names:
       - rss
       - svg

@@ -22,14 +22,15 @@ import { readLinters } from "./sources/lint.mjs";
 import { helixFormatterLanguages, readNonels } from "./sources/nonels.mjs";
 import { readServerRoot } from "./sources/lspconfig.mjs";
 import { linguistLookup, linguistNames, programmingExtensions } from "./sources/linguist.mjs";
-import { configNames, schemaStoreLookup } from "./sources/schemastore.mjs";
+import { configNames, schemaEntries, schemaStoreLookup } from "./sources/schemastore.mjs";
+import { readEmmetLanguages } from "./sources/emmet.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
 import { buildPackages } from "./sources/mason.mjs";
 import { withInstallClass } from "./sources/installclass.mjs";
 import { buildNpmPackages } from "./sources/npmpins.mjs";
 import { buildReleasePackages } from "./sources/releases.mjs";
 
-export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources", "toolchains", "provenance"].map((name) => `tools/${name}.yaml`);
+export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources", "toolchains", "schemas", "provenance"].map((name) => `tools/${name}.yaml`);
 
 const NO_PAIR = { not_applicable: "its tree-sitter grammar declares no paired bracket tokens" };
 const NO_COMMENT = { not_applicable: "its tree-sitter grammar declares no comment node" };
@@ -199,7 +200,8 @@ export async function generate(upstreams, { repin = false } = {}) {
   const formatterSet = harmonized(formatters.formatters, packages, resolve, evidence, formatterTerms, (entry) => entry.command);
   const linterSet = harmonized(linters.linters, packages, resolve, evidence, nonels.linter, (entry) => entry.cmd);
   const debuggerSet = harmonized(debuggers.debuggers, packages, resolve, evidence, new Map(), () => undefined);
-  const schemaStore = schemaStoreLookup(await rawText(sources.schemastore.repo, sources.schemastore.sha, "src/api/json/catalog.json"));
+  const catalogText = await rawText(sources.schemastore.repo, sources.schemastore.sha, "src/api/json/catalog.json");
+  const schemaStore = schemaStoreLookup(catalogText);
   const withConfig = (entries) => entries.map((entry) => {
     const names = configNames(schemaStore, entry.id, entry.package);
     return names ? { ...entry, config: names } : entry;
@@ -291,6 +293,13 @@ export async function generate(upstreams, { repin = false } = {}) {
   }, { concurrency: 8 });
   const configurations = configurationOf(claims);
   for (const [id, entry] of configurations) for (const [field, source] of Object.entries(entry.provenance)) note("filetype", id, `configuration.${field}`, source);
+  const emmetIds = new Set();
+  const emmetUnmatched = [];
+  for (const vscodeId of await readEmmetLanguages(sources.vscode)) {
+    const { ids } = resolveLanguage(vscodeId, ...evidence);
+    if (ids.length === 1 && languageIds.has(ids[0])) emmetIds.add(ids[0]);
+    else emmetUnmatched.push(vscodeId);
+  }
   const generatedFiletypes = helix.languages
     .map((language) => {
       const grammar = grammarOf(language.grammar);
@@ -310,6 +319,7 @@ export async function generate(upstreams, { repin = false } = {}) {
         grammar: grammar?.id,
         markers: plain,
         configuration: Object.keys(configurations.get(language.id).configuration).length ? configurations.get(language.id).configuration : undefined,
+        features: emmetIds.has(language.id) ? { emmet: true } : undefined,
       });
     })
     .sort((a, b) => byText(a.id, b.id));
@@ -326,6 +336,7 @@ export async function generate(upstreams, { repin = false } = {}) {
       unavailableFields.push(`${entry.id}: ${field}`);
     }
   }
+  const schemaCatalog = schemaEntries(catalogText, filetypes);
   const fences = fenceTable(filetypes, fence.joined);
   if (fences.collisions.length) throw new Error(`a fence name is claimed by two languages:\n${fences.collisions.join("\n")}`);
   for (const entry of filetypes) entry.fence_names = fences.names.get(entry.id);
@@ -343,6 +354,8 @@ export async function generate(upstreams, { repin = false } = {}) {
     missing_required: missingFields(finals, gated).map((row) => `${row.id}: ${row.fields.join(", ")}`),
     conflicts: conflictLines(configurations),
     vscode_unmatched: unmatched,
+    emmet: { languages: [...emmetIds].sort(), unmatched: emmetUnmatched },
+    schemas: { published: schemaCatalog.entries.length, without_filetype: schemaCatalog.unmatched.length, without_globs: schemaCatalog.withoutGlobs.length },
     vscode_ignored: ignored,
   };
 
@@ -413,6 +426,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     ["tools/debuggers.yaml", dump({ ...upstream(sources.dap), debuggers: merged.debugger })],
     ["tools/settings_sources.yaml", dump({ ...upstream(sources.lspconfig), sources: [...settings.pins].sort(([a], [b]) => byText(a, b)).map(([url, pin]) => ({ url, commit: pin.commit, sha256: pin.sha256 })) })],
     ["tools/filetypes.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), filetypes })],
+    ["tools/schemas.yaml", dump({ schema_version: SCHEMA_VERSION, repo: sources.schemastore.repo, commit: sources.schemastore.sha, schemas: schemaCatalog.entries })],
     ["tools/toolchains.yaml", dump({ schema_version: SCHEMA_VERSION, toolchains })],
     ["tools/provenance.yaml", dump({ schema_version: SCHEMA_VERSION, sources: { mason: { repo: mason.repo, tag: mason.tag }, ...sources }, entries: provenance })],
   ]);

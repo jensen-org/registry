@@ -6,7 +6,7 @@ import { ROOT, SCHEMA_VERSION, entryFiles, expandShared, readYaml, sha256 } from
 
 export const DIST_DIR = "dist";
 export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "toolchains", "tools"];
-const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "exceptions"];
+const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "schemas", "exceptions"];
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
 
 const readTool = (kind) => {

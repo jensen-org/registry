@@ -116,6 +116,9 @@
               "type": "string",
               "pattern": "^[^A-Z\\s]+$"
             }
+          },
+          "features": {
+            "$ref": "#/$defs/features"
           }
         }
       }
@@ -381,6 +384,16 @@
         "unavailable": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "emmet": {
+          "const": true
         }
       }
     }

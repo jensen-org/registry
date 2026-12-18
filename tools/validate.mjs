@@ -12,7 +12,7 @@ import { REQUIRED, missingFields } from "./sources/langconfig.mjs";
 import { exceptionProblems, exceptionUrlProblems, loadExceptions } from "./exceptions.mjs";
 
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
-const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints", toolchains: "toolchains" };
+const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints", toolchains: "toolchains", schemas: "schemas" };
 const FULL_SHA = /^[0-9a-f]{40}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 

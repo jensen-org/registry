@@ -1,5 +1,5 @@
 schema_version: 5
-max_entries: 59
+max_entries: 63
 entries:
   - id: python-environment
     target:
@@ -1351,3 +1351,83 @@ entries:
     evidence:
       - url: https://raw.githubusercontent.com/microsoft/vscode-java-test/main/README.md
         quote: "works with [Language Support for Java by Red Hat](https://marketplace.visualstudio.com/items?itemName=redhat.java)"
+  - id: json-schema-delivery
+    target:
+      kind: server
+      id: vscode-json-language-server
+    set:
+      schema_delivery:
+        path:
+          - json
+          - schemas
+        shape: file_match_list
+    fact: The JSON language server takes schema associations at the settings key json.schemas, a list of objects with fileMatch and url.
+    reason: The server publishes its settings schema, which names json.schemas as an array, but no field says that a host feeds a catalog into it, so the delivery key and shape are a documented fact.
+    consumer: frontend/src/lsp/schemaDelivery.ts
+    upstream_to_ask: https://github.com/microsoft/vscode/issues
+    remove_when:
+      generated_has: schema_delivery
+    evidence:
+      - url: https://github.com/microsoft/vscode/blob/main/extensions/json-language-features/package.json
+        quote: '"default": {"fileMatch": ["/myfile"], "url": "schemaURL"}'
+  - id: yaml-schema-delivery
+    target:
+      kind: server
+      id: yaml-language-server
+    set:
+      schema_delivery:
+        path:
+          - yaml
+          - schemas
+        shape: url_to_globs
+      settings:
+        yaml:
+          schemaStore:
+            enable: false
+    fact: The YAML language server takes schema associations at yaml.schemas, an object from schema URL to a glob or a list of globs, and Jensen supplies the catalog itself so its own store fetch is off.
+    reason: The settings schema lists yaml.schemas and yaml.schemaStore.enable, but nothing says which side supplies the catalog, so the delivery key, its shape and the store switch are a documented fact.
+    consumer: frontend/src/lsp/schemaDelivery.ts
+    upstream_to_ask: https://github.com/redhat-developer/yaml-language-server/issues
+    remove_when:
+      generated_has: schema_delivery
+    evidence:
+      - url: https://github.com/redhat-developer/vscode-yaml/blob/main/package.json
+        quote: "**Key**: The path or URL of the schema to use"
+      - url: https://github.com/redhat-developer/vscode-yaml/blob/main/package.json
+        quote: Automatically pull available YAML schemas from JSON Schema Store
+  - id: taplo-schema-delivery
+    target:
+      kind: server
+      id: taplo
+    set:
+      schema_delivery:
+        path:
+          - evenBetterToml
+          - schema
+          - associations
+        shape: pattern_to_url
+    fact: taplo takes schema associations at evenBetterToml.schema.associations, an object from a regular expression matched against the document URI to a schema URL.
+    reason: taplo ships no settings schema the registry reads, so the key and the regular expression keys are a documented fact, and schemas.yaml carries file_match_regex for TOML entries.
+    consumer: frontend/src/lsp/schemaDelivery.ts
+    upstream_to_ask: https://github.com/tamasfe/taplo/issues
+    remove_when:
+      generated_has: schema_delivery
+    evidence:
+      - url: https://github.com/tamasfe/taplo/blob/master/editors/vscode/package.json
+        quote: The key must be a regular expression, this pattern is used to associate schemas with absolute document URIs.
+  - id: pug-emmet
+    target:
+      kind: language
+      id: pug
+    set:
+      features:
+        emmet: true
+    fact: Pug is the language VS Code names jade, and Emmet expands abbreviations in it.
+    reason: LANGUAGE_MODES lists the VS Code id jade, which no registry language id or alias resolves to, so the feature is stated here.
+    consumer: frontend/src/lsp/emmet.ts
+    upstream_to_ask: https://github.com/microsoft/vscode/issues
+    remove_when:
+      generated_has: features
+    evidence:
+      - url: https://github.com/microsoft/vscode/blob/main/extensions/emmet/src/util.ts
+        quote: "'jade': ['!', '.', '}', ':', '*', '$', ']', '/', '>',"

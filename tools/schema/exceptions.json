@@ -105,6 +105,12 @@
         },
         "interpreter": {
           "$ref": "servers.json#/$defs/interpreter"
+        },
+        "schema_delivery": {
+          "$ref": "servers.json#/$defs/schemaDelivery"
+        },
+        "settings": {
+          "type": "object"
         }
       }
     },
@@ -160,6 +166,9 @@
         },
         "configuration": {
           "$ref": "filetypes.json#/$defs/configuration"
+        },
+        "features": {
+          "$ref": "filetypes.json#/$defs/features"
         }
       }
     },

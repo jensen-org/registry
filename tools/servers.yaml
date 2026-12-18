@@ -13290,6 +13290,12 @@ servers:
       - taplo
       - lsp
       - stdio
+    schema_delivery:
+      path:
+        - evenBetterToml
+        - schema
+        - associations
+      shape: pattern_to_url
     root:
       markers:
         - .taplo.toml
@@ -16055,6 +16061,11 @@ servers:
       json:
         validate:
           enable: true
+    schema_delivery:
+      path:
+        - json
+        - schemas
+      shape: file_match_list
     settings_schema:
       type: object
       properties:
@@ -16467,6 +16478,15 @@ servers:
     cmd:
       - yaml-language-server
       - --stdio
+    schema_delivery:
+      path:
+        - yaml
+        - schemas
+      shape: url_to_globs
+    settings:
+      yaml:
+        schemaStore:
+          enable: false
     settings_schema:
       type: object
       properties:

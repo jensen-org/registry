@@ -4,7 +4,7 @@ import { ROOT, readYaml } from "../lib.mjs";
 
 export const DUPLICATION_FILE = "tools/duplication.baseline.json";
 export const DUPLICATED = ["servers", "formatters", "linters", "debuggers", "filetypes"];
-const SKIPPED = new Set(["id", "package", "unavailable", "configuration", "fence_names"]);
+const SKIPPED = new Set(["id", "package", "unavailable", "configuration", "fence_names", "features"]);
 
 export function repeatedBlocks(tables) {
   const counts = {};
