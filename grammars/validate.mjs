@@ -9,6 +9,7 @@ import { BUILT_FILE, REGISTRY_REPO, loadLedger } from "./built.mjs";
 import { SOURCES_FILE } from "./discover.mjs";
 import { generateQueries } from "./generate.mjs";
 import { nodeTypesOf, orphanQueryProblems, queryPath } from "./queries.mjs";
+import { withUnavailable } from "./vendor.mjs";
 import { GRAMMARS_FILE, installableEntry, sourceOf } from "./track.mjs";
 import { upstreamBytes, upstreamProblems } from "./upstream.mjs";
 
@@ -66,7 +67,7 @@ const CHECKS = { tags: tagsProblems, imports: importsProblems, metrics: metricsP
 
 function pinProblems(grammar, entry) {
   const problems = upstreamProblems(grammar);
-  if (JSON.stringify(installableEntry(grammar, entry.queries)) !== JSON.stringify(entry)) problems.push(`${GRAMMARS_FILE}: ${grammar.id} differs from its pin in ${SOURCES_FILE}, run npm run track`);
+  if (JSON.stringify(withUnavailable(installableEntry(grammar, entry.queries))) !== JSON.stringify(entry)) problems.push(`${GRAMMARS_FILE}: ${grammar.id} differs from its pin in ${SOURCES_FILE}, run npm run track`);
   if (!Number.isInteger(grammar.upstream_wasm.abi) || grammar.upstream_wasm.abi < MIN_COMPATIBLE_VERSION || grammar.upstream_wasm.abi > LANGUAGE_VERSION) problems.push(`${SOURCES_FILE}: ${grammar.id} has tree-sitter abi ${grammar.upstream_wasm.abi}, outside ${MIN_COMPATIBLE_VERSION} to ${LANGUAGE_VERSION} that the runtime loads`);
   return problems;
 }

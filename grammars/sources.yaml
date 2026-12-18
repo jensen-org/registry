@@ -4,7 +4,7 @@ upstream:
   sha: a7250f678e38943f12cd72c6d962ad564626c0aa
 language_pack:
   repo: Goldziher/tree-sitter-language-pack
-  sha: d66cebfffa73e856a4c42a8919100cd5a03e630a
+  sha: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
 grammars:
   - id: abl
     repo: usagi-coffee/tree-sitter-abl

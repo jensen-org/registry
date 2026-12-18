@@ -8,7 +8,7 @@ import { BUILT_FILE, builtEntry, loadLedger, recordFor } from "./built.mjs";
 import { SOURCES_FILE, loadCatalog } from "./discover.mjs";
 import { latestParsersPin, refreshSources, requireCatalog } from "./refresh.mjs";
 import { collectQueries, composeQueries, pruneQueries } from "./queries.mjs";
-import { scopesOf, vendorEntries } from "./vendor.mjs";
+import { scopesOf, vendorEntries, withUnavailable } from "./vendor.mjs";
 import { repoFiles } from "../tools/sources/fetch.mjs";
 import { ROOT, SCHEMA_VERSION, dump, readYaml, schemaHeader, writeText } from "../lib.mjs";
 
@@ -58,8 +58,8 @@ export async function trackGrammars() {
   const ledger = loadLedger();
   writeText(BUILT_FILE, schemaHeader("grammars", "builtFile") + dump({ schema_version: SCHEMA_VERSION, grammars: ledger }));
   const built = sourceOnly.filter((entry) => recordFor(ledger, entry)).map((entry) => builtEntry(recordFor(ledger, entry), entry));
-  const pins = sourceOnly;
-  const installable = [...entries, ...built].sort((a, b) => (a.id < b.id ? -1 : 1));
+  const pins = sourceOnly.map(withUnavailable);
+  const installable = [...entries, ...built].map(withUnavailable).sort((a, b) => (a.id < b.id ? -1 : 1));
   writeText(GRAMMARS_FILE, schemaHeader("grammars", "installableFile") + dump({ schema_version: SCHEMA_VERSION, grammars: installable }));
   writeText(PINS_FILE, schemaHeader("grammars", "pinsFile") + dump({ schema_version: SCHEMA_VERSION, grammars: pins }));
   pruneQueries([...installable, ...pins]);

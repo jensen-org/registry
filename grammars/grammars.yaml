@@ -23,6 +23,10 @@ grammars:
         path: grammars/queries/abl/0.0.54/imports.scm
         sha256: 243168a9a4ca4278d412d038159baa517bf80a1ef378457cf3394df2932fff08
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar abl
   - id: agda
     version: 1.3.3
     url: https://github.com/tree-sitter/tree-sitter-agda/releases/download/v1.3.3/tree-sitter-agda.wasm
@@ -75,6 +79,10 @@ grammars:
         path: grammars/queries/al/5.4.0/metrics.scm
         sha256: ced164dc57199d2f59b0b1da5658aa83653a3b143acbed8fee4264a874d95861
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar al
   - id: arduino
     version: 0.24.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-arduino/releases/download/v0.24.0/tree-sitter-arduino.wasm
@@ -271,6 +279,10 @@ grammars:
     provenance: github-digest
     abi: 15
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar bsl
   - id: c
     version: 0.24.3
     url: https://github.com/tree-sitter-grammars/tree-sitter-c/releases/download/v0.24.3/tree-sitter-c.wasm
@@ -426,6 +438,10 @@ grammars:
       - name: tags
         url: https://raw.githubusercontent.com/SwornSystems/tree-sitter-cedar/112e886c976951095b43ad91929269f9c1cca17d/cedar/queries/tags.scm
         sha256: e304ff7715b1a005e9548075270d1bc247e1955f96cece217e6911bad599fe67
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar cedar
   - id: cedarschema
     version: 0.12.0
     url: https://github.com/SwornSystems/tree-sitter-cedar/releases/download/v0.12.0/tree-sitter-cedarschema.wasm
@@ -436,6 +452,10 @@ grammars:
       - name: tags
         url: https://raw.githubusercontent.com/SwornSystems/tree-sitter-cedar/112e886c976951095b43ad91929269f9c1cca17d/cedarschema/queries/tags.scm
         sha256: db75f39f206765e741696c192473716cc5627bd6408fe8e05fe1a50a06a54e30
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar cedarschema
   - id: chatito
     version: 0.5.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-chatito/releases/download/v0.5.0/tree-sitter-chatito.wasm
@@ -571,6 +591,10 @@ grammars:
     provenance: github-digest
     abi: 15
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar cst
   - id: cuda
     version: 0.21.2
     url: https://github.com/tree-sitter-grammars/tree-sitter-cuda/releases/download/v0.21.2/tree-sitter-cuda.wasm
@@ -630,6 +654,10 @@ grammars:
         path: grammars/queries/d2/0.7.2/tags.scm
         sha256: 99402e64b3f692b1b0435f7e5623cece47b9a72ea35436aab8f4e6330ee4718a
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar d2
   - id: desktop
     version: 1.1.1
     url: https://github.com/ValdezFOmar/tree-sitter-desktop/releases/download/v1.1.1/tree-sitter-desktop.wasm
@@ -725,6 +753,10 @@ grammars:
     provenance: github-digest
     abi: 15
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar dotenv
   - id: dtd
     version: 0.7.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-xml/releases/download/v0.7.0/tree-sitter-dtd.wasm
@@ -924,6 +956,10 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/ionide/tree-sitter-fsharp/12ed86cfef3ed8c7106a6e599dafe5de911d01b3/queries/injections.scm
         sha256: 12fd940546eab37406ca1a479db48dd0ce6115bd34e37759017181cfe96f5c69
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar fsharp_signature
   - id: gap
     version: 0.3.1
     url: https://github.com/gap-system/tree-sitter-gap/releases/download/v0.3.1/tree-sitter-gap.wasm
@@ -1006,6 +1042,10 @@ grammars:
         path: grammars/queries/gcode/0.1.1/metrics.scm
         sha256: 092340b9b3fb1711afa489e5dac6fd64be2265a417da5e2efd26bf724eb063f6
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar gcode
   - id: git_rebase
     version: 1.0.0
     url: https://github.com/the-mikedavis/tree-sitter-git-rebase/releases/download/v1.0.0/tree-sitter-git_rebase.wasm
@@ -1104,6 +1144,10 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/vitallium/tree-sitter-haml/ef9d881dddfd8d2d3b07b3e4f74353142476edc1/queries/injections.scm
         sha256: 6bd84fff1e74951d342bc638707ae6ba73d349727a300bf6e90a211431cb117c
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar haml
   - id: haskell
     version: 0.24.1
     url: https://github.com/tree-sitter/tree-sitter-haskell/releases/download/v0.24.1/tree-sitter-haskell.wasm
@@ -1923,6 +1967,10 @@ grammars:
         path: grammars/queries/netlinx/1.0.4/imports.scm
         sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar netlinx
   - id: objc
     version: 3.0.2
     url: https://github.com/tree-sitter-grammars/tree-sitter-objc/releases/download/v3.0.2/tree-sitter-objc.wasm
@@ -2379,6 +2427,10 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/gmr/tree-sitter-postgres/83c0cc2f4401d5e5944834a09d3f8c24184398fa/postgres/queries/injections.scm
         sha256: a254575b1dc0b841f352c0536b8ce3560cba4045190dc6b6798266493f014e38
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar postgres
   - id: printf
     version: 0.5.1
     url: https://github.com/tree-sitter-grammars/tree-sitter-printf/releases/download/v0.5.1/tree-sitter-printf.wasm
@@ -2854,6 +2906,10 @@ grammars:
         path: grammars/queries/sas/0.4.2/imports.scm
         sha256: d63b8897655e619395934bd1815ae6424f4336da6da60313049e674ecb8cc835
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar sas
   - id: scala
     version: 0.26.14
     url: https://github.com/tree-sitter/tree-sitter-scala/releases/download/v0.26.14/tree-sitter-scala.wasm
@@ -3256,6 +3312,10 @@ grammars:
     provenance: github-digest
     abi: 15
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar test
   - id: toml
     version: 0.7.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-toml/releases/download/v0.7.0/tree-sitter-toml.wasm

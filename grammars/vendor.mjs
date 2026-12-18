@@ -67,6 +67,12 @@ export function vendorEntries({ grammar, filetypes, trees, pins, scopes, gaps, r
   return entries;
 }
 
+export function withUnavailable(entry) {
+  const { unavailable, ...rest } = entry;
+  if (rest.queries.some((query) => query.name === "highlights")) return rest;
+  return { ...rest, unavailable: [{ name: "highlights", cause: "no_upstream_query", detail: `neither ${VENDOR_OF.highlights.join(" nor ")} publishes a highlights query for the grammar ${rest.id}` }] };
+}
+
 export const scopesOf = (helixFiles) => {
   const bytes = helixFiles.get(THEMES_FILE);
   if (!bytes) throw new Error(`the pinned Helix tree has no ${THEMES_FILE}, so capture names cannot be checked`);

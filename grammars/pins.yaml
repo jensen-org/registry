@@ -2,13 +2,17 @@
 schema_version: 4
 grammars:
   - id: abnf
-    version: d66cebfffa73e856a4c42a8919100cd5a03e630a
+    version: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
     source:
       repo: https://github.com/Goldziher/tree-sitter-language-pack
-      revision: d66cebfffa73e856a4c42a8919100cd5a03e630a
+      revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
       location: grammars/abnf
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar abnf
   - id: actionscript
     version: 24919034fc78fdf9bedaac6616b6a60af20ab9b5
     source:
@@ -30,6 +34,10 @@ grammars:
         path: grammars/queries/actionscript/24919034fc78fdf9bedaac6616b6a60af20ab9b5/imports.scm
         sha256: 679b596bf90c79c0624f1a94c7979a9b847e3df9b9d3097ccd39cc4f14e81466
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar actionscript
   - id: ada
     version: b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0
     source:
@@ -112,6 +120,10 @@ grammars:
         path: grammars/queries/aiken/229c5fa484468e0fd13f6264710a7f6cbb7436f1/imports.scm
         sha256: 5b13cd44b72bca4effb1546cebe167e542f59f094d27f8620443f4543dc10e8d
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar aiken
   - id: alloy
     version: 58d462b1cdb077682b130caa324f3822aeb00b8e
     source:
@@ -251,6 +263,10 @@ grammars:
         path: grammars/queries/applescript/e47cf0c9ae03055aedcc086e62f41004a112e1a3/imports.scm
         sha256: 1d07eeb740cdd512adb25479380e148e8810f7e41cd65095e23aa09be04c8890
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar applescript
   - id: asciidoc
     version: 882e43173427b831cd0d98ab3525501bed6ea214
     source:
@@ -262,6 +278,10 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/cathaysia/tree-sitter-asciidoc/882e43173427b831cd0d98ab3525501bed6ea214/tree-sitter-asciidoc/queries/injections.scm
         sha256: 00857f1322c64e8c74f2c22a9e34517f9201be4bfdf514e5cb150a24565ab46a
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar asciidoc
   - id: asm
     version: 839741fef4dab5128952334624905c82b40c7133
     source:
@@ -347,6 +367,10 @@ grammars:
         path: grammars/queries/avro/9935af1fb3447c7eb07f71e16023fda95beafd08/imports.scm
         sha256: e30a5d18c2651d3c11a750bd61a3cf788e355e4eb09004f67f6ead9c860f1ff8
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar avro
   - id: awk
     version: 34bbdc7cce8e803096f47b625979e34c1be38127
     source:
@@ -383,6 +407,10 @@ grammars:
         path: grammars/queries/ballerina/771a918fd214cd8759a715f4b2db032414022fc5/metrics.scm
         sha256: 6d69583ee68e4606fb35007c00ed20c0f24f1dbeb3fb76e1b4bf182dcc0f8409
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar ballerina
   - id: baml
     version: 13dcc70b5b09b9f328c36293bc5a53d86e5c237d
     source:
@@ -394,6 +422,10 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/BoundaryML/baml/13dcc70b5b09b9f328c36293bc5a53d86e5c237d/typescript2/pkg-grammar-treesitter/queries/injections.scm
         sha256: 4369d2c01eb2f0157222db3393b7bf7dc59a3c243a9de51175d545ad4b8f9acc
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar baml
   - id: basic
     version: a98449c11d6c688b54c1ca132148a62d7e586a2a
     source:
@@ -854,6 +886,10 @@ grammars:
         path: grammars/queries/cfml/eed57a84e07ed17d804aece79dea871dc74c345a/imports.scm
         sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar cfml
   - id: chuck
     version: 68fb7bdba480915d87177feaa5593a666c0bb602
     source:
@@ -1030,6 +1066,10 @@ grammars:
       repo: https://github.com/nolanlwin/tree-sitter-cobol
       revision: 6f1a60ad52b52ccb5e794985454c6743531f17d7
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar cobol
   - id: comment
     version: 66272d2b6c73fb61157541b69dd0a7ce7b42a5ad
     source:
@@ -1326,6 +1366,10 @@ grammars:
       repo: https://github.com/taekwombo/tree-sitter-cypher
       revision: 8f156a9ef57843a4f37650b9237de09364e5a5ff
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar cypher
   - id: cython
     version: 62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8
     source:
@@ -1672,6 +1716,10 @@ grammars:
         path: grammars/queries/drools/f1404d2a3974dfcfd4193246e763edeeb4b399c1/metrics.scm
         sha256: d9ab33d967babb7c96b716405ef1b6921a4c9e5a7f1a1dee13261b0265e13e68
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar drools
   - id: dunstrc
     version: 9cb9d5cc51cf5e2a47bb2a0e2f2e519ff11c1431
     source:
@@ -2242,6 +2290,10 @@ grammars:
       revision: 858fdd6f1e81992e00d3541bfb31bac9365d7a47
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar fluent
   - id: foam
     version: f72e493dadcca6a334c113b4cbaf864460541de4
     source:
@@ -2427,6 +2479,10 @@ grammars:
         path: grammars/queries/fusion/19db2f47ba4c3a0f6238d4ae0e2abfca16e61dd6/metrics.scm
         sha256: 772e4996f1c12c48b30a83ba8f4aad4c119506796198dd59e782f407c23d143c
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar fusion
   - id: gas
     version: 5d6c0a0b4d7b6f35913906ba922fe38064a9bede
     source:
@@ -2999,6 +3055,10 @@ grammars:
       repo: https://codeberg.org/kpbaks/tree-sitter-go-format-string
       revision: 06587ea641155db638f46a32c959d68796cd36bb
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar go-format-string
   - id: goctl
     version: 49c43532689fe1f53e8b9e009d0521cab02c432b
     source:
@@ -3889,6 +3949,10 @@ grammars:
         path: grammars/queries/jai/3f8ee754d6531a1672d9e36cd54e81580fcec02c/imports.scm
         sha256: efe2ff6c249d6f4e03016602f75a9ae8eb744ec52e25ec1e19fd7b6af9f6fed7
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar jai
   - id: janet
     version: 64db751b233ba44ce06fa6c729701bdf87779011
     source:
@@ -3909,6 +3973,10 @@ grammars:
         path: grammars/queries/janet/64db751b233ba44ce06fa6c729701bdf87779011/metrics.scm
         sha256: 0d4c78179dda5ca801917ba186bdea7bc9f8ba2f3ff77e2a6510ba2d2ba79e83
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar janet
   - id: janet_simple
     version: 3c1bdcfff374138da03a1db25c75efce623910fe
     source:
@@ -3973,6 +4041,10 @@ grammars:
       repo: https://github.com/varpeti/tree-sitter-jinja2
       revision: a533cd3c33aea6acb0f9bf9a56f35dcfe6a8eb53
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar jinja2
   - id: jinja_inline
     version: f46e979278123e3b6949381896f3917f378af068
     source:
@@ -4690,6 +4762,10 @@ grammars:
       repo: https://github.com/Flakebi/tree-sitter-llvm-mir
       revision: d166ff8c5950f80b0a476956e7a0ad2f27c12505
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar llvm-mir
   - id: log
     version: 62cfe307e942af3417171243b599cc7deac5eab9
     source:
@@ -4726,6 +4802,10 @@ grammars:
       repo: https://codeberg.org/kpbaks/tree-sitter-lua-format-string
       revision: b667c8cab109df307e1b4d56b0b43f5c4a353533
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar lua-format-string
   - id: luadoc
     version: 4d04632a3a398b78af52e83be074883e722f40be
     source:
@@ -4807,6 +4887,10 @@ grammars:
         path: grammars/queries/magik/ed72470ac75542bf4b6e6ba683a3f4489d75c647/imports.scm
         sha256: a1da66773025b2471cedd9471b19075ad2fe350c429ae10693b8ed883024a72b
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar magik
   - id: mail
     version: 5eddbfdbec4c893182c79047499901c196332e78
     source:
@@ -5085,13 +5169,17 @@ grammars:
           paths:
             - runtime/queries/moonbit/indents.scm
   - id: motoko
-    version: d66cebfffa73e856a4c42a8919100cd5a03e630a
+    version: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
     source:
       repo: https://github.com/Goldziher/tree-sitter-language-pack
-      revision: d66cebfffa73e856a4c42a8919100cd5a03e630a
+      revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
       location: grammars/motoko
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar motoko
   - id: move
     version: 8bc0d1692caa8763fef54d48068238d9bf3c0264
     source:
@@ -5373,12 +5461,20 @@ grammars:
       repo: https://github.com/nvim-neorg/tree-sitter-norg
       revision: d7edfaf89198aab652c7a1f0f818196efedaccfb
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar norg
   - id: norg_meta
     version: 729d4e54fb881ba0ddf0f925ec78401354c7c6db
     source:
       repo: https://github.com/nvim-neorg/tree-sitter-norg-meta
       revision: 729d4e54fb881ba0ddf0f925ec78401354c7c6db
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar norg_meta
   - id: nqc
     version: 14e6da1627aaef21d2b2aa0c37d04269766dcc1d
     source:
@@ -5702,6 +5798,10 @@ grammars:
       revision: 85fb5a2f09dbd70b0028c04c4177d2e20979211e
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar pgn
   - id: phpdoc
     version: 12d50307e6c02e5f4f876fa6cf2edea1f7808c0d
     source:
@@ -5777,13 +5877,17 @@ grammars:
           paths:
             - runtime/queries/pkl/folds.scm
   - id: plantuml
-    version: d66cebfffa73e856a4c42a8919100cd5a03e630a
+    version: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
     source:
       repo: https://github.com/Goldziher/tree-sitter-language-pack
-      revision: d66cebfffa73e856a4c42a8919100cd5a03e630a
+      revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
       location: grammars/plantuml
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar plantuml
   - id: po
     version: bd860a0f57f697162bf28e576674be9c1500db5e
     source:
@@ -5892,13 +5996,17 @@ grammars:
           paths:
             - runtime/queries/ponylang/indents.scm
   - id: postscript
-    version: d66cebfffa73e856a4c42a8919100cd5a03e630a
+    version: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
     source:
       repo: https://github.com/Goldziher/tree-sitter-language-pack
-      revision: d66cebfffa73e856a4c42a8919100cd5a03e630a
+      revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
       location: grammars/postscript
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar postscript
   - id: powershell
     version: 65ea6919e816a7ac142acec7ee72757f89db8439
     source:
@@ -5986,13 +6094,17 @@ grammars:
           paths:
             - runtime/queries/prolog/indents.scm
   - id: promela
-    version: d66cebfffa73e856a4c42a8919100cd5a03e630a
+    version: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
     source:
       repo: https://github.com/Goldziher/tree-sitter-language-pack
-      revision: d66cebfffa73e856a4c42a8919100cd5a03e630a
+      revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
       location: grammars/promela
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar promela
   - id: promql
     version: 77625d78eebc3ffc44d114a07b2f348dff3061b0
     source:
@@ -6475,19 +6587,23 @@ grammars:
           paths:
             - runtime/queries/readline/folds.scm
   - id: reason
-    version: d66cebfffa73e856a4c42a8919100cd5a03e630a
+    version: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
     source:
       repo: https://github.com/Goldziher/tree-sitter-language-pack
-      revision: d66cebfffa73e856a4c42a8919100cd5a03e630a
+      revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
       location: grammars/reason
       generate: true
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/Goldziher/tree-sitter-language-pack/d66cebfffa73e856a4c42a8919100cd5a03e630a/grammars/reason/queries/locals.scm
+        url: https://raw.githubusercontent.com/Goldziher/tree-sitter-language-pack/ea13cc93ba9fd41d3af6aa8f00061df0ad255965/grammars/reason/queries/locals.scm
         sha256: 1b72fcf1e8157eb5d41d7abe718211716ad997a408afba1b7a7263d39b26d342
       - name: injections
-        url: https://raw.githubusercontent.com/Goldziher/tree-sitter-language-pack/d66cebfffa73e856a4c42a8919100cd5a03e630a/grammars/reason/queries/injections.scm
+        url: https://raw.githubusercontent.com/Goldziher/tree-sitter-language-pack/ea13cc93ba9fd41d3af6aa8f00061df0ad255965/grammars/reason/queries/injections.scm
         sha256: ef6f7fbed43a398ca0bbe02839cafd1eb1f2e2f8990fbe714391d0e8609e0926
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar reason
   - id: rego
     version: da2a1f63cd877efb05d56de61fe516e90012b9a7
     source:
@@ -6776,6 +6892,10 @@ grammars:
       revision: 3bbc47cb5d991bef4ebab1118459f6c8d5064c54
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar rtf
   - id: runescript
     version: cf85bbd5da0c5ad243301d889c7f84d790a4cae4
     source:
@@ -6800,6 +6920,10 @@ grammars:
       repo: https://github.com/nik-rev/tree-sitter-rust-format-args
       revision: 84ffe550e261cf5ea40a0ec31849ba2443bae99f
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar rust-format-args
   - id: scfg
     version: d850fd470445d73de318a21d734d1e09e29b773c
     source:
@@ -7155,6 +7279,10 @@ grammars:
       repo: https://github.com/tom95/tree-sitter-smalltalk
       revision: f5d63d37ebb135fd0eb0441a51d5ccdf933c6537
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar smalltalk
   - id: smithy
     version: ec4fe14586f2b0a1bc65d6db17f8d8acd8a90433
     source:
@@ -7319,6 +7447,10 @@ grammars:
       repo: https://github.com/langston-barrett/tree-sitter-souffle
       revision: 0ca94fad4422bc9a391f81418b5716e3af00ed2f
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar souffle
   - id: spade
     version: 4eb2fc0173e48564421721f8e4f25a0fde89ac70
     source:
@@ -7482,6 +7614,10 @@ grammars:
         path: grammars/queries/sql_bigquery/c0c4f0ed7b87846cb1be19df5d638ca227a9fe41/metrics.scm
         sha256: f80b5ca64999e556435be6a3119372d26d3056b0725f19e7c7d59a01c1d8a9d9
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar sql_bigquery
   - id: squirrel
     version: 072c969749e66f000dba35a33c387650e203e96e
     source:
@@ -7560,6 +7696,10 @@ grammars:
         path: grammars/queries/stan/5cb0af258b56a422da16eb372b1bbe422f136e52/imports.scm
         sha256: 7ef8c20c9d936d05159ee734b2a0700d71d0cb4e3769f512c736a58263bdab3f
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar stan
   - id: strace
     version: ac874ddfcc08d689fee1f4533789e06d88388f29
     source:
@@ -7868,6 +8008,10 @@ grammars:
       - name: locals
         url: https://gitlab.com/nomograph/tree-sitter-sysml/-/raw/a1aebaae2a5da123830152a37ebeeff02f9e8d3b/queries/locals.scm
         sha256: ba3c5b4895245a3f2c28075e58edbbe25f0003d3bb4fbaee0aa6b715280612e4
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar sysml
   - id: systemrdl
     version: 2c27e329f7724e39f40439e68e22133e285a3e3b
     source:
@@ -7875,6 +8019,10 @@ grammars:
       revision: 2c27e329f7724e39f40439e68e22133e285a3e3b
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar systemrdl
   - id: systemtap
     version: f2b378a9af0b7e1192cff67a5fb45508c927205d
     source:
@@ -8305,6 +8453,10 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/Freed-Wu/tree-sitter-tmux/d974a14c2ca7b6303588c813e120864db0f7ab02/queries/injections.scm
         sha256: 2470e939b70c8b31d57dace3a5e1baef8e74cc7a90c7a57b34e02dcde5f2e999
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar tmux
   - id: todotxt
     version: 3937c5cd105ec4127448651a21aef45f52d19609
     source:
@@ -8366,6 +8518,10 @@ grammars:
       repo: https://github.com/Crary-Systems/tree-sitter-tsql
       revision: 443d2bc774f1d779af7dcabcc99160fb24da96e6
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar tsql
   - id: tsv
     version: f6bf6e35eb0b95fbadea4bb39cb9709507fcb181
     source:
@@ -8730,6 +8886,10 @@ grammars:
         path: grammars/queries/vb/cfca210ce8fdcb5245bd9cd5c47ce0a21a8488d5/tags.scm
         sha256: 6464a93b4f37cba65bc1054073ac49edab18d2d550938ac52044c7b55841e157
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar vb
   - id: vento
     version: edd6596d4b0f392b87fc345dc26d84a6c32f7059
     source:
@@ -8903,6 +9063,10 @@ grammars:
         path: grammars/queries/wdl/5e2bca0cbe1e38c1ac334388f43c16fba5787f9b/imports.scm
         sha256: 3ffe346a6f51e7bf0f89c9a98207446aade28db2bd4b3a353c97f1ce8023b8aa
         generated: true
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar wdl
   - id: werk
     version: 92b0f7fe98465c4c435794a58e961306193d1c1e
     source:
@@ -9071,13 +9235,17 @@ grammars:
           paths:
             - runtime/queries/wing/folds.scm
   - id: wolfram
-    version: d66cebfffa73e856a4c42a8919100cd5a03e630a
+    version: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
     source:
       repo: https://github.com/Goldziher/tree-sitter-language-pack
-      revision: d66cebfffa73e856a4c42a8919100cd5a03e630a
+      revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
       location: grammars/wolfram
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar wolfram
   - id: wren
     version: 6748694be32f11e7ec6b5faeb1b48ca6156d4e06
     source:
@@ -9150,6 +9318,10 @@ grammars:
       repo: https://github.com/bearcove/tree-sitter-x86asm
       revision: 9d028294a5f34188cd2cfcd290a2ec0ad31107e0
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar x86asm
   - id: xit
     version: 7d7902456061bc2ad21c64c44054f67b5515734c
     source:
@@ -9166,13 +9338,17 @@ grammars:
           paths:
             - runtime/queries/xit/highlights.scm
   - id: xquery
-    version: d66cebfffa73e856a4c42a8919100cd5a03e630a
+    version: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
     source:
       repo: https://github.com/Goldziher/tree-sitter-language-pack
-      revision: d66cebfffa73e856a4c42a8919100cd5a03e630a
+      revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
       location: grammars/xquery
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar xquery
   - id: xtc
     version: 7bc11b736250c45e25cfb0215db2f8393779957e
     source:
@@ -9296,13 +9472,17 @@ grammars:
           paths:
             - runtime/queries/yuck/folds.scm
   - id: yul
-    version: d66cebfffa73e856a4c42a8919100cd5a03e630a
+    version: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
     source:
       repo: https://github.com/Goldziher/tree-sitter-language-pack
-      revision: d66cebfffa73e856a4c42a8919100cd5a03e630a
+      revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
       location: grammars/yul
       generate: true
     queries: []
+    unavailable:
+      - name: highlights
+        cause: no_upstream_query
+        detail: neither helix nor nvimts publishes a highlights query for the grammar yul
   - id: ziggy
     version: 4353b20ef2ac750e35c6d68e4eb2a07c2d7cf901
     source:
