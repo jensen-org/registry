@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { joinGrammars } from "./grammarjoin.mjs";
+
+const entry = (name, extra) => ({ name, terms: [name], extensions: [], filenames: [], interpreters: [], ...extra });
+const run = (grammarIds, languages, entries) => joinGrammars({ grammarIds, languages, catalogs: [{ source: "Linguist", entries }] });
+
+test("a grammar joins the language with its normalized name and keeps only unclaimed keys", () => {
+  const { joined } = run(["sas"], [{ id: "c", language_id: "c", file_types: ["h"] }], [entry("SAS", { extensions: ["sas", "h"], interpreters: ["sas"] })]);
+  assert.deepEqual(joined.map(({ id, file_types, shebangs }) => ({ id, file_types, shebangs })), [{ id: "sas", file_types: ["sas"], shebangs: ["sas"] }]);
+});
+
+test("a name that matches two languages, an alias that takes keys of another record and a taken id are reported", () => {
+  const languages = [{ id: "bash", language_id: "bash", file_types: ["sh"] }, { id: "starlark", language_id: "starlark", file_types: ["bzl"] }];
+  const entries = [entry("Shell", { terms: ["Shell", "zsh"], extensions: ["sh", "zsh"] }), entry("A", { terms: ["A", "x"], extensions: ["a"] }), entry("B", { terms: ["B", "x"], extensions: ["b"] }), entry("Starlark", { extensions: ["star"] })];
+  const { joined, unjoined } = run(["zsh", "x", "starlark"], languages, entries);
+  assert.deepEqual(joined, []);
+  assert.equal(unjoined.length, 3);
+  assert.match(unjoined.find((row) => row.id === "x").reason, /A, B alike/);
+  assert.match(unjoined.find((row) => row.id === "starlark").reason, /already exists/);
+  assert.match(unjoined.find((row) => row.id === "zsh").reason, /only as an alias/);
+});
+
+test("a language_id another language holds fails the run", () => {
+  assert.throws(() => run(["foo"], [{ id: "bar", language_id: "foo language" }], [entry("Foo Language", { terms: ["Foo Language", "foo"], extensions: ["foo"] })]), /already claimed/);
+});

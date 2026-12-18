@@ -14,8 +14,9 @@ import { quarantined } from "./quarantine.mjs";
 import { readHelixSource } from "./sources/helix.mjs";
 import { fenceTable, linguistFenceNames, PROBES } from "./sources/fences.mjs";
 import { flattenedQuery } from "./sources/editorqueries.mjs";
-import { nodeTypesOf } from "../grammars/queries.mjs";
+import { defaultIo as queryIo, nodeTypesOf } from "../grammars/queries.mjs";
 import { FIELDS, REQUIRED, bracketsOfNodeTypes, conflictLines, configurationClaims, configurationOf, coverage, hasCommentNode, isStated, missingFields } from "./sources/langconfig.mjs";
+import { joinGrammars, linguistCatalog, treeSitterCatalog, vscodeCatalog } from "./sources/grammarjoin.mjs";
 import { readVscodeLanguages } from "./sources/vscode.mjs";
 import { readLinters } from "./sources/lint.mjs";
 import { helixFormatterLanguages, readNonels } from "./sources/nonels.mjs";
@@ -150,9 +151,29 @@ export async function generate(upstreams, { repin = false } = {}) {
   const archives = Object.fromEntries(await Promise.all(["lspconfig", "conform", "lint", "dap", "nonels"].map(async (name) => [name, await repoFiles(sources[name].repo, sources[name].sha)])));
 
   const everything = await readHelixSource(sources.helix);
-  const helix = { ...everything, languages: everything.languages.filter(reachable) };
-  const resolve = harmonizer(helix.languages);
+  const registryGrammars = ["grammars/grammars.yaml", "grammars/pins.yaml"].flatMap((file) => readYaml(file).grammars);
+  const grammarOf = grammarResolver(everything.grammars, registryGrammars);
+  const vscode = await readVscodeLanguages(sources.vscode);
   const linguistText = await rawText(sources.linguist.repo, sources.linguist.sha, "lib/linguist/languages.yml");
+  const fromHelix = everything.languages.filter(reachable);
+  const used = new Set(fromHelix.map((language) => grammarOf(language.grammar)?.id));
+  const pinSources = new Map([
+    ...readYaml("grammars/pins.yaml").grammars.map((entry) => [entry.id, entry.source]),
+    ...readYaml("grammars/sources.yaml").grammars.map((entry) => [entry.id, { repo: `https://github.com/${entry.repo}`, revision: entry.revision, location: entry.location }]),
+  ]);
+  const orphans = registryGrammars.filter((entry) => !used.has(entry.id));
+  const grammarJoin = joinGrammars({
+    grammarIds: orphans.map((entry) => entry.id),
+    languages: fromHelix,
+    catalogs: [
+      { source: "Linguist", entries: linguistCatalog(linguistText) },
+      { source: "VS Code", entries: vscodeCatalog(vscode) },
+      { source: "tree-sitter.json", entries: await treeSitterCatalog({ grammars: orphans.map((entry) => ({ id: entry.id, source: pinSources.get(entry.id) })), raw: queryIo.raw }) },
+    ],
+  });
+  const helix = { ...everything, languages: [...fromHelix, ...grammarJoin.joined.map(({ joined, ...language }) => language)] };
+  const resolve = harmonizer(fromHelix);
+  const resolveLanguage = harmonizer(helix.languages);
   const linguist = linguistLookup(linguistText);
   const evidence = [(term) => linguist.get(String(term).toLowerCase())];
 
@@ -240,23 +261,17 @@ export async function generate(upstreams, { repin = false } = {}) {
     return chain.filter((ref, index) => chain.findIndex((other) => other.sha256 === ref.sha256) === index);
   };
   const serverIds = new Set(merged.server.map((entry) => entry.id));
-  const grammarOf = grammarResolver(helix.grammars, ["grammars/grammars.yaml", "grammars/pins.yaml"].flatMap((file) => readYaml(file).grammars));
   const grammarGaps = [];
   const markerGaps = [];
   const aliasesOf = new Map();
   for (const { name, names } of linguistNames(linguistText)) {
-    const { ids, how } = resolve(name, ...evidence);
+    const { ids, how } = resolveLanguage(name, ...evidence);
     if (ids.length !== 1 || !["name", "language_id", "injection"].includes(how)) continue;
     aliasesOf.set(ids[0], union([...(aliasesOf.get(ids[0]) ?? []), ...names.filter((term) => term !== ids[0])]));
   }
-  const fence = linguistFenceNames(linguistNames(linguistText), resolve, evidence);
+  const fence = linguistFenceNames(linguistNames(linguistText), resolveLanguage, evidence);
   const nvimFiles = await repoFiles(sources.nvimts.repo, sources.nvimts.sha);
-  const vscode = await readVscodeLanguages(sources.vscode);
-  const { claims, unmatched, ignored } = configurationClaims({ languages: helix.languages, vscode, resolve, highlights: (id) => flattenedQuery(helixFiles, id, "highlights")?.text, nvimHighlights: (id) => flattenedQuery(nvimFiles, id, "highlights")?.text });
-  const pinSources = new Map([
-    ...readYaml("grammars/pins.yaml").grammars.map((entry) => [entry.id, entry.source]),
-    ...readYaml("grammars/sources.yaml").grammars.map((entry) => [entry.id, { repo: `https://github.com/${entry.repo}`, revision: entry.revision, location: entry.location }]),
-  ]);
+  const { claims, unmatched, ignored } = configurationClaims({ languages: helix.languages, vscode, resolve: resolveLanguage, highlights: (id) => flattenedQuery(helixFiles, id, "highlights")?.text, nvimHighlights: (id) => flattenedQuery(nvimFiles, id, "highlights")?.text });
   const stated = configurationOf(claims);
   const lacking = helix.languages.filter((language) => !isStated(stated.get(language.id)?.configuration.brackets) || !isStated(stated.get(language.id)?.configuration.comments));
   await pMap(lacking, async (language) => {
@@ -403,6 +418,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     harmonization: { terms: terms.length, unresolved: harmonization },
     configuration: configurationSummary,
     fence_names: { languages: filetypes.length, names: fences.owners.size, shadowed: fences.shadowed, linguist_unresolved: fence.unresolved.length, probes_missing: PROBES.filter((name) => !fences.owners.has(name)), linguist_unresolved_sample: fence.unresolved.slice(0, 40) },
+    grammar_join: { joined: grammarJoin.joined.map((record) => `${record.id}: ${record.joined}`), unjoined: grammarJoin.unjoined.map((entry) => `${entry.id}: ${entry.reason}`) },
     gaps: { ...gaps, lspconfig_file_missing: rootGaps, grammar: grammarGaps, unmatchable_markers: markerGaps },
   };
   const catalog = { servers: merged.server, formatters: merged.formatter, linters: merged.linter, debuggers: merged.debugger, packages, filetypes };

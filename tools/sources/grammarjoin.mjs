@@ -1,0 +1,92 @@
+//! Gives every grammar that no Helix language uses a language record, joined to the Linguist or VS Code language that names it, and reports each grammar it cannot place with the reason.
+
+import pMap from "p-map";
+import { parse } from "yaml";
+import { byText } from "./common.mjs";
+
+const normalize = (term) => String(term).toLowerCase().replace(/[^a-z0-9+#]/g, "");
+const bare = (extension) => extension.replace(/^\./, "");
+
+export function linguistCatalog(text) {
+  return Object.entries(parse(text)).map(([name, language]) => ({
+    name,
+    terms: [name, ...(language.aliases ?? [])],
+    extensions: (language.extensions ?? []).map(bare),
+    filenames: language.filenames ?? [],
+    interpreters: language.interpreters ?? [],
+  }));
+}
+
+export const vscodeCatalog = (languages) =>
+  languages.map((language) => ({ name: language.id, terms: [language.id, ...language.aliases], extensions: language.extensions, filenames: language.filenames, interpreters: [] }));
+
+export async function treeSitterCatalog({ grammars, raw }) {
+  const entries = await pMap(
+    grammars,
+    async ({ id, source }) => {
+      const bytes = await raw(source.repo, source.revision, "tree-sitter.json");
+      const declared = bytes ? (JSON.parse(bytes.toString("utf8")).grammars ?? []) : [];
+      const own = declared.find((candidate) => candidate.name === id);
+      return own ? { name: own.name, terms: [own.name], extensions: (own["file-types"] ?? []).map(bare), filenames: [], interpreters: [] } : null;
+    },
+    { concurrency: 8 },
+  );
+  return entries.filter(Boolean);
+}
+
+const claimedKeys = (languages) => new Map(languages.flatMap((language) => [...(language.file_types ?? []), ...(language.globs ?? [])].map((key) => [key, language.id])));
+
+export function joinGrammars({ grammarIds, languages, catalogs }) {
+  const taken = new Set(languages.flatMap((language) => [language.id, language.language_id]));
+  const claimed = claimedKeys(languages);
+  const shebangs = new Set(languages.flatMap((language) => language.shebangs ?? []));
+  const indexes = catalogs.map(({ source, entries }) => {
+    const index = new Map();
+    for (const entry of entries) for (const term of new Set(entry.terms.map(normalize))) index.set(term, [...(index.get(term) ?? []), entry]);
+    return { source, index };
+  });
+  const joined = [];
+  const unjoined = [];
+  for (const id of [...grammarIds].sort(byText)) {
+    const reasons = [];
+    let record;
+    for (const { source, index } of indexes) {
+      const named = [...new Set(index.get(normalize(id)) ?? [])];
+      if (named.length === 0) continue;
+      if (named.length > 1) {
+        reasons.push(`${source} names ${named.map((entry) => entry.name).join(", ")} alike`);
+        continue;
+      }
+      const [entry] = named;
+      const all = [...new Set([...entry.extensions, ...entry.filenames])];
+      const partlyServed = all.filter((key) => claimed.has(key));
+      if (normalize(entry.name) !== normalize(id) && partlyServed.length) {
+        reasons.push(`${source} ${entry.name} names the grammar only as an alias and ${partlyServed.length} of its keys belong to ${[...new Set(partlyServed.map((key) => claimed.get(key)))].sort(byText).join(", ")}`);
+        continue;
+      }
+      const keys = all.filter((key) => !claimed.has(key)).sort(byText);
+      const interpreters = [...new Set(entry.interpreters)].filter((name) => !shebangs.has(name)).sort(byText);
+      if (!keys.length && !interpreters.length) {
+        reasons.push(`every detection key of ${source} ${entry.name} is claimed by ${[...new Set([...entry.extensions, ...entry.filenames].map((key) => claimed.get(key)))].sort(byText).join(", ")}`);
+        continue;
+      }
+      record = { id, language_id: entry.name.toLowerCase(), file_types: keys, shebangs: interpreters, grammar: id, joined: `${source} ${entry.name}` };
+      break;
+    }
+    if (!record) {
+      unjoined.push({ id, reason: reasons.length ? reasons.join("; ") : "no Linguist or VS Code language is named like the grammar" });
+      continue;
+    }
+    if (taken.has(record.id)) {
+      unjoined.push({ id, reason: `the language ${id} already exists and uses another grammar` });
+      continue;
+    }
+    if (taken.has(record.language_id)) throw new Error(`the language_id ${record.language_id} joined from ${record.joined} for the grammar ${id} is already claimed by another language`);
+    taken.add(record.id);
+    taken.add(record.language_id);
+    for (const key of record.file_types) claimed.set(key, id);
+    for (const name of record.shebangs) shebangs.add(name);
+    joined.push(record);
+  }
+  return { joined, unjoined };
+}

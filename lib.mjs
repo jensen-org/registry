@@ -23,7 +23,7 @@ export const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex"
 
 export const readYaml = (path) => parse(readFileSync(join(ROOT, path), "utf8"));
 
-export const dump = (value) => stringify(value, { lineWidth: 0, sortMapEntries: false });
+export const dump = (value) => stringify(value, { lineWidth: 0, sortMapEntries: false, aliasDuplicateObjects: false });
 
 export const schemaHeader = (resource, def) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/${resource}/schema.json#/$defs/${def}\n`;
 

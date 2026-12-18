@@ -2549,8 +2549,581 @@ entries:
       configuration.surroundingPairs: vscode
       configuration.indent: helix
       configuration.folding: vscode
+    abl:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    actionscript:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    aiken:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    al:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    angular:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    apex:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    applescript:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    asciidoc:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    asm:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    ballerina:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    bp:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    bpftrace:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    brightscript:
+      configuration.comments: grammar
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+    cedar:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    cedarschema:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    cfml:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    chatito:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    cobol:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    comment:
+      configuration.comments: grammar
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+    cooklang:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    cypher:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    d2:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    desktop:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    dotenv:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+    doxygen:
+      configuration.comments: grammar
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+    editorconfig:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    facility:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    faust:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    firrtl:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    foam:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    gap:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    gcode:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    gdshader:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    go-format-string:
+      configuration.comments: grammar
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    gosum:
+      configuration.comments: grammar
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+    gpg:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    groq:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    hack:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    haml:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    hlsl:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+    http:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    idl:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    ispc:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    jai:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    javadoc:
+      configuration.comments: grammar
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+    kitty:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    kos:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    kusto:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    lalrpop:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    leo:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    linkerscript:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    liquid:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    liquidsoap:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    lua-format-string:
+      configuration.comments: grammar
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+    luadoc:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    magik:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    menhir:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    mlir:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    netlinx:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    ninja:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    objc:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    objdump:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    ocamllex:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    pgn:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    poe_filter:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    postgres:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    psv:
+      configuration.comments: grammar
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+    pymanifest:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    qmldir:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    rasi:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    razor:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+    readline:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    rifleconf:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    roc:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    runescript:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    rust-format-args:
+      configuration.comments: grammar
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+    sas:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    sflog:
+      configuration.comments: grammar
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+    slim:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    smalltalk:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    snl:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    soql:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    sosl:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    sparql:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    sproto:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    squirrel:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    ssh_config:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    stan:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    sysml:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    test:
+      configuration.comments: grammar
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+    tsv:
+      configuration.comments: grammar
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+    turtle:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    typoscript:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    usd:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    vb:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    vimdoc:
+      configuration.comments: grammar
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+    vrl:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    wdl:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    wxml:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    xcompose:
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
+      configuration.comments: unavailable
+    xresources:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    yang:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
     pod:
       configuration.comments: exception:pod-configuration
       configuration.brackets: exception:pod-configuration
       configuration.autoClosingPairs: exception:pod-configuration
       configuration.surroundingPairs: exception:pod-configuration
+    abnf:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    baml:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    bsl:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    fluent:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    motoko:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    plantuml:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    postscript:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    promela:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    reason:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    tmux:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    xquery:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
+    yul:
+      configuration.comments: unavailable
+      configuration.brackets: unavailable
+      configuration.autoClosingPairs: unavailable
+      configuration.surroundingPairs: unavailable
