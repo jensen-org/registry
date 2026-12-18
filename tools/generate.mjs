@@ -359,7 +359,12 @@ export async function generate(upstreams, { repin = false } = {}) {
       return kind === "formatter" ? { ...entry, command: spelling } : { ...entry, cmd: spelling };
     });
   }
-  const required = { server: ["cmd", "filetypes"], formatter: ["command", "filetypes"], linter: ["cmd", "parser", "filetypes"], debugger: ["adapter", "filetypes"] };
+  const required = { server: ["cmd", "filetypes"], formatter: ["command", "filetypes"], linter: ["cmd", "parser", "filetypes"], debugger: ["adapter", "filetypes", "package"] };
+  const binsOf = new Map(packages.map((pkg) => [pkg.id, Object.keys(pkg.bin ?? {})]));
+  const adapterReason = (entry) => {
+    const bins = binsOf.get(entry.package) ?? [];
+    return bins.length ? `mason-nvim-dap has no adapter file and no source states how to start ${bins.join(", ")}` : `the package ${entry.package} installs a plugin for another server and no program to start`;
+  };
   const unresolved = [];
   for (const [kind, fields] of Object.entries(required)) {
     merged[kind] = merged[kind].map((entry) => {
@@ -369,7 +374,7 @@ export async function generate(upstreams, { repin = false } = {}) {
       if (mismatched.has(`${kind}:${entry.id}`)) missing.push("package_binary");
       if (!missing.length) return entry;
       unresolved.push({ kind, id: entry.id, missing });
-      return quarantined(entry, missing, { filetype: unknown.join(", "), package_binary: mismatched.get(`${kind}:${entry.id}`) });
+      return quarantined(entry, missing, { filetype: unknown.join(", "), package_binary: mismatched.get(`${kind}:${entry.id}`), adapter: adapterReason(entry), package: "the pinned mason-registry lists no package of the name mason-nvim-dap gives" });
     });
   }
   unresolved.sort((a, b) => byText(a.kind, b.kind) || byText(a.id, b.id));

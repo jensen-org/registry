@@ -1,5 +1,5 @@
 schema_version: 4
-max_entries: 50
+max_entries: 54
 entries:
   - id: python-environment
     target:
@@ -1162,3 +1162,70 @@ entries:
         quote: INSTALL OCAML
       - url: https://formulae.brew.sh/api/formula/opam.json
         quote: '"full_name":"opam"'
+  - id: cppdbg-program-kind
+    target:
+      kind: debugger
+      id: cppdbg
+    set:
+      program_kind: executable
+    fact: A cppdbg launch needs the full path of a built executable.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: program_kind
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode-docs/main/docs/cpp/launch-json-reference.md
+        quote: Specifies the full path to the executable the debugger will launch or attach to.
+  - id: codelldb-program-kind
+    target:
+      kind: debugger
+      id: codelldb
+    set:
+      program_kind: executable
+    fact: A CodeLLDB launch needs the path of a built executable.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: program_kind
+    evidence:
+      - url: https://raw.githubusercontent.com/vadimcn/codelldb/master/MANUAL.md
+        quote: Required unless you use `targetCreateCommands` or `cargo`.
+  - id: js-adapter
+    target:
+      kind: debugger
+      id: js
+    set:
+      adapter:
+        type: server
+        port: ${port}
+        bin: js-debug-adapter
+        args:
+          - ${port}
+    fact: The js-debug-adapter program is a DAP server that takes its port as the first argument.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: adapter
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode-js-debug/main/src/dapDebugServer.ts
+        quote: "Usage: ${path.basename(argv1)} [port|socket path=8123] [host=localhost]"
+  - id: elixir-adapter
+    target:
+      kind: debugger
+      id: elixir
+    set:
+      adapter:
+        type: executable
+        bin: elixir-ls-debugger
+    fact: The ElixirLS debug adapter is a program the editor starts and talks to over its standard streams.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: adapter
+    evidence:
+      - url: https://raw.githubusercontent.com/elixir-lsp/vscode-elixir-ls/master/src/debugAdapter.ts
+        quote: new vscode.DebugAdapterExecutable(
