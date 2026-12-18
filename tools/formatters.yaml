@@ -26,7 +26,7 @@ formatters:
   - id: asmfmt
     package: asmfmt
     filetypes:
-      - nasm
+      - asm
     command: asmfmt
     stdin: true
   - id: ast-grep
@@ -322,6 +322,14 @@ formatters:
       - fmt
       - "-"
     stdin: true
+  - id: d2
+    filetypes:
+      - d2
+    command: d2
+    args:
+      - fmt
+      - "{file}"
+    stdin: false
   - id: darker
     package: darker
     filetypes:
@@ -382,6 +390,7 @@ formatters:
   - id: djlint
     package: djlint
     filetypes:
+      - angular
       - go
       - jinja
       - nunjucks
@@ -726,6 +735,15 @@ formatters:
       - --format
       - --stdin
       - --log-level=none
+  - id: kulala-fmt
+    package: kulala-fmt
+    filetypes:
+      - http
+    command: kulala-fmt
+    args:
+      - format
+      - "{file}"
+    stdin: false
   - id: latexindent
     package: latexindent
     filetypes:
@@ -934,6 +952,7 @@ formatters:
   - id: oxfmt
     package: oxfmt
     filetypes:
+      - angular
       - css
       - graphql
       - html
@@ -1031,11 +1050,13 @@ formatters:
   - id: pg_format
     package: pgformatter
     filetypes:
+      - postgres
       - sql
     command: pg_format
   - id: prettier
     package: prettier
     filetypes:
+      - angular
       - css
       - graphql
       - html
@@ -1071,6 +1092,7 @@ formatters:
   - id: prettierd
     package: prettierd
     filetypes:
+      - angular
       - css
       - graphql
       - html
@@ -1319,6 +1341,7 @@ formatters:
   - id: rustywind
     package: rustywind
     filetypes:
+      - angular
       - html
       - javascript
       - jsx

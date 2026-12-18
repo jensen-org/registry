@@ -4,38 +4,6 @@ upstream:
   sha: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
   license: MPL-2.0
 filetypes:
-  - id: abl
-    language_id: abl
-    file_types:
-      - i
-      - w
-    grammar: abl
-    configuration:
-      brackets:
-        - - (
-          - )
-        - - "["
-          - "]"
-        - - "{"
-          - "}"
-      autoClosingPairs:
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
-      surroundingPairs:
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
-    fence_names:
-      - abl
   - id: abnf
     language_id: abnf
     file_types:
@@ -62,6 +30,11 @@ filetypes:
       - as3
     grammar: actionscript
     configuration:
+      comments:
+        lineComment: //
+        blockComment:
+          - /*
+          - /
       brackets:
         - - (
           - )
@@ -83,8 +56,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - actionscript
       - actionscript3
@@ -379,6 +350,11 @@ filetypes:
       - trigger
     grammar: apex
     configuration:
+      comments:
+        lineComment: //
+        blockComment:
+          - /*
+          - /
       brackets:
         - - (
           - )
@@ -400,8 +376,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - apex
   - id: applescript
@@ -1023,6 +997,10 @@ filetypes:
       - composer.json
       - index.php
     configuration:
+      comments:
+        blockComment:
+          - "{{--"
+          - "}}"
       brackets:
         - - (
           - )
@@ -1032,10 +1010,6 @@ filetypes:
       surroundingPairs:
         - open: (
           close: )
-      comments:
-        blockComment:
-          - "{{--"
-          - --}}
     fence_names:
       - blade
   - id: blueprint
@@ -1121,6 +1095,11 @@ filetypes:
       - bp
     grammar: bp
     configuration:
+      comments:
+        lineComment: //
+        blockComment:
+          - /*
+          - /
       brackets:
         - - (
           - )
@@ -1142,8 +1121,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - bp
   - id: bpftrace
@@ -1152,6 +1129,11 @@ filetypes:
       - bt
     grammar: bpftrace
     configuration:
+      comments:
+        lineComment: //
+        blockComment:
+          - /*
+          - /
       brackets:
         - - (
           - )
@@ -1173,14 +1155,14 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - bpftrace
   - id: brightscript
     language_id: brightscript
     file_types:
       - brs
+    servers:
+      - brighterscript
     grammar: brightscript
     configuration:
       comments:
@@ -1211,7 +1193,6 @@ filetypes:
   - id: bsl
     language_id: bsl
     file_types:
-      - bsl
       - osl
     grammar: bsl
     configuration:
@@ -1599,6 +1580,8 @@ filetypes:
       - cedar
     grammar: cedar
     configuration:
+      comments:
+        lineComment: //
       brackets:
         - - (
           - )
@@ -1620,8 +1603,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - cedar
   - id: cedarschema
@@ -1630,6 +1611,8 @@ filetypes:
       - cedarschema
     grammar: cedarschema
     configuration:
+      comments:
+        lineComment: //
       brackets:
         - - (
           - )
@@ -1651,8 +1634,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - cedarschema
   - id: cel
@@ -1967,6 +1948,8 @@ filetypes:
       - ccp
       - cob
       - cobol
+    servers:
+      - cobol-language-support
     grammar: cobol
     configuration:
       brackets:
@@ -2543,6 +2526,8 @@ filetypes:
     file_types:
       - cyp
       - cypher
+    servers:
+      - cypher-language-server
     grammar: cypher
     configuration:
       brackets:
@@ -4061,6 +4046,8 @@ filetypes:
     language_id: facility
     file_types:
       - fsd
+    servers:
+      - facility-language-server
     grammar: facility
     configuration:
       brackets:
@@ -4241,6 +4228,8 @@ filetypes:
       - fir
     grammar: firrtl
     configuration:
+      comments:
+        lineComment: ;
       brackets:
         - - (
           - )
@@ -4262,8 +4251,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - firrtl
   - id: fish
@@ -4365,6 +4352,8 @@ filetypes:
     file_types:
       - OpenFOAM
       - foam
+    servers:
+      - foam-language-server
     grammar: foam
     configuration:
       brackets:
@@ -4558,6 +4547,8 @@ filetypes:
       - tst
     grammar: gap
     configuration:
+      comments:
+        lineComment: "#"
       brackets:
         - - (
           - )
@@ -4579,8 +4570,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - gap
   - id: gas
@@ -4620,6 +4609,10 @@ filetypes:
       - g-code
     grammar: gcode
     configuration:
+      comments:
+        blockComment:
+          - (
+          - )
       brackets:
         - - "["
           - "]"
@@ -4629,8 +4622,6 @@ filetypes:
       surroundingPairs:
         - open: "["
           close: "]"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - g-code
       - gcode
@@ -5882,6 +5873,8 @@ filetypes:
       - groq
     grammar: groq
     configuration:
+      comments:
+        lineComment: //
       brackets:
         - - (
           - )
@@ -5903,8 +5896,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - groq
   - id: gts
@@ -5971,6 +5962,11 @@ filetypes:
       - hhi
     grammar: hack
     configuration:
+      comments:
+        lineComment: //
+        blockComment:
+          - /*
+          - /
       brackets:
         - - (
           - )
@@ -5992,8 +5988,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - hack
   - id: haml
@@ -6298,6 +6292,11 @@ filetypes:
         sha256: 3f49cf5246477d562279309ca97e9a2a2a38875756d73b7124a8b678fe7d13fd
     grammar: hdl
     configuration:
+      comments:
+        lineComment: //
+        blockComment:
+          - /**
+          - "*/"
       brackets:
         - - (
           - )
@@ -6322,11 +6321,6 @@ filetypes:
       indent:
         unit: "    "
         tabSize: 4
-      comments:
-        lineComment: //
-        blockComment:
-          - /*
-          - "*/"
     fence_names:
       - hdl
   - id: heex
@@ -6401,6 +6395,8 @@ filetypes:
       - fxh
       - hlsl
       - hlsli
+    servers:
+      - flux-lsp
     grammar: hlsl
     configuration:
       comments:
@@ -7801,6 +7797,11 @@ filetypes:
         sha256: f82bc61e46fb72beb4eadcd757e0ceb61d66a57ef966b44b1df82541fe25a9ba
     grammar: json
     configuration:
+      comments:
+        lineComment: //
+        blockComment:
+          - /*
+          - /
       brackets:
         - - "["
           - "]"
@@ -7819,8 +7820,6 @@ filetypes:
       indent:
         unit: "  "
         tabSize: 2
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - json-ld
       - jsonld
@@ -8322,6 +8321,8 @@ filetypes:
         sha256: 1dc155d716ffae22ed2164d677a062bece1a2e963486ee459d1ca34b21b612e0
     grammar: kconfig
     configuration:
+      comments:
+        lineComment: "#"
       brackets:
         - - (
           - )
@@ -8331,8 +8332,6 @@ filetypes:
       surroundingPairs:
         - open: (
           close: )
-      comments:
-        lineComment: "#"
     fence_names:
       - kconfig
   - id: kdl
@@ -8570,6 +8569,8 @@ filetypes:
       - kql
     grammar: kusto
     configuration:
+      comments:
+        lineComment: //
       brackets:
         - - (
           - )
@@ -8591,8 +8592,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - kusto
   - id: lalrpop
@@ -8601,6 +8600,8 @@ filetypes:
       - lalrpop
     grammar: lalrpop
     configuration:
+      comments:
+        lineComment: //
       brackets:
         - - (
           - )
@@ -8622,8 +8623,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - lalrpop
   - id: latex
@@ -9161,6 +9160,8 @@ filetypes:
     language_id: liquid
     file_types:
       - liquid
+    servers:
+      - shopify-cli
     grammar: liquid
     configuration:
       brackets:
@@ -9809,25 +9810,6 @@ filetypes:
       - matlab
       - mumps
       - octave
-  - id: menhir
-    language_id: menhir
-    file_types:
-      - mly
-    grammar: menhir
-    configuration:
-      brackets:
-        - - (
-          - )
-      autoClosingPairs:
-        - open: (
-          close: )
-      surroundingPairs:
-        - open: (
-          close: )
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
-    fence_names:
-      - menhir
   - id: mermaid
     language_id: mermaid
     file_types:
@@ -10051,6 +10033,8 @@ filetypes:
       - mlir
     grammar: mlir
     configuration:
+      comments:
+        lineComment: //
       brackets:
         - - (
           - )
@@ -10072,8 +10056,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - mlir
   - id: mojo
@@ -10168,6 +10150,8 @@ filetypes:
     language_id: motoko
     file_types:
       - mo
+    servers:
+      - motoko-lsp
     grammar: motoko
     configuration:
       comments:
@@ -10686,6 +10670,8 @@ filetypes:
     language_id: objc
     file_types:
       - objc
+    servers:
+      - clice
     grammar: objc
     configuration:
       brackets:
@@ -10825,37 +10811,6 @@ filetypes:
         tabSize: 2
     fence_names:
       - ocaml-interface
-  - id: ocamllex
-    language_id: ocamllex
-    file_types:
-      - mll
-    grammar: ocamllex
-    configuration:
-      brackets:
-        - - (
-          - )
-        - - "["
-          - "]"
-        - - "{"
-          - "}"
-      autoClosingPairs:
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
-      surroundingPairs:
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
-    fence_names:
-      - ocamllex
   - id: odin
     language_id: odin
     file_types:
@@ -11782,7 +11737,6 @@ filetypes:
   - id: postgres
     language_id: postgres
     file_types:
-      - pgsql
       - psql
     grammar: postgres
     configuration:
@@ -12876,43 +12830,6 @@ filetypes:
         unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - rasi
-  - id: razor
-    language_id: razor
-    file_types:
-      - razor
-    grammar: razor
-    configuration:
-      comments:
-        blockComment:
-          - <!--
-          - -->
-      brackets:
-        - - <!--
-          - -->
-        - - "{"
-          - "}"
-        - - (
-          - )
-      autoClosingPairs:
-        - open: "{"
-          close: "}"
-        - open: "["
-          close: "]"
-        - open: (
-          close: )
-        - open: "'"
-          close: "'"
-        - open: '"'
-          close: '"'
-      surroundingPairs:
-        - open: "'"
-          close: "'"
-        - open: '"'
-          close: '"'
-        - open: <
-          close: ">"
-    fence_names:
-      - razor
   - id: readline
     language_id: readline config
     file_types:
@@ -12939,6 +12856,8 @@ filetypes:
     file_types:
       - re
       - rei
+    servers:
+      - reason-language-server
     grammar: reason
     configuration:
       comments:
@@ -13222,6 +13141,8 @@ filetypes:
     language_id: roc
     file_types:
       - roc
+    servers:
+      - roc_language_server
     grammar: roc
     configuration:
       brackets:
@@ -14136,6 +14057,10 @@ filetypes:
       - squeak
     grammar: smalltalk
     configuration:
+      comments:
+        blockComment:
+          - '"'
+          - '"'
       brackets:
         - - (
           - )
@@ -14157,8 +14082,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - smalltalk
       - squeak
@@ -14378,6 +14301,8 @@ filetypes:
       - soql
     grammar: soql
     configuration:
+      comments:
+        lineComment: ///
       brackets:
         - - (
           - )
@@ -14387,8 +14312,6 @@ filetypes:
       surroundingPairs:
         - open: (
           close: )
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - soql
   - id: sosl
@@ -14397,6 +14320,8 @@ filetypes:
       - sosl
     grammar: sosl
     configuration:
+      comments:
+        lineComment: ///
       brackets:
         - - (
           - )
@@ -14406,8 +14331,6 @@ filetypes:
       surroundingPairs:
         - open: (
           close: )
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - sosl
   - id: sourcepawn
@@ -14746,8 +14669,15 @@ filetypes:
     language_id: stan
     file_types:
       - stan
+    servers:
+      - stan-language-server
     grammar: stan
     configuration:
+      comments:
+        lineComment: //
+        blockComment:
+          - /*
+          - /
       brackets:
         - - (
           - )
@@ -14769,8 +14699,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - stan
   - id: starlark
@@ -15766,22 +15694,6 @@ filetypes:
     fence_names:
       - tla
       - tlaplus
-  - id: tmux
-    language_id: tmux
-    file_types:
-      - tmux
-    grammar: tmux
-    configuration:
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
-      brackets:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
-      autoClosingPairs:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
-      surroundingPairs:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
-    fence_names:
-      - tmux
   - id: todotxt
     language_id: todotxt
     file_types:
@@ -16764,71 +16676,6 @@ filetypes:
         tabSize: 2
     fence_names:
       - varlink
-  - id: vb
-    language_id: vb
-    file_types:
-      - vb
-      - vba
-      - vbs
-    grammar: vb
-    configuration:
-      comments:
-        lineComment: "'"
-      brackets:
-        - - "{"
-          - "}"
-        - - "["
-          - "]"
-        - - (
-          - )
-      autoClosingPairs:
-        - open: "{"
-          close: "}"
-        - open: "["
-          close: "]"
-        - open: (
-          close: )
-        - open: '"'
-          close: '"'
-          notIn:
-            - string
-      surroundingPairs:
-        - open: "{"
-          close: "}"
-        - open: "["
-          close: "]"
-        - open: (
-          close: )
-        - open: '"'
-          close: '"'
-        - open: <
-          close: ">"
-      folding:
-        markers:
-          start: ^\s*#Region\b
-          end: ^\s*#End Region\b
-      indentationRules:
-        decreaseIndentPattern:
-          pattern: ^\s*((End\s+(If|Sub|Function|Class|Module|Enum|Structure|Interface|Namespace|With|Select|Try|While|For|Property|Get|Set|SyncLock|Using|AddHandler|RaiseEvent|RemoveHandler|Event|Operator))|Else|ElseIf|Case|Catch|Finally|Loop|Next|Wend|Until)\b
-          flags: i
-        increaseIndentPattern:
-          pattern: ^\s*((If|ElseIf)\b.*\bThen\s*(('|REM).*)?|(Else|While|For|Do|Select\s+Case|Case|Sub|Function|Class|Module|Enum|Structure|Interface|Namespace|With|Try|Catch|Finally|SyncLock|Using|Property|Get|Set|AddHandler|RaiseEvent|RemoveHandler|Event|Operator)\b(?!.*\bEnd\s+(If|Sub|Function|Class|Module|Enum|Structure|Interface|Namespace|With|Select|Try|While|For|Property|Get|Set|SyncLock|Using|AddHandler|RaiseEvent|RemoveHandler|Event|Operator)\b).*(('|REM).*)?)$
-          flags: i
-      onEnterRules:
-        - beforeText:
-            pattern: ^\s*((End\s+(If|Sub|Function|Class|Module|Enum|Structure|Interface|Namespace|With|Select|Try|While|For|Property|Get|Set|SyncLock|Using|AddHandler|RaiseEvent|RemoveHandler|Event|Operator))|Loop|Next|Wend|Until)\b.*$
-            flags: i
-          action:
-            indent: none
-        - beforeText: ^\s*$
-          previousLineText:
-            pattern: ^\s*((End\s+(If|Sub|Function|Class|Module|Enum|Structure|Interface|Namespace|With|Select|Try|While|For|Property|Get|Set|SyncLock|Using|AddHandler|RaiseEvent|RemoveHandler|Event|Operator))|Loop|Next|Wend|Until)\b.*$
-            flags: i
-          action:
-            indent: none
-    fence_names:
-      - vb
-      - vba
   - id: vento
     language_id: vento
     file_types:
@@ -16999,37 +16846,6 @@ filetypes:
         tabSize: 4
     fence_names:
       - vim
-  - id: vimdoc
-    language_id: vimdoc
-    file_types:
-      - txt
-    grammar: vimdoc
-    configuration:
-      comments:
-        not_applicable: its tree-sitter grammar declares no comment node
-      brackets:
-        - - (
-          - )
-        - - "["
-          - "]"
-        - - "{"
-          - "}"
-      autoClosingPairs:
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
-      surroundingPairs:
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
-    fence_names:
-      - vimdoc
   - id: vrl
     language_id: vrl
     file_types:
@@ -17158,6 +16974,8 @@ filetypes:
       - workflow description language
     grammar: wdl
     configuration:
+      comments:
+        lineComment: "#"
       brackets:
         - - (
           - )
@@ -17179,8 +16997,6 @@ filetypes:
           close: "]"
         - open: "{"
           close: "}"
-      comments:
-        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - wdl
   - id: webc

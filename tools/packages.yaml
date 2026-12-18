@@ -190,6 +190,8 @@ packages:
     unavailable:
       - cause: asset_missing
         detail: "darwin_x64: https://github.com/aiken-lang/aiken/releases/download/v1.1.24/aiken-x86_64-apple-darwin.tar.gz answers 404"
+    filetypes:
+      - aiken
   - id: air
     source: github
     coordinate: posit-dev/air
@@ -391,6 +393,8 @@ packages:
         programs:
           - node
         phase: run
+    filetypes:
+      - angular
   - id: ansible-language-server
     source: npm
     coordinate: "@ansible/ansible-language-server"
@@ -491,7 +495,7 @@ packages:
             url: https://github.com/forcedotcom/salesforcedx-vscode/releases/download/v68.14.1/salesforcedx-vscode-apex-68.14.1.vsix
             sha256: 17ef324b104d6511215a51646e757800a0f1e67d808340b5513918a32bdb50e9
     filetypes:
-      - latex
+      - apex
   - id: api-linter
     source: golang
     coordinate: github.com/googleapis/api-linter/v2/cmd/api-linter
@@ -600,7 +604,7 @@ packages:
           - cargo
         phase: install
     filetypes:
-      - nasm
+      - asm
   - id: asmfmt
     source: github
     coordinate: klauspost/asmfmt
@@ -666,7 +670,7 @@ packages:
         bin:
           asmfmt: asmfmt.exe
     filetypes:
-      - nasm
+      - asm
   - id: ast-grep
     source: github
     coordinate: ast-grep/ast-grep
@@ -2898,7 +2902,7 @@ packages:
         bin:
           cobol-language-support: extension/server/native/engine.exe
     filetypes:
-      - python
+      - cobol
   - id: codebook
     source: github
     coordinate: blopker/codebook
@@ -4025,6 +4029,7 @@ packages:
         phase: run
     filetypes:
       - jinja
+      - liquid
       - nunjucks
       - twig
   - id: custom-elements-languageserver
@@ -4078,6 +4083,8 @@ packages:
         programs:
           - node
         phase: run
+    filetypes:
+      - cypher
   - id: darker
     source: pypi
     coordinate: darker[black,isort,flynt]
@@ -4691,6 +4698,7 @@ packages:
           - python3
         phase: run
     filetypes:
+      - angular
       - go
       - jinja
       - nunjucks
@@ -5036,6 +5044,8 @@ packages:
             sha256: 771214659b86d2de5c8c5214e6d59484ceb0de8a87037d488ce37d6ca6f6cc1a
         bin:
           dotenv-linter: dotenv-linter.exe
+    filetypes:
+      - dotenv
   - id: dprint
     source: github
     coordinate: dprint/dprint
@@ -5202,6 +5212,8 @@ packages:
             sha256: c8cca7661d6f4ca27ece6d4c26c73a99a0ae89b6bcfb1dbeabbd2dece9545d30
         bin:
           earthlyls: earthlyls-0.5.5-windows-amd64/earthlyls.exe
+    filetypes:
+      - earthfile
   - id: easy-coding-standard
     source: composer
     coordinate: symplify/easy-coding-standard
@@ -6445,6 +6457,8 @@ packages:
         programs:
           - cargo
         phase: install
+    filetypes:
+      - hlsl
   - id: foam-language-server
     source: npm
     coordinate: foam-language-server
@@ -8080,6 +8094,8 @@ packages:
         programs:
           - ruby
         phase: run
+    filetypes:
+      - haml
   - id: harper-ls
     source: github
     coordinate: elijah-potter/harper
@@ -10370,6 +10386,8 @@ packages:
         programs:
           - node
         phase: run
+    filetypes:
+      - http
   - id: language-server-bitbake
     source: npm
     coordinate: language-server-bitbake
@@ -12014,6 +12032,8 @@ packages:
         programs:
           - node
         phase: run
+    filetypes:
+      - motoko
   - id: move-analyzer
     source: cargo
     coordinate: move-analyzer
@@ -13480,6 +13500,7 @@ packages:
           - node
         phase: run
     filetypes:
+      - angular
       - css
       - graphql
       - html
@@ -14000,6 +14021,7 @@ packages:
       - targets: []
         run: ""
     filetypes:
+      - postgres
       - sql
   - id: php-cs-fixer
     source: github
@@ -14474,6 +14496,7 @@ packages:
         bin:
           postgres-language-server: postgres-language-server_aarch64-pc-windows-msvc.exe
     filetypes:
+      - postgres
       - sql
   - id: powershell-editor-services
     source: github
@@ -14535,6 +14558,7 @@ packages:
           - node
         phase: run
     filetypes:
+      - angular
       - css
       - graphql
       - html
@@ -14585,6 +14609,7 @@ packages:
           - node
         phase: run
     filetypes:
+      - angular
       - css
       - graphql
       - html
@@ -16022,6 +16047,8 @@ packages:
             sha256: 27125b7a5841df065b3a185b4ab751ce0af2560f151f452a8c22cd9599cd2535
         bin:
           reason-language-server: rls-windows/reason-language-server.exe
+    filetypes:
+      - reason
   - id: reformat-gherkin
     source: pypi
     coordinate: reformat-gherkin
@@ -16476,6 +16503,8 @@ packages:
             sha256: e8378bdec9fbeaf8f7bae49159a7b43d42050b047375521799984311dcda7078
         bin:
           roc_language_server: roc_nightly-macos_x86_64-2025-09-09-d73ea109/roc_language_server
+    filetypes:
+      - roc
   - id: roslyn-language-server
     source: nuget
     coordinate: roslyn-language-server
@@ -17231,6 +17260,7 @@ packages:
           - node
         phase: run
     filetypes:
+      - angular
       - html
       - javascript
       - jsx
@@ -17668,6 +17698,8 @@ packages:
         programs:
           - node
         phase: run
+    filetypes:
+      - liquid
   - id: shuck
     source: github
     coordinate: ewhauser/shuck
@@ -18220,6 +18252,7 @@ packages:
         bin:
           snyk: snyk-win.exe
     filetypes:
+      - apex
       - c-sharp
       - cpp
       - dart
@@ -18232,7 +18265,6 @@ packages:
       - java
       - javascript
       - kotlin
-      - latex
       - php
       - python
       - ruby
@@ -19045,6 +19077,7 @@ packages:
         bin:
           squawk: squawk-windows-x64.exe
     filetypes:
+      - postgres
       - sql
   - id: stan-language-server
     source: npm
@@ -19074,6 +19107,8 @@ packages:
         programs:
           - node
         phase: run
+    filetypes:
+      - stan
   - id: standardjs
     source: npm
     coordinate: standard
@@ -21675,6 +21710,8 @@ packages:
         programs:
           - node
         phase: run
+    filetypes:
+      - turtle
   - id: twig-cs-fixer
     source: composer
     coordinate: vincentlanglet/twig-cs-fixer

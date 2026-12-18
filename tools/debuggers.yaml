@@ -23,8 +23,9 @@ debuggers:
         pathMkfifo: mkfifo
         pathPkill: pkill
         env: {}
-        args: {}
+        args: []
         terminalKind: integrated
+    program_kind: source
   - id: chrome
     filetypes:
       - javascript
@@ -43,6 +44,10 @@ debuggers:
         protocol: inspector
         port: 9222
         webRoot: ${workspaceFolder}
+    runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: "package: the pinned mason-registry lists no package of the name mason-nvim-dap gives"
   - id: codelldb
     package: codelldb
     filetypes:
@@ -54,19 +59,17 @@ debuggers:
     adapter:
       type: server
       port: ${port}
-      executable:
-        command:
-          bin: codelldb
-        args:
-          - --port
-          - ${port}
+      bin: codelldb
+      args:
+        - --port
+        - ${port}
     configurations:
       - name: "LLDB: Launch"
         type: codelldb
         request: launch
         cwd: ${workspaceFolder}
         stopOnEntry: false
-        args: {}
+        args: []
         console: integratedTerminal
       - name: "LLDB: Launch (args)"
         type: codelldb
@@ -74,6 +77,7 @@ debuggers:
         cwd: ${workspaceFolder}
         stopOnEntry: false
         console: integratedTerminal
+    program_kind: executable
   - id: coreclr
     package: netcoredbg
     filetypes:
@@ -92,9 +96,9 @@ debuggers:
   - id: cppdbg
     package: cpptools
     filetypes:
+      - asm
       - c
       - cpp
-      - nasm
       - rust
       - swift
     adapter:
@@ -127,6 +131,7 @@ debuggers:
         miDebuggerPath:
           bin: gdb
         cwd: ${workspaceFolder}
+    program_kind: executable
   - id: dart
     package: dart-debug-adapter
     filetypes:
@@ -142,6 +147,7 @@ debuggers:
         name: Launch flutter
         program: ${workspaceFolder}/lib/main.dart
         cwd: ${workspaceFolder}
+    program_kind: source
   - id: delve
     package: delve
     filetypes:
@@ -149,13 +155,11 @@ debuggers:
     adapter:
       type: server
       port: ${port}
-      executable:
-        command:
-          bin: dlv
-        args:
-          - dap
-          - -l
-          - 127.0.0.1:${port}
+      bin: dlv
+      args:
+        - dap
+        - -l
+        - 127.0.0.1:${port}
     configurations:
       - type: delve
         name: "Delve: Debug"
@@ -175,6 +179,7 @@ debuggers:
         request: launch
         mode: test
         program: ./${relativeFileDirname}
+    program_kind: source
   - id: elixir
     package: elixir-ls
     filetypes:
@@ -191,10 +196,9 @@ debuggers:
         requireFiles:
           - test/**/test_helper.exs
           - test/**/*_test.exs
-    runnable: false
-    unavailable:
-      - cause: missing_field
-        detail: adapter
+    adapter:
+      type: executable
+      bin: elixir-ls-debugger
   - id: erlang
     package: erlang-debugger
     filetypes:
@@ -245,7 +249,7 @@ debuggers:
     runnable: false
     unavailable:
       - cause: missing_field
-        detail: adapter
+        detail: "adapter: the package java-debug-adapter installs a plugin for another server and no program to start"
   - id: javatest
     package: java-test
     filetypes:
@@ -253,16 +257,18 @@ debuggers:
     runnable: false
     unavailable:
       - cause: missing_field
-        detail: adapter
+        detail: "adapter: the package java-test installs a plugin for another server and no program to start"
   - id: js
     package: js-debug-adapter
     filetypes:
       - javascript
       - typescript
-    runnable: false
-    unavailable:
-      - cause: missing_field
-        detail: adapter
+    adapter:
+      type: server
+      port: ${port}
+      bin: js-debug-adapter
+      args:
+        - ${port}
   - id: kotlin
     package: kotlin-debug-adapter
     filetypes:
@@ -296,6 +302,11 @@ debuggers:
       - name: "Node2: Attach to process"
         type: node2
         request: attach
+    program_kind: source
+    runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: "package: the pinned mason-registry lists no package of the name mason-nvim-dap gives"
   - id: php
     package: php-debug-adapter
     filetypes:
@@ -315,7 +326,7 @@ debuggers:
     runnable: false
     unavailable:
       - cause: missing_field
-        detail: adapter
+        detail: "adapter: mason-nvim-dap has no adapter file and no source states how to start puppet-languageserver, puppet-debugserver"
   - id: python
     package: debugpy
     filetypes:
@@ -330,3 +341,4 @@ debuggers:
         program: ${file}
         pythonPath: null
         console: integratedTerminal
+    program_kind: source

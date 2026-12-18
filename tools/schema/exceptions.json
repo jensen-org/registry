@@ -432,7 +432,9 @@
           "then": {
             "type": "object",
             "properties": {
-              "set": false
+              "set": {
+                "$ref": "#/$defs/debuggerSet"
+              }
             }
           }
         },
@@ -500,6 +502,38 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "set"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "debugger"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "set": {
+                "$ref": "#/$defs/debuggerSet"
+              },
+              "remove_when": {
+                "type": "object",
+                "required": [
+                  "generated_has"
+                ]
+              }
+            }
+          }
         }
       ]
     },
@@ -525,6 +559,19 @@
         },
         "known_dirs": {
           "$ref": "toolchains.json#/$defs/toolchain/properties/known_dirs"
+        }
+      }
+    },
+    "debuggerSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "adapter": {
+          "$ref": "debuggers.json#/$defs/adapter"
+        },
+        "program_kind": {
+          "$ref": "debuggers.json#/$defs/entry/properties/program_kind"
         }
       }
     }

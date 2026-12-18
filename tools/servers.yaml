@@ -16875,10 +16875,50 @@ servers:
       markers:
         - .git
       pick: nearest
+  - id: brighterscript
+    package: brighterscript
+    cmd:
+      - bsc
+      - --lsp
+      - --stdio
+    root:
+      markers:
+        - makefile
+        - Makefile
+        - .git
+      pick: nearest
+  - id: clice
+    package: clice
+    cmd:
+      - clice
+      - serve
+    root:
+      markers:
+        - clice.toml
+        - compile_commands.json
+        - .git
+      pick: nearest
+  - id: cobol-language-support
+    package: cobol-language-support
+    cmd:
+      - cobol-language-support
+    root:
+      markers:
+        - .git
+      pick: nearest
   - id: cucumber-language-server
     package: cucumber-language-server
     cmd:
       - cucumber-language-server
+      - --stdio
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: cypher-language-server
+    package: cypher-language-server
+    cmd:
+      - cypher-language-server
       - --stdio
     root:
       markers:
@@ -16918,6 +16958,27 @@ servers:
         - conf.py
         - .git
       pick: nearest
+  - id: facility-language-server
+    package: facility-language-server
+    cmd:
+      - facility-language-server
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: flux-lsp
+    package: flux-lsp
+    cmd:
+      - flux-lsp
+    root:
+      markers:
+        - .git
+      pick: nearest
+  - id: foam-language-server
+    package: foam-language-server
+    cmd:
+      - foam-ls
+      - --stdio
   - id: ginko_ls
     package: ginko_ls
     cmd:
@@ -17357,6 +17418,16 @@ servers:
     cmd:
       - matlab-language-server
       - --stdio
+  - id: motoko-lsp
+    package: motoko-lsp
+    cmd:
+      - motoko-lsp
+      - --stdio
+    root:
+      markers:
+        - dfx.json
+        - .git
+      pick: nearest
   - id: move-analyzer
     package: move-analyzer
     cmd:
@@ -17477,6 +17548,23 @@ servers:
     unavailable:
       - cause: package_binary
         detail: R is not a binary of r-languageserver (r-languageserver)
+  - id: reason-language-server
+    package: reason-language-server
+    cmd:
+      - reason-language-server
+    root:
+      markers:
+        - bsconfig.json
+        - .git
+      pick: nearest
+  - id: roc_language_server
+    package: roc_language_server
+    cmd:
+      - roc_language_server
+    root:
+      markers:
+        - .git
+      pick: nearest
   - id: rpm_lsp_server
     package: rpm_lsp_server
     cmd:
@@ -17485,6 +17573,19 @@ servers:
     root:
       markers:
         - .git
+      pick: nearest
+  - id: shopify-cli
+    package: shopify-cli
+    cmd:
+      - shopify
+      - theme
+      - language-server
+    root:
+      markers:
+        - .shopifyignore
+        - .theme-check.yml
+        - .theme-check.yaml
+        - shopify.theme.toml
       pick: nearest
   - id: smithy-language-server
     package: smithy-language-server
@@ -17546,6 +17647,15 @@ servers:
     root:
       markers:
         - config.yml
+      pick: nearest
+  - id: stan-language-server
+    package: stan-language-server
+    cmd:
+      - stan-language-server
+      - --stdio
+    root:
+      markers:
+        - .git
       pick: nearest
   - id: stimulus-language-server
     package: stimulus-language-server

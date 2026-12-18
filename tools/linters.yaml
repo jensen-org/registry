@@ -354,6 +354,7 @@ linters:
     package: curlylint
     filetypes:
       - jinja
+      - liquid
       - nunjucks
       - twig
     cmd: curlylint
@@ -450,6 +451,7 @@ linters:
   - id: djlint
     package: djlint
     filetypes:
+      - angular
       - go
       - jinja
       - nunjucks
@@ -490,6 +492,24 @@ linters:
         note: 4
       defaults:
         source: dmypy
+  - id: dotenv_linter
+    package: dotenv-linter
+    filetypes:
+      - dotenv
+    cmd: dotenv-linter
+    args:
+      - check
+      - --quiet
+    stdin: false
+    stream: stdout
+    ignore_exitcode: true
+    parser:
+      kind: regex
+      patterns:
+        - "[A-Za-z0-9]+:(?<line>[0-9]+) (?<code>[A-Za-z0-9]+): (?<message>.*)"
+      defaults:
+        source: dotenv_linter
+        severity: 3
   - id: eslint_d
     package: eslint_d
     filetypes:
@@ -1522,6 +1542,7 @@ linters:
   - id: snyk_iac
     package: snyk
     filetypes:
+      - apex
       - c-sharp
       - cpp
       - dart
@@ -1534,7 +1555,6 @@ linters:
       - java
       - javascript
       - kotlin
-      - latex
       - php
       - python
       - ruby
@@ -1638,6 +1658,7 @@ linters:
   - id: squawk
     package: squawk
     filetypes:
+      - postgres
       - sql
     cmd: squawk
     args:

@@ -73,12 +73,12 @@ export function joinGrammars({ grammarIds, languages, catalogs }) {
         classes.push({ kind: "dialect", of: ownersOf(partlyServed) });
         continue;
       }
-      const keys = all.filter((key) => !claimed.has(key) && !sharedWithAnother(key, entry)).sort(byText);
+      const keys = all.filter((key) => !claimed.has(key) && (source === "Linguist" || !sharedWithAnother(key, entry))).sort(byText);
       const interpreters = [...new Set(entry.interpreters)].filter((name) => !shebangs.has(name)).sort(byText);
       if (!keys.length && !interpreters.length) {
-        reasons.push(`every detection key of ${source} ${entry.name} is claimed by ${ownersOf(all).join(", ")}`);
+        reasons.push(all.length ? `no detection key of ${source} ${entry.name} is left to take${ownersOf(all).length ? `, claimed by ${ownersOf(all).join(", ")}` : ""}` : `${source} ${entry.name} states no detection key`);
         const owners = ownersOf(all);
-        classes.push(!owners.length ? { kind: "helper grammar, its source states no detection key", of: [] } : owners.includes(id) ? { kind: "alternative grammar", of: [id] } : { kind: "separate without a key of its own", of: owners });
+        classes.push(!all.length ? { kind: "helper grammar, its source states no detection key", of: [] } : !owners.length ? { kind: "separate without a key of its own", of: [...new Set(all.flatMap((key) => [...(linguistOwners.get(key) ?? [])]))].sort(byText) } : owners.includes(id) ? { kind: "alternative grammar", of: [id] } : { kind: "separate without a key of its own", of: owners });
         continue;
       }
       record = { id, language_id: entry.name.toLowerCase(), file_types: keys, shebangs: interpreters, grammar: id, joined: `${source} ${entry.name}` };

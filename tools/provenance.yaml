@@ -295,13 +295,25 @@ entries:
       root: lspconfig
     bqls:
       root: lspconfig
+    brighterscript:
+      root: lspconfig
+    clice:
+      root: lspconfig
+    cobol-language-support:
+      root: lspconfig
     cucumber-language-server:
+      root: lspconfig
+    cypher-language-server:
       root: lspconfig
     django-language-server:
       root: lspconfig
     django-template-lsp:
       root: lspconfig
     esbonio:
+      root: lspconfig
+    facility-language-server:
+      root: lspconfig
+    flux-lsp:
       root: lspconfig
     ginko_ls:
       root: lspconfig
@@ -323,6 +335,8 @@ entries:
       root: lspconfig
     lemminx:
       root: lspconfig
+    motoko-lsp:
+      root: lspconfig
     move-analyzer:
       root: lspconfig
     panache:
@@ -333,7 +347,13 @@ entries:
       root: lspconfig
     prolog-lsp:
       root: lspconfig
+    reason-language-server:
+      root: lspconfig
+    roc_language_server:
+      root: lspconfig
     rpm_lsp_server:
+      root: lspconfig
+    shopify-cli:
       root: lspconfig
     smithy-language-server:
       root: lspconfig
@@ -342,6 +362,8 @@ entries:
     sqlls:
       root: lspconfig
     sqls:
+      root: lspconfig
+    stan-language-server:
       root: lspconfig
     stimulus-language-server:
       root: lspconfig
@@ -467,7 +489,15 @@ entries:
       config: exception:golangcilint-config
       parser: exception:golangcilint-output
       args: exception:golangcilint-output
-  debugger: {}
+  debugger:
+    cppdbg:
+      program_kind: exception:cppdbg-program-kind
+    codelldb:
+      program_kind: exception:codelldb-program-kind
+    js:
+      adapter: exception:js-adapter
+    elixir:
+      adapter: exception:elixir-adapter
   interpreter:
     python:
       label: exception:python-environment
@@ -636,11 +666,11 @@ entries:
       configuration.indentationRules: vscode
       configuration.onEnterRules: vscode
     json-ld:
+      configuration.comments: grammar
       configuration.brackets: highlights
       configuration.autoClosingPairs: highlights
       configuration.surroundingPairs: highlights
       configuration.indent: helix
-      configuration.comments: unavailable
     json5:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -862,10 +892,10 @@ entries:
       configuration.indentationRules: vscode
       configuration.onEnterRules: vscode
     blade:
+      configuration.comments: grammar
       configuration.brackets: highlights
       configuration.autoClosingPairs: highlights
       configuration.surroundingPairs: highlights
-      configuration.comments: exception:blade-configuration
     twig:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -1758,11 +1788,11 @@ entries:
       configuration.surroundingPairs: highlights
       configuration.indent: helix
     hdl:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.comments: exception:hdl-configuration
     vhdl:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -2314,10 +2344,10 @@ entries:
       configuration.surroundingPairs: highlights
       configuration.comments: exception:pip-requirements-configuration
     kconfig:
+      configuration.comments: grammar
       configuration.brackets: highlights
       configuration.autoClosingPairs: highlights
       configuration.surroundingPairs: highlights
-      configuration.comments: exception:kconfig-configuration
     doxyfile:
       configuration.comments: helix
       configuration.brackets: grammar
@@ -2549,16 +2579,11 @@ entries:
       configuration.surroundingPairs: vscode
       configuration.indent: helix
       configuration.folding: vscode
-    abl:
-      configuration.brackets: grammar
-      configuration.autoClosingPairs: grammar
-      configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     actionscript:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     aiken:
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
@@ -2575,10 +2600,10 @@ entries:
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
     apex:
+      configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     applescript:
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
@@ -2600,30 +2625,30 @@ entries:
       configuration.surroundingPairs: grammar
       configuration.comments: unavailable
     bp:
+      configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     bpftrace:
+      configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     brightscript:
       configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
     cedar:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     cedarschema:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     cfml:
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
@@ -2690,25 +2715,25 @@ entries:
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
     firrtl:
+      configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     foam:
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
     gap:
+      configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     gcode:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     gdshader:
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
@@ -2730,15 +2755,15 @@ entries:
       configuration.surroundingPairs: grammar
       configuration.comments: unavailable
     groq:
+      configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     hack:
+      configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     haml:
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
@@ -2785,15 +2810,15 @@ entries:
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
     kusto:
+      configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     lalrpop:
+      configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     leo:
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
@@ -2829,16 +2854,11 @@ entries:
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
       configuration.comments: unavailable
-    menhir:
-      configuration.brackets: nvim
-      configuration.autoClosingPairs: nvim
-      configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     mlir:
+      configuration.comments: grammar
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
     netlinx:
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
@@ -2855,11 +2875,6 @@ entries:
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
     objdump:
-      configuration.brackets: nvim
-      configuration.autoClosingPairs: nvim
-      configuration.surroundingPairs: nvim
-      configuration.comments: unavailable
-    ocamllex:
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
@@ -2899,11 +2914,6 @@ entries:
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
-    razor:
-      configuration.comments: vscode
-      configuration.brackets: vscode
-      configuration.autoClosingPairs: vscode
-      configuration.surroundingPairs: vscode
     readline:
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
@@ -2945,25 +2955,25 @@ entries:
       configuration.surroundingPairs: grammar
       configuration.comments: unavailable
     smalltalk:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     snl:
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
     soql:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     sosl:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     sparql:
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
@@ -2985,10 +2995,10 @@ entries:
       configuration.surroundingPairs: grammar
       configuration.comments: unavailable
     stan:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     sysml:
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
@@ -3019,29 +3029,16 @@ entries:
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
-    vb:
-      configuration.comments: vscode
-      configuration.brackets: vscode
-      configuration.autoClosingPairs: vscode
-      configuration.surroundingPairs: vscode
-      configuration.folding: vscode
-      configuration.indentationRules: vscode
-      configuration.onEnterRules: vscode
-    vimdoc:
-      configuration.comments: grammar
-      configuration.brackets: grammar
-      configuration.autoClosingPairs: grammar
-      configuration.surroundingPairs: grammar
     vrl:
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
     wdl:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     wxml:
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
@@ -3108,11 +3105,6 @@ entries:
       configuration.autoClosingPairs: unavailable
       configuration.surroundingPairs: unavailable
     reason:
-      configuration.comments: unavailable
-      configuration.brackets: unavailable
-      configuration.autoClosingPairs: unavailable
-      configuration.surroundingPairs: unavailable
-    tmux:
       configuration.comments: unavailable
       configuration.brackets: unavailable
       configuration.autoClosingPairs: unavailable
