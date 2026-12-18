@@ -1,14 +1,25 @@
 schema_version: 1
 upstream:
   repo: nvim-treesitter/nvim-treesitter
-  sha: 29212d826054bb2948fa9d3a99eca9bf6a050eb2
+  sha: a7250f678e38943f12cd72c6d962ad564626c0aa
 language_pack:
   repo: Goldziher/tree-sitter-language-pack
-  sha: 9079160c36844ec918065d80be7563709f369e3d
+  sha: d66cebfffa73e856a4c42a8919100cd5a03e630a
 grammars:
+  - id: abl
+    repo: usagi-coffee/tree-sitter-abl
+    version: 0.0.54
+    revision: 7f77bb15a458f36a5f918969de24076ff8b03553
+    upstream_wasm:
+      tag: v0.0.54
+      url: https://github.com/usagi-coffee/tree-sitter-abl/releases/download/v0.0.54/tree-sitter-abl.wasm
+      sha256: d8dac09ed0fee3246e1d18b177c58b6720d1b08b37f266ae6633a4468ee46a6e
+      abi: 15
+      provenance: github-digest
   - id: agda
-    crate: tree-sitter-agda
+    repo: tree-sitter/tree-sitter-agda
     version: 1.3.3
+    revision: 47802091de0cb8ac2533d67ac37e65692c5902c4
     upstream_wasm:
       tag: v1.3.3
       url: https://github.com/tree-sitter/tree-sitter-agda/releases/download/v1.3.3/tree-sitter-agda.wasm
@@ -19,9 +30,20 @@ grammars:
         algorithm: sha256
         revision: 47802091de0cb8ac2533d67ac37e65692c5902c4
         date: 2026-12-17
+  - id: al
+    repo: SShadowS/tree-sitter-al
+    version: 5.4.0
+    revision: 88bb6871b60dcbead9853557f3da969250215f66
+    upstream_wasm:
+      tag: v5.4.0
+      url: https://github.com/SShadowS/tree-sitter-al/releases/download/v5.4.0/tree-sitter-al.wasm
+      sha256: 644426540911ef46dab06ff7c3d7927b1544e0a2f18b5b2b47c9d7d86f669171
+      abi: 15
+      provenance: github-digest
   - id: arduino
-    crate: tree-sitter-arduino
+    repo: tree-sitter-grammars/tree-sitter-arduino
     version: 0.24.0
+    revision: 2f0c1223c50aa4b754136db544204c6fc99ffc77
     upstream_wasm:
       tag: v0.24.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-arduino/releases/download/v0.24.0/tree-sitter-arduino.wasm
@@ -29,8 +51,9 @@ grammars:
       abi: 15
       provenance: github-digest
   - id: bash
-    crate: tree-sitter-bash
+    repo: tree-sitter/tree-sitter-bash
     version: 0.25.1
+    revision: a06c2e4415e9bc0346c6b86d401879ffb44058f7
     upstream_wasm:
       tag: v0.25.1
       url: https://github.com/tree-sitter/tree-sitter-bash/releases/download/v0.25.1/tree-sitter-bash.wasm
@@ -38,8 +61,9 @@ grammars:
       abi: 15
       provenance: github-digest
   - id: beancount
-    crate: tree-sitter-beancount
+    repo: polarmutex/tree-sitter-beancount
     version: 2.5.1
+    revision: 429cff869513cf9e34a2cf604fbfaaedc467e809
     upstream_wasm:
       tag: v2.5.1
       url: https://github.com/polarmutex/tree-sitter-beancount/releases/download/v2.5.1/tree-sitter-beancount.wasm
@@ -47,8 +71,9 @@ grammars:
       abi: 15
       provenance: github-digest
   - id: bicep
-    crate: tree-sitter-bicep
+    repo: tree-sitter-grammars/tree-sitter-bicep
     version: 1.1.0
+    revision: bff59884307c0ab009bd5e81afd9324b46a6c0f9
     upstream_wasm:
       tag: v1.1.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-bicep/releases/download/v1.1.0/tree-sitter-bicep.wasm
@@ -59,35 +84,92 @@ grammars:
         commit: bff59884307c0ab009bd5e81afd9324b46a6c0f9
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: bpftrace
-    crate: tree-sitter-bpftrace
-    version: 0.5.0
+    repo: sgruszka/tree-sitter-bpftrace
+    version: 0.6.1
+    revision: fbfd2612d3a8f56973672d978fe9facd7c33dbb4
     upstream_wasm:
-      tag: v0.5.0
-      url: https://github.com/sgruszka/tree-sitter-bpftrace/releases/download/v0.5.0/tree-sitter-bpftrace.wasm
-      sha256: 8a1909a82112affb1779c9854b0517565253899a429509561c39e2e2b95647cd
+      tag: v0.6.1
+      url: https://github.com/sgruszka/tree-sitter-bpftrace/releases/download/v0.6.1/tree-sitter-bpftrace.wasm
+      sha256: 624a7d7152f8dfa8ed25be238f10f43fa2e70f59cce60a06293244694d403ee2
+      abi: 15
+      provenance: github-digest
+  - id: bsl
+    repo: alkoleft/tree-sitter-bsl
+    version: 0.1.6
+    revision: 35cc3a824c326b2fe4db8cc2e42498f90528fa97
+    location: grammars/bsl
+    upstream_wasm:
+      tag: v0.1.6
+      url: https://github.com/alkoleft/tree-sitter-bsl/releases/download/v0.1.6/tree-sitter-bsl.wasm
+      sha256: bc1550e398dda0b5c8c5bf25fdc412b8f8f9181c1c693f352adfa9b78797be33
       abi: 15
       provenance: github-digest
   - id: c
-    crate: tree-sitter-c
-    version: 0.24.2
+    repo: tree-sitter-grammars/tree-sitter-c
+    version: 0.24.3
+    revision: f3202ac4f1041e0b0a2b908147d5dd0e951da7b1
     upstream_wasm:
-      tag: v0.24.2
-      url: https://github.com/tree-sitter/tree-sitter-c/releases/download/v0.24.2/tree-sitter-c.wasm
-      sha256: 83e8d7902b9d7f8c7c5cd4bd9acb5c7eb5faf42c09f85546b183964d3b5f48f9
+      tag: v0.24.3
+      url: https://github.com/tree-sitter-grammars/tree-sitter-c/releases/download/v0.24.3/tree-sitter-c.wasm
+      sha256: 8de56eec52b97e8bf3dd3fcf8fff004dda88c0d331b2d06dd2661eba0a610e5f
       abi: 15
       provenance: github-digest
-  - id: c_sharp
-    crate: tree-sitter-c-sharp
-    version: 0.23.5
+  - id: c3
+    repo: c3lang/tree-sitter-c3
+    version: 0.13.1
+    revision: a279a2fe3c3ed07b40ded315cf72de8a76236dae
     upstream_wasm:
-      tag: v0.23.5
-      url: https://github.com/tree-sitter/tree-sitter-c-sharp/releases/download/v0.23.5/tree-sitter-c_sharp.wasm
-      sha256: 6f69e1cae44e1c32c1eccc170dc5a9778fb94ff716f71113fe1f8c4299aa2f40
+      tag: v0.13.1
+      url: https://github.com/c3lang/tree-sitter-c3/releases/download/v0.13.1/tree-sitter-c3.wasm
+      sha256: d37719622ffa2da265d64ea821e1762c6ccf19508367ce019915942f3418bf9f
+      abi: 14
+      provenance: github-digest
+  - id: c_sharp
+    repo: tree-sitter/tree-sitter-c-sharp
+    version: 0.24.0
+    revision: d4bbe18103c3380c6454085e589d2610938da142
+    upstream_wasm:
+      tag: v0.24.0
+      url: https://github.com/tree-sitter/tree-sitter-c-sharp/releases/download/v0.24.0/tree-sitter-c_sharp.wasm
+      sha256: e137386fcdfc2562a058f8048c76ab77b0663a318cb62d8026cd4d2e94944231
+      abi: 15
+      provenance: github-digest
+  - id: cedar
+    repo: SwornSystems/tree-sitter-cedar
+    version: 0.12.0
+    revision: 112e886c976951095b43ad91929269f9c1cca17d
+    location: cedar
+    upstream_wasm:
+      tag: v0.12.0
+      url: https://github.com/SwornSystems/tree-sitter-cedar/releases/download/v0.12.0/tree-sitter-cedar.wasm
+      sha256: f6e7eb1c6a1e70f805d4f510c824760a84b78321a239b8bc5ca7868aec839636
+      abi: 15
+      provenance: github-digest
+  - id: cedarschema
+    repo: SwornSystems/tree-sitter-cedar
+    version: 0.12.0
+    revision: 112e886c976951095b43ad91929269f9c1cca17d
+    location: cedarschema
+    upstream_wasm:
+      tag: v0.12.0
+      url: https://github.com/SwornSystems/tree-sitter-cedar/releases/download/v0.12.0/tree-sitter-cedarschema.wasm
+      sha256: ee6388a8251b4b0d021db95a12722325d891b1c6ac6e157f954c78d22b1ddddc
+      abi: 15
+      provenance: github-digest
+  - id: chatito
+    repo: tree-sitter-grammars/tree-sitter-chatito
+    version: 0.5.0
+    revision: a313833632f5cd500828b81ca3c1993fee4a3802
+    upstream_wasm:
+      tag: v0.5.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-chatito/releases/download/v0.5.0/tree-sitter-chatito.wasm
+      sha256: 55446cb3ed40cf8ab9855ce45f0f4aef628bf7f08bd5b582324bb1b24a9f64fe
       abi: 15
       provenance: github-digest
   - id: cpp
-    crate: tree-sitter-cpp
+    repo: tree-sitter/tree-sitter-cpp
     version: 0.23.4
+    revision: f41e1a044c8a84ea9fa8577fdd2eab92ec96de02
     upstream_wasm:
       tag: v0.23.4
       url: https://github.com/tree-sitter/tree-sitter-cpp/releases/download/v0.23.4/tree-sitter-cpp.wasm
@@ -98,27 +180,90 @@ grammars:
         commit: f41e1a044c8a84ea9fa8577fdd2eab92ec96de02
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: css
-    crate: tree-sitter-css
+    repo: tree-sitter/tree-sitter-css
     version: 0.25.0
+    revision: dda5cfc5722c429eaba1c910ca32c2c0c5bb1a3f
     upstream_wasm:
       tag: v0.25.0
       url: https://github.com/tree-sitter/tree-sitter-css/releases/download/v0.25.0/tree-sitter-css.wasm
       sha256: 8a23977fe271357cce6f254ef88c9bebf3854602d8046605aef6a45c02135c59
       abi: 15
       provenance: github-digest
+  - id: cst
+    repo: tree-sitter-grammars/tree-sitter-cst
+    version: 0.1.0
+    revision: d58f8a6a4fb60789fab750e86b1976cffc1528e1
+    upstream_wasm:
+      tag: v0.1.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-cst/releases/download/v0.1.0/tree-sitter-cst.wasm
+      sha256: e9665d2d59c9db9c68ee82831f157effa759aac9477c2dbab79c982b591823cb
+      abi: 15
+      provenance: github-digest
   - id: cuda
-    crate: tree-sitter-cuda
+    repo: tree-sitter-grammars/tree-sitter-cuda
     version: 0.21.2
+    revision: d58080a327756e4d1d16ec329ba7cb2048f6c6cd
     upstream_wasm:
       tag: v0.21.2
       url: https://github.com/tree-sitter-grammars/tree-sitter-cuda/releases/download/v0.21.2/tree-sitter-cuda.wasm
       sha256: 3af5699d2ced8cd23b25da09193179b47e31e36bc7f7c7ff72427803ce9ed4b6
       abi: 15
       provenance: github-digest
+  - id: d2
+    repo: ravsii/tree-sitter-d2
+    version: 0.7.2
+    revision: d552b17bf3e4c29b3f090a4a02f61ed2c4a67b3b
+    upstream_wasm:
+      tag: v0.7.2
+      url: https://github.com/ravsii/tree-sitter-d2/releases/download/v0.7.2/tree-sitter-d2.wasm
+      sha256: 03be04a06d942d30e37e22660c955431b2f5b9da38e29dd82b9309c770021e16
+      abi: 15
+      provenance: github-digest
+  - id: desktop
+    repo: ValdezFOmar/tree-sitter-desktop
+    version: 1.1.1
+    revision: b539d279ad9d88c27708794d3a798395f1080233
+    upstream_wasm:
+      tag: v1.1.1
+      url: https://github.com/ValdezFOmar/tree-sitter-desktop/releases/download/v1.1.1/tree-sitter-desktop.wasm
+      sha256: 27bde0f475dcc98674ead15c60dffde7515cfdf35c633bd440ea1cc1e295704f
+      abi: 15
+      provenance: github-digest
+  - id: devicetree
+    repo: joelspadin/tree-sitter-devicetree
+    version: 0.15.0
+    revision: e685f1f6ac1702b046415efb476444167d63e41a
+    upstream_wasm:
+      tag: v0.15.0
+      url: https://github.com/joelspadin/tree-sitter-devicetree/releases/download/v0.15.0/tree-sitter-devicetree.wasm
+      sha256: 22bc4094fb07314e1fdcf8e2d2cc24814ff874b47f6fdd3f7702b56de5e65ad8
+      abi: 15
+      provenance: github-digest
+  - id: diff
+    repo: tree-sitter-grammars/tree-sitter-diff
+    version: 0.2.0
+    revision: ada384ac7bfc1307f32de474620120add29998fb
+    upstream_wasm:
+      tag: v0.2.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-diff/releases/download/v0.2.0/tree-sitter-diff.wasm
+      sha256: 81235a285f2964d33767cc76e9511c6694050b73a099afe4c3e401e5f87f9587
+      abi: 15
+      provenance: github-digest
+  - id: dotenv
+    repo: pnx/tree-sitter-dotenv
+    version: 1.1.3
+    revision: b4f0b0d154a348d4ae57dfc4d37f128559fbde6d
+    upstream_wasm:
+      tag: v1.1.3
+      url: https://github.com/pnx/tree-sitter-dotenv/releases/download/v1.1.3/tree-sitter-dotenv.wasm
+      sha256: c71a0aeb9c5739f7f9b83c382b0d37befa860320570d2399bccc4c661e9cce24
+      abi: 15
+      provenance: github-digest
   - id: dtd
-    crate: tree-sitter-xml
+    repo: tree-sitter-grammars/tree-sitter-xml
     version: 0.7.0
-    path: dtd
+    revision: 4b64dd3a03ec002258d6268d712fd93716d6ab57
+    location: dtd
     upstream_wasm:
       tag: v0.7.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-xml/releases/download/v0.7.0/tree-sitter-dtd.wasm
@@ -128,36 +273,168 @@ grammars:
       attested:
         commit: 4b64dd3a03ec002258d6268d712fd93716d6ab57
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: editorconfig
+    repo: ValdezFOmar/tree-sitter-editorconfig
+    version: 2.0.0
+    revision: c4d5e725e1bbf683b223f4bebe83142cefe68da5
+    upstream_wasm:
+      tag: v2.0.0
+      url: https://github.com/ValdezFOmar/tree-sitter-editorconfig/releases/download/v2.0.0/tree-sitter-editorconfig.wasm
+      sha256: 308a658aaf7d3650ecfbb81daf75b290ec226625750763c7f00b2cea8fc77463
+      abi: 15
+      provenance: github-digest
   - id: elixir
-    crate: tree-sitter-elixir
+    repo: elixir-lang/tree-sitter-elixir
     version: 0.3.5
+    revision: e2d9e6e0e76b0c436fa48a0b8c32a031d0cbdf49
     upstream_wasm:
       tag: v0.3.5
       url: https://github.com/elixir-lang/tree-sitter-elixir/releases/download/v0.3.5/tree-sitter-elixir.wasm
       sha256: 1818ae0d7343f880abb0b7932c9a815f09896ca67b3e126096a2dd7677d1477b
       abi: 14
       provenance: github-digest
-  - id: go
-    crate: tree-sitter-go
+  - id: embedded_template
+    repo: tree-sitter/tree-sitter-embedded-template
     version: 0.25.0
+    revision: c70c1de07dedd532089c0c90835c8ed9fa694f5c
+    upstream_wasm:
+      tag: v0.25.0
+      url: https://github.com/tree-sitter/tree-sitter-embedded-template/releases/download/v0.25.0/tree-sitter-embedded_template.wasm
+      sha256: d15bbf3cb90901d0372b5599761c7a1ada344a0f11573c173ace7042636a6174
+      abi: 15
+      provenance: github-digest
+  - id: enforce
+    repo: simonvic/tree-sitter-enforce
+    version: 0.4.1
+    revision: f6daeccf744141c13b4a94c39d7de22307173735
+    upstream_wasm:
+      tag: v0.4.1
+      url: https://github.com/simonvic/tree-sitter-enforce/releases/download/v0.4.1/tree-sitter-enforce.wasm
+      sha256: 1f6760a03126d5876f649305ca79378200389b1deede20477a05596604226769
+      abi: 15
+      provenance: github-digest
+  - id: fsharp
+    repo: ionide/tree-sitter-fsharp
+    version: 0.3.13
+    revision: 12ed86cfef3ed8c7106a6e599dafe5de911d01b3
+    location: fsharp
+    upstream_wasm:
+      tag: 0.3.13
+      url: https://github.com/ionide/tree-sitter-fsharp/releases/download/0.3.13/tree-sitter-fsharp.wasm
+      sha256: 31e2c3fbe50f124ca1b56cf9ce6ae2313a44f34aca1be74b1aa659aed4b44f4c
+      abi: 15
+      provenance: github-digest
+  - id: fsharp_signature
+    repo: ionide/tree-sitter-fsharp
+    version: 0.3.13
+    revision: 12ed86cfef3ed8c7106a6e599dafe5de911d01b3
+    location: fsharp_signature
+    upstream_wasm:
+      tag: 0.3.13
+      url: https://github.com/ionide/tree-sitter-fsharp/releases/download/0.3.13/tree-sitter-fsharp_signature.wasm
+      sha256: 372dc5ca0541b71a8ff7c4b66acbd96ec7219585867e7f7ea1f55328bbd48296
+      abi: 15
+      provenance: github-digest
+  - id: gap
+    repo: gap-system/tree-sitter-gap
+    version: 0.3.1
+    revision: ea70c228dd1d3875aeb264bf99903dc9a696894f
+    upstream_wasm:
+      tag: v0.3.1
+      url: https://github.com/gap-system/tree-sitter-gap/releases/download/v0.3.1/tree-sitter-gap.wasm
+      sha256: c17fa439c2b86e9356860f581e6ef053094faa9578effc1fc3b31a03f51f906b
+      abi: 14
+      provenance: github-attestation
+      attested:
+        commit: ea70c228dd1d3875aeb264bf99903dc9a696894f
+        signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: gaptst
+    repo: gap-system/tree-sitter-gaptst
+    version: 0.4.2
+    revision: 69086d7627c03e1f4baf766bcef14c60d9e92331
+    upstream_wasm:
+      tag: v0.4.2
+      url: https://github.com/gap-system/tree-sitter-gaptst/releases/download/v0.4.2/tree-sitter-gaptst.wasm
+      sha256: 46d3991fbf941be78de8babc5320399d459249fc1c2eca2f306a0df4657af932
+      abi: 14
+      provenance: github-attestation
+      attested:
+        commit: 69086d7627c03e1f4baf766bcef14c60d9e92331
+        signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: gcode
+    repo: ChocolateNao/tree-sitter-gcode
+    version: 0.1.1
+    revision: 4c1afe6d2cc3c9946ad188fc74e17bb474d0e5c2
+    upstream_wasm:
+      tag: v0.1.1
+      url: https://github.com/ChocolateNao/tree-sitter-gcode/releases/download/v0.1.1/tree-sitter-gcode.wasm
+      sha256: 613d5c88e48ddaef3a5563bb1d2137a804b2ee98adb0079a19844b916cefb106
+      abi: 15
+      provenance: github-digest
+  - id: git_rebase
+    repo: the-mikedavis/tree-sitter-git-rebase
+    version: 1.0.0
+    revision: 3db1f61fb928433381253bc5159c40f7d10c57b1
+    upstream_wasm:
+      tag: v1.0.0
+      url: https://github.com/the-mikedavis/tree-sitter-git-rebase/releases/download/v1.0.0/tree-sitter-git_rebase.wasm
+      sha256: af8e7273d3c5a9e2472290161c091e494075d76f48eaa5ac7bb6a1184b162df6
+      abi: 15
+      provenance: github-digest
+  - id: go
+    repo: tree-sitter/tree-sitter-go
+    version: 0.25.0
+    revision: 1547678a9da59885853f5f5cc8a99cc203fa2e2c
     upstream_wasm:
       tag: v0.25.0
       url: https://github.com/tree-sitter/tree-sitter-go/releases/download/v0.25.0/tree-sitter-go.wasm
       sha256: 9504573f352b20be7f2f1911754d710622aedc15afff16d5ed8fb5645681aee7
       abi: 15
       provenance: github-digest
+  - id: groq
+    repo: ajrussellaudio/tree-sitter-groq
+    version: 1.0.0
+    revision: e4bce10e465676adb766b2851c95c1ad2a3d8e65
+    upstream_wasm:
+      tag: v1.0.0
+      url: https://github.com/ajrussellaudio/tree-sitter-groq/releases/download/v1.0.0/tree-sitter-groq.wasm
+      sha256: 10580c0907210d3bb70ad6471e3482636f7350fd2c8ead4395ad12988fe85fd9
+      abi: 15
+      provenance: github-digest
+  - id: haml
+    repo: vitallium/tree-sitter-haml
+    version: 0.1.2
+    revision: ef9d881dddfd8d2d3b07b3e4f74353142476edc1
+    upstream_wasm:
+      tag: v0.1.2
+      url: https://github.com/vitallium/tree-sitter-haml/releases/download/v0.1.2/tree-sitter-haml.wasm
+      sha256: 6b8a97a93daab3bb089aff68d7c294ab17ec5419f2564201a1223be402056dc3
+      abi: 15
+      provenance: github-digest
   - id: haskell
-    crate: tree-sitter-haskell
+    repo: tree-sitter/tree-sitter-haskell
     version: 0.24.1
+    revision: 97288e585b0bd44199720280d067fa35bacd81ff
     upstream_wasm:
       tag: v0.24.1
       url: https://github.com/tree-sitter/tree-sitter-haskell/releases/download/v0.24.1/tree-sitter-haskell.wasm
       sha256: ea89cb1199b1ca2102e273b27239e795baff17248128a9bcd3c3825ac17d8cc0
       abi: 15
       provenance: github-digest
+  - id: hcl
+    repo: tree-sitter-grammars/tree-sitter-hcl
+    version: 1.2.0
+    revision: fad991865fee927dd1de5e172fb3f08ac674d914
+    upstream_wasm:
+      tag: v1.2.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-hcl/releases/download/v1.2.0/tree-sitter-hcl.wasm
+      sha256: 2f9acf63e7c263215f283e2cf0f4ebbb9bfa77f58e18fa42b91094be201372a7
+      abi: 15
+      provenance: github-digest
   - id: html
-    crate: tree-sitter-html
+    repo: tree-sitter/tree-sitter-html
     version: 0.23.2
+    revision: 5a5ca8551a179998360b4a4ca2c0f366a35acc03
     upstream_wasm:
       tag: v0.23.2
       url: https://github.com/tree-sitter/tree-sitter-html/releases/download/v0.23.2/tree-sitter-html.wasm
@@ -167,9 +444,43 @@ grammars:
       attested:
         commit: 5a5ca8551a179998360b4a4ca2c0f366a35acc03
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: hurl
+    repo: pfeiferj/tree-sitter-hurl
+    version: 1.8.0
+    revision: 3343774c9dff87570dd5d5b90d5e92405678d1d5
+    upstream_wasm:
+      tag: v1.8.0
+      url: https://github.com/pfeiferj/tree-sitter-hurl/releases/download/v1.8.0/tree-sitter-hurl.wasm
+      sha256: 5c92d8449e95f024470de90ff116174dc977661d55ee584e10fb6a00960c8048
+      abi: 15
+      provenance: github-digest
+  - id: hyprlang
+    repo: tree-sitter-grammars/tree-sitter-hyprlang
+    version: 3.1.0
+    revision: d0441fd4b883ecc0e70140723a1cf5907992639a
+    upstream_wasm:
+      tag: v3.1.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-hyprlang/releases/download/v3.1.0/tree-sitter-hyprlang.wasm
+      sha256: 02f8c01b97f9c95613535a91228d299a40b98dad5d7556a3f2ee01ab97d4ab32
+      abi: 15
+      provenance: github-attestation
+      attested:
+        commit: d0441fd4b883ecc0e70140723a1cf5907992639a
+        signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: inko
+    repo: inko-lang/tree-sitter-inko
+    version: 0.9.0
+    revision: a2bef1fc87e64adbf65f353b86e10275e693b5fe
+    upstream_wasm:
+      tag: v0.9.0
+      url: https://github.com/inko-lang/tree-sitter-inko/releases/download/v0.9.0/tree-sitter-inko.wasm
+      sha256: 7c9a57611236e63258e578e5c911ea04454b941fe60af9c7950384c894d6bbaf
+      abi: 15
+      provenance: github-digest
   - id: java
-    crate: tree-sitter-java
+    repo: tree-sitter/tree-sitter-java
     version: 0.23.5
+    revision: 94703d5a6bed02b98e438d7cad1136c01a60ba2c
     upstream_wasm:
       tag: v0.23.5
       url: https://github.com/tree-sitter/tree-sitter-java/releases/download/v0.23.5/tree-sitter-java.wasm
@@ -179,18 +490,50 @@ grammars:
       attested:
         commit: 94703d5a6bed02b98e438d7cad1136c01a60ba2c
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: javadoc
+    repo: rmuir/tree-sitter-javadoc
+    version: 0.3.1
+    revision: e2f56b4d0df08f6ed5df8bae266f9e75b340a9ab
+    upstream_wasm:
+      tag: v0.3.1
+      url: https://github.com/rmuir/tree-sitter-javadoc/releases/download/v0.3.1/tree-sitter-javadoc.wasm
+      sha256: d2034e9efe2164fbebad9f8b4640e179338fe722480f0b85301959dfb29b858e
+      abi: 15
+      provenance: github-digest
   - id: javascript
-    crate: tree-sitter-javascript
+    repo: tree-sitter/tree-sitter-javascript
     version: 0.25.0
+    revision: 44c892e0be055ac465d5eeddae6d3e194424e7de
     upstream_wasm:
       tag: v0.25.0
       url: https://github.com/tree-sitter/tree-sitter-javascript/releases/download/v0.25.0/tree-sitter-javascript.wasm
       sha256: 5fb488d0cabb4775a594bab85682de5ad6ce83c0d6ac997a9f82dd084d571240
       abi: 15
       provenance: github-digest
+  - id: jjdescription
+    repo: ribru17/tree-sitter-jjdescription
+    version: 1.0.3
+    revision: 964941cff90d0556f46160bb018755943962c67f
+    upstream_wasm:
+      tag: v1.0.3
+      url: https://github.com/ribru17/tree-sitter-jjdescription/releases/download/v1.0.3/tree-sitter-jjdescription.wasm
+      sha256: cca32a617a62600916e048bc34b231873d3625de115bc9c75daf886b7bf49e1b
+      abi: 15
+      provenance: github-digest
+  - id: jsdoc
+    repo: tree-sitter/tree-sitter-jsdoc
+    version: 0.25.0
+    revision: 658d18dcdddb75c760363faa4963427a7c6b52db
+    upstream_wasm:
+      tag: v0.25.0
+      url: https://github.com/tree-sitter/tree-sitter-jsdoc/releases/download/v0.25.0/tree-sitter-jsdoc.wasm
+      sha256: 5530e630fd42424b1c026ec4b2b260ff1b73b78b7040239ac33d4be22a9b2271
+      abi: 15
+      provenance: github-digest
   - id: json
-    crate: tree-sitter-json
+    repo: tree-sitter/tree-sitter-json
     version: 0.24.8
+    revision: ee35a6ebefcef0c5c416c0d1ccec7370cfca5a24
     upstream_wasm:
       tag: v0.24.8
       url: https://github.com/tree-sitter/tree-sitter-json/releases/download/v0.24.8/tree-sitter-json.wasm
@@ -201,20 +544,29 @@ grammars:
         commit: ee35a6ebefcef0c5c416c0d1ccec7370cfca5a24
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: julia
-    crate: tree-sitter-julia
-    version: 0.23.1
+    repo: tree-sitter/tree-sitter-julia
+    version: 0.25.0
+    revision: e0f9dcd180fdcfcfa8d79a3531e11d99e79321d3
     upstream_wasm:
-      tag: v0.23.1
-      url: https://github.com/tree-sitter/tree-sitter-julia/releases/download/v0.23.1/tree-sitter-julia.wasm
-      sha256: e0f52c36eadf0299e46fccd6715c760d35eaa3f09721bec38633da551ac9e781
-      abi: 14
-      provenance: github-attestation
-      attested:
-        commit: a8e1262997d5a45520a06cbe1b86c0737d507054
-        signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+      tag: v0.25.0
+      url: https://github.com/tree-sitter/tree-sitter-julia/releases/download/v0.25.0/tree-sitter-julia.wasm
+      sha256: b20da9dc7d7334e2cae034ca4974dd09c94be8c0a524df1fc194b545bc2f49f5
+      abi: 15
+      provenance: github-digest
+  - id: kcl
+    repo: kcl-lang/tree-sitter-kcl
+    version: 0.2.0
+    revision: 9d104d10d98fe8be2c7a04e8bd91008d59641cdf
+    upstream_wasm:
+      tag: v0.2.0
+      url: https://github.com/kcl-lang/tree-sitter-kcl/releases/download/v0.2.0/tree-sitter-kcl.wasm
+      sha256: 96afa59ba03900280e563e435a67be9a6abe2d49044ad6137f833ff42f192ca0
+      abi: 15
+      provenance: github-digest
   - id: kconfig
-    crate: tree-sitter-kconfig
+    repo: tree-sitter-grammars/tree-sitter-kconfig
     version: 1.3.0
+    revision: 9934ff456d867d0d0f98ef365a0de410ff4e6705
     upstream_wasm:
       tag: v1.3.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-kconfig/releases/download/v1.3.0/tree-sitter-kconfig.wasm
@@ -224,9 +576,20 @@ grammars:
       attested:
         commit: 9934ff456d867d0d0f98ef365a0de410ff4e6705
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: kdl
+    repo: tree-sitter-grammars/tree-sitter-kdl
+    version: 2.0.0
+    revision: e8ff98a113e175b84b92ec2096820517c1e10a66
+    upstream_wasm:
+      tag: v2.0.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-kdl/releases/download/v2.0.0/tree-sitter-kdl.wasm
+      sha256: e3166919a4b6bee8ab7dcb6894166007e5cb90f58441ffd5b76fba873c156f45
+      abi: 15
+      provenance: github-digest
   - id: lua
-    crate: tree-sitter-lua
+    repo: tree-sitter-grammars/tree-sitter-lua
     version: 0.5.0
+    revision: 10fe0054734eec83049514ea2e718b2a56acd0c9
     upstream_wasm:
       tag: v0.5.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-lua/releases/download/v0.5.0/tree-sitter-lua.wasm
@@ -234,8 +597,9 @@ grammars:
       abi: 15
       provenance: github-digest
   - id: luau
-    crate: tree-sitter-luau
+    repo: tree-sitter-grammars/tree-sitter-luau
     version: 1.2.0
+    revision: a8914d6c1fc5131f8e1c13f769fa704c9f5eb02f
     upstream_wasm:
       tag: v1.2.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-luau/releases/download/v1.2.0/tree-sitter-luau.wasm
@@ -246,8 +610,9 @@ grammars:
         commit: a8914d6c1fc5131f8e1c13f769fa704c9f5eb02f
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: make
-    crate: tree-sitter-make
+    repo: tree-sitter-grammars/tree-sitter-make
     version: 1.1.1
+    revision: 5e9e8f8ff3387b0edcaa90f46ddf3629f4cfeb1d
     upstream_wasm:
       tag: v1.1.1
       url: https://github.com/tree-sitter-grammars/tree-sitter-make/releases/download/v1.1.1/tree-sitter-make.wasm
@@ -258,18 +623,44 @@ grammars:
         commit: 5e9e8f8ff3387b0edcaa90f46ddf3629f4cfeb1d
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: markdown
-    crate: tree-sitter-md
+    repo: tree-sitter-grammars/tree-sitter-markdown
     version: 0.5.4
-    path: tree-sitter-markdown
+    revision: 41ff24a6c775492c543b09228aeb98d1cd2b3a0f
+    location: tree-sitter-markdown
     upstream_wasm:
       tag: v0.5.4
       url: https://github.com/tree-sitter-grammars/tree-sitter-markdown/releases/download/v0.5.4/tree-sitter-markdown.wasm
       sha256: 16180dbb66f40dcb540fc76075f35f528b6686b7c8db0aaacb3b55d1a1098f26
       abi: 15
       provenance: github-digest
+  - id: markdown_inline
+    repo: tree-sitter-grammars/tree-sitter-markdown
+    version: 0.5.4
+    revision: 41ff24a6c775492c543b09228aeb98d1cd2b3a0f
+    location: tree-sitter-markdown-inline
+    upstream_wasm:
+      tag: v0.5.4
+      url: https://github.com/tree-sitter-grammars/tree-sitter-markdown/releases/download/v0.5.4/tree-sitter-markdown_inline.wasm
+      sha256: 62de423b11e6e6b6bb69f63be9acb51b945914a5039fd9b1da0ecaab7a39c6f3
+      abi: 15
+      provenance: github-digest
+  - id: netlinx
+    repo: Norgate-AV/tree-sitter-netlinx
+    version: 1.0.4
+    revision: 296c0e62cd507fc23cd1f1db06142f808483cf1a
+    upstream_wasm:
+      tag: v1.0.4
+      url: https://github.com/Norgate-AV/tree-sitter-netlinx/releases/download/v1.0.4/tree-sitter-netlinx.wasm
+      sha256: 080ab458ad5ef2ed64e354b105c22d422db358d42ea8c67165ccaa6dabeb6453
+      abi: 14
+      provenance: github-attestation
+      attested:
+        commit: 296c0e62cd507fc23cd1f1db06142f808483cf1a
+        signer: https://github.com/Norgate-AV/tree-sitter-netlinx/.github/workflows/release.yml@refs/tags/v1.0.4
   - id: objc
-    crate: tree-sitter-objc
+    repo: tree-sitter-grammars/tree-sitter-objc
     version: 3.0.2
+    revision: 18802acf31d0b5c1c1d50bdbc9eb0e1636cab9ed
     upstream_wasm:
       tag: v3.0.2
       url: https://github.com/tree-sitter-grammars/tree-sitter-objc/releases/download/v3.0.2/tree-sitter-objc.wasm
@@ -280,18 +671,41 @@ grammars:
         commit: 18802acf31d0b5c1c1d50bdbc9eb0e1636cab9ed
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: ocaml
-    crate: tree-sitter-ocaml
+    repo: tree-sitter/tree-sitter-ocaml
     version: 0.26.0
-    path: grammars/ocaml
+    revision: e3c9cf368f68bffd2f81188229aefa7b434eda65
+    location: grammars/ocaml
     upstream_wasm:
       tag: v0.26.0
       url: https://github.com/tree-sitter/tree-sitter-ocaml/releases/download/v0.26.0/tree-sitter-ocaml.wasm
       sha256: bfa3eef92b9d3cc1117aa486d46ecb06c98a3a28c1747660aaa5851df5e4530c
       abi: 15
       provenance: github-digest
+  - id: ocaml_interface
+    repo: tree-sitter/tree-sitter-ocaml
+    version: 0.26.0
+    revision: e3c9cf368f68bffd2f81188229aefa7b434eda65
+    location: grammars/interface
+    upstream_wasm:
+      tag: v0.26.0
+      url: https://github.com/tree-sitter/tree-sitter-ocaml/releases/download/v0.26.0/tree-sitter-ocaml_interface.wasm
+      sha256: 3ce03850c36618e3530292372aae9156a45b5a923210a87c285539d7f13b0354
+      abi: 15
+      provenance: github-digest
+  - id: ocamllex
+    repo: 314eter/tree-sitter-ocamllex
+    version: 0.25.0
+    revision: 33722b8be73079946a7c6dd9598e3f57956ed36d
+    upstream_wasm:
+      tag: v0.25.0
+      url: https://github.com/314eter/tree-sitter-ocamllex/releases/download/v0.25.0/tree-sitter-ocamllex.wasm
+      sha256: 4a381cc45a2d093b374fb44c9bd616a7f8f77c8d36619feaa18e6ce40f96dd22
+      abi: 15
+      provenance: github-digest
   - id: odin
-    crate: tree-sitter-odin
+    repo: tree-sitter-grammars/tree-sitter-odin
     version: 1.3.0
+    revision: e8adc739b78409a99f8c31313f0bb54cc538cf73
     upstream_wasm:
       tag: v1.3.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-odin/releases/download/v1.3.0/tree-sitter-odin.wasm
@@ -301,19 +715,126 @@ grammars:
       attested:
         commit: e8adc739b78409a99f8c31313f0bb54cc538cf73
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
-  - id: php
-    crate: tree-sitter-php
-    version: 0.24.2
-    path: php
+  - id: openscad
+    repo: openscad/tree-sitter-openscad
+    version: 0.6.2
+    revision: 2cc7d1abe20d5ee00db687fa25392ee18adfcf52
     upstream_wasm:
-      tag: v0.24.2
-      url: https://github.com/tree-sitter/tree-sitter-php/releases/download/v0.24.2/tree-sitter-php.wasm
-      sha256: d4df6a6ff08c87c3ec4f9cbb785fe09998a0cb570e03f57d7b19b3acfb146aa7
+      tag: v0.6.2
+      url: https://github.com/openscad/tree-sitter-openscad/releases/download/v0.6.2/tree-sitter-openscad.wasm
+      sha256: ad3e76af7199bd068095cf21b01189f2d0c629908fa59cd17a1ddf1307abd825
+      abi: 15
+      provenance: github-digest
+  - id: perl
+    repo: tree-sitter-perl/tree-sitter-perl
+    version: 2.1.3
+    revision: 958801eabfa4c0e4e5d7fc618d76836b65ef43a9
+    upstream_wasm:
+      tag: v2.1.3
+      url: https://github.com/tree-sitter-perl/tree-sitter-perl/releases/download/v2.1.3/tree-sitter-perl.wasm
+      sha256: 7c5020d7da79ec2f52564ca539f18a1bd0a3bb8fc3145dbc54e2d1f7471c4df8
+      abi: 15
+      provenance: github-digest
+  - id: php
+    repo: tree-sitter/tree-sitter-php
+    version: 0.25.2
+    revision: c1e13490bd656b8869cd47e6f74997ed46750a08
+    location: php
+    upstream_wasm:
+      tag: v0.25.2
+      url: https://github.com/tree-sitter/tree-sitter-php/releases/download/v0.25.2/tree-sitter-php.wasm
+      sha256: 481279390e8643a5072d86662c393961102ee97f69feaedf34082a3a88f223ec
+      abi: 15
+      provenance: github-digest
+  - id: php_only
+    repo: tree-sitter/tree-sitter-php
+    version: 0.25.2
+    revision: c1e13490bd656b8869cd47e6f74997ed46750a08
+    location: php_only
+    upstream_wasm:
+      tag: v0.25.2
+      url: https://github.com/tree-sitter/tree-sitter-php/releases/download/v0.25.2/tree-sitter-php_only.wasm
+      sha256: 39208f6b0dfd4ffa3609f651e3633fe0172e17a2a25a7ef83aa64bd1a20d5a53
+      abi: 15
+      provenance: github-digest
+  - id: picat
+    repo: DLR-FT/tree-sitter-picat
+    version: 0.1.0
+    revision: 53003ab7f88e5cdc6e1ca6e75359f5428e0ea166
+    upstream_wasm:
+      tag: v0.1.0
+      url: https://github.com/DLR-FT/tree-sitter-picat/releases/download/v0.1.0/tree-sitter-picat.wasm
+      sha256: d00d2441ffce5c27eb8641bda8a224f3031a2acd9280e47963cdbd8078219d9b
+      abi: 15
+      provenance: github-digest
+  - id: pod
+    repo: tree-sitter-perl/tree-sitter-pod
+    version: 1.1.0
+    revision: ffbd7f3b7b68edaaa0532898953c627355cb1a1a
+    upstream_wasm:
+      tag: v1.1.0
+      url: https://github.com/tree-sitter-perl/tree-sitter-pod/releases/download/v1.1.0/tree-sitter-pod.wasm
+      sha256: 485a24dc68ca0905ff31ba2803c48a3d8865bfc465d920c461a86da2e735d673
+      abi: 15
+      provenance: github-digest
+  - id: poe_filter
+    repo: tree-sitter-grammars/tree-sitter-poe-filter
+    version: 0.4.0
+    revision: 7435c4d68ab61f6c313c8ed909e9f5af4a77a8e7
+    upstream_wasm:
+      tag: v0.4.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-poe-filter/releases/download/v0.4.0/tree-sitter-poe_filter.wasm
+      sha256: 917575ac76e593e9f797139dc74623db6d3599f5f3acfa4174106424caa238ed
+      abi: 14
+      provenance: github-digest
+  - id: postgres
+    repo: gmr/tree-sitter-postgres
+    version: 19.0.0
+    revision: 83c0cc2f4401d5e5944834a09d3f8c24184398fa
+    location: postgres
+    upstream_wasm:
+      tag: v19.0.0
+      url: https://github.com/gmr/tree-sitter-postgres/releases/download/v19.0.0/tree-sitter-postgres.wasm
+      sha256: 5147a8d6816424d3dc3527e824ff1579d392441a6de5b2ca54e35f2d0314413c
+      abi: 15
+      provenance: github-digest
+  - id: printf
+    repo: tree-sitter-grammars/tree-sitter-printf
+    version: 0.5.1
+    revision: ec4e5674573d5554fccb87a887c97d4aec489da7
+    upstream_wasm:
+      tag: v0.5.1
+      url: https://github.com/tree-sitter-grammars/tree-sitter-printf/releases/download/v0.5.1/tree-sitter-printf.wasm
+      sha256: 63b36c64338ddb324b2a34e0aa2d5068e96ea04fe1ab717b626216cc22d8a48d
+      abi: 15
+      provenance: github-digest
+  - id: properties
+    repo: tree-sitter-grammars/tree-sitter-properties
+    version: 0.3.0
+    revision: 579b62f5ad8d96c2bb331f07d1408c92767531d9
+    upstream_wasm:
+      tag: v0.3.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-properties/releases/download/v0.3.0/tree-sitter-properties.wasm
+      sha256: 817743f1f33c15e315f10a59595127813806bbf7104dc1974feaabb9e38da908
+      abi: 14
+      provenance: github-attestation
+      attested:
+        commit: 579b62f5ad8d96c2bb331f07d1408c92767531d9
+        signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: proto
+    repo: coder3101/tree-sitter-proto
+    version: 0.6.1
+    revision: 68a898a1715f1b0fce0d21ae6d1f4e24c60fcb2c
+    upstream_wasm:
+      tag: 0.6.1
+      url: https://github.com/coder3101/tree-sitter-proto/releases/download/0.6.1/tree-sitter-proto.wasm
+      sha256: 7a1a581d4f070a862ccc90c64b81fe4a17c40c292dbca22c373bd6ac21b5547f
       abi: 15
       provenance: github-digest
   - id: puppet
-    crate: tree-sitter-puppet
+    repo: tree-sitter-grammars/tree-sitter-puppet
     version: 1.3.0
+    revision: 15f192929b7d317f5914de2b4accd37b349182a6
     upstream_wasm:
       tag: v1.3.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-puppet/releases/download/v1.3.0/tree-sitter-puppet.wasm
@@ -323,9 +844,20 @@ grammars:
       attested:
         commit: 15f192929b7d317f5914de2b4accd37b349182a6
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: pymanifest
+    repo: tree-sitter-grammars/tree-sitter-pymanifest
+    version: 0.6.0
+    revision: debbdb83fe6356adc7261c41c69b45ba49c97294
+    upstream_wasm:
+      tag: v0.6.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-pymanifest/releases/download/v0.6.0/tree-sitter-pymanifest.wasm
+      sha256: 598a3a15069c8d1d591bd60301cd84634b39fc34ff354bec5cc194f60aeb26c3
+      abi: 14
+      provenance: github-digest
   - id: python
-    crate: tree-sitter-python
+    repo: tree-sitter/tree-sitter-python
     version: 0.25.0
+    revision: 293fdc02038ee2bf0e2e206711b69c90ac0d413f
     upstream_wasm:
       tag: v0.25.0
       url: https://github.com/tree-sitter/tree-sitter-python/releases/download/v0.25.0/tree-sitter-python.wasm
@@ -333,8 +865,9 @@ grammars:
       abi: 15
       provenance: github-digest
   - id: ql
-    crate: tree-sitter-ql
+    repo: tree-sitter/tree-sitter-ql
     version: 0.23.1
+    revision: 1fd627a4e8bff8c24c11987474bd33112bead857
     upstream_wasm:
       tag: v0.23.1
       url: https://github.com/tree-sitter/tree-sitter-ql/releases/download/v0.23.1/tree-sitter-ql.wasm
@@ -344,27 +877,60 @@ grammars:
       attested:
         commit: 1fd627a4e8bff8c24c11987474bd33112bead857
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: query
+    repo: tree-sitter-grammars/tree-sitter-query
+    version: 0.8.0
+    revision: a225e21d81201be77da58de614e2b7851735677a
+    upstream_wasm:
+      tag: v0.8.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-query/releases/download/v0.8.0/tree-sitter-query.wasm
+      sha256: c3458fa2de98b4470f3e650a43f7601c97a73eafc02cce553d7c430637f262b2
+      abi: 15
+      provenance: github-digest
   - id: r
-    crate: tree-sitter-r
+    repo: r-lib/tree-sitter-r
     version: 1.3.0
+    revision: 346d3707b8c9301f1051e8f6e32666e67529f7d2
     upstream_wasm:
       tag: v1.3.0
       url: https://github.com/r-lib/tree-sitter-r/releases/download/v1.3.0/tree-sitter-r.wasm
       sha256: 3e406e27cec05a60ba3281e2da021187200b83d152d9eb0dcf0a731cbfbcc28d
       abi: 14
       provenance: github-digest
+  - id: regex
+    repo: tree-sitter/tree-sitter-regex
+    version: 0.25.0
+    revision: b2ac15e27fce703d2f37a79ccd94a5c0cbe9720b
+    upstream_wasm:
+      tag: v0.25.0
+      url: https://github.com/tree-sitter/tree-sitter-regex/releases/download/v0.25.0/tree-sitter-regex.wasm
+      sha256: e63c28e3a023614e14f2086b0d818e190239ebe5b2fcce7e64a9940091d83a79
+      abi: 15
+      provenance: github-digest
   - id: requirements
-    crate: tree-sitter-requirements
+    repo: tree-sitter-grammars/tree-sitter-requirements
     version: 0.6.1
+    revision: 2c3bb291f497258ba417d052faa14a2dfee6d401
     upstream_wasm:
       tag: v0.6.1
       url: https://github.com/tree-sitter-grammars/tree-sitter-requirements/releases/download/v0.6.1/tree-sitter-requirements.wasm
       sha256: 35af73ba57bb324b588dc48ce7b788a5081e415cdd92062fda830eb3d14f3eb9
       abi: 15
       provenance: github-digest
+  - id: robot
+    repo: Hubro/tree-sitter-robot
+    version: 1.5.0
+    revision: 6bacedb56c9716e155b330f6e50084d7999f635e
+    upstream_wasm:
+      tag: v1.5.0
+      url: https://github.com/Hubro/tree-sitter-robot/releases/download/v1.5.0/tree-sitter-robot.wasm
+      sha256: 195bf36571df8d963c5c2a6b723bfdae41d72a1c10f74c0c726d114eacc715c7
+      abi: 15
+      provenance: github-digest
   - id: ruby
-    crate: tree-sitter-ruby
+    repo: tree-sitter/tree-sitter-ruby
     version: 0.23.1
+    revision: 71bd32fb7607035768799732addba884a37a6210
     upstream_wasm:
       tag: v0.23.1
       url: https://github.com/tree-sitter/tree-sitter-ruby/releases/download/v0.23.1/tree-sitter-ruby.wasm
@@ -375,26 +941,69 @@ grammars:
         commit: 71bd32fb7607035768799732addba884a37a6210
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: rust
-    crate: tree-sitter-rust
+    repo: tree-sitter/tree-sitter-rust
     version: 0.24.2
+    revision: 77a3747266f4d621d0757825e6b11edcbf991ca5
     upstream_wasm:
       tag: v0.24.2
       url: https://github.com/tree-sitter/tree-sitter-rust/releases/download/v0.24.2/tree-sitter-rust.wasm
       sha256: 24c89bd9252255e4aebbcbd7d2d308bd92c86dd95a130fdc80efa49577b8d738
       abi: 15
       provenance: github-digest
-  - id: scala
-    crate: tree-sitter-scala
-    version: 0.26.2
+  - id: sas
+    repo: ix-infrastructure/tree-sitter-sas
+    version: 0.4.2
+    revision: 975034cc87a74447bfd49e2f4d208716c37850f2
     upstream_wasm:
-      tag: v0.26.2
-      url: https://github.com/tree-sitter/tree-sitter-scala/releases/download/v0.26.2/tree-sitter-scala.wasm
-      sha256: 37d7fe5a91ca98941dc05493b0c05a0df0f36df5035890fa00b02497c68aaac3
+      tag: v0.4.2
+      url: https://github.com/ix-infrastructure/tree-sitter-sas/releases/download/v0.4.2/tree-sitter-sas.wasm
+      sha256: 5fbd711bbd1890dc5893cadb6bf5e7c0883901531b8b633e80575c5234b34be3
+      abi: 14
+      provenance: github-digest
+  - id: scala
+    repo: tree-sitter/tree-sitter-scala
+    version: 0.26.14
+    revision: c79c32802938e735c11877af1cff14a3ef88488e
+    upstream_wasm:
+      tag: v0.26.14
+      url: https://github.com/tree-sitter/tree-sitter-scala/releases/download/v0.26.14/tree-sitter-scala.wasm
+      sha256: ad2a586a7f8d0ef83b4d2d51bbb06ab1e79e509bc2c81c8accb78f25fa295f3b
+      abi: 15
+      provenance: github-digest
+  - id: snl
+    repo: minijackson/tree-sitter-snl
+    version: 0.2.1
+    revision: 846e2d6809ac5863a15b5494f20fd267c21221c8
+    upstream_wasm:
+      tag: v0.2.1
+      url: https://github.com/minijackson/tree-sitter-snl/releases/download/v0.2.1/tree-sitter-snl.wasm
+      sha256: 0cd03faa19d7ed2299be395ee3ef6b876b93baeafbd189030ff14690a45a0595
+      abi: 15
+      provenance: github-digest
+  - id: sourcepawn
+    repo: nilshelmig/tree-sitter-sourcepawn
+    version: 0.8.0
+    revision: d6c8a0801f3becf95cc232003b53c82f9267e8b7
+    upstream_wasm:
+      tag: v0.8.0
+      url: https://github.com/nilshelmig/tree-sitter-sourcepawn/releases/download/v0.8.0/tree-sitter-sourcepawn.wasm
+      sha256: 48b63d3d2f28a6a9754d4981e27000fedeee6dc6bcd40fef3e651d0e00c8b484
+      abi: 15
+      provenance: github-digest
+  - id: ssh_config
+    repo: tree-sitter-grammars/tree-sitter-ssh-config
+    version: 0.5.0
+    revision: b7db80ee4c8a29543904f14fb3ae3eb24f047925
+    upstream_wasm:
+      tag: v0.5.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-ssh-config/releases/download/v0.5.0/tree-sitter-ssh_config.wasm
+      sha256: e12cb3d2a80713d7a83d08dfb421827a276874fa10bde8065af7870e2c5da7b9
       abi: 15
       provenance: github-digest
   - id: starlark
-    crate: tree-sitter-starlark
+    repo: tree-sitter-grammars/tree-sitter-starlark
     version: 1.3.0
+    revision: a453dbf3ba433db0e5ec621a38a7e59d72e4dc69
     upstream_wasm:
       tag: v1.3.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-starlark/releases/download/v1.3.0/tree-sitter-starlark.wasm
@@ -405,18 +1014,97 @@ grammars:
         commit: a453dbf3ba433db0e5ec621a38a7e59d72e4dc69
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: swift
-    crate: tree-sitter-swift
+    repo: alex-pinkus/tree-sitter-swift
     version: 0.7.3
+    revision: b8b22bffbb3441780e6471665bacfb263741c86a
     upstream_wasm:
       tag: 0.7.3
       url: https://github.com/alex-pinkus/tree-sitter-swift/releases/download/0.7.3/tree-sitter-swift.wasm
       sha256: 0258a7ef17303a8079ffe0748b3583d59656b5c3e8653fca7b6451b3e6689eb2
       abi: 15
       provenance: github-digest
+  - id: systemverilog
+    repo: gmlarumbe/tree-sitter-systemverilog
+    version: 0.5.0
+    revision: 306458a919c0409e0ee53d5bf8731eb69915d7d1
+    upstream_wasm:
+      tag: v0.5.0
+      url: https://github.com/gmlarumbe/tree-sitter-systemverilog/releases/download/v0.5.0/tree-sitter-systemverilog.wasm
+      sha256: bdd8246dd326e174ec7904f391e472d9a8d5212b2e3eee9c8ec6f692dbdb0920
+      abi: 15
+      provenance: github-digest
+  - id: t32
+    repo: xasc/tree-sitter-t32
+    version: 10.0.0
+    revision: ee52a02aa28820bd01f448f056fa8a20a55ae254
+    upstream_wasm:
+      tag: v10.0.0
+      url: https://github.com/xasc/tree-sitter-t32/releases/download/v10.0.0/tree-sitter-t32.wasm
+      sha256: cbae0a1848c2b8b78b375f90a5ff0f4880e6ffeaab5598dedaab5256fe694604
+      abi: 15
+      provenance: github-digest
+  - id: teal
+    repo: euclidianAce/tree-sitter-teal
+    version: 0.1.0
+    revision: 05d276e737055e6f77a21335b7573c9d3c091e2f
+    upstream_wasm:
+      tag: v0.1.0
+      url: https://github.com/euclidianAce/tree-sitter-teal/releases/download/v0.1.0/tree-sitter-teal.wasm
+      sha256: 8bda1f9b97ebb9eeff4598e9f77080b82bff6e89a38e59eea992264ea7b6a4b4
+      abi: 15
+      provenance: github-attestation
+      attested:
+        commit: 05d276e737055e6f77a21335b7573c9d3c091e2f
+        signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: terraform
+    repo: tree-sitter-grammars/tree-sitter-hcl
+    version: 1.2.0
+    revision: fad991865fee927dd1de5e172fb3f08ac674d914
+    location: dialects/terraform
+    upstream_wasm:
+      tag: v1.2.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-hcl/releases/download/v1.2.0/tree-sitter-terraform.wasm
+      sha256: 59dbcbb0f08eb78b78f37510834559a48ce5c9d4866c978d62c6390796461cb5
+      abi: 15
+      provenance: github-digest
+  - id: test
+    repo: tree-sitter-grammars/tree-sitter-test
+    version: 0.3.0
+    revision: 66e286145ee4058f2df7d21a789c84342ebfa1b7
+    upstream_wasm:
+      tag: v0.3.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-test/releases/download/v0.3.0/tree-sitter-test.wasm
+      sha256: 2330be1c868fefe3e7bdd2330dff2d8dbb21ceff2ba185a6fa5a6513e6152f5f
+      abi: 15
+      provenance: github-digest
+  - id: toml
+    repo: tree-sitter-grammars/tree-sitter-toml
+    version: 0.7.0
+    revision: 64b56832c2cffe41758f28e05c756a3a98d16f41
+    upstream_wasm:
+      tag: v0.7.0
+      url: https://github.com/tree-sitter-grammars/tree-sitter-toml/releases/download/v0.7.0/tree-sitter-toml.wasm
+      sha256: 1ac6a83826c35a68857f8325e00c78f6bcbef4eb6db3931a6cf3041f76e5e09f
+      abi: 14
+      provenance: github-attestation
+      attested:
+        commit: 64b56832c2cffe41758f28e05c756a3a98d16f41
+        signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: tql
+    repo: tenzir/tree-sitter-tql
+    version: 1.5.2
+    revision: ee34f433e42dfe9222b26c9b75172fee18f8dfac
+    upstream_wasm:
+      tag: v1.5.2
+      url: https://github.com/tenzir/tree-sitter-tql/releases/download/v1.5.2/tree-sitter-tql.wasm
+      sha256: 8fa335f174da55953777515b7e09b1347c6ddac6e79b0c09a56ef598397956bf
+      abi: 15
+      provenance: github-digest
   - id: tsx
-    crate: tree-sitter-typescript
+    repo: tree-sitter/tree-sitter-typescript
     version: 0.23.2
-    path: tsx
+    revision: f975a621f4e7f532fe322e13c4f79495e0a7b2e7
+    location: tsx
     inherit_queries:
       - javascript
     upstream_wasm:
@@ -429,9 +1117,10 @@ grammars:
         commit: f975a621f4e7f532fe322e13c4f79495e0a7b2e7
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: typescript
-    crate: tree-sitter-typescript
+    repo: tree-sitter/tree-sitter-typescript
     version: 0.23.2
-    path: typescript
+    revision: f975a621f4e7f532fe322e13c4f79495e0a7b2e7
+    location: typescript
     inherit_queries:
       - javascript
     upstream_wasm:
@@ -443,18 +1132,93 @@ grammars:
       attested:
         commit: f975a621f4e7f532fe322e13c4f79495e0a7b2e7
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: unison
+    repo: kylegoetz/tree-sitter-unison
+    version: 2.1.3
+    revision: 873e599faaba40a69b8f9507f90bcfa0ae0bbe26
+    upstream_wasm:
+      tag: 2.1.3
+      url: https://github.com/kylegoetz/tree-sitter-unison/releases/download/2.1.3/tree-sitter-unison.wasm
+      sha256: 1c19b035d277c607eb3173cf6d520642b5029dce16b0adfe270abd8f0e83da8f
+      abi: 15
+      provenance: github-digest
+  - id: varlink
+    repo: bachorp/tree-sitter-varlink
+    version: 0.6.1
+    revision: 49c5cd8922f2707711d0ea127f1c5f4583bda493
+    upstream_wasm:
+      tag: 0.6.1
+      url: https://github.com/bachorp/tree-sitter-varlink/releases/download/0.6.1/tree-sitter-varlink.wasm
+      sha256: 7db70ac16202ea57b2583c2f60f23a2b2868556163409e5b9ef1035e821a5003
+      abi: 15
+      provenance: github-digest
+  - id: verilog
+    repo: tree-sitter/tree-sitter-verilog
+    version: 1.0.3
+    revision: 521b535e41a5acd2c6539a922d4649bbe8275110
+    upstream_wasm:
+      tag: v1.0.3
+      url: https://github.com/tree-sitter/tree-sitter-verilog/releases/download/v1.0.3/tree-sitter-verilog.wasm
+      sha256: fd6d2b9785df8fb2966c184d491da3e043081ed5cce5b50de8d5879e639f8b00
+      abi: 14
+      provenance: github-attestation
+      attested:
+        commit: 521b535e41a5acd2c6539a922d4649bbe8275110
+        signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: vhdl
-    crate: tree-sitter-vhdl
+    repo: jpt13653903/tree-sitter-vhdl
+    version: 2.1.0
+    revision: 9227191efb27264fd10544936126a26cb21522da
+    upstream_wasm:
+      tag: v2.1.0
+      url: https://github.com/jpt13653903/tree-sitter-vhdl/releases/download/v2.1.0/tree-sitter-vhdl.wasm
+      sha256: 95d044d273156d32c8ebb1eda34d240e8def412273cb235a4d40d2479f19bc44
+      abi: 15
+      provenance: github-digest
+  - id: vim
+    repo: tree-sitter-grammars/tree-sitter-vim
+    version: 0.8.1
+    revision: 3092fcd99eb87bbd0fc434aa03650ba58bd5b43b
+    upstream_wasm:
+      tag: v0.8.1
+      url: https://github.com/tree-sitter-grammars/tree-sitter-vim/releases/download/v0.8.1/tree-sitter-vim.wasm
+      sha256: 93cc332cbd093d163ba3d3b7ff223eacc023e6f5135088018a1c5e86ca627bec
+      abi: 15
+      provenance: github-digest
+  - id: vimdoc
+    repo: neovim/tree-sitter-vimdoc
+    version: 4.0.2
+    revision: 1cf949678153b63a280dabff92567752563d65f4
+    upstream_wasm:
+      tag: v4.0.2
+      url: https://github.com/neovim/tree-sitter-vimdoc/releases/download/v4.0.2/tree-sitter-vimdoc.wasm
+      sha256: 40d8b924ca72beec8ab74da0b421d7bf2b83465a01242332416aca910970859e
+      abi: 15
+      provenance: github-digest
+  - id: wikitext
+    repo: wikimedia/tree-sitter-wikitext
+    version: 0.1.3
+    revision: 1b51879461f0a9bfe4b23966a0ccb5b93c1e883f
+    upstream_wasm:
+      tag: v0.1.3
+      url: https://github.com/wikimedia/tree-sitter-wikitext/releases/download/v0.1.3/tree-sitter-wikitext.wasm
+      sha256: b2265128d7b09428081e43e0de5f283cc0311220bfb9aff3758f44154c8a2d65
+      abi: 15
+      provenance: github-digest
+  - id: wit
+    repo: bytecodealliance/tree-sitter-wit
     version: 1.4.0
+    revision: da195e4e3a670187abdddee948a115dbe30ebc21
     upstream_wasm:
       tag: v1.4.0
-      url: https://github.com/jpt13653903/tree-sitter-vhdl/releases/download/v1.4.0/tree-sitter-vhdl.wasm
-      sha256: ef44941ba6e7da1f777addee7f48a90a7de1ef57e4b53e9e110de4f61c632a82
+      url: https://github.com/bytecodealliance/tree-sitter-wit/releases/download/v1.4.0/tree-sitter-wit.wasm
+      sha256: a88e897b9c746c83bd06c0e6ea3ab78507e8055e0d6828a3e4b43570f515dc42
       abi: 15
       provenance: github-digest
   - id: xcompose
-    crate: tree-sitter-xcompose
+    repo: tree-sitter-grammars/tree-sitter-xcompose
     version: 0.4.0
+    revision: a51d6366f041dbefec4da39a7eb3168a9b1cbc0e
     upstream_wasm:
       tag: v0.4.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-xcompose/releases/download/v0.4.0/tree-sitter-xcompose.wasm
@@ -462,9 +1226,10 @@ grammars:
       abi: 15
       provenance: github-digest
   - id: xml
-    crate: tree-sitter-xml
+    repo: tree-sitter-grammars/tree-sitter-xml
     version: 0.7.0
-    path: xml
+    revision: 4b64dd3a03ec002258d6268d712fd93716d6ab57
+    location: xml
     upstream_wasm:
       tag: v0.7.0
       url: https://github.com/tree-sitter-grammars/tree-sitter-xml/releases/download/v0.7.0/tree-sitter-xml.wasm
@@ -474,9 +1239,20 @@ grammars:
       attested:
         commit: 4b64dd3a03ec002258d6268d712fd93716d6ab57
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+  - id: xresources
+    repo: ValdezFOmar/tree-sitter-xresources
+    version: 1.0.0
+    revision: 47ae227de250d225015908586eb37d0722599deb
+    upstream_wasm:
+      tag: v1.0.0
+      url: https://github.com/ValdezFOmar/tree-sitter-xresources/releases/download/v1.0.0/tree-sitter-xresources.wasm
+      sha256: 7c2e85f809bc2ae48c72e1c0dbd51c649c26b365d11b3859f1bc42457b59f8f5
+      abi: 15
+      provenance: github-digest
   - id: yaml
-    crate: tree-sitter-yaml
+    repo: tree-sitter-grammars/tree-sitter-yaml
     version: 0.7.2
+    revision: 7708026449bed86239b1cd5bce6e3c34dbca6415
     upstream_wasm:
       tag: v0.7.2
       url: https://github.com/tree-sitter-grammars/tree-sitter-yaml/releases/download/v0.7.2/tree-sitter-yaml.wasm
@@ -484,8 +1260,9 @@ grammars:
       abi: 14
       provenance: github-digest
   - id: zig
-    crate: tree-sitter-zig
+    repo: tree-sitter-grammars/tree-sitter-zig
     version: 1.1.2
+    revision: b670c8df85a1568f498aa5c8cae42f51a90473c0
     upstream_wasm:
       tag: v1.1.2
       url: https://github.com/tree-sitter-grammars/tree-sitter-zig/releases/download/v1.1.2/tree-sitter-zig.wasm
@@ -496,11 +1273,12 @@ grammars:
         commit: b670c8df85a1568f498aa5c8cae42f51a90473c0
         signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
   - id: zsh
-    crate: tree-sitter-zsh
-    version: 0.63.4
+    repo: georgeharker/tree-sitter-zsh
+    version: 0.64.3
+    revision: 77eee01fa3226133e7ae49c2297de558ebb75df0
     upstream_wasm:
-      tag: v0.63.4
-      url: https://github.com/georgeharker/tree-sitter-zsh/releases/download/v0.63.4/tree-sitter-zsh.wasm
-      sha256: 9af20cee40a90c24b9f92af74f4101afb98a0431d26eefdd6d8dfb4496ae9e6b
+      tag: v0.64.3
+      url: https://github.com/georgeharker/tree-sitter-zsh/releases/download/v0.64.3/tree-sitter-zsh.wasm
+      sha256: 1ae4f8acd7b67468098f9f4c98cdace9536afa45d56e6c9853411e197f748217
       abi: 15
       provenance: github-digest

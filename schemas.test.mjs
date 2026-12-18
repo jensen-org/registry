@@ -21,7 +21,7 @@ test("the grammars schema accepts the published files and refuses a broken entry
   const check = validator();
   assert.deepEqual(check("grammars", "installableFile")(readYaml("grammars/grammars.yaml"), "grammars.yaml"), []);
   assert.deepEqual(check("grammars", "buildableFile")(readYaml("grammars/buildable.yaml"), "buildable.yaml"), []);
-  const broken = { schema_version: 1, grammars: [{ id: "x", version: "branch", source: { repo: "https://gitlab.com/a/b", revision: "main" }, queries: [] }] };
+  const broken = { schema_version: 1, grammars: [{ id: "x", version: "branch", source: { repo: "https://bitbucket.org/a/b", revision: "main" }, queries: [] }] };
   assert.ok(check("grammars", "buildableFile")(broken, "broken").length >= 3);
 });
 

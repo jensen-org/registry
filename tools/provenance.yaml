@@ -403,10 +403,6 @@ entries:
       active_env: exception:python-environment
       executable: exception:python-environment
   filetype:
-    c-sharp:
-      grammar: registry grammar sharing the repository of Helix grammar c-sharp
-    ocaml-interface:
-      grammar: registry grammar sharing the repository of Helix grammar ocaml-interface
     vue:
       embeds: exception:vue-embeds
     svelte:

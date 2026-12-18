@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import pMap from "p-map";
 import { join } from "node:path";
 import { BUILDABLE_FILE, trackBuildable } from "./buildable.mjs";
-import { builtEntry, loadLedger, recordFor } from "./built.mjs";
+import { BUILT_FILE, builtEntry, loadLedger, recordFor } from "./built.mjs";
 import { SOURCES_FILE, loadCatalog } from "./discover.mjs";
 import { latestParsersPin, refreshSources, requireCatalog } from "./refresh.mjs";
 import { collectQueries, composeQueries, pruneQueries } from "./queries.mjs";
@@ -50,6 +50,7 @@ export async function trackGrammars() {
   const entries = sources.grammars.map((grammar) => installableEntry(grammar, queries.get(grammar.id)));
   const sourceOnly = await trackBuildable({ catalog, installed: entries, gaps });
   const ledger = loadLedger();
+  writeText(BUILT_FILE, schemaHeader("grammars", "builtFile") + dump({ schema_version: SCHEMA_VERSION, grammars: ledger }));
   const built = sourceOnly.filter((entry) => recordFor(ledger, entry)).map((entry) => builtEntry(recordFor(ledger, entry), entry));
   const buildable = sourceOnly.filter((entry) => !recordFor(ledger, entry));
   const installable = [...entries, ...built].sort((a, b) => (a.id < b.id ? -1 : 1));

@@ -77,6 +77,8 @@ export function grammarResolver(helixGrammars, registry) {
   const repos = new Map(helixGrammars.map((grammar) => [grammar.name, repoOf(grammar.git)]));
   return (name) => {
     if (ids.has(name)) return { id: name, how: "name" };
+    const underscored = name.replaceAll("-", "_");
+    if (ids.has(underscored)) return { id: underscored, how: "name" };
     const found = byRepo.get(repos.get(name));
     if (found?.length === 1) return { id: found[0], how: "repository" };
     return undefined;

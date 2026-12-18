@@ -1,0 +1,33 @@
+; generated from node-types.json by registry.mjs
+(c_struct_def) @function
+(case) @branch
+(class_def) @function
+(conditional) @branch
+(elsif) @branch
+(enum_def) @function
+(fun_def) @function
+(if) @branch
+(if) @nesting
+(lib_def) @function
+(macro_def) @function
+(macro_elsif) @branch
+(macro_for) @loop
+(macro_for) @nesting
+(macro_if) @branch
+(macro_if) @nesting
+(macro_unless) @branch
+(macro_unless) @nesting
+(method_def) @function
+(module_def) @function
+(param_list [(alignof) (block_param) (class_type) (constant) (double_splat_param) (double_splat_type) (float) (fun_param) (generic_instance_type) (instance_alignof) (instance_sizeof) (integer) (named_tuple_type) (named_type) (nilable_type) (offsetof) (param) (pointer_type) (proc_type) (self) (sizeof) (splat) (splat_param) (splat_type) (static_array_type) (tuple_type) (typeof) (underscore) (union_type)] @parameter)
+(rescue) @branch
+(select) @nesting
+(struct_def) @function
+(union_def) @function
+(unless) @branch
+(unless) @nesting
+(until) @loop
+(until) @nesting
+(when) @branch
+(while) @loop
+(while) @nesting

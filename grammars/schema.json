@@ -75,7 +75,7 @@
           "additionalProperties": false,
           "required": ["repo", "revision"],
           "properties": {
-            "repo": { "type": "string", "pattern": "^https://github\\.com/[^/]+/[^/]+$" },
+            "repo": { "type": "string", "pattern": "^https://(github\\.com|codeberg\\.org|git\\.sr\\.ht)/[^/]+/[^/]+$|^https://gitlab\\.com/[^/]+(/[^/]+)+$" },
             "revision": { "$ref": "#/$defs/commit" },
             "location": { "type": "string" },
             "generate": { "const": true }

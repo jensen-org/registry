@@ -27,6 +27,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/adl/highlights.scm
         sha256: a804dd533cdac3e9e6ca71f7a58b0f6972bf795da2a248d02c3565bfd2fa2167
+    grammar: adl
   - id: agda
     language_id: agda
     file_types:
@@ -42,6 +43,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/alloy/highlights.scm
         sha256: 003347c879efbb54f65354e6d6c453d6933f9528d9a1dd2b419b477fb6c2cbe4
+    grammar: alloy
   - id: amber
     language_id: amber
     file_types:
@@ -51,6 +53,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/amber/highlights.scm
         sha256: 65414dc69ec27f3b2f49f073567fd9a34b4a8e2af96931f89a939303d808ad82
+    grammar: amber
   - id: astro
     language_id: astro
     file_types:
@@ -158,6 +161,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/basic/highlights.scm
         sha256: d0e3e8575196e2c79bb7dae00581f4b291c2b2b71c506dd3321c6320dcd88c9a
+    grammar: basic
   - id: bass
     language_id: bass
     file_types:
@@ -177,6 +181,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/batch/highlights.scm
         sha256: 0f1eded890fe8f5216f60923b49d876251c056421e4467c601b4009d60342a9c
+    grammar: batch
   - id: beancount
     language_id: beancount
     file_types:
@@ -197,6 +202,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/bibtex/highlights.scm
         sha256: 5688fa1bfadfbc5a33bb4b68069a0d35558ed4bedeac4bf1f134c7f1db135bd4
+    grammar: bibtex
   - id: bicep
     language_id: bicep
     file_types:
@@ -250,6 +256,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/blueprint/highlights.scm
         sha256: d211badf9f72af4fdaf9653fe34b15f6c41ed0be2a04f01dc6be87da7cac5f97
+    grammar: blueprint
   - id: bovex
     language_id: bovex
     file_types:
@@ -317,6 +324,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/caddyfile/highlights.scm
         sha256: 08d4d390bbb1d877d7ba28b70d944e1875d6dd69894633a81957945f5e67f90e
+    grammar: caddyfile
   - id: cairo
     language_id: cairo
     file_types:
@@ -342,6 +350,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/cel/highlights.scm
         sha256: e14aca60e3d357589b1d36d32caf4bccd5ff3d85c9478afcf823ac98a4a716e7
+    grammar: cel
   - id: chuck
     language_id: chuck
     globs:
@@ -349,6 +358,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/chuck/highlights.scm
         sha256: e0440125c09a7145d0a87637c8f7df1714d1f135e8c974f84085ea3c2e3e0501
+    grammar: chuck
   - id: circom
     language_id: circom
     file_types:
@@ -370,6 +380,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/clarity/highlights.scm
         sha256: fce4c3467790226e39468249816b00ee3f76ae6daee534c4404d64621171eefd
+    grammar: clarity
     markers:
       - Clarinet.toml
   - id: clojure
@@ -445,6 +456,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/common-lisp/highlights.scm
         sha256: 004027173837b4f7141fe362b17e393db520dba49701652b9bbf4f7a5198973b
+    grammar: commonlisp
   - id: concerto
     language_id: concerto
     file_types:
@@ -452,6 +464,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/concerto/highlights.scm
         sha256: 88dd025c7f1d34546012ef403bd1136c77bd7ce7e027b4885f68f7985a54d892
+    grammar: concerto
   - id: cpon
     language_id: cpon
     file_types:
@@ -519,6 +532,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/crystal/highlights.scm
         sha256: 839513f6c574c371d01c02494e2993718be675044c477a111d1ab5a91232c6a1
+    grammar: crystal
     markers:
       - shard.yml
       - shard.lock
@@ -561,6 +575,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/cylc/highlights.scm
         sha256: 9e62eaeeef6d6471e98597d127a66404a2f9f81004418ec1d2197df65ff2038a
+    grammar: cylc
   - id: cython
     language_id: cython
     file_types:
@@ -572,6 +587,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/cython/highlights.scm
         sha256: b60e97ea65e6c4ecfb9510f924ca2ef680eb8a70215167343f06587a3351d8f0
+    grammar: cython
     markers:
       - pyproject.toml
       - setup.py
@@ -608,6 +624,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/dbml/highlights.scm
         sha256: ac08b2408710625231188b3c39226ca6fcb9bc974ed07b12123978a0b989ee21
+    grammar: dbml
   - id: debian
     language_id: debian
     file_types:
@@ -630,6 +647,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/debian/highlights.scm
         sha256: 831049b92d4dfe6c99879cccdbd1ba493e6ac89f5209a8c8d447986ef6bbe5d3
+    grammar: debian
   - id: devicetree
     language_id: devicetree
     file_types:
@@ -640,6 +658,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/devicetree/highlights.scm
         sha256: f0df4cfdf45896bfab9b382f0757d1e98865e105cfd634c68303dcf487d73a6c
+    grammar: devicetree
   - id: dhall
     language_id: dhall
     file_types:
@@ -751,12 +770,14 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/doxyfile/highlights.scm
         sha256: e7a2222d37a8914897e31f0b521969ed971076fdac56dce9e052612460e719d8
+    grammar: doxyfile
   - id: drools
     language_id: drools
     file_types:
       - drl
     servers:
       - drools-lsp
+    grammar: drools
     markers:
       - pom.xml
       - .git
@@ -789,6 +810,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/dunstrc/highlights.scm
         sha256: d6c55579128f1aedea947ba5bbc2e0c17f84cb898dde50b5ad0db6eaab470c12
+    grammar: dunstrc
   - id: earthfile
     language_id: earthfile
     globs:
@@ -810,6 +832,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ebnf/highlights.scm
         sha256: dec260525ca0e437e769efeb61aed406775d74bd69ec62d49d5a5ca41a6a055a
+    grammar: ebnf
   - id: edoc
     language_id: edoc
     file_types:
@@ -818,6 +841,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/edoc/highlights.scm
         sha256: 4bbe1beeb05caeb63dce2425c9ab35f0b9205169c4753fb16a4f983fc23c2493
+    grammar: edoc
   - id: eex
     language_id: eex
     file_types:
@@ -825,6 +849,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/eex/highlights.scm
         sha256: e4ffc43f42de5371fb34a8d309587a1c6738ca601b1db690c7d14bc46352757f
+    grammar: eex
     markers:
       - mix.exs
       - mix.lock
@@ -837,6 +862,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/eiffel/highlights.scm
         sha256: df3fa44bb12e8e4026d04b91557042338e7339d667d2faefab8cdf0a68389c16
+    grammar: eiffel
   - id: ejs
     language_id: ejs
     file_types:
@@ -844,6 +870,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ejs/highlights.scm
         sha256: 3703e3da93b6e92e65bc1174c36a31ad5f07383133fc422cf6faab1d9be67737
+    grammar: embedded_template
   - id: elisp
     language_id: elisp
     file_types:
@@ -851,6 +878,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/elisp/highlights.scm
         sha256: 74251591d2a88ce7eeed013ecbc2fbaa0ebeca3e91348c8021db8a0ea5c15108
+    grammar: elisp
   - id: elixir
     language_id: elixir
     file_types:
@@ -903,6 +931,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/embedded-perl/highlights.scm
         sha256: 4ad4df1b2ef3b8efd902fea4702a32f540f38574284cfb76629b7220864aac76
+    grammar: embedded-perl
   - id: env
     language_id: env
     globs:
@@ -931,6 +960,7 @@ filetypes:
         sha256: 3703e3da93b6e92e65bc1174c36a31ad5f07383133fc422cf6faab1d9be67737
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/erb/highlights.scm
         sha256: 89f91ed5ddc935fc6db05d402f351fab8635cba0d6466a8f411fbfc78551a81f
+    grammar: embedded_template
   - id: erlang
     language_id: erlang
     file_types:
@@ -960,6 +990,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/esdl/highlights.scm
         sha256: 5079ebf13f88b95f82c14566d16dd133dfb87a7538818c3827fcdd05dc8fa8bf
+    grammar: esdl
     markers:
       - gel.toml
       - edgedb.toml
@@ -985,6 +1016,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/fga/highlights.scm
         sha256: 7d699bafc60006362f6656d942f6c411316cee73279dd4779f81343007de9af8
+    grammar: fga
   - id: fidl
     language_id: fidl
     file_types:
@@ -992,6 +1024,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/fidl/highlights.scm
         sha256: 30e374089a98924d2cea1239889d68a40b4e99e2ce359af612a68fa01ab97003
+    grammar: fidl
   - id: fish
     language_id: fish
     file_types:
@@ -1011,6 +1044,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/flatbuffers/highlights.scm
         sha256: 2f1ba76f0c89105ac6eb72ee3311110bf706e2db5ab38c3396e4c276b27c4135
+    grammar: flatbuffers
   - id: forth
     language_id: forth
     file_types:
@@ -1054,6 +1088,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/freebasic/highlights.scm
         sha256: da3b477ed44bedc8098cca09bf4d19a5874d44b8f0550f297f4fa4af99c38170
+    grammar: freebasic
   - id: fsharp
     language_id: fsharp
     file_types:
@@ -1076,6 +1111,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gas/highlights.scm
         sha256: c97b067c4d3f3c5033310ffe83e1d107ac474bc1a29468a1daf35a698230f77f
+    grammar: gas
   - id: gdscript
     language_id: gdscript
     file_types:
@@ -1097,6 +1133,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gemini/highlights.scm
         sha256: 58f365d3e833690dc497560d01e6691f79fc7246b19ba13d658680e97f04b821
+    grammar: gemini
   - id: gherkin
     language_id: gherkin
     file_types:
@@ -1106,6 +1143,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gherkin/highlights.scm
         sha256: a0897d99ff368b371375a13f4b7383ef6d627b458ef7f4598c102589c241e225
+    grammar: gherkin
   - id: ghostty
     language_id: ghostty
     file_types:
@@ -1117,6 +1155,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ghostty/highlights.scm
         sha256: 842c253cbdd37da2c8f56f64af54f125ec926892a9a6828796387f7ebb48c390
+    grammar: ghostty
   - id: git-attributes
     language_id: git-attributes
     globs:
@@ -1152,6 +1191,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/git-commit/highlights.scm
         sha256: 56cb0293b2e41086195c40495a2e3f0395d0d07e5ba74465f45bfe0ecd6350ad
+    grammar: gitcommit
   - id: git-config
     language_id: git-config
     file_types:
@@ -1168,6 +1208,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/git-config/highlights.scm
         sha256: e00f04ddcb19a8ad3a62f71d9fc1a182d55a9acd88c3f12623b8f7ebb2824521
+    grammar: git_config
   - id: git-ignore
     language_id: git-ignore
     globs:
@@ -1192,6 +1233,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/git-notes/highlights.scm
         sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
+    grammar: gitcommit
   - id: git-rebase
     language_id: git-rebase
     globs:
@@ -1199,6 +1241,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/git-rebase/highlights.scm
         sha256: 58e27b6a2dbee2295cb7a0fdf53b3658bc385dba9e9eeaeaf6568ed9b6596488
+    grammar: git_rebase
   - id: github-action
     language_id: github-action
     globs:
@@ -1242,6 +1285,7 @@ filetypes:
         sha256: a7559631007802d5ae93c652182844f2c5897514a91dc63d92413b548c89c59f
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gjs/highlights.scm
         sha256: b506300ad401fa3b2a168d706cd1796956b99bed709a1252d31d8e3a9e7e8e5d
+    grammar: glimmer-javascript
     markers:
       - package.json
       - ember-cli-build.js
@@ -1266,6 +1310,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/glimmer/highlights.scm
         sha256: cf1db00df21a14b3595b25a8ee3a28e5bc6dc935cb63682b33ca8b85d06c86e7
+    grammar: glimmer
     markers:
       - package.json
       - ember-cli-build.js
@@ -1333,6 +1378,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/godot-resource/highlights.scm
         sha256: bb668a6c805db64f536f981f35ec0a7ae650eca938b116deea9621484e08376b
+    grammar: godot_resource
     markers:
       - project.godot
   - id: gomod
@@ -1374,6 +1420,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gpr/highlights.scm
         sha256: 359597c6095726d3b1825c5f513afc0ce2a98789cb7cec1be4c16ce18b02fdc2
+    grammar: gpr
     markers:
       - alire.toml
   - id: graphql
@@ -1395,6 +1442,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gren/highlights.scm
         sha256: cb1fdf34f467d3c71b713788fe2f356a339e3a3342f685630bfb4f3ef887f5b9
+    grammar: gren
     markers:
       - gren.json
   - id: groovy
@@ -1429,6 +1477,7 @@ filetypes:
         sha256: a7559631007802d5ae93c652182844f2c5897514a91dc63d92413b548c89c59f
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gts/highlights.scm
         sha256: 7212e0b608619fd1b218d4182974e418e1c57cffbcd44ae02eeb987bdbf7d29f
+    grammar: glimmer-typescript
     markers:
       - package.json
       - ember-cli-build.js
@@ -1474,6 +1523,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/haskell-literate/highlights.scm
         sha256: bdaac0b0ac7fe0a11ec7285b8f624a8d06f5b5c6af587c392c5355002a154021
+    grammar: haskell-literate
     markers:
       - Setup.hs
       - stack.yaml
@@ -1486,6 +1536,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/haskell-persistent/highlights.scm
         sha256: 1b803946068ee505480282fb1deff4573e86fe0137c0a3ddc276789dc79df1d5
+    grammar: haskell_persistent
   - id: haxe
     language_id: haxe
     file_types:
@@ -1493,6 +1544,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/haxe/highlights.scm
         sha256: f168da0eba6916b2552b2dc4df0989d3ec44f0f48294ca012d653bf7e34b3b67
+    grammar: haxe
     markers:
       - haxelib.json
       - project.xml
@@ -1522,6 +1574,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/hdl/highlights.scm
         sha256: 3f49cf5246477d562279309ca97e9a2a2a38875756d73b7124a8b678fe7d13fd
+    grammar: hdl
   - id: heex
     language_id: heex
     file_types:
@@ -1562,6 +1615,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/hocon/highlights.scm
         sha256: 8ffe6e3919af083a22aacc87e3e596a8b007b3b2e81e9fd8b5bf3ecb12264ab8
+    grammar: hocon
   - id: hoon
     language_id: hoon
     file_types:
@@ -1577,6 +1631,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/hosts/highlights.scm
         sha256: d4bbf31db5b6f7f41e619cf0c7c0e2fc4b0179f51863284cbc15d5cb58e247db
+    grammar: hosts
   - id: html
     language_id: html
     file_types:
@@ -1643,6 +1698,7 @@ filetypes:
       - idr
     servers:
       - idris2-lsp
+    grammar: idris
   - id: iex
     language_id: iex
     file_types:
@@ -1650,6 +1706,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/iex/highlights.scm
         sha256: d66da93d46a89e5ad44f53ebf884076a6e607ca183cf5d9247f9e47d62b233d3
+    grammar: iex
   - id: ini
     language_id: ini
     file_types:
@@ -1679,6 +1736,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ini/highlights.scm
         sha256: b05dc75270bdfcf97940c413ffb23a200eca2e7855ef386773ca8505e69f300b
+    grammar: ini
   - id: ink
     language_id: ink
     file_types:
@@ -1686,6 +1744,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ink/highlights.scm
         sha256: b7aa5d9b571224f9edf81f09b1f1957f352b10fce55258074d063f45971e6b84
+    grammar: ink
   - id: inko
     language_id: inko
     file_types:
@@ -1707,6 +1766,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/janet/highlights.scm
         sha256: fe2de5ccff74feac8a43c84cd56ddec029d77d50a33ef2fc3d2c70ff915edba7
+    grammar: janet_simple
     markers:
       - project.janet
   - id: java
@@ -1770,6 +1830,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/jinja/highlights.scm
         sha256: 7e2a95c7eb832feb4196914eb9dabff1390b43472fbb7befbd6ced2a89fcbfb5
+    grammar: jinja2
   - id: jjconfig
     language_id: jjconfig
     globs:
@@ -1800,6 +1861,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/jjrevset/highlights.scm
         sha256: 887f822b0ed91686500c23bcf68e7287d03ab1a5ef1309bc2963af046c17b3b6
+    grammar: jjrevset
   - id: jjtemplate
     language_id: jjtemplate
     file_types:
@@ -1807,6 +1869,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/jjtemplate/highlights.scm
         sha256: dd2fd0e9eda7718b8238e388f24f079cf4c9839742410e2e5e07066cd31fdacc
+    grammar: jjtemplate
   - id: jq
     language_id: jq
     file_types:
@@ -1824,6 +1887,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/jsdoc/highlights.scm
         sha256: 033e2458b91ff90d7e7282557c22ceabe78ecf95c2a7709fa629af96b59a3ddc
+    grammar: jsdoc
   - id: json
     language_id: json
     file_types:
@@ -2018,6 +2082,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/klog/highlights.scm
         sha256: e4f697cbfb668023e4c7c982eecd8fb26c10b9c826aadb8085cc1cf82ae5f73d
+    grammar: klog
   - id: koka
     language_id: koka
     file_types:
@@ -2027,6 +2092,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/koka/highlights.scm
         sha256: 163c9c25e6163f7e026b85e91b7136650c76c2429f9c3e548d518c767b2cb364
+    grammar: koka
   - id: kotlin
     language_id: kotlin
     file_types:
@@ -2050,6 +2116,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/koto/highlights.scm
         sha256: 2c709aa2caeab9943ccbdc7d49e2ce2342642ca4b630610723b06ff4b2d3aac0
+    grammar: koto
   - id: latex
     language_id: latex
     file_types:
@@ -2068,6 +2135,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/latex/highlights.scm
         sha256: 8ede2dcc3a18b961c834dbd43fb5b2c28d7c69431a91b407b56988d2f0ea137f
+    grammar: latex
   - id: ld
     language_id: ld
     file_types:
@@ -2075,6 +2143,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ld/highlights.scm
         sha256: 417f875ceed65f59e84f93123c88c115d239ccc7d614462dae0d2b5b68568577
+    grammar: ld
   - id: ldif
     language_id: ldif
     file_types:
@@ -2082,6 +2151,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ldif/highlights.scm
         sha256: 413514dbf5fca4e3195096cdf03efb5301dcbba456b15b310a9d17679a6b4bc1
+    grammar: ldif
   - id: lean
     language_id: lean
     file_types:
@@ -2091,6 +2161,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/lean/highlights.scm
         sha256: 3c75ec3d5631e6c4bcee853fb45129505f7a602a2f1502a2dccf0c2320425351
+    grammar: lean
     markers:
       - lakefile.lean
       - lakefile.toml
@@ -2115,6 +2186,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/less/highlights.scm
         sha256: 6b6fad4d318d5d878e8c3b744ef049ca0f0fdbbb6db3371c4d09ddb297626a40
+    grammar: less
   - id: llvm
     language_id: llvm
     file_types:
@@ -2122,6 +2194,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/llvm/highlights.scm
         sha256: 930d5719811278ba4d13237ddbea7589a20239adad7c9ece958da094583a418f
+    grammar: llvm
   - id: llvm-mir-yaml
     language_id: llvm-mir-yaml
     file_types:
@@ -2138,6 +2211,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/log/highlights.scm
         sha256: 3e953ba7534466dd0a3ba0130b866e07bdce7b4f69fd408b71057f94120d0765
+    grammar: log
   - id: lpf
     language_id: lpf
     file_types:
@@ -2145,6 +2219,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/lpf/highlights.scm
         sha256: f52820ca758e787e38e5f6fec2b7b6cd52474af93f63670a5245e972be82e7ef
+    grammar: lpf
   - id: lua
     language_id: lua
     file_types:
@@ -2191,6 +2266,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/mail/highlights.scm
         sha256: 8ec84a2079897fd823eae61ae637cc305412128a4499a95809a1389fc30e4605
+    grammar: mail
   - id: make
     language_id: make
     file_types:
@@ -2222,6 +2298,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/markdoc/highlights.scm
         sha256: 5436d616f8747db91de51f14a1c10b77abbbfceee25b8dffcfa5eaa6f69e0ad5
+    grammar: markdoc
   - id: markdown
     language_id: markdown
     file_types:
@@ -2297,6 +2374,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/metamath/highlights.scm
         sha256: 57773c3b67f51a18f19fba360a647506dbfed8d607ee31a2ecef2c33111b3b56
+    grammar: metamath
     markers:
       - set.mm
   - id: mint
@@ -2335,6 +2413,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/mojo/highlights.scm
         sha256: 0c7d9456c964504d8ef8ab411e37cdfcca93c43d4d24efb1af34a903c424e74b
+    grammar: mojo
     markers:
       - pixi.toml
       - pixi.lock
@@ -2348,6 +2427,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/moonbit/highlights.scm
         sha256: ba99f85a030d99ee8ab5ca61f9c9bf20a241dbcc81cb8df82929b9454760c398
+    grammar: moonbit
     markers:
       - moon.mod.json
   - id: move
@@ -2357,6 +2437,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/move/highlights.scm
         sha256: ba4533e1da9faa2ff0ca3e93b8cda1fe8832c24e0b87f6339679b35ee8df2910
+    grammar: move
     markers:
       - Move.toml
   - id: msbuild
@@ -2393,6 +2474,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/nearley/highlights.scm
         sha256: f8ac498e54781d034f5ba0e24baf7692498a8e0f3a575ce18b12f35fcf61c6c5
+    grammar: nearley
   - id: nestedtext
     language_id: nestedtext
     file_types:
@@ -2482,6 +2564,7 @@ filetypes:
         sha256: 7e2a95c7eb832feb4196914eb9dabff1390b43472fbb7befbd6ced2a89fcbfb5
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/nunjucks/highlights.scm
         sha256: 4afcbc695356b887f07fa3be223d5addd55591cc6ab7c28cd0e7d7ca7b87113e
+    grammar: jinja2
   - id: ocaml
     language_id: ocaml
     file_types:
@@ -2507,7 +2590,7 @@ filetypes:
         sha256: c4fe51ec2e29df5e0b58e0fb83b4d4d48abb83008206661b408d1ea547114bc4
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ocaml-interface/highlights.scm
         sha256: 3f84652d98726d6e943b156e53ecbb99d88a1bdd7356c415505b5637ce3ffe05
-    grammar: ocaml
+    grammar: ocaml_interface
   - id: odin
     language_id: odin
     file_types:
@@ -2531,6 +2614,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ohm/highlights.scm
         sha256: 7fe4c3b7f9e46e722111705586e7d9bd1f675aacb5133f31d1e41a71b7dc34de
+    grammar: ohm
   - id: opencl
     language_id: opencl
     file_types:
@@ -2540,6 +2624,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/opencl/highlights.scm
         sha256: e4c1e67b31d36d4e544f60db7056c796ec4f4455b39d350de8775623945f76e1
+    grammar: opencl
   - id: openscad
     language_id: openscad
     file_types:
@@ -2549,6 +2634,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/openscad/highlights.scm
         sha256: 2c3a7d0cbe27d2ca7a85155517dd466dec97e87541cd6f023da944065b1e6ddc
+    grammar: openscad
   - id: org
     language_id: org
     file_types:
@@ -2556,6 +2642,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/org/highlights.scm
         sha256: 4c10c09ab2f8fe15c56ed8129ebb6138d447f0ce7347ff3bcf14ad3fa216fdb2
+    grammar: org
   - id: p
     language_id: p
     file_types:
@@ -2563,6 +2650,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/p/highlights.scm
         sha256: 55bbe547197131c329f53a531113147eb40edfd8d4df74b362c2b0bd72476e22
+    grammar: p
   - id: pascal
     language_id: pascal
     file_types:
@@ -2606,6 +2694,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/penrose/highlights.scm
         sha256: ee3b99550c64159e8da724ec1263ca80b7fa97cf2d3fefdf7672b7cf40589c55
+    grammar: penrose
   - id: perl
     language_id: perl
     file_types:
@@ -2643,6 +2732,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/pest/highlights.scm
         sha256: 778e123fca67072f1e1e30ff7628ec6a4eebbd2deb5cd2062708a6054b0e1cd8
+    grammar: pest
   - id: php
     language_id: php
     file_types:
@@ -2675,6 +2765,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/picat/highlights.scm
         sha256: c866103fc3741b7850437029b9668f5fbcce7c71696bc00e0841464eafd2c2fc
+    grammar: picat
   - id: pip-requirements
     language_id: pip-requirements
     globs:
@@ -2738,6 +2829,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ponylang/highlights.scm
         sha256: c63a685cdaab7fe480aef685e861245524ac0e3df58c9dbd10c40e825c6bf9e9
+    grammar: ponylang
     markers:
       - corral.json
       - lock.json
@@ -2758,6 +2850,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/powershell/highlights.scm
         sha256: 4c108825ed6f07a400bca8f479b25c5bd48a6f40e0e3743f5fc581ff9549cbf3
+    grammar: powershell
   - id: prisma
     language_id: prisma
     file_types:
@@ -2782,6 +2875,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/prolog/highlights.scm
         sha256: 2488eb230d58c14521a3b3a076862b45a2d5e832387c034ee52d75fceefef586
+    grammar: prolog
   - id: properties
     language_id: properties
     file_types:
@@ -2790,6 +2884,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/properties/highlights.scm
         sha256: b96019e04d9b4fb511ca321aec9e74f9daf14de28dacf8aea51fcc03f01c5e8a
+    grammar: properties
   - id: protobuf
     language_id: protobuf
     file_types:
@@ -2809,6 +2904,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/proverif/highlights.scm
         sha256: 6c68f4abf212c6d99d190863d281a5acadae41b49f31987f83b08a1b5afd42a2
+    grammar: proverif
   - id: prql
     language_id: prql
     file_types:
@@ -2824,6 +2920,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ptx/highlights.scm
         sha256: b60392f97a1bb99f36ec07b92d029cc5fd3bcf73e9a36fd0a61bda9c8afbf6d0
+    grammar: ptx
   - id: pug
     language_id: pug
     file_types:
@@ -2933,6 +3030,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/quint/highlights.scm
         sha256: cd59a9b74d0cc17ad35ac3647c3dd0e7ee754566043cd11815be0e9e9f4300a1
+    grammar: quint
   - id: r
     language_id: r
     file_types:
@@ -2984,6 +3082,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/regex/highlights.scm
         sha256: fb4e6fa4fcfc8297714f2c79df84a2d850ff3c000a6a6dc0a80e794de6a87cfd
+    grammar: regex
   - id: rego
     language_id: rego
     file_types:
@@ -3015,6 +3114,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ripple/highlights.scm
         sha256: 90974284865450b05181444cd6e58c268b59ee524c6d8903ff22cceb415d796e
+    grammar: ripple
     markers:
       - package.json
   - id: rmarkdown
@@ -3051,6 +3151,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/robots.txt/highlights.scm
         sha256: 7811fd2c4e25eec4d7f7c42f116fa0c4b49db6a569c4121c6338fe1a6f5537d4
+    grammar: robots_txt
   - id: ron
     language_id: ron
     file_types:
@@ -3073,6 +3174,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/rpmspec/highlights.scm
         sha256: ff2a714ae5d6ec1b0a2c65767e0c01197c66adf2ad4a063ec7b55342560ebd88
+    grammar: rpmspec
   - id: rshtml
     language_id: rshtml
     globs:
@@ -3084,6 +3186,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/rshtml/highlights.scm
         sha256: 36663eba9941dbbf79e9dd726f88d4a4fa9cbcdbbb84d034a178cf54108641e2
+    grammar: rshtml
     markers:
       - Cargo.lock
       - Cargo.toml
@@ -3206,6 +3309,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/scfg/highlights.scm
         sha256: fb7b33c7918a665083289e265d6621a1df8f4fe6e1aacf9b67ee7ebf8556af56
+    grammar: scfg
   - id: scheme
     language_id: scheme
     file_types:
@@ -3237,6 +3341,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/sgf/highlights.scm
         sha256: 982909790132e68df2bc03047de629677d6ac20552c07af5c4ef85ffed1b7bd0
+    grammar: sgf
   - id: shellcheckrc
     language_id: shellcheckrc
     globs:
@@ -3245,6 +3350,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/shellcheckrc/highlights.scm
         sha256: c5bb10aee03294291ba0405a6e449657388dccc27cbadf83cdf6dd2697ab105b
+    grammar: shellcheckrc
   - id: slang
     language_id: slang
     file_types:
@@ -3274,6 +3380,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/slisp/highlights.scm
         sha256: 3dc29db7cd27e6f2edc074de06d35202ffc6eba762adc72761c775615862d140
+    grammar: slisp
   - id: smali
     language_id: smali
     file_types:
@@ -3307,6 +3414,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/sml/highlights.scm
         sha256: cbcedbb910671d10cb64490b7d902ab1e4a30bc37781cca6aa3a38768341ea23
+    grammar: sml
     markers:
       - millet.toml
   - id: snakemake
@@ -3352,6 +3460,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/sourcepawn/highlights.scm
         sha256: ab1a94ff5bb6de9933909c4410e05207a5c87aef58d43e7a5a4773883e626170
+    grammar: sourcepawn
   - id: spade
     language_id: spade
     file_types:
@@ -3361,6 +3470,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/spade/highlights.scm
         sha256: 050f08c350c7a18f1cb0ad5ff932cd7b42523ea3f73eca9ea181b5102d5ee991
+    grammar: spade
     markers:
       - swim.toml
   - id: spicedb
@@ -3370,6 +3480,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/spicedb/highlights.scm
         sha256: 265fae8e4ec155e4678ff9fd550cc2fc20e422f5b5f3cd213979d6085502a0db
+    grammar: spicedb
   - id: sql
     language_id: sql
     file_types:
@@ -3388,6 +3499,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/ssh_client_config/highlights.scm
         sha256: 7aa2939c8a4d9a908d5bd0e246e9ed55aabbeaf598a003213e8b11946a7d4904
+    grammar: ssh_client_config
   - id: starlark
     language_id: starlark
     file_types:
@@ -3421,6 +3533,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/strace/highlights.scm
         sha256: a659f978c302c3136adf546fd29a686d42b5fabeeb3829d4fd3c08e40ef1534d
+    grammar: strace
   - id: strictdoc
     language_id: strictdoc
     file_types:
@@ -3429,6 +3542,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/strictdoc/highlights.scm
         sha256: e90d9ee666af256ea45e4ac218fc30b170d9c06b9d78599a457658161cd24747
+    grammar: strictdoc
   - id: styx
     language_id: styx
     file_types:
@@ -3438,6 +3552,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/styx/highlights.scm
         sha256: 394361c567f750a89f5a2665fd8b11b2a2641aa9af2fabc9d08eeda6ccf9b5f0
+    grammar: styx
   - id: supercollider
     language_id: supercollider
     file_types:
@@ -3520,6 +3635,7 @@ filetypes:
         sha256: b05dc75270bdfcf97940c413ffb23a200eca2e7855ef386773ca8505e69f300b
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/systemd/highlights.scm
         sha256: cdf5dfd34b2914b378b87bccbed4089e124ee06b9e48888c3218a095f6c04290
+    grammar: ini
   - id: systemverilog
     language_id: systemverilog
     file_types:
@@ -3540,6 +3656,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/t32/highlights.scm
         sha256: 1ad312c2a96499c6a13cff5de6c1f24885a5df2df6cb8218e72a68e304785aeb
+    grammar: t32
   - id: tablegen
     language_id: tablegen
     file_types:
@@ -3555,6 +3672,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/tact/highlights.scm
         sha256: f6fb4e198712f8ef6f6eb03aca6acbd843160794c96fd3dfe0ab901f4d78a3e1
+    grammar: tact
   - id: task
     language_id: task
     file_types:
@@ -3562,6 +3680,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/task/highlights.scm
         sha256: 6ce9c3d5e8cd776eaca8bfc8495fab66523c5036c2e768a7663ecc4e0c3c6e92
+    grammar: task
   - id: tcl
     language_id: tcl
     file_types:
@@ -3622,6 +3741,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/textproto/highlights.scm
         sha256: c4abc96eebb2ee863a74c2643f8e0efd8f35eee1721b05f6b68f545f697d7da1
+    grammar: textproto
   - id: tfvars
     language_id: terraform-vars
     file_types:
@@ -3665,6 +3785,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/tlaplus/highlights.scm
         sha256: a4acb1719749836c4133773f8956381c28135b84694ab1ae739ded42878757e5
+    grammar: tlaplus
   - id: todotxt
     language_id: todotxt
     file_types:
@@ -3674,6 +3795,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/todotxt/highlights.scm
         sha256: b782bf09146218e2dc6950f66ac3dd40d4923b50d172d5458610379347d9053c
+    grammar: todotxt
   - id: tolk
     language_id: tolk
     file_types:
@@ -3681,6 +3803,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/tolk/highlights.scm
         sha256: c70c59a30d27e85d24681872708ee24a3c69efb3ab3e9a92c5c4636ecd708e3d
+    grammar: tolk
   - id: toml
     language_id: toml
     file_types:
@@ -3712,6 +3835,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/tql/highlights.scm
         sha256: 3e2848b8a60f472bb6f2ad870e04b2d68c0f80f58b01941833b57de8846f0e16
+    grammar: tql
   - id: tsq
     language_id: tsq
     globs:
@@ -3833,6 +3957,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/uxntal/highlights.scm
         sha256: bed0c3bc8cdd45bb86b9056d21f5c948088c5fffd7ba2ae7caa27dc05f0733e3
+    grammar: uxntal
   - id: v
     language_id: v
     file_types:
@@ -3871,6 +3996,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/varlink/highlights.scm
         sha256: f7e4e1305001639d842165cc04fd85f043cfd440ce79b8f36e12622235d78faf
+    grammar: varlink
   - id: vento
     language_id: vento
     file_types:
@@ -3889,6 +4015,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/verilog/highlights.scm
         sha256: 9f45036c557d854e7eecb331a769ebc14ebfb5415635dc7c14b48f1b966794f5
+    grammar: verilog
   - id: vhdl
     language_id: vhdl
     file_types:
@@ -3919,6 +4046,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/vim/highlights.scm
         sha256: 9d68fcef23efd929adacb819eb71297130ee6b02e71f9c0bb9529553ab309af0
+    grammar: vim
   - id: vue
     language_id: vue
     file_types:
@@ -3944,6 +4072,7 @@ filetypes:
         sha256: d0ac4a4205cb1a75a2c50cbcc0161ed325cc596b184487f83164eec980fe89ee
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/wast/highlights.scm
         sha256: 4de7e226938b03a01a7ac49eada1e9545c7ff561f49661c668b57716da9dd161
+    grammar: wast
   - id: wat
     language_id: wat
     file_types:
@@ -3953,6 +4082,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/wat/highlights.scm
         sha256: d0ac4a4205cb1a75a2c50cbcc0161ed325cc596b184487f83164eec980fe89ee
+    grammar: wat
   - id: webc
     language_id: webc
     file_types:
@@ -3972,6 +4102,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/werk/highlights.scm
         sha256: 2763204040adf41fdce521714edd9a29d68fa38d5ed18578e731bb2506acddd5
+    grammar: werk
   - id: wesl
     language_id: wesl
     file_types:
@@ -3979,6 +4110,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/wesl/highlights.scm
         sha256: 35ee74f36045efde64a29f58c5a9ec736f20275d5125dccc253d19955f05d744
+    grammar: wesl
   - id: wgsl
     language_id: wgsl
     file_types:
@@ -4003,6 +4135,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/wikitext/highlights.scm
         sha256: 2120b97acdb98bdfec3aafc2030589c3f3384d288494e2b6ff0e2ac42347d308
+    grammar: wikitext
   - id: wit
     language_id: wit
     file_types:
@@ -4032,6 +4165,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/wren/highlights.scm
         sha256: e7fc2aead59a3f9214c8a53f0406afbcbac3fd6bf2a65ede39274d8fc90e629e
+    grammar: wren
   - id: xit
     language_id: xit
     file_types:
@@ -4039,6 +4173,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/xit/highlights.scm
         sha256: 4356683b5b6db5708fa77166c8938f0a7744b284887cb45d4e7a977c0e196e04
+    grammar: xit
   - id: xml
     language_id: xml
     file_types:
@@ -4139,6 +4274,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/xtc/highlights.scm
         sha256: 09752d40fdc9ebeff43c8d5eafab3a484c44b3294c94d51f5d129508e183a53f
+    grammar: xtc
   - id: xwiki
     language_id: xwiki
     file_types:
@@ -4146,6 +4282,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/xwiki/highlights.scm
         sha256: cd4e4a73a845f74e3f47ff8bd5fb962f2fb19df5c04d9ccb8902967fd255abd6
+    grammar: xwiki
   - id: yaml
     language_id: yaml
     file_types:
@@ -4184,6 +4321,7 @@ filetypes:
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/yara/highlights.scm
         sha256: a82a4299bfb68a5ba922db4e82b64ee08c5bd6fe41f4f98c08a3944b91c20d32
+    grammar: yara
   - id: yuck
     language_id: yuck
     file_types:

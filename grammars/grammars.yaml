@@ -1,6 +1,28 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/schema.json#/$defs/installableFile
 schema_version: 1
 grammars:
+  - id: abl
+    version: 0.0.54
+    url: https://github.com/usagi-coffee/tree-sitter-abl/releases/download/v0.0.54/tree-sitter-abl.wasm
+    sha256: d8dac09ed0fee3246e1d18b177c58b6720d1b08b37f266ae6633a4468ee46a6e
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/abl-0.0.54/tags.scm
+        path: grammars/queries/abl-0.0.54/tags.scm
+        sha256: 884707c83c9f9e5c87ba2493805d00b8e59db0989c54e4ba49cddcdec85174fa
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/abl-0.0.54/metrics.scm
+        path: grammars/queries/abl-0.0.54/metrics.scm
+        sha256: d23422c38fbbaeeaff335506e3d01fa70baea5306f995578fd7fbda57ef8b799
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/abl-0.0.54/imports.scm
+        path: grammars/queries/abl-0.0.54/imports.scm
+        sha256: 243168a9a4ca4278d412d038159baa517bf80a1ef378457cf3394df2932fff08
+        generated: true
   - id: agda
     version: 1.3.3
     url: https://github.com/tree-sitter/tree-sitter-agda/releases/download/v1.3.3/tree-sitter-agda.wasm
@@ -17,6 +39,24 @@ grammars:
         path: grammars/queries/agda-1.3.3/imports.scm
         sha256: 476f8b01bf03e0ade28b67b717fdbbeccde2290ad9579c63db903acb4a57fedb
         generated: true
+  - id: al
+    version: 5.4.0
+    url: https://github.com/SShadowS/tree-sitter-al/releases/download/v5.4.0/tree-sitter-al.wasm
+    sha256: 644426540911ef46dab06ff7c3d7927b1544e0a2f18b5b2b47c9d7d86f669171
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/SShadowS/tree-sitter-al/88bb6871b60dcbead9853557f3da969250215f66/queries/tags.scm
+        sha256: 5a5902e67a9a3ff460f7b98edb8c8b41aaf289a9786369ea5e8ebdc515382204
+      - name: locals
+        url: https://raw.githubusercontent.com/SShadowS/tree-sitter-al/88bb6871b60dcbead9853557f3da969250215f66/queries/locals.scm
+        sha256: 064da90703493b304a38bc98bd90b2d9be771f5ac741c131316d9ecbba4cb0eb
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/al-5.4.0/metrics.scm
+        path: grammars/queries/al-5.4.0/metrics.scm
+        sha256: ced164dc57199d2f59b0b1da5658aa83653a3b143acbed8fee4264a874d95861
+        generated: true
   - id: arduino
     version: 0.24.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-arduino/releases/download/v0.24.0/tree-sitter-arduino.wasm
@@ -25,8 +65,7 @@ grammars:
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/arduino-0.24.0/tags.scm
-        path: grammars/queries/arduino-0.24.0/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-arduino/2f0c1223c50aa4b754136db544204c6fc99ffc77/queries/tags.scm
         sha256: b0b6a398deacca2273216379c6337238e6236662dcfb22e95d28b758f660d047
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/arduino-0.24.0/metrics.scm
@@ -77,86 +116,156 @@ grammars:
       commit: bff59884307c0ab009bd5e81afd9324b46a6c0f9
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
+      - name: locals
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-bicep/bff59884307c0ab009bd5e81afd9324b46a6c0f9/queries/locals.scm
+        sha256: 9099ae35ed38c97787c16271ec509474106e516ffaed856b16238fbb9e1eeb81
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-bicep/bff59884307c0ab009bd5e81afd9324b46a6c0f9/queries/injections.scm
+        sha256: 045f3bef40cc959c727d1b819f1ee505890d889a89ec4e5d552a09ef2ee0b2e2
       - name: tags
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bicep-1.1.0/tags.scm
         path: grammars/queries/bicep-1.1.0/tags.scm
         sha256: 756ffc047c7640581f9982c726fbd412f670cfecd8ce6e6ce0ae7a8d64484027
         generated: true
-      - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bicep-1.1.0/locals.scm
-        path: grammars/queries/bicep-1.1.0/locals.scm
-        sha256: 9099ae35ed38c97787c16271ec509474106e516ffaed856b16238fbb9e1eeb81
-      - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bicep-1.1.0/injections.scm
-        path: grammars/queries/bicep-1.1.0/injections.scm
-        sha256: 045f3bef40cc959c727d1b819f1ee505890d889a89ec4e5d552a09ef2ee0b2e2
       - name: imports
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bicep-1.1.0/imports.scm
         path: grammars/queries/bicep-1.1.0/imports.scm
         sha256: 048586c45cb16495389907e77dbb50ad003859dfe2c5dcdf16feadcb328a83f9
         generated: true
   - id: bpftrace
-    version: 0.5.0
-    url: https://github.com/sgruszka/tree-sitter-bpftrace/releases/download/v0.5.0/tree-sitter-bpftrace.wasm
-    sha256: 8a1909a82112affb1779c9854b0517565253899a429509561c39e2e2b95647cd
+    version: 0.6.1
+    url: https://github.com/sgruszka/tree-sitter-bpftrace/releases/download/v0.6.1/tree-sitter-bpftrace.wasm
+    sha256: 624a7d7152f8dfa8ed25be238f10f43fa2e70f59cce60a06293244694d403ee2
     provenance: github-digest
     abi: 15
     queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/sgruszka/tree-sitter-bpftrace/fbfd2612d3a8f56973672d978fe9facd7c33dbb4/queries/injections.scm
+        sha256: b660fba0c6beaa0158b2b7987e17a84f7cc5dc33b61be2cc93c407d06dcb8829
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bpftrace-0.5.0/tags.scm
-        path: grammars/queries/bpftrace-0.5.0/tags.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bpftrace-0.6.1/tags.scm
+        path: grammars/queries/bpftrace-0.6.1/tags.scm
         sha256: 8de841faafc4b34965267a5012b71ecc6b838c012a5261aa0bffbf10b8fea598
         generated: true
-      - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bpftrace-0.5.0/injections.scm
-        path: grammars/queries/bpftrace-0.5.0/injections.scm
-        sha256: da9c42e6f00200fe3a1fbbcecc67c114242db645a2ea0c2c327bd28e2a3e2d78
       - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bpftrace-0.5.0/imports.scm
-        path: grammars/queries/bpftrace-0.5.0/imports.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bpftrace-0.6.1/imports.scm
+        path: grammars/queries/bpftrace-0.6.1/imports.scm
         sha256: 82ec7a3d886279bec6416a60be9579e16f8b48c0cdd563b7ff0391480f1cd608
         generated: true
+  - id: bsl
+    version: 0.1.6
+    url: https://github.com/alkoleft/tree-sitter-bsl/releases/download/v0.1.6/tree-sitter-bsl.wasm
+    sha256: bc1550e398dda0b5c8c5bf25fdc412b8f8f9181c1c693f352adfa9b78797be33
+    provenance: github-digest
+    abi: 15
+    queries: []
   - id: c
-    version: 0.24.2
-    url: https://github.com/tree-sitter/tree-sitter-c/releases/download/v0.24.2/tree-sitter-c.wasm
-    sha256: 83e8d7902b9d7f8c7c5cd4bd9acb5c7eb5faf42c09f85546b183964d3b5f48f9
+    version: 0.24.3
+    url: https://github.com/tree-sitter-grammars/tree-sitter-c/releases/download/v0.24.3/tree-sitter-c.wasm
+    sha256: 8de56eec52b97e8bf3dd3fcf8fff004dda88c0d331b2d06dd2661eba0a610e5f
     provenance: github-digest
     abi: 15
     queries:
+      - name: locals
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-c/f3202ac4f1041e0b0a2b908147d5dd0e951da7b1/queries/locals.scm
+        sha256: b3ecf04dadb49555af03644686fb68c3ce3ccfd98af33f003371beb5a37652b0
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-c/f3202ac4f1041e0b0a2b908147d5dd0e951da7b1/queries/injections.scm
+        sha256: 496571d8af1ee16934245f69b5d39f897baa431251ef1f67048323c0dea637c0
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c-0.24.2/tags.scm
-        path: grammars/queries/c-0.24.2/tags.scm
-        sha256: 774ca67cfe23b0e0d1d3a4f01788049a822beb1311feee72b20a595a37be1e28
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c-0.24.3/tags.scm
+        path: grammars/queries/c-0.24.3/tags.scm
+        sha256: 2b0f2c4c66fbba4874f36e35cbd194920135c01d2d500f46ad5192797e7b5547
+        generated: true
       - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c-0.24.2/metrics.scm
-        path: grammars/queries/c-0.24.2/metrics.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c-0.24.3/metrics.scm
+        path: grammars/queries/c-0.24.3/metrics.scm
         sha256: da7d1bf51c39539a7cf7d3c41f5af8efdbdef18477dfe09c8d9ddeb5057e5f2d
         generated: true
       - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c-0.24.2/imports.scm
-        path: grammars/queries/c-0.24.2/imports.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c-0.24.3/imports.scm
+        path: grammars/queries/c-0.24.3/imports.scm
         sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
         generated: true
+  - id: c3
+    version: 0.13.1
+    url: https://github.com/c3lang/tree-sitter-c3/releases/download/v0.13.1/tree-sitter-c3.wasm
+    sha256: d37719622ffa2da265d64ea821e1762c6ccf19508367ce019915942f3418bf9f
+    provenance: github-digest
+    abi: 14
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/c3lang/tree-sitter-c3/a279a2fe3c3ed07b40ded315cf72de8a76236dae/queries/injections.scm
+        sha256: 54e69a34df675a26262747c95a30ef305097b7d452c99c7cfb9ce6bedf50afc5
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c3-0.13.1/tags.scm
+        path: grammars/queries/c3-0.13.1/tags.scm
+        sha256: ab1d22bea7558a1d44707f5d8bd4c620aaa526e6397e88154bc7d984aaeca38d
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c3-0.13.1/metrics.scm
+        path: grammars/queries/c3-0.13.1/metrics.scm
+        sha256: 194d1a02a6627f3ce8f419df7057b2e1e52657a35318855bb37b11faae2cb8ff
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c3-0.13.1/imports.scm
+        path: grammars/queries/c3-0.13.1/imports.scm
+        sha256: 9e5e0905343bd863e94f6329de876e8ce331fbe0e72b7b97776139b2e0f851b7
+        generated: true
   - id: c_sharp
-    version: 0.23.5
-    url: https://github.com/tree-sitter/tree-sitter-c-sharp/releases/download/v0.23.5/tree-sitter-c_sharp.wasm
-    sha256: 6f69e1cae44e1c32c1eccc170dc5a9778fb94ff716f71113fe1f8c4299aa2f40
+    version: 0.24.0
+    url: https://github.com/tree-sitter/tree-sitter-c-sharp/releases/download/v0.24.0/tree-sitter-c_sharp.wasm
+    sha256: e137386fcdfc2562a058f8048c76ab77b0663a318cb62d8026cd4d2e94944231
     provenance: github-digest
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c_sharp-0.23.5/tags.scm
-        path: grammars/queries/c_sharp-0.23.5/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-c-sharp/d4bbe18103c3380c6454085e589d2610938da142/queries/tags.scm
         sha256: 4ed08da0162ecd48206ac34bebe7ea9757a8c7b617f6ad8f70c168d685d514fe
       - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c_sharp-0.23.5/metrics.scm
-        path: grammars/queries/c_sharp-0.23.5/metrics.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c_sharp-0.24.0/metrics.scm
+        path: grammars/queries/c_sharp-0.24.0/metrics.scm
         sha256: 4c0c8b837d82ec0694278b01133daaff924865bf7908bb3106787d35f5a37176
         generated: true
       - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c_sharp-0.23.5/imports.scm
-        path: grammars/queries/c_sharp-0.23.5/imports.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/c_sharp-0.24.0/imports.scm
+        path: grammars/queries/c_sharp-0.24.0/imports.scm
         sha256: 6fdb0f02b448d5bb2d9cae18254f99f16af6b3ac7a850507841a2118f4445151
+        generated: true
+  - id: cedar
+    version: 0.12.0
+    url: https://github.com/SwornSystems/tree-sitter-cedar/releases/download/v0.12.0/tree-sitter-cedar.wasm
+    sha256: f6e7eb1c6a1e70f805d4f510c824760a84b78321a239b8bc5ca7868aec839636
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/SwornSystems/tree-sitter-cedar/112e886c976951095b43ad91929269f9c1cca17d/cedar/queries/tags.scm
+        sha256: e304ff7715b1a005e9548075270d1bc247e1955f96cece217e6911bad599fe67
+  - id: cedarschema
+    version: 0.12.0
+    url: https://github.com/SwornSystems/tree-sitter-cedar/releases/download/v0.12.0/tree-sitter-cedarschema.wasm
+    sha256: ee6388a8251b4b0d021db95a12722325d891b1c6ac6e157f954c78d22b1ddddc
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/SwornSystems/tree-sitter-cedar/112e886c976951095b43ad91929269f9c1cca17d/cedarschema/queries/tags.scm
+        sha256: db75f39f206765e741696c192473716cc5627bd6408fe8e05fe1a50a06a54e30
+  - id: chatito
+    version: 0.5.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-chatito/releases/download/v0.5.0/tree-sitter-chatito.wasm
+    sha256: 55446cb3ed40cf8ab9855ce45f0f4aef628bf7f08bd5b582324bb1b24a9f64fe
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-chatito/a313833632f5cd500828b81ca3c1993fee4a3802/queries/tags.scm
+        sha256: 1be798ca8b4acaac8ed7c4c4432abd4fc0ee96540f8695d72702cf8692ae6d87
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/chatito-0.5.0/metrics.scm
+        path: grammars/queries/chatito-0.5.0/metrics.scm
+        sha256: 58e6c919c10ff9dd671e4f20dd7aefb8b738422ef1455b3865aee85f9876046e
         generated: true
   - id: cpp
     version: 0.23.4
@@ -169,12 +278,10 @@ grammars:
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cpp-0.23.4/tags.scm
-        path: grammars/queries/cpp-0.23.4/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-cpp/f41e1a044c8a84ea9fa8577fdd2eab92ec96de02/queries/tags.scm
         sha256: 029731ca946e32f919491d9f76c85a50e5deb5ad1934e37fd6849312c0d4a705
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cpp-0.23.4/injections.scm
-        path: grammars/queries/cpp-0.23.4/injections.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-cpp/f41e1a044c8a84ea9fa8577fdd2eab92ec96de02/queries/injections.scm
         sha256: 0791a308ef7c0a9e40b8415a2e9cee85b528a8bb21697e65c79872e8848dd972
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cpp-0.23.4/metrics.scm
@@ -198,6 +305,13 @@ grammars:
         path: grammars/queries/css-0.25.0/imports.scm
         sha256: a79453fb784ed28623929b096f2f14f3c480b6fbe2c691112f06d363b1a6f34c
         generated: true
+  - id: cst
+    version: 0.1.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-cst/releases/download/v0.1.0/tree-sitter-cst.wasm
+    sha256: e9665d2d59c9db9c68ee82831f157effa759aac9477c2dbab79c982b591823cb
+    provenance: github-digest
+    abi: 15
+    queries: []
   - id: cuda
     version: 0.21.2
     url: https://github.com/tree-sitter-grammars/tree-sitter-cuda/releases/download/v0.21.2/tree-sitter-cuda.wasm
@@ -220,6 +334,62 @@ grammars:
         path: grammars/queries/cuda-0.21.2/imports.scm
         sha256: d193fa7ff9a62ef8efb05da148b47b57aab1e9a1633866ec12a28f116a719149
         generated: true
+  - id: d2
+    version: 0.7.2
+    url: https://github.com/ravsii/tree-sitter-d2/releases/download/v0.7.2/tree-sitter-d2.wasm
+    sha256: 03be04a06d942d30e37e22660c955431b2f5b9da38e29dd82b9309c770021e16
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/ravsii/tree-sitter-d2/d552b17bf3e4c29b3f090a4a02f61ed2c4a67b3b/queries/injections.scm
+        sha256: 5d39dfaa9716ad7c04cd62b5f97f514ed748cf065008ff371eef00572349dc41
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/d2-0.7.2/tags.scm
+        path: grammars/queries/d2-0.7.2/tags.scm
+        sha256: 99402e64b3f692b1b0435f7e5623cece47b9a72ea35436aab8f4e6330ee4718a
+        generated: true
+  - id: desktop
+    version: 1.1.1
+    url: https://github.com/ValdezFOmar/tree-sitter-desktop/releases/download/v1.1.1/tree-sitter-desktop.wasm
+    sha256: 27bde0f475dcc98674ead15c60dffde7515cfdf35c633bd440ea1cc1e295704f
+    provenance: github-digest
+    abi: 15
+    queries: []
+  - id: devicetree
+    version: 0.15.0
+    url: https://github.com/joelspadin/tree-sitter-devicetree/releases/download/v0.15.0/tree-sitter-devicetree.wasm
+    sha256: 22bc4094fb07314e1fdcf8e2d2cc24814ff874b47f6fdd3f7702b56de5e65ad8
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/devicetree-0.15.0/tags.scm
+        path: grammars/queries/devicetree-0.15.0/tags.scm
+        sha256: 5f523d6cdcb4f432a2ffc0856917560c9a3c9534bdcc2bb32b7766dab93fde16
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/devicetree-0.15.0/imports.scm
+        path: grammars/queries/devicetree-0.15.0/imports.scm
+        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        generated: true
+  - id: diff
+    version: 0.2.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-diff/releases/download/v0.2.0/tree-sitter-diff.wasm
+    sha256: 81235a285f2964d33767cc76e9511c6694050b73a099afe4c3e401e5f87f9587
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-diff/ada384ac7bfc1307f32de474620120add29998fb/queries/injections.scm
+        sha256: d774d24e96d057485f621a5deab2bcd70f4637668110efde307b7632b565d263
+  - id: dotenv
+    version: 1.1.3
+    url: https://github.com/pnx/tree-sitter-dotenv/releases/download/v1.1.3/tree-sitter-dotenv.wasm
+    sha256: c71a0aeb9c5739f7f9b83c382b0d37befa860320570d2399bccc4c661e9cce24
+    provenance: github-digest
+    abi: 15
+    queries: []
   - id: dtd
     version: 0.7.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-xml/releases/download/v0.7.0/tree-sitter-dtd.wasm
@@ -230,6 +400,13 @@ grammars:
       commit: 4b64dd3a03ec002258d6268d712fd93716d6ab57
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries: []
+  - id: editorconfig
+    version: 2.0.0
+    url: https://github.com/ValdezFOmar/tree-sitter-editorconfig/releases/download/v2.0.0/tree-sitter-editorconfig.wasm
+    sha256: 308a658aaf7d3650ecfbb81daf75b290ec226625750763c7f00b2cea8fc77463
+    provenance: github-digest
+    abi: 15
+    queries: []
   - id: elixir
     version: 0.3.5
     url: https://github.com/elixir-lang/tree-sitter-elixir/releases/download/v0.3.5/tree-sitter-elixir.wasm
@@ -238,18 +415,134 @@ grammars:
     abi: 14
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/elixir-0.3.5/tags.scm
-        path: grammars/queries/elixir-0.3.5/tags.scm
+        url: https://raw.githubusercontent.com/elixir-lang/tree-sitter-elixir/e2d9e6e0e76b0c436fa48a0b8c32a031d0cbdf49/queries/tags.scm
         sha256: 5456eeebf3bfcd8d13cec8bb7638a258523ba2a0e6b8d799e51d27c11e679b49
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/elixir-0.3.5/injections.scm
-        path: grammars/queries/elixir-0.3.5/injections.scm
+        url: https://raw.githubusercontent.com/elixir-lang/tree-sitter-elixir/e2d9e6e0e76b0c436fa48a0b8c32a031d0cbdf49/queries/injections.scm
         sha256: baacf9c3d455584f072d18a7eb737f1bbdd56bcd67eb6d4add6bb0d33dd14683
       - name: imports
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/elixir-0.3.5/imports.scm
         path: grammars/queries/elixir-0.3.5/imports.scm
         sha256: e3ba66f63945ae2362df565f5172d12a13cb6b945af73c022b27fe89a5204c43
         generated: true
+  - id: embedded_template
+    version: 0.25.0
+    url: https://github.com/tree-sitter/tree-sitter-embedded-template/releases/download/v0.25.0/tree-sitter-embedded_template.wasm
+    sha256: d15bbf3cb90901d0372b5599761c7a1ada344a0f11573c173ace7042636a6174
+    provenance: github-digest
+    abi: 15
+    queries: []
+  - id: enforce
+    version: 0.4.1
+    url: https://github.com/simonvic/tree-sitter-enforce/releases/download/v0.4.1/tree-sitter-enforce.wasm
+    sha256: 1f6760a03126d5876f649305ca79378200389b1deede20477a05596604226769
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/simonvic/tree-sitter-enforce/f6daeccf744141c13b4a94c39d7de22307173735/queries/tags.scm
+        sha256: aa4b3627cc02b7f84b9ff3d42e54cf97dee1cb026438277673852cc9b930c593
+      - name: locals
+        url: https://raw.githubusercontent.com/simonvic/tree-sitter-enforce/f6daeccf744141c13b4a94c39d7de22307173735/queries/locals.scm
+        sha256: b7e88d14a062d34a43baf8a19c359c4db4b88a56361c282f69341e6b94b920cf
+      - name: injections
+        url: https://raw.githubusercontent.com/simonvic/tree-sitter-enforce/f6daeccf744141c13b4a94c39d7de22307173735/queries/injections.scm
+        sha256: 113fabede7ae1720a415bed074f4e373cb0cf4a978028bcf37d8f1b47f974286
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/enforce-0.4.1/metrics.scm
+        path: grammars/queries/enforce-0.4.1/metrics.scm
+        sha256: 4f972d1f894981bed522fd9d37f842016efeecbb391b39de81122ca92919d5a7
+        generated: true
+  - id: fsharp
+    version: 0.3.13
+    url: https://github.com/ionide/tree-sitter-fsharp/releases/download/0.3.13/tree-sitter-fsharp.wasm
+    sha256: 31e2c3fbe50f124ca1b56cf9ce6ae2313a44f34aca1be74b1aa659aed4b44f4c
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/ionide/tree-sitter-fsharp/12ed86cfef3ed8c7106a6e599dafe5de911d01b3/queries/tags.scm
+        sha256: f4d35a82e634f82279be24f149d2b39b61390aa77cae26bd022efa9782897228
+      - name: locals
+        url: https://raw.githubusercontent.com/ionide/tree-sitter-fsharp/12ed86cfef3ed8c7106a6e599dafe5de911d01b3/queries/locals.scm
+        sha256: 46f8d43ed4dc4f0cf681663ace2565472424258be9cfbe284a4810a3caba05ce
+      - name: injections
+        url: https://raw.githubusercontent.com/ionide/tree-sitter-fsharp/12ed86cfef3ed8c7106a6e599dafe5de911d01b3/queries/injections.scm
+        sha256: 12fd940546eab37406ca1a479db48dd0ce6115bd34e37759017181cfe96f5c69
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/fsharp-0.3.13/metrics.scm
+        path: grammars/queries/fsharp-0.3.13/metrics.scm
+        sha256: bbae4eb586fccacaa44e073f52e54916265cd57806f2db515b5bd790d7e482ba
+        generated: true
+  - id: fsharp_signature
+    version: 0.3.13
+    url: https://github.com/ionide/tree-sitter-fsharp/releases/download/0.3.13/tree-sitter-fsharp_signature.wasm
+    sha256: 372dc5ca0541b71a8ff7c4b66acbd96ec7219585867e7f7ea1f55328bbd48296
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/ionide/tree-sitter-fsharp/12ed86cfef3ed8c7106a6e599dafe5de911d01b3/fsharp_signature/queries/tags.scm
+        sha256: 2bbd6b1c4e8a273d1c86533803771aae770812c6225e42855bb7243d8b619623
+      - name: locals
+        url: https://raw.githubusercontent.com/ionide/tree-sitter-fsharp/12ed86cfef3ed8c7106a6e599dafe5de911d01b3/fsharp_signature/queries/locals.scm
+        sha256: 89015e7a7a78eca5ce71a2e80ed50dbfb9d5a381e27e266f2f6f0952cec206e1
+      - name: injections
+        url: https://raw.githubusercontent.com/ionide/tree-sitter-fsharp/12ed86cfef3ed8c7106a6e599dafe5de911d01b3/queries/injections.scm
+        sha256: 12fd940546eab37406ca1a479db48dd0ce6115bd34e37759017181cfe96f5c69
+  - id: gap
+    version: 0.3.1
+    url: https://github.com/gap-system/tree-sitter-gap/releases/download/v0.3.1/tree-sitter-gap.wasm
+    sha256: c17fa439c2b86e9356860f581e6ef053094faa9578effc1fc3b31a03f51f906b
+    provenance: github-attestation
+    abi: 14
+    attested:
+      commit: ea70c228dd1d3875aeb264bf99903dc9a696894f
+      signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/gap-system/tree-sitter-gap/ea70c228dd1d3875aeb264bf99903dc9a696894f/queries/tags.scm
+        sha256: 2a5caf7731b30765fd5cf65c4e041d245a0296404bb65db61cc7314d0c9bc27e
+      - name: locals
+        url: https://raw.githubusercontent.com/gap-system/tree-sitter-gap/ea70c228dd1d3875aeb264bf99903dc9a696894f/queries/locals.scm
+        sha256: 2e46e11282b558a839e6524d748979773139ab85d38c25ffbfe108f41bc2390b
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gap-0.3.1/metrics.scm
+        path: grammars/queries/gap-0.3.1/metrics.scm
+        sha256: 518b2fe26ba4b2507ccb7ce1b5ced970a3d23966eec447899405a190eedff091
+        generated: true
+  - id: gaptst
+    version: 0.4.2
+    url: https://github.com/gap-system/tree-sitter-gaptst/releases/download/v0.4.2/tree-sitter-gaptst.wasm
+    sha256: 46d3991fbf941be78de8babc5320399d459249fc1c2eca2f306a0df4657af932
+    provenance: github-attestation
+    abi: 14
+    attested:
+      commit: 69086d7627c03e1f4baf766bcef14c60d9e92331
+      signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/gap-system/tree-sitter-gaptst/69086d7627c03e1f4baf766bcef14c60d9e92331/queries/injections.scm
+        sha256: 4b06424c69076d02943bb6c6b0f4ae5f23db237211a20b1923e39aec52b3ce6f
+  - id: gcode
+    version: 0.1.1
+    url: https://github.com/ChocolateNao/tree-sitter-gcode/releases/download/v0.1.1/tree-sitter-gcode.wasm
+    sha256: 613d5c88e48ddaef3a5563bb1d2137a804b2ee98adb0079a19844b916cefb106
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gcode-0.1.1/metrics.scm
+        path: grammars/queries/gcode-0.1.1/metrics.scm
+        sha256: 092340b9b3fb1711afa489e5dac6fd64be2265a417da5e2efd26bf724eb063f6
+        generated: true
+  - id: git_rebase
+    version: 1.0.0
+    url: https://github.com/the-mikedavis/tree-sitter-git-rebase/releases/download/v1.0.0/tree-sitter-git_rebase.wasm
+    sha256: af8e7273d3c5a9e2472290161c091e494075d76f48eaa5ac7bb6a1184b162df6
+    provenance: github-digest
+    abi: 15
+    queries: []
   - id: go
     version: 0.25.0
     url: https://github.com/tree-sitter/tree-sitter-go/releases/download/v0.25.0/tree-sitter-go.wasm
@@ -258,8 +551,7 @@ grammars:
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/go-0.25.0/tags.scm
-        path: grammars/queries/go-0.25.0/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-go/1547678a9da59885853f5f5cc8a99cc203fa2e2c/queries/tags.scm
         sha256: d1a9b1f678fe0278b85054e2dc56a28ef26aa478b8c88fb2b0dd83cdcdb9db35
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/go-0.25.0/metrics.scm
@@ -271,6 +563,23 @@ grammars:
         path: grammars/queries/go-0.25.0/imports.scm
         sha256: 6a17e4ba707dc19e07aceaaf27052c866fcb2772ec18d91463e20ae95f3a7076
         generated: true
+  - id: groq
+    version: 1.0.0
+    url: https://github.com/ajrussellaudio/tree-sitter-groq/releases/download/v1.0.0/tree-sitter-groq.wasm
+    sha256: 10580c0907210d3bb70ad6471e3482636f7350fd2c8ead4395ad12988fe85fd9
+    provenance: github-digest
+    abi: 15
+    queries: []
+  - id: haml
+    version: 0.1.2
+    url: https://github.com/vitallium/tree-sitter-haml/releases/download/v0.1.2/tree-sitter-haml.wasm
+    sha256: 6b8a97a93daab3bb089aff68d7c294ab17ec5419f2564201a1223be402056dc3
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/vitallium/tree-sitter-haml/ef9d881dddfd8d2d3b07b3e4f74353142476edc1/queries/injections.scm
+        sha256: 6bd84fff1e74951d342bc638707ae6ba73d349727a300bf6e90a211431cb117c
   - id: haskell
     version: 0.24.1
     url: https://github.com/tree-sitter/tree-sitter-haskell/releases/download/v0.24.1/tree-sitter-haskell.wasm
@@ -279,18 +588,23 @@ grammars:
     abi: 15
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/haskell-0.24.1/locals.scm
-        path: grammars/queries/haskell-0.24.1/locals.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-haskell/97288e585b0bd44199720280d067fa35bacd81ff/queries/locals.scm
         sha256: bc584a6e978e99f2456a238dbe8560501fa065110df9541a8580794e199033c2
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/haskell-0.24.1/injections.scm
-        path: grammars/queries/haskell-0.24.1/injections.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-haskell/97288e585b0bd44199720280d067fa35bacd81ff/queries/injections.scm
         sha256: 156d5d5e67ff199cb768a7ce72eccacfbfd2de9701f7f8c44cb016a4cddfc04e
       - name: imports
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/haskell-0.24.1/imports.scm
         path: grammars/queries/haskell-0.24.1/imports.scm
         sha256: 5b13cd44b72bca4effb1546cebe167e542f59f094d27f8620443f4543dc10e8d
         generated: true
+  - id: hcl
+    version: 1.2.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-hcl/releases/download/v1.2.0/tree-sitter-hcl.wasm
+    sha256: 2f9acf63e7c263215f283e2cf0f4ebbb9bfa77f58e18fa42b91094be201372a7
+    provenance: github-digest
+    abi: 15
+    queries: []
   - id: html
     version: 0.23.2
     url: https://github.com/tree-sitter/tree-sitter-html/releases/download/v0.23.2/tree-sitter-html.wasm
@@ -302,9 +616,50 @@ grammars:
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/html-0.23.2/injections.scm
-        path: grammars/queries/html-0.23.2/injections.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-html/5a5ca8551a179998360b4a4ca2c0f366a35acc03/queries/injections.scm
         sha256: 6faa29537e952ee444aaa6ac00f72956d13f65616aade74bd665f5ac405f9c32
+  - id: hurl
+    version: 1.8.0
+    url: https://github.com/pfeiferj/tree-sitter-hurl/releases/download/v1.8.0/tree-sitter-hurl.wasm
+    sha256: 5c92d8449e95f024470de90ff116174dc977661d55ee584e10fb6a00960c8048
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/pfeiferj/tree-sitter-hurl/3343774c9dff87570dd5d5b90d5e92405678d1d5/queries/injections.scm
+        sha256: d0867a56135837148e53bbb48fcde3fef7d90f4f25b2b08c5da1b50e88cf831b
+  - id: hyprlang
+    version: 3.1.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-hyprlang/releases/download/v3.1.0/tree-sitter-hyprlang.wasm
+    sha256: 02f8c01b97f9c95613535a91228d299a40b98dad5d7556a3f2ee01ab97d4ab32
+    provenance: github-attestation
+    abi: 15
+    attested:
+      commit: d0441fd4b883ecc0e70140723a1cf5907992639a
+      signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+    queries:
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/hyprlang-3.1.0/imports.scm
+        path: grammars/queries/hyprlang-3.1.0/imports.scm
+        sha256: 09a44b38c103a582a8aab6204ca9adad1b7158740c0b9e3121d21c9ded7df8e7
+        generated: true
+  - id: inko
+    version: 0.9.0
+    url: https://github.com/inko-lang/tree-sitter-inko/releases/download/v0.9.0/tree-sitter-inko.wasm
+    sha256: 7c9a57611236e63258e578e5c911ea04454b941fe60af9c7950384c894d6bbaf
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/inko-0.9.0/metrics.scm
+        path: grammars/queries/inko-0.9.0/metrics.scm
+        sha256: 41df9cf64376c7d1540a8e2cdc9a12f68cbe5eb961076222d4517393241009fc
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/inko-0.9.0/imports.scm
+        path: grammars/queries/inko-0.9.0/imports.scm
+        sha256: 4828e4a530c7b71eb769812ebc1fa66e53332f93ec5ceb26fd128630bde62921
+        generated: true
   - id: java
     version: 0.23.5
     url: https://github.com/tree-sitter/tree-sitter-java/releases/download/v0.23.5/tree-sitter-java.wasm
@@ -316,8 +671,7 @@ grammars:
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/java-0.23.5/tags.scm
-        path: grammars/queries/java-0.23.5/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-java/94703d5a6bed02b98e438d7cad1136c01a60ba2c/queries/tags.scm
         sha256: bcb22147b8582d92743fc973864cefb894a4c12b3957f16f3d472b2ec7cd4c49
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/java-0.23.5/metrics.scm
@@ -329,6 +683,16 @@ grammars:
         path: grammars/queries/java-0.23.5/imports.scm
         sha256: 867b24025753361a7173d84c22b65c037fad791b6e811a97a7e2d97a9c5cb855
         generated: true
+  - id: javadoc
+    version: 0.3.1
+    url: https://github.com/rmuir/tree-sitter-javadoc/releases/download/v0.3.1/tree-sitter-javadoc.wasm
+    sha256: d2034e9efe2164fbebad9f8b4640e179338fe722480f0b85301959dfb29b858e
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/rmuir/tree-sitter-javadoc/e2f56b4d0df08f6ed5df8bae266f9e75b340a9ab/queries/injections.scm
+        sha256: 20ad60d2888f712c2c8df7e7a1e4be5b24ec3e7c55d5282bb19bd22740f3f221
   - id: javascript
     version: 0.25.0
     url: https://github.com/tree-sitter/tree-sitter-javascript/releases/download/v0.25.0/tree-sitter-javascript.wasm
@@ -337,16 +701,13 @@ grammars:
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/javascript-0.25.0/tags.scm
-        path: grammars/queries/javascript-0.25.0/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-javascript/44c892e0be055ac465d5eeddae6d3e194424e7de/queries/tags.scm
         sha256: 6ef988cce5a428a15b5460e3ee96f1478705f965fc6e848a91a18bfa6c6f0212
       - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/javascript-0.25.0/locals.scm
-        path: grammars/queries/javascript-0.25.0/locals.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-javascript/44c892e0be055ac465d5eeddae6d3e194424e7de/queries/locals.scm
         sha256: c1dd2cfa1400d397fa974208fc9edfe817be4a3c8b42bb99af5c8d193b1bb753
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/javascript-0.25.0/injections.scm
-        path: grammars/queries/javascript-0.25.0/injections.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-javascript/44c892e0be055ac465d5eeddae6d3e194424e7de/queries/injections.scm
         sha256: bea345407ce1f24bccf2b3c1a128acc14e19301327074285368586e793dcb86d
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/javascript-0.25.0/metrics.scm
@@ -358,6 +719,23 @@ grammars:
         path: grammars/queries/javascript-0.25.0/imports.scm
         sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
         generated: true
+  - id: jjdescription
+    version: 1.0.3
+    url: https://github.com/ribru17/tree-sitter-jjdescription/releases/download/v1.0.3/tree-sitter-jjdescription.wasm
+    sha256: cca32a617a62600916e048bc34b231873d3625de115bc9c75daf886b7bf49e1b
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/ribru17/tree-sitter-jjdescription/964941cff90d0556f46160bb018755943962c67f/queries/injections.scm
+        sha256: 85d44c01a87e46ded6076ac02d3238a246c5388601a955d540781e779180aae0
+  - id: jsdoc
+    version: 0.25.0
+    url: https://github.com/tree-sitter/tree-sitter-jsdoc/releases/download/v0.25.0/tree-sitter-jsdoc.wasm
+    sha256: 5530e630fd42424b1c026ec4b2b260ff1b73b78b7040239ac33d4be22a9b2271
+    provenance: github-digest
+    abi: 15
+    queries: []
   - id: json
     version: 0.24.8
     url: https://github.com/tree-sitter/tree-sitter-json/releases/download/v0.24.8/tree-sitter-json.wasm
@@ -369,24 +747,46 @@ grammars:
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries: []
   - id: julia
-    version: 0.23.1
-    url: https://github.com/tree-sitter/tree-sitter-julia/releases/download/v0.23.1/tree-sitter-julia.wasm
-    sha256: e0f52c36eadf0299e46fccd6715c760d35eaa3f09721bec38633da551ac9e781
-    provenance: github-attestation
-    abi: 14
-    attested:
-      commit: a8e1262997d5a45520a06cbe1b86c0737d507054
-      signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+    version: 0.25.0
+    url: https://github.com/tree-sitter/tree-sitter-julia/releases/download/v0.25.0/tree-sitter-julia.wasm
+    sha256: b20da9dc7d7334e2cae034ca4974dd09c94be8c0a524df1fc194b545bc2f49f5
+    provenance: github-digest
+    abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/julia-0.23.1/tags.scm
-        path: grammars/queries/julia-0.23.1/tags.scm
-        sha256: 35ed65cab89bda3f20620ba255f84b1cfa6e02ddf3eb7efea9ee347eb140e0ca
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/julia-0.25.0/tags.scm
+        path: grammars/queries/julia-0.25.0/tags.scm
+        sha256: 0ab6e6765267ce17ddd1b34c4bd96a7b7b71036a4c5efaa36710c6f31791ac6d
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/julia-0.25.0/metrics.scm
+        path: grammars/queries/julia-0.25.0/metrics.scm
+        sha256: 98915186c3351d09c6ab9a500f33289a8b90dfc25ccde1415c332b2f03e1ea98
         generated: true
       - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/julia-0.23.1/imports.scm
-        path: grammars/queries/julia-0.23.1/imports.scm
-        sha256: e506e933b2d31032607fe02a4be1e94563ca91632a5596b13a500cc9330658aa
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/julia-0.25.0/imports.scm
+        path: grammars/queries/julia-0.25.0/imports.scm
+        sha256: 1269a955804ac60a542097a7c664bc2e9f10d0d5f22fa8c825ab949f46ae33b6
+        generated: true
+  - id: kcl
+    version: 0.2.0
+    url: https://github.com/kcl-lang/tree-sitter-kcl/releases/download/v0.2.0/tree-sitter-kcl.wasm
+    sha256: 96afa59ba03900280e563e435a67be9a6abe2d49044ad6137f833ff42f192ca0
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/kcl-lang/tree-sitter-kcl/9d104d10d98fe8be2c7a04e8bd91008d59641cdf/queries/injections.scm
+        sha256: 75ce8ea5417fe741a6b3ce856c349a8326a4774c0c1b234ab94d311112498c47
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/kcl-0.2.0/metrics.scm
+        path: grammars/queries/kcl-0.2.0/metrics.scm
+        sha256: a1aee78e21a0a800c491d52c5c4843a07484a6ef8adbffd3d579183a632a4e19
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/kcl-0.2.0/imports.scm
+        path: grammars/queries/kcl-0.2.0/imports.scm
+        sha256: 58be326a0f691d87c1fa6fd8886a58b2a4e3d3b3dfb8372959362c188e4a14b4
         generated: true
   - id: kconfig
     version: 1.3.0
@@ -399,18 +799,29 @@ grammars:
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
       - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/kconfig-1.3.0/locals.scm
-        path: grammars/queries/kconfig-1.3.0/locals.scm
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-kconfig/9934ff456d867d0d0f98ef365a0de410ff4e6705/queries/locals.scm
         sha256: 434215d6d929742a1a0629658415d3079b3d10c55bb71d2572843f6b43aaa565
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/kconfig-1.3.0/injections.scm
-        path: grammars/queries/kconfig-1.3.0/injections.scm
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-kconfig/9934ff456d867d0d0f98ef365a0de410ff4e6705/queries/injections.scm
         sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
       - name: imports
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/kconfig-1.3.0/imports.scm
         path: grammars/queries/kconfig-1.3.0/imports.scm
         sha256: 09a44b38c103a582a8aab6204ca9adad1b7158740c0b9e3121d21c9ded7df8e7
         generated: true
+  - id: kdl
+    version: 2.0.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-kdl/releases/download/v2.0.0/tree-sitter-kdl.wasm
+    sha256: e3166919a4b6bee8ab7dcb6894166007e5cb90f58441ffd5b76fba873c156f45
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: locals
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-kdl/e8ff98a113e175b84b92ec2096820517c1e10a66/queries/locals.scm
+        sha256: d45f1d8e805a999f0da758bcdd350e6f8e74cc8054ec4f14ee3fd212cb21182e
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-kdl/e8ff98a113e175b84b92ec2096820517c1e10a66/queries/injections.scm
+        sha256: 16f035e86a00d97350eaeed7b54c59d7048bca71a2f22af9563c9e96672999dd
   - id: lua
     version: 0.5.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-lua/releases/download/v0.5.0/tree-sitter-lua.wasm
@@ -419,16 +830,13 @@ grammars:
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/lua-0.5.0/tags.scm
-        path: grammars/queries/lua-0.5.0/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-lua/10fe0054734eec83049514ea2e718b2a56acd0c9/queries/tags.scm
         sha256: fbe7ac23484845fe5ec15d40100f54d7a92e8b2788648414961bdbddaec9f976
       - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/lua-0.5.0/locals.scm
-        path: grammars/queries/lua-0.5.0/locals.scm
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-lua/10fe0054734eec83049514ea2e718b2a56acd0c9/queries/locals.scm
         sha256: 0a72d6880e9d8d6ef7715914d02ece1f08fb148eac715b195191030da8aedd2f
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/lua-0.5.0/injections.scm
-        path: grammars/queries/lua-0.5.0/injections.scm
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-lua/10fe0054734eec83049514ea2e718b2a56acd0c9/queries/injections.scm
         sha256: 74914a7e9801547dad61d5b348d7b2128e8d426d51cbabb19053b75763764d33
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/lua-0.5.0/metrics.scm
@@ -445,19 +853,17 @@ grammars:
       commit: a8914d6c1fc5131f8e1c13f769fa704c9f5eb02f
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
+      - name: locals
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-luau/a8914d6c1fc5131f8e1c13f769fa704c9f5eb02f/queries/locals.scm
+        sha256: e7b2693b5448b51aaf20fab392f9c5b3991d9fd1f530cdf7005e899affc39349
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-luau/a8914d6c1fc5131f8e1c13f769fa704c9f5eb02f/queries/injections.scm
+        sha256: 619068c2ffeb4a236e8358a885d8ed14e83c22af8356a8364963b48768d8d1fd
       - name: tags
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/luau-1.2.0/tags.scm
         path: grammars/queries/luau-1.2.0/tags.scm
         sha256: da1a6ae8fe52fc662988feef1a429fe789ab820e4c043b3e3e2f3a4e9dba8b78
         generated: true
-      - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/luau-1.2.0/locals.scm
-        path: grammars/queries/luau-1.2.0/locals.scm
-        sha256: e7b2693b5448b51aaf20fab392f9c5b3991d9fd1f530cdf7005e899affc39349
-      - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/luau-1.2.0/injections.scm
-        path: grammars/queries/luau-1.2.0/injections.scm
-        sha256: 619068c2ffeb4a236e8358a885d8ed14e83c22af8356a8364963b48768d8d1fd
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/luau-1.2.0/metrics.scm
         path: grammars/queries/luau-1.2.0/metrics.scm
@@ -481,9 +887,44 @@ grammars:
     abi: 15
     queries:
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/markdown-0.5.4/injections.scm
-        path: grammars/queries/markdown-0.5.4/injections.scm
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-markdown/41ff24a6c775492c543b09228aeb98d1cd2b3a0f/tree-sitter-markdown/queries/injections.scm
         sha256: 64b1a6006b40176d8db986cc41350e4f9b292fd06bfedb0abfcdb1fb989aca3e
+  - id: markdown_inline
+    version: 0.5.4
+    url: https://github.com/tree-sitter-grammars/tree-sitter-markdown/releases/download/v0.5.4/tree-sitter-markdown_inline.wasm
+    sha256: 62de423b11e6e6b6bb69f63be9acb51b945914a5039fd9b1da0ecaab7a39c6f3
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-markdown/41ff24a6c775492c543b09228aeb98d1cd2b3a0f/tree-sitter-markdown-inline/queries/injections.scm
+        sha256: 97bf17b9a973db8ee6868f543dd1eabdd81f19b8751a4fcf92db45f74462f4c5
+  - id: netlinx
+    version: 1.0.4
+    url: https://github.com/Norgate-AV/tree-sitter-netlinx/releases/download/v1.0.4/tree-sitter-netlinx.wasm
+    sha256: 080ab458ad5ef2ed64e354b105c22d422db358d42ea8c67165ccaa6dabeb6453
+    provenance: github-attestation
+    abi: 14
+    attested:
+      commit: 296c0e62cd507fc23cd1f1db06142f808483cf1a
+      signer: https://github.com/Norgate-AV/tree-sitter-netlinx/.github/workflows/release.yml@refs/tags/v1.0.4
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/Norgate-AV/tree-sitter-netlinx/296c0e62cd507fc23cd1f1db06142f808483cf1a/queries/tags.scm
+        sha256: dbc4124c208094db90a14de0ef18b53bf4857759bb01e7f95958622c0cc35c46
+      - name: locals
+        url: https://raw.githubusercontent.com/Norgate-AV/tree-sitter-netlinx/296c0e62cd507fc23cd1f1db06142f808483cf1a/queries/locals.scm
+        sha256: 8661550dbf331de2adf2457a19232d34ba1ae4e9af55b5fc3d834e1422d3b53a
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/netlinx-1.0.4/metrics.scm
+        path: grammars/queries/netlinx-1.0.4/metrics.scm
+        sha256: 22b9d2c4681776481e4cf0f3236a540ac160829da866cbd56f2e9ea7409496c8
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/netlinx-1.0.4/imports.scm
+        path: grammars/queries/netlinx-1.0.4/imports.scm
+        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        generated: true
   - id: objc
     version: 3.0.2
     url: https://github.com/tree-sitter-grammars/tree-sitter-objc/releases/download/v3.0.2/tree-sitter-objc.wasm
@@ -494,19 +935,17 @@ grammars:
       commit: 18802acf31d0b5c1c1d50bdbc9eb0e1636cab9ed
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
+      - name: locals
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-objc/18802acf31d0b5c1c1d50bdbc9eb0e1636cab9ed/queries/locals.scm
+        sha256: e721d3ecb16a6bb63c84329693d5756b63e1aa3d3732f03631921bfa0d13d536
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-objc/18802acf31d0b5c1c1d50bdbc9eb0e1636cab9ed/queries/injections.scm
+        sha256: 567f5dabcabdf8287bd92a073397aa0646aef97770fa57c0b357f0e64ddee16d
       - name: tags
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/objc-3.0.2/tags.scm
         path: grammars/queries/objc-3.0.2/tags.scm
         sha256: 21d89b8fb5cf5b43bfe7da7b80a87ec6da969f79e13ab4a373fb0e9f2d82b7fb
         generated: true
-      - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/objc-3.0.2/locals.scm
-        path: grammars/queries/objc-3.0.2/locals.scm
-        sha256: e721d3ecb16a6bb63c84329693d5756b63e1aa3d3732f03631921bfa0d13d536
-      - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/objc-3.0.2/injections.scm
-        path: grammars/queries/objc-3.0.2/injections.scm
-        sha256: 567f5dabcabdf8287bd92a073397aa0646aef97770fa57c0b357f0e64ddee16d
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/objc-3.0.2/metrics.scm
         path: grammars/queries/objc-3.0.2/metrics.scm
@@ -525,18 +964,44 @@ grammars:
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ocaml-0.26.0/tags.scm
-        path: grammars/queries/ocaml-0.26.0/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-ocaml/e3c9cf368f68bffd2f81188229aefa7b434eda65/queries/tags.scm
         sha256: bed0a869d8e842e9a5b4e84f0f4940293801b3791c21dcee8b9f73f67776a2d1
       - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ocaml-0.26.0/locals.scm
-        path: grammars/queries/ocaml-0.26.0/locals.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-ocaml/e3c9cf368f68bffd2f81188229aefa7b434eda65/queries/locals.scm
         sha256: 594e282fa69c85a54255e54f574c525c9400b8357db81c314ab4b93e59f49363
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ocaml-0.26.0/metrics.scm
         path: grammars/queries/ocaml-0.26.0/metrics.scm
         sha256: 60526dfd73bf74e658d34b4139f845b0c07eb7b068c3fdd292e46f8406c2990c
         generated: true
+  - id: ocaml_interface
+    version: 0.26.0
+    url: https://github.com/tree-sitter/tree-sitter-ocaml/releases/download/v0.26.0/tree-sitter-ocaml_interface.wasm
+    sha256: 3ce03850c36618e3530292372aae9156a45b5a923210a87c285539d7f13b0354
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-ocaml/e3c9cf368f68bffd2f81188229aefa7b434eda65/queries/tags.scm
+        sha256: bed0a869d8e842e9a5b4e84f0f4940293801b3791c21dcee8b9f73f67776a2d1
+      - name: locals
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-ocaml/e3c9cf368f68bffd2f81188229aefa7b434eda65/queries/locals.scm
+        sha256: 594e282fa69c85a54255e54f574c525c9400b8357db81c314ab4b93e59f49363
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ocaml_interface-0.26.0/metrics.scm
+        path: grammars/queries/ocaml_interface-0.26.0/metrics.scm
+        sha256: 60526dfd73bf74e658d34b4139f845b0c07eb7b068c3fdd292e46f8406c2990c
+        generated: true
+  - id: ocamllex
+    version: 0.25.0
+    url: https://github.com/314eter/tree-sitter-ocamllex/releases/download/v0.25.0/tree-sitter-ocamllex.wasm
+    sha256: 4a381cc45a2d093b374fb44c9bd616a7f8f77c8d36619feaa18e6ce40f96dd22
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/314eter/tree-sitter-ocamllex/33722b8be73079946a7c6dd9598e3f57956ed36d/queries/injections.scm
+        sha256: 98644c06a8a9bebdcf79826cbc7eeb36cdca666192dd74f2256881af080dbf91
   - id: odin
     version: 1.3.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-odin/releases/download/v1.3.0/tree-sitter-odin.wasm
@@ -547,19 +1012,17 @@ grammars:
       commit: e8adc739b78409a99f8c31313f0bb54cc538cf73
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
+      - name: locals
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-odin/e8adc739b78409a99f8c31313f0bb54cc538cf73/queries/locals.scm
+        sha256: ad56d1126c96a1e35add122c6de5a84328db365a59bf09458ebc873a734d7999
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-odin/e8adc739b78409a99f8c31313f0bb54cc538cf73/queries/injections.scm
+        sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
       - name: tags
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/odin-1.3.0/tags.scm
         path: grammars/queries/odin-1.3.0/tags.scm
         sha256: 73b36f6a8ade88eed008e0fdeb43e0559160ea8b678cc5f66e0bd545dba3014e
         generated: true
-      - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/odin-1.3.0/locals.scm
-        path: grammars/queries/odin-1.3.0/locals.scm
-        sha256: ad56d1126c96a1e35add122c6de5a84328db365a59bf09458ebc873a734d7999
-      - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/odin-1.3.0/injections.scm
-        path: grammars/queries/odin-1.3.0/injections.scm
-        sha256: 3f47510c9149ea88ed743161d7c5efeb31133a605eb3b3006d90adb6d63f3411
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/odin-1.3.0/metrics.scm
         path: grammars/queries/odin-1.3.0/metrics.scm
@@ -570,30 +1033,161 @@ grammars:
         path: grammars/queries/odin-1.3.0/imports.scm
         sha256: 86157a55aada0830007f2d76d9ac73113dad1abf7495dfdd8fdd1ac9d9b3be4d
         generated: true
+  - id: openscad
+    version: 0.6.2
+    url: https://github.com/openscad/tree-sitter-openscad/releases/download/v0.6.2/tree-sitter-openscad.wasm
+    sha256: ad3e76af7199bd068095cf21b01189f2d0c629908fa59cd17a1ddf1307abd825
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: locals
+        url: https://raw.githubusercontent.com/openscad/tree-sitter-openscad/2cc7d1abe20d5ee00db687fa25392ee18adfcf52/queries/locals.scm
+        sha256: 2172480b4eae6abdb6cf18e5fad619be0197b4bc1ec8a43d7b26e2acc10ddf9d
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/openscad-0.6.2/tags.scm
+        path: grammars/queries/openscad-0.6.2/tags.scm
+        sha256: 070c3b446ccb92fe8d13601bbb2a381fceda98a0c4ee2477a167b9376cd2b5cc
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/openscad-0.6.2/metrics.scm
+        path: grammars/queries/openscad-0.6.2/metrics.scm
+        sha256: 80ee1d4e08d17e9d6d26fc74e3b200a74119df8f47ba7f65ab93c3ec95018e0d
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/openscad-0.6.2/imports.scm
+        path: grammars/queries/openscad-0.6.2/imports.scm
+        sha256: 62cbed3b8ea2105c7d7031a95e402a2a699d54872846fd044c9bc55f4b3de4ba
+        generated: true
+  - id: perl
+    version: 2.1.3
+    url: https://github.com/tree-sitter-perl/tree-sitter-perl/releases/download/v2.1.3/tree-sitter-perl.wasm
+    sha256: 7c5020d7da79ec2f52564ca539f18a1bd0a3bb8fc3145dbc54e2d1f7471c4df8
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-perl/tree-sitter-perl/958801eabfa4c0e4e5d7fc618d76836b65ef43a9/queries/injections.scm
+        sha256: 2d24932020a5c058c4ef456ed4516c5764909e7d40472bb345c4de11af4a5054
   - id: php
-    version: 0.24.2
-    url: https://github.com/tree-sitter/tree-sitter-php/releases/download/v0.24.2/tree-sitter-php.wasm
-    sha256: d4df6a6ff08c87c3ec4f9cbb785fe09998a0cb570e03f57d7b19b3acfb146aa7
+    version: 0.25.2
+    url: https://github.com/tree-sitter/tree-sitter-php/releases/download/v0.25.2/tree-sitter-php.wasm
+    sha256: 481279390e8643a5072d86662c393961102ee97f69feaedf34082a3a88f223ec
     provenance: github-digest
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/php-0.24.2/tags.scm
-        path: grammars/queries/php-0.24.2/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-php/c1e13490bd656b8869cd47e6f74997ed46750a08/queries/tags.scm
         sha256: 4ac5e30f99f3abe5417dcb42219e0790c66f9b4bb3be071bc60160dd012f3cd8
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/php-0.24.2/injections.scm
-        path: grammars/queries/php-0.24.2/injections.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-php/c1e13490bd656b8869cd47e6f74997ed46750a08/queries/injections.scm
         sha256: 8ea6bcf32f19a43cb102fb962d8fa9395a51d08102c0a4495b61a923887fc5cd
       - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/php-0.24.2/metrics.scm
-        path: grammars/queries/php-0.24.2/metrics.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/php-0.25.2/metrics.scm
+        path: grammars/queries/php-0.25.2/metrics.scm
         sha256: 418a12590253e3ff4c1f353098424094347249b64c593d7c6a607d58953aa9eb
         generated: true
       - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/php-0.24.2/imports.scm
-        path: grammars/queries/php-0.24.2/imports.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/php-0.25.2/imports.scm
+        path: grammars/queries/php-0.25.2/imports.scm
         sha256: 318032e130524745e8e71d7269ff44bca9b1c4e2b697b5cf5964b7a19b537586
+        generated: true
+  - id: php_only
+    version: 0.25.2
+    url: https://github.com/tree-sitter/tree-sitter-php/releases/download/v0.25.2/tree-sitter-php_only.wasm
+    sha256: 39208f6b0dfd4ffa3609f651e3633fe0172e17a2a25a7ef83aa64bd1a20d5a53
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-php/c1e13490bd656b8869cd47e6f74997ed46750a08/queries/tags.scm
+        sha256: 4ac5e30f99f3abe5417dcb42219e0790c66f9b4bb3be071bc60160dd012f3cd8
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-php/c1e13490bd656b8869cd47e6f74997ed46750a08/queries/injections.scm
+        sha256: 8ea6bcf32f19a43cb102fb962d8fa9395a51d08102c0a4495b61a923887fc5cd
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/php_only-0.25.2/metrics.scm
+        path: grammars/queries/php_only-0.25.2/metrics.scm
+        sha256: 418a12590253e3ff4c1f353098424094347249b64c593d7c6a607d58953aa9eb
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/php_only-0.25.2/imports.scm
+        path: grammars/queries/php_only-0.25.2/imports.scm
+        sha256: 318032e130524745e8e71d7269ff44bca9b1c4e2b697b5cf5964b7a19b537586
+        generated: true
+  - id: picat
+    version: 0.1.0
+    url: https://github.com/DLR-FT/tree-sitter-picat/releases/download/v0.1.0/tree-sitter-picat.wasm
+    sha256: d00d2441ffce5c27eb8641bda8a224f3031a2acd9280e47963cdbd8078219d9b
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/DLR-FT/tree-sitter-picat/53003ab7f88e5cdc6e1ca6e75359f5428e0ea166/queries/tags.scm
+        sha256: 9f48cc65119dded0906254e59239f3279ef0cb4c6fd51dcbfef8f7741617b14e
+      - name: locals
+        url: https://raw.githubusercontent.com/DLR-FT/tree-sitter-picat/53003ab7f88e5cdc6e1ca6e75359f5428e0ea166/queries/locals.scm
+        sha256: dab09c7c211e114ef1f95d019477869526463960ee507ed645cacda3605d65d0
+  - id: pod
+    version: 1.1.0
+    url: https://github.com/tree-sitter-perl/tree-sitter-pod/releases/download/v1.1.0/tree-sitter-pod.wasm
+    sha256: 485a24dc68ca0905ff31ba2803c48a3d8865bfc465d920c461a86da2e735d673
+    provenance: github-digest
+    abi: 15
+    queries: []
+  - id: poe_filter
+    version: 0.4.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-poe-filter/releases/download/v0.4.0/tree-sitter-poe_filter.wasm
+    sha256: 917575ac76e593e9f797139dc74623db6d3599f5f3acfa4174106424caa238ed
+    provenance: github-digest
+    abi: 14
+    queries: []
+  - id: postgres
+    version: 19.0.0
+    url: https://github.com/gmr/tree-sitter-postgres/releases/download/v19.0.0/tree-sitter-postgres.wasm
+    sha256: 5147a8d6816424d3dc3527e824ff1579d392441a6de5b2ca54e35f2d0314413c
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/gmr/tree-sitter-postgres/83c0cc2f4401d5e5944834a09d3f8c24184398fa/postgres/queries/injections.scm
+        sha256: a254575b1dc0b841f352c0536b8ce3560cba4045190dc6b6798266493f014e38
+  - id: printf
+    version: 0.5.1
+    url: https://github.com/tree-sitter-grammars/tree-sitter-printf/releases/download/v0.5.1/tree-sitter-printf.wasm
+    sha256: 63b36c64338ddb324b2a34e0aa2d5068e96ea04fe1ab717b626216cc22d8a48d
+    provenance: github-digest
+    abi: 15
+    queries: []
+  - id: properties
+    version: 0.3.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-properties/releases/download/v0.3.0/tree-sitter-properties.wasm
+    sha256: 817743f1f33c15e315f10a59595127813806bbf7104dc1974feaabb9e38da908
+    provenance: github-attestation
+    abi: 14
+    attested:
+      commit: 579b62f5ad8d96c2bb331f07d1408c92767531d9
+      signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-properties/579b62f5ad8d96c2bb331f07d1408c92767531d9/queries/tags.scm
+        sha256: 47a165c1092ec9f42a8bcf667869593f8604bfb8a49c3cb9d7ff12cbddacf4b9
+  - id: proto
+    version: 0.6.1
+    url: https://github.com/coder3101/tree-sitter-proto/releases/download/0.6.1/tree-sitter-proto.wasm
+    sha256: 7a1a581d4f070a862ccc90c64b81fe4a17c40c292dbca22c373bd6ac21b5547f
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/coder3101/tree-sitter-proto/68a898a1715f1b0fce0d21ae6d1f4e24c60fcb2c/queries/tags.scm
+        sha256: 8338434113508e6dab3c0d60da1d6661890939f6282b0b236108443803b682eb
+      - name: injections
+        url: https://raw.githubusercontent.com/coder3101/tree-sitter-proto/68a898a1715f1b0fce0d21ae6d1f4e24c60fcb2c/queries/injections.scm
+        sha256: e8bc96da2faabe257a32d805d3954e200215d94a85fce4d521530c89e0969244
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/proto-0.6.1/imports.scm
+        path: grammars/queries/proto-0.6.1/imports.scm
+        sha256: 4828e4a530c7b71eb769812ebc1fa66e53332f93ec5ceb26fd128630bde62921
         generated: true
   - id: puppet
     version: 1.3.0
@@ -605,19 +1199,17 @@ grammars:
       commit: 15f192929b7d317f5914de2b4accd37b349182a6
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
+      - name: locals
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-puppet/15f192929b7d317f5914de2b4accd37b349182a6/queries/locals.scm
+        sha256: b2b6085f20bbee1a87d109a45218274de5861dc801724174dc80a52ffec3b178
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-puppet/15f192929b7d317f5914de2b4accd37b349182a6/queries/injections.scm
+        sha256: 5144a4c2a2b233910a84a754e606928234b5f458d24b6975ca9dbced9335b1cc
       - name: tags
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/puppet-1.3.0/tags.scm
         path: grammars/queries/puppet-1.3.0/tags.scm
         sha256: bd45b66c45c206e08d192afeb3832cb2145027229d4f0229219e0e8656fb837c
         generated: true
-      - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/puppet-1.3.0/locals.scm
-        path: grammars/queries/puppet-1.3.0/locals.scm
-        sha256: b2b6085f20bbee1a87d109a45218274de5861dc801724174dc80a52ffec3b178
-      - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/puppet-1.3.0/injections.scm
-        path: grammars/queries/puppet-1.3.0/injections.scm
-        sha256: 5144a4c2a2b233910a84a754e606928234b5f458d24b6975ca9dbced9335b1cc
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/puppet-1.3.0/metrics.scm
         path: grammars/queries/puppet-1.3.0/metrics.scm
@@ -628,6 +1220,13 @@ grammars:
         path: grammars/queries/puppet-1.3.0/imports.scm
         sha256: 9b6e987cfef98762986db07ff5f557bbed900ad3b6e7abd1b132deae33818113
         generated: true
+  - id: pymanifest
+    version: 0.6.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-pymanifest/releases/download/v0.6.0/tree-sitter-pymanifest.wasm
+    sha256: 598a3a15069c8d1d591bd60301cd84634b39fc34ff354bec5cc194f60aeb26c3
+    provenance: github-digest
+    abi: 14
+    queries: []
   - id: python
     version: 0.25.0
     url: https://github.com/tree-sitter/tree-sitter-python/releases/download/v0.25.0/tree-sitter-python.wasm
@@ -636,8 +1235,7 @@ grammars:
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/python-0.25.0/tags.scm
-        path: grammars/queries/python-0.25.0/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-python/293fdc02038ee2bf0e2e206711b69c90ac0d413f/queries/tags.scm
         sha256: d0f3e577878167bfabc30e526e497bce58d1699b9bcabf8ab3a50698efb5ca3e
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/python-0.25.0/metrics.scm
@@ -660,9 +1258,15 @@ grammars:
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ql-0.23.1/tags.scm
-        path: grammars/queries/ql-0.23.1/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-ql/1fd627a4e8bff8c24c11987474bd33112bead857/queries/tags.scm
         sha256: 62c715ea2d48dad24f85b01b97fda44f07edb90f36b0669c7c1625d6deaf4e60
+  - id: query
+    version: 0.8.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-query/releases/download/v0.8.0/tree-sitter-query.wasm
+    sha256: c3458fa2de98b4470f3e650a43f7601c97a73eafc02cce553d7c430637f262b2
+    provenance: github-digest
+    abi: 15
+    queries: []
   - id: r
     version: 1.3.0
     url: https://github.com/r-lib/tree-sitter-r/releases/download/v1.3.0/tree-sitter-r.wasm
@@ -671,22 +1275,34 @@ grammars:
     abi: 14
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/r-1.3.0/tags.scm
-        path: grammars/queries/r-1.3.0/tags.scm
+        url: https://raw.githubusercontent.com/r-lib/tree-sitter-r/346d3707b8c9301f1051e8f6e32666e67529f7d2/queries/tags.scm
         sha256: 282aac27b55709b027ccf78fa690c5158a3cb2646c4fcd7776cb5ae8775c6dd0
       - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/r-1.3.0/locals.scm
-        path: grammars/queries/r-1.3.0/locals.scm
+        url: https://raw.githubusercontent.com/r-lib/tree-sitter-r/346d3707b8c9301f1051e8f6e32666e67529f7d2/queries/locals.scm
         sha256: 33c4c3a9631820de93bb02b256bcb64d8b918e8b1e00422f14fb1c08e6f930ab
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/r-1.3.0/metrics.scm
         path: grammars/queries/r-1.3.0/metrics.scm
         sha256: e752a6cfc0083d4b101489fcbed40aecb4cfdaf577df9301ccc720bcf8154dba
         generated: true
+  - id: regex
+    version: 0.25.0
+    url: https://github.com/tree-sitter/tree-sitter-regex/releases/download/v0.25.0/tree-sitter-regex.wasm
+    sha256: e63c28e3a023614e14f2086b0d818e190239ebe5b2fcce7e64a9940091d83a79
+    provenance: github-digest
+    abi: 15
+    queries: []
   - id: requirements
     version: 0.6.1
     url: https://github.com/tree-sitter-grammars/tree-sitter-requirements/releases/download/v0.6.1/tree-sitter-requirements.wasm
     sha256: 35af73ba57bb324b588dc48ce7b788a5081e415cdd92062fda830eb3d14f3eb9
+    provenance: github-digest
+    abi: 15
+    queries: []
+  - id: robot
+    version: 1.5.0
+    url: https://github.com/Hubro/tree-sitter-robot/releases/download/v1.5.0/tree-sitter-robot.wasm
+    sha256: 195bf36571df8d963c5c2a6b723bfdae41d72a1c10f74c0c726d114eacc715c7
     provenance: github-digest
     abi: 15
     queries: []
@@ -701,12 +1317,10 @@ grammars:
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ruby-0.23.1/tags.scm
-        path: grammars/queries/ruby-0.23.1/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-ruby/71bd32fb7607035768799732addba884a37a6210/queries/tags.scm
         sha256: ed1e7dc07a95b87aef267e7f9715c6717a70f09efbd7b6f48bbd51c7b7510cf3
       - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ruby-0.23.1/locals.scm
-        path: grammars/queries/ruby-0.23.1/locals.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-ruby/71bd32fb7607035768799732addba884a37a6210/queries/locals.scm
         sha256: f00178e94b9c2ea672fd4ee2e60ac5d7d90be59c72e86292e22620358ac9dbb0
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ruby-0.23.1/metrics.scm
@@ -721,12 +1335,10 @@ grammars:
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/rust-0.24.2/tags.scm
-        path: grammars/queries/rust-0.24.2/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-rust/77a3747266f4d621d0757825e6b11edcbf991ca5/queries/tags.scm
         sha256: f22867fdebde5cb091861c08d34690dc2540f4318068bf81be9f6b0d348ab8c1
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/rust-0.24.2/injections.scm
-        path: grammars/queries/rust-0.24.2/injections.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-rust/77a3747266f4d621d0757825e6b11edcbf991ca5/queries/injections.scm
         sha256: 723146f179bc0edfba2f51731c99afce8bed3b677dfb4435c303859fae299ba5
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/rust-0.24.2/metrics.scm
@@ -738,31 +1350,100 @@ grammars:
         path: grammars/queries/rust-0.24.2/imports.scm
         sha256: 8f34faa44ece5edd4d2257b44f2e1d4e84ddbce2a4d1b118a8b5c3c8e18bd30e
         generated: true
+  - id: sas
+    version: 0.4.2
+    url: https://github.com/ix-infrastructure/tree-sitter-sas/releases/download/v0.4.2/tree-sitter-sas.wasm
+    sha256: 5fbd711bbd1890dc5893cadb6bf5e7c0883901531b8b633e80575c5234b34be3
+    provenance: github-digest
+    abi: 14
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/ix-infrastructure/tree-sitter-sas/975034cc87a74447bfd49e2f4d208716c37850f2/queries/tags.scm
+        sha256: 1c71740a170f3d0295f8a0cd47649a484517c828c202a0fa99a17c24b6625f24
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/sas-0.4.2/imports.scm
+        path: grammars/queries/sas-0.4.2/imports.scm
+        sha256: d63b8897655e619395934bd1815ae6424f4336da6da60313049e674ecb8cc835
+        generated: true
   - id: scala
-    version: 0.26.2
-    url: https://github.com/tree-sitter/tree-sitter-scala/releases/download/v0.26.2/tree-sitter-scala.wasm
-    sha256: 37d7fe5a91ca98941dc05493b0c05a0df0f36df5035890fa00b02497c68aaac3
+    version: 0.26.14
+    url: https://github.com/tree-sitter/tree-sitter-scala/releases/download/v0.26.14/tree-sitter-scala.wasm
+    sha256: ad2a586a7f8d0ef83b4d2d51bbb06ab1e79e509bc2c81c8accb78f25fa295f3b
     provenance: github-digest
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/scala-0.26.2/tags.scm
-        path: grammars/queries/scala-0.26.2/tags.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-scala/c79c32802938e735c11877af1cff14a3ef88488e/queries/tags.scm
         sha256: f56794ad2bc9ae5c7ffd332a40fa67a3af65880e18ba4124a0053f0bfff54757
       - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/scala-0.26.2/locals.scm
-        path: grammars/queries/scala-0.26.2/locals.scm
+        url: https://raw.githubusercontent.com/tree-sitter/tree-sitter-scala/c79c32802938e735c11877af1cff14a3ef88488e/queries/locals.scm
         sha256: 809c455e32a921b4f9f7c8e02ddfd14bd7fad700aa0b5ecf7e74cb0d8c8f78a4
       - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/scala-0.26.2/metrics.scm
-        path: grammars/queries/scala-0.26.2/metrics.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/scala-0.26.14/metrics.scm
+        path: grammars/queries/scala-0.26.14/metrics.scm
         sha256: 5f9fc50bef6546d1a90e03f4a8f03185947e42454ec40b1614c06ff10b6f4560
         generated: true
       - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/scala-0.26.2/imports.scm
-        path: grammars/queries/scala-0.26.2/imports.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/scala-0.26.14/imports.scm
+        path: grammars/queries/scala-0.26.14/imports.scm
         sha256: fdde3739ce26c8b0f5125efb2a6d14f9422a154b1f42acebf2434ff7e21369aa
         generated: true
+  - id: snl
+    version: 0.2.1
+    url: https://github.com/minijackson/tree-sitter-snl/releases/download/v0.2.1/tree-sitter-snl.wasm
+    sha256: 0cd03faa19d7ed2299be395ee3ef6b876b93baeafbd189030ff14690a45a0595
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/minijackson/tree-sitter-snl/846e2d6809ac5863a15b5494f20fd267c21221c8/queries/injections.scm
+        sha256: 6e85aa02cd98e435182b23d7ab0c75119dfbefd6ac954a3a94dbea3e3ec206b2
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/snl-0.2.1/tags.scm
+        path: grammars/queries/snl-0.2.1/tags.scm
+        sha256: 5f523d6cdcb4f432a2ffc0856917560c9a3c9534bdcc2bb32b7766dab93fde16
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/snl-0.2.1/imports.scm
+        path: grammars/queries/snl-0.2.1/imports.scm
+        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        generated: true
+  - id: sourcepawn
+    version: 0.8.0
+    url: https://github.com/nilshelmig/tree-sitter-sourcepawn/releases/download/v0.8.0/tree-sitter-sourcepawn.wasm
+    sha256: 48b63d3d2f28a6a9754d4981e27000fedeee6dc6bcd40fef3e651d0e00c8b484
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/nilshelmig/tree-sitter-sourcepawn/d6c8a0801f3becf95cc232003b53c82f9267e8b7/queries/tags.scm
+        sha256: ce93ba0f38605107663de9924d9ee23e9912f3f1fa746056cb32b273be78ba89
+      - name: locals
+        url: https://raw.githubusercontent.com/nilshelmig/tree-sitter-sourcepawn/d6c8a0801f3becf95cc232003b53c82f9267e8b7/queries/locals.scm
+        sha256: 7afd5b3a3edefd435fbb22ff8176f5fc3bef1cf7f04438c57fefb0781ed922b8
+      - name: injections
+        url: https://raw.githubusercontent.com/nilshelmig/tree-sitter-sourcepawn/d6c8a0801f3becf95cc232003b53c82f9267e8b7/queries/injections.scm
+        sha256: 80167de32f97153a026e671bbc68813a7e306b1b2ae7bf6041b2d22a4d02c581
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/sourcepawn-0.8.0/metrics.scm
+        path: grammars/queries/sourcepawn-0.8.0/metrics.scm
+        sha256: fc5fd1524c3350a23982e8a4d75faa40ca2c4f98d3829915b802b27c3053a614
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/sourcepawn-0.8.0/imports.scm
+        path: grammars/queries/sourcepawn-0.8.0/imports.scm
+        sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
+        generated: true
+  - id: ssh_config
+    version: 0.5.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-ssh-config/releases/download/v0.5.0/tree-sitter-ssh_config.wasm
+    sha256: e12cb3d2a80713d7a83d08dfb421827a276874fa10bde8065af7870e2c5da7b9
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-ssh-config/b7db80ee4c8a29543904f14fb3ae3eb24f047925/queries/injections.scm
+        sha256: 8bbab69c112d501a7666ee6c69970bba79ee3a546a787e8754a2673d22a25791
   - id: starlark
     version: 1.3.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-starlark/releases/download/v1.3.0/tree-sitter-starlark.wasm
@@ -773,19 +1454,17 @@ grammars:
       commit: a453dbf3ba433db0e5ec621a38a7e59d72e4dc69
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
+      - name: locals
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-starlark/a453dbf3ba433db0e5ec621a38a7e59d72e4dc69/queries/locals.scm
+        sha256: 9aa49da14d7547281982a098c277a8f1af2d91d0a84f897c3e419aaf533f5b88
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-starlark/a453dbf3ba433db0e5ec621a38a7e59d72e4dc69/queries/injections.scm
+        sha256: 243afeccb5cdfff9b8a08e614b4ebede874bbe52758323e7eefb50f655408dbc
       - name: tags
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/starlark-1.3.0/tags.scm
         path: grammars/queries/starlark-1.3.0/tags.scm
         sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
         generated: true
-      - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/starlark-1.3.0/locals.scm
-        path: grammars/queries/starlark-1.3.0/locals.scm
-        sha256: 9aa49da14d7547281982a098c277a8f1af2d91d0a84f897c3e419aaf533f5b88
-      - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/starlark-1.3.0/injections.scm
-        path: grammars/queries/starlark-1.3.0/injections.scm
-        sha256: 243afeccb5cdfff9b8a08e614b4ebede874bbe52758323e7eefb50f655408dbc
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/starlark-1.3.0/metrics.scm
         path: grammars/queries/starlark-1.3.0/metrics.scm
@@ -799,16 +1478,13 @@ grammars:
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/swift-0.7.3/tags.scm
-        path: grammars/queries/swift-0.7.3/tags.scm
+        url: https://raw.githubusercontent.com/alex-pinkus/tree-sitter-swift/b8b22bffbb3441780e6471665bacfb263741c86a/queries/tags.scm
         sha256: 6d3884e3f785d621128356a23ac81dfc438d9a853b8ee24b8070dc2caaf631ca
       - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/swift-0.7.3/locals.scm
-        path: grammars/queries/swift-0.7.3/locals.scm
+        url: https://raw.githubusercontent.com/alex-pinkus/tree-sitter-swift/b8b22bffbb3441780e6471665bacfb263741c86a/queries/locals.scm
         sha256: 430a7d71c30212e1e0e21eb1b3ed71959fb71bf74a6fea27a0efbf491ebda1c7
       - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/swift-0.7.3/injections.scm
-        path: grammars/queries/swift-0.7.3/injections.scm
+        url: https://raw.githubusercontent.com/alex-pinkus/tree-sitter-swift/b8b22bffbb3441780e6471665bacfb263741c86a/queries/injections.scm
         sha256: fd541e467fd2667ed7cfdf604b0f3b3d1ac2632791972840eaedd0b99a581e58
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/swift-0.7.3/metrics.scm
@@ -820,6 +1496,108 @@ grammars:
         path: grammars/queries/swift-0.7.3/imports.scm
         sha256: e30a5d18c2651d3c11a750bd61a3cf788e355e4eb09004f67f6ead9c860f1ff8
         generated: true
+  - id: systemverilog
+    version: 0.5.0
+    url: https://github.com/gmlarumbe/tree-sitter-systemverilog/releases/download/v0.5.0/tree-sitter-systemverilog.wasm
+    sha256: bdd8246dd326e174ec7904f391e472d9a8d5212b2e3eee9c8ec6f692dbdb0920
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/systemverilog-0.5.0/tags.scm
+        path: grammars/queries/systemverilog-0.5.0/tags.scm
+        sha256: 91bd9ecdae31c4f22c1927c808cd1d6460d91c2a78250a680bb2e1b736da458a
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/systemverilog-0.5.0/metrics.scm
+        path: grammars/queries/systemverilog-0.5.0/metrics.scm
+        sha256: e0a48dfa850e459a0bc31fa8a8f1bf4185dea7a2be57c93aace156a51755d554
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/systemverilog-0.5.0/imports.scm
+        path: grammars/queries/systemverilog-0.5.0/imports.scm
+        sha256: 8beff874901941c282bcbb00d06f69d82670d9f5d525fe25b7d0d00d631ef84e
+        generated: true
+  - id: t32
+    version: 10.0.0
+    url: https://github.com/xasc/tree-sitter-t32/releases/download/v10.0.0/tree-sitter-t32.wasm
+    sha256: cbae0a1848c2b8b78b375f90a5ff0f4880e6ffeaab5598dedaab5256fe694604
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/xasc/tree-sitter-t32/ee52a02aa28820bd01f448f056fa8a20a55ae254/queries/tags.scm
+        sha256: 7f3d855595c3286a06627b0b04c40c46ec3c5f06869a9d3f646e6a7382d77b89
+      - name: locals
+        url: https://raw.githubusercontent.com/xasc/tree-sitter-t32/ee52a02aa28820bd01f448f056fa8a20a55ae254/queries/locals.scm
+        sha256: 62161a68ea4c601e5e47e7e1aeed5473891e42508a4ebac8ae882939c2c03e9f
+      - name: injections
+        url: https://raw.githubusercontent.com/xasc/tree-sitter-t32/ee52a02aa28820bd01f448f056fa8a20a55ae254/queries/injections.scm
+        sha256: 5665f9b70f3311f29eb98afbdc1bcc41fca47bd2d7fb3c8dc43d8a0315093e9c
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/t32-10.0.0/metrics.scm
+        path: grammars/queries/t32-10.0.0/metrics.scm
+        sha256: 42b9679356a20d0c8b3dcda1679eaa54ec288b1cc79781c3c09a49e13bb7dcba
+        generated: true
+  - id: teal
+    version: 0.1.0
+    url: https://github.com/euclidianAce/tree-sitter-teal/releases/download/v0.1.0/tree-sitter-teal.wasm
+    sha256: 8bda1f9b97ebb9eeff4598e9f77080b82bff6e89a38e59eea992264ea7b6a4b4
+    provenance: github-attestation
+    abi: 15
+    attested:
+      commit: 05d276e737055e6f77a21335b7573c9d3c091e2f
+      signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+    queries:
+      - name: locals
+        url: https://raw.githubusercontent.com/euclidianAce/tree-sitter-teal/05d276e737055e6f77a21335b7573c9d3c091e2f/queries/locals.scm
+        sha256: f42608055ccca9137ddaa801f70faa08e490785a72715d58e9a6cceb70e369f7
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/teal-0.1.0/tags.scm
+        path: grammars/queries/teal-0.1.0/tags.scm
+        sha256: f7cb005b8884f3b472dd7a48b43f9dd86c87b5da64aada3f1c3dbd840895e6ab
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/teal-0.1.0/metrics.scm
+        path: grammars/queries/teal-0.1.0/metrics.scm
+        sha256: 1c8baec77de1662ad8fa1b6a3c134d6cd56bc5695b9f759a098fc3a97bdd9bf7
+        generated: true
+  - id: terraform
+    version: 1.2.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-hcl/releases/download/v1.2.0/tree-sitter-terraform.wasm
+    sha256: 59dbcbb0f08eb78b78f37510834559a48ce5c9d4866c978d62c6390796461cb5
+    provenance: github-digest
+    abi: 15
+    queries: []
+  - id: test
+    version: 0.3.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-test/releases/download/v0.3.0/tree-sitter-test.wasm
+    sha256: 2330be1c868fefe3e7bdd2330dff2d8dbb21ceff2ba185a6fa5a6513e6152f5f
+    provenance: github-digest
+    abi: 15
+    queries: []
+  - id: toml
+    version: 0.7.0
+    url: https://github.com/tree-sitter-grammars/tree-sitter-toml/releases/download/v0.7.0/tree-sitter-toml.wasm
+    sha256: 1ac6a83826c35a68857f8325e00c78f6bcbef4eb6db3931a6cf3041f76e5e09f
+    provenance: github-attestation
+    abi: 14
+    attested:
+      commit: 64b56832c2cffe41758f28e05c756a3a98d16f41
+      signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+    queries: []
+  - id: tql
+    version: 1.5.2
+    url: https://github.com/tenzir/tree-sitter-tql/releases/download/v1.5.2/tree-sitter-tql.wasm
+    sha256: 8fa335f174da55953777515b7e09b1347c6ddac6e79b0c09a56ef598397956bf
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tql-1.5.2/metrics.scm
+        path: grammars/queries/tql-1.5.2/metrics.scm
+        sha256: a65f0a3840e42b428dd242ecd48075ca2dd8e4f7588fe403f35995a60db21649
+        generated: true
   - id: tsx
     version: 0.23.2
     url: https://github.com/tree-sitter/tree-sitter-typescript/releases/download/v0.23.2/tree-sitter-tsx.wasm
@@ -830,14 +1608,6 @@ grammars:
       commit: f975a621f4e7f532fe322e13c4f79495e0a7b2e7
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
-      - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tsx-0.23.2/tags.scm
-        path: grammars/queries/tsx-0.23.2/tags.scm
-        sha256: 728fc4a6738d5abc809ab9331b11311a8cebf73f299c42b37f8c88c9eb327c05
-      - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tsx-0.23.2/locals.scm
-        path: grammars/queries/tsx-0.23.2/locals.scm
-        sha256: 8cffe2473278d0ebbc67b121f0518d920522b4775c9efb353a7dcc37955fcdf7
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tsx-0.23.2/metrics.scm
         path: grammars/queries/tsx-0.23.2/metrics.scm
@@ -848,6 +1618,14 @@ grammars:
         path: grammars/queries/tsx-0.23.2/imports.scm
         sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
         generated: true
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tsx-0.23.2/tags.scm
+        path: grammars/queries/tsx-0.23.2/tags.scm
+        sha256: 728fc4a6738d5abc809ab9331b11311a8cebf73f299c42b37f8c88c9eb327c05
+      - name: locals
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/tsx-0.23.2/locals.scm
+        path: grammars/queries/tsx-0.23.2/locals.scm
+        sha256: 8cffe2473278d0ebbc67b121f0518d920522b4775c9efb353a7dcc37955fcdf7
   - id: typescript
     version: 0.23.2
     url: https://github.com/tree-sitter/tree-sitter-typescript/releases/download/v0.23.2/tree-sitter-typescript.wasm
@@ -858,14 +1636,6 @@ grammars:
       commit: f975a621f4e7f532fe322e13c4f79495e0a7b2e7
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
-      - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/typescript-0.23.2/tags.scm
-        path: grammars/queries/typescript-0.23.2/tags.scm
-        sha256: 728fc4a6738d5abc809ab9331b11311a8cebf73f299c42b37f8c88c9eb327c05
-      - name: locals
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/typescript-0.23.2/locals.scm
-        path: grammars/queries/typescript-0.23.2/locals.scm
-        sha256: 8cffe2473278d0ebbc67b121f0518d920522b4775c9efb353a7dcc37955fcdf7
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/typescript-0.23.2/metrics.scm
         path: grammars/queries/typescript-0.23.2/metrics.scm
@@ -876,22 +1646,141 @@ grammars:
         path: grammars/queries/typescript-0.23.2/imports.scm
         sha256: ba739bb00b413ccb5fcf3aacca4a50ef706ab36e81b2c6ca4ccf1aa2219a0ec7
         generated: true
-  - id: vhdl
-    version: 1.4.0
-    url: https://github.com/jpt13653903/tree-sitter-vhdl/releases/download/v1.4.0/tree-sitter-vhdl.wasm
-    sha256: ef44941ba6e7da1f777addee7f48a90a7de1ef57e4b53e9e110de4f61c632a82
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/typescript-0.23.2/tags.scm
+        path: grammars/queries/typescript-0.23.2/tags.scm
+        sha256: 728fc4a6738d5abc809ab9331b11311a8cebf73f299c42b37f8c88c9eb327c05
+      - name: locals
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/typescript-0.23.2/locals.scm
+        path: grammars/queries/typescript-0.23.2/locals.scm
+        sha256: 8cffe2473278d0ebbc67b121f0518d920522b4775c9efb353a7dcc37955fcdf7
+  - id: unison
+    version: 2.1.3
+    url: https://github.com/kylegoetz/tree-sitter-unison/releases/download/2.1.3/tree-sitter-unison.wasm
+    sha256: 1c19b035d277c607eb3173cf6d520642b5029dce16b0adfe270abd8f0e83da8f
     provenance: github-digest
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/vhdl-1.4.0/tags.scm
-        path: grammars/queries/vhdl-1.4.0/tags.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/unison-2.1.3/tags.scm
+        path: grammars/queries/unison-2.1.3/tags.scm
+        sha256: b830a325a8ae2aaf5b0300e425c7d3d5847c5537b14a45273c309175db4621b5
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/unison-2.1.3/metrics.scm
+        path: grammars/queries/unison-2.1.3/metrics.scm
+        sha256: d2345ed7d3725e036dfc306dfd7ce488ba6beff42f9354b1fe95f50c59788187
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/unison-2.1.3/imports.scm
+        path: grammars/queries/unison-2.1.3/imports.scm
+        sha256: d54a6ea925793db9875e8fb7a6c0132ef4b69ffc99f8e54181595f367fe12568
+        generated: true
+  - id: varlink
+    version: 0.6.1
+    url: https://github.com/bachorp/tree-sitter-varlink/releases/download/0.6.1/tree-sitter-varlink.wasm
+    sha256: 7db70ac16202ea57b2583c2f60f23a2b2868556163409e5b9ef1035e821a5003
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/bachorp/tree-sitter-varlink/49c5cd8922f2707711d0ea127f1c5f4583bda493/queries/tags.scm
+        sha256: 14d295db93d0f7ff41197a3e4782f753f8d2631fa770d35492e2465f4871607f
+  - id: verilog
+    version: 1.0.3
+    url: https://github.com/tree-sitter/tree-sitter-verilog/releases/download/v1.0.3/tree-sitter-verilog.wasm
+    sha256: fd6d2b9785df8fb2966c184d491da3e043081ed5cce5b50de8d5879e639f8b00
+    provenance: github-attestation
+    abi: 14
+    attested:
+      commit: 521b535e41a5acd2c6539a922d4649bbe8275110
+      signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/verilog-1.0.3/tags.scm
+        path: grammars/queries/verilog-1.0.3/tags.scm
+        sha256: 0d1b1b5596ff0b4369cbb04e33d9a5c2c50c82ade261b7cf260bea1728612053
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/verilog-1.0.3/metrics.scm
+        path: grammars/queries/verilog-1.0.3/metrics.scm
+        sha256: 79ac19ea7c43d2e3c637285a546787ee95ce44d2122efabc7cda7a9a45900ea0
+        generated: true
+  - id: vhdl
+    version: 2.1.0
+    url: https://github.com/jpt13653903/tree-sitter-vhdl/releases/download/v2.1.0/tree-sitter-vhdl.wasm
+    sha256: 95d044d273156d32c8ebb1eda34d240e8def412273cb235a4d40d2479f19bc44
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/vhdl-2.1.0/tags.scm
+        path: grammars/queries/vhdl-2.1.0/tags.scm
         sha256: b008963d85bc5f09eac710cf950e2154f824bd8fd0ac25b56eb607c1a2adfccf
         generated: true
       - name: imports
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/vhdl-1.4.0/imports.scm
-        path: grammars/queries/vhdl-1.4.0/imports.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/vhdl-2.1.0/imports.scm
+        path: grammars/queries/vhdl-2.1.0/imports.scm
         sha256: df4008b7fdfa7e1ed979843877ad9a7132850aab67e0fc57343d525cce436a07
+        generated: true
+  - id: vim
+    version: 0.8.1
+    url: https://github.com/tree-sitter-grammars/tree-sitter-vim/releases/download/v0.8.1/tree-sitter-vim.wasm
+    sha256: 93cc332cbd093d163ba3d3b7ff223eacc023e6f5135088018a1c5e86ca627bec
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/vim-0.8.1/tags.scm
+        path: grammars/queries/vim-0.8.1/tags.scm
+        sha256: 3982ee7cf3acf57001bb060d3624187e1be827863f1e0686086f4811d89383f8
+        generated: true
+      - name: metrics
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/vim-0.8.1/metrics.scm
+        path: grammars/queries/vim-0.8.1/metrics.scm
+        sha256: f92995e590365d024e6418ce78b7ef57a5855cd598972aa3e8a8464fd2f648fe
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/vim-0.8.1/imports.scm
+        path: grammars/queries/vim-0.8.1/imports.scm
+        sha256: f9a95c1733e0e0c055406a9bb92e4a21ec5b7322907b04fb7dcd5170feee9de3
+        generated: true
+  - id: vimdoc
+    version: 4.0.2
+    url: https://github.com/neovim/tree-sitter-vimdoc/releases/download/v4.0.2/tree-sitter-vimdoc.wasm
+    sha256: 40d8b924ca72beec8ab74da0b421d7bf2b83465a01242332416aca910970859e
+    provenance: github-digest
+    abi: 15
+    queries: []
+  - id: wikitext
+    version: 0.1.3
+    url: https://github.com/wikimedia/tree-sitter-wikitext/releases/download/v0.1.3/tree-sitter-wikitext.wasm
+    sha256: b2265128d7b09428081e43e0de5f283cc0311220bfb9aff3758f44154c8a2d65
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/wikimedia/tree-sitter-wikitext/1b51879461f0a9bfe4b23966a0ccb5b93c1e883f/queries/injections.scm
+        sha256: e526d82cd3f4966a71af46f6a9a0c1a687732c6e2bb0bfe719d9d5f11bf56aa8
+  - id: wit
+    version: 1.4.0
+    url: https://github.com/bytecodealliance/tree-sitter-wit/releases/download/v1.4.0/tree-sitter-wit.wasm
+    sha256: a88e897b9c746c83bd06c0e6ea3ab78507e8055e0d6828a3e4b43570f515dc42
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/bytecodealliance/tree-sitter-wit/da195e4e3a670187abdddee948a115dbe30ebc21/queries/injections.scm
+        sha256: 54e69a34df675a26262747c95a30ef305097b7d452c99c7cfb9ce6bedf50afc5
+      - name: tags
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/wit-1.4.0/tags.scm
+        path: grammars/queries/wit-1.4.0/tags.scm
+        sha256: 8adf8bde0a99bdda59baebb7099ad123e3a6a22d9a1789d3ed627d173873ae7b
+        generated: true
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/wit-1.4.0/imports.scm
+        path: grammars/queries/wit-1.4.0/imports.scm
+        sha256: ca3b05ffde1658b74ea85f4c95fbe74b3777eeb726820a27e21279a8450facaa
         generated: true
   - id: xcompose
     version: 0.4.0
@@ -910,6 +1799,18 @@ grammars:
       commit: 4b64dd3a03ec002258d6268d712fd93716d6ab57
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries: []
+  - id: xresources
+    version: 1.0.0
+    url: https://github.com/ValdezFOmar/tree-sitter-xresources/releases/download/v1.0.0/tree-sitter-xresources.wasm
+    sha256: 7c2e85f809bc2ae48c72e1c0dbd51c649c26b365d11b3859f1bc42457b59f8f5
+    provenance: github-digest
+    abi: 15
+    queries:
+      - name: imports
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/xresources-1.0.0/imports.scm
+        path: grammars/queries/xresources-1.0.0/imports.scm
+        sha256: f987c343e2e9e62b1eb74bf1ad6f6b89771d71448295443c3ab63c2fcf3580a5
+        generated: true
   - id: yaml
     version: 0.7.2
     url: https://github.com/tree-sitter-grammars/tree-sitter-yaml/releases/download/v0.7.2/tree-sitter-yaml.wasm
@@ -927,34 +1828,33 @@ grammars:
       commit: b670c8df85a1568f498aa5c8cae42f51a90473c0
       signer: https://github.com/tree-sitter/workflows/.github/workflows/release.yml@refs/heads/main
     queries:
+      - name: injections
+        url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-zig/b670c8df85a1568f498aa5c8cae42f51a90473c0/queries/injections.scm
+        sha256: 6c68bd360ae39e7e04e64ca647d925a0eae1dc9ce98de6088b8af34956f5c6a0
       - name: tags
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/zig-1.1.2/tags.scm
         path: grammars/queries/zig-1.1.2/tags.scm
         sha256: 68a7cd6de31f9da15677a2437cba4c70bcf834ec7dfdd27515ceba6b3109be3d
         generated: true
-      - name: injections
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/zig-1.1.2/injections.scm
-        path: grammars/queries/zig-1.1.2/injections.scm
-        sha256: 6c68bd360ae39e7e04e64ca647d925a0eae1dc9ce98de6088b8af34956f5c6a0
       - name: metrics
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/zig-1.1.2/metrics.scm
         path: grammars/queries/zig-1.1.2/metrics.scm
         sha256: 05c88a5ace4f72db8c366b0c2663afb7a2e59ff60fb020b813ea696b660703a8
         generated: true
   - id: zsh
-    version: 0.63.4
-    url: https://github.com/georgeharker/tree-sitter-zsh/releases/download/v0.63.4/tree-sitter-zsh.wasm
-    sha256: 9af20cee40a90c24b9f92af74f4101afb98a0431d26eefdd6d8dfb4496ae9e6b
+    version: 0.64.3
+    url: https://github.com/georgeharker/tree-sitter-zsh/releases/download/v0.64.3/tree-sitter-zsh.wasm
+    sha256: 1ae4f8acd7b67468098f9f4c98cdace9536afa45d56e6c9853411e197f748217
     provenance: github-digest
     abi: 15
     queries:
       - name: tags
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/zsh-0.63.4/tags.scm
-        path: grammars/queries/zsh-0.63.4/tags.scm
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/zsh-0.64.3/tags.scm
+        path: grammars/queries/zsh-0.64.3/tags.scm
         sha256: 33a765b12c67b858dc64bc1de06da485399316f80098fdaab41eb6b4990fe03f
         generated: true
       - name: metrics
-        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/zsh-0.63.4/metrics.scm
-        path: grammars/queries/zsh-0.63.4/metrics.scm
-        sha256: b06472de90ab1f718c5d81f7dbe91c40741c5058a0c81144d91dde49517cc912
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/zsh-0.64.3/metrics.scm
+        path: grammars/queries/zsh-0.64.3/metrics.scm
+        sha256: 7d5d5169333bde59fda21a6936be172f9b3dc6d7af8cf9036a91465f7b3cf103
         generated: true
