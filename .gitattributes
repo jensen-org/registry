@@ -1,2 +1,19 @@
-tools.yaml -text
-checksums.txt -text
+checksums.txt -text linguist-generated
+index.yaml linguist-generated
+plugins/index.json linguist-generated
+grammars/grammars.yaml linguist-generated
+grammars/pins.yaml linguist-generated
+grammars/sources.yaml linguist-generated
+grammars/built.yaml linguist-generated
+tools/packages.yaml linguist-generated
+tools/servers.yaml linguist-generated
+tools/formatters.yaml linguist-generated
+tools/linters.yaml linguist-generated
+tools/debuggers.yaml linguist-generated
+tools/settings_sources.yaml linguist-generated
+tools/filetypes.yaml linguist-generated
+tools/toolchains.yaml linguist-generated
+tools/provenance.yaml linguist-generated
+mcp/locks/** linguist-generated
+architecture/*.yaml linguist-generated
+architecture/*.json linguist-generated
