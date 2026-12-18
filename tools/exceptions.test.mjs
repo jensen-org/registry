@@ -46,19 +46,19 @@ test("an exclusion removes an unresolved tool and fails once it resolves", () =>
 
 test("the budget may neither be exceeded nor left above the count", () => {
   const outputs = { tables: { linter: [{ id: "x", config: ["x.toml"] }] }, provenance: { linter: { x: { config: "exception:x-config" } } } };
-  assert.deepEqual(exceptionProblems({ schema_version: 4, max_entries: 1, entries: [entry()] }, outputs), []);
-  assert.match(exceptionProblems({ schema_version: 4, max_entries: 0, entries: [entry()] }, outputs)[0], /exceed max_entries/);
-  assert.match(exceptionProblems({ schema_version: 4, max_entries: 2, entries: [entry()] }, outputs)[0], /lower it/);
+  assert.deepEqual(exceptionProblems({ schema_version: 5, max_entries: 1, entries: [entry()] }, outputs), []);
+  assert.match(exceptionProblems({ schema_version: 5, max_entries: 0, entries: [entry()] }, outputs)[0], /exceed max_entries/);
+  assert.match(exceptionProblems({ schema_version: 5, max_entries: 2, entries: [entry()] }, outputs)[0], /lower it/);
 });
 
 test("output without the provenance tag or with another value fails", () => {
   const outputs = { tables: { linter: [{ id: "x", config: ["other"] }] }, provenance: { linter: {} } };
-  const problems = exceptionProblems({ schema_version: 4, max_entries: 1, entries: [entry()] }, outputs);
+  const problems = exceptionProblems({ schema_version: 5, max_entries: 1, entries: [entry()] }, outputs);
   assert.equal(problems.length, 2);
 });
 
 test("an entry that holds both a set and an exclusion fails the schema", () => {
-  assert.ok(exceptionProblems({ schema_version: 4, max_entries: 1, entries: [entry({ exclude: { cause: "no-package" } })] }, { tables: {}, provenance: {} }).length > 0);
+  assert.ok(exceptionProblems({ schema_version: 5, max_entries: 1, entries: [entry({ exclude: { cause: "no-package" } })] }, { tables: {}, provenance: {} }).length > 0);
 });
 
 test("a quoted fact replaces a configuration field the grammar only declared not applicable", () => {

@@ -28,6 +28,10 @@ jobs:
         env:
           REGISTRY_REF: main
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Check that the grammars and the queries bundle the catalog points at are published
+        run: node registry.mjs verify-built
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: node registry.mjs bundle
       - name: Publish the bundles and checksums.txt as a release
         env:

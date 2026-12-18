@@ -1,4 +1,4 @@
-schema_version: 4
+schema_version: 5
 upstream:
   repo: neovim/nvim-lspconfig
   sha: 76f4cafc49677a34dc8ad8142b773d78ab4a041e

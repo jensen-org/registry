@@ -184,3 +184,12 @@ test("every workflow job has a timeout", () => {
     for (const [id, job] of Object.entries(load(name).jobs)) assert.ok(job["timeout-minutes"] > 0, `${name} job ${id}`);
   }
 });
+
+test("the queries bundle is built from the pointers on develop with a write token and promoted from main by the ledger check", () => {
+  const { queries, verify } = load("grammars.yml").jobs;
+  assert.equal(queries.if, "github.ref == 'refs/heads/develop'");
+  assert.equal(queries.needs, undefined, "the bundle never waits for a wasm build");
+  assert.ok(queries.steps.some((step) => /registry\.mjs queries/.test(step.run ?? "")));
+  assert.ok(verify.steps.some((step) => /registry\.mjs verify-built/.test(step.run ?? "")));
+  assert.ok(load("release.yml").jobs.release.steps.some((step) => /registry\.mjs verify-built/.test(step.run ?? "")), "no catalog is released while its bundle is unpublished");
+});

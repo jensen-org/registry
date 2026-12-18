@@ -1,10 +1,9 @@
 //! Hosts the highlights, indents and folds queries of each grammar from the pinned vendor trees, for highlights then from the grammar repository itself, keeps a highlights query only when it compiles against the grammar's wasm, and reports the capture names no vocabulary key matches.
 
-import { existsSync, rmSync } from "node:fs";
-import { join } from "node:path";
-import { ROOT, sha256 } from "../lib.mjs";
+import { rmSync } from "node:fs";
+import { sha256 } from "../lib.mjs";
 import { flattenedQuery } from "../tools/sources/editorqueries.mjs";
-import { defaultIo, queryPath, queryUrl, writeQuery } from "./queries.mjs";
+import { defaultIo, hostedFile, queryPath, writeQuery } from "./queries.mjs";
 
 const OWN = "grammar";
 export const VENDOR_OF = { highlights: ["helix", "nvimts", OWN], indents: ["helix"], folds: ["nvimts"] };
@@ -91,9 +90,8 @@ export async function vendorEntries({ grammar, source, filetypes, trees, pins, s
         break;
       }
     }
-    const path = join(ROOT, queryPath(grammar, name));
     if (!chosen) {
-      if (existsSync(path)) rmSync(path);
+      rmSync(hostedFile(queryPath(grammar, name)), { force: true });
       if (name === "highlights" && rejected.length) unavailable = [{ name, cause: "invalid_upstream_query", detail: `every highlights query found for the grammar ${grammar.id} fails to compile against its wasm: ${rejected.join("; ")}` }];
       continue;
     }
@@ -102,7 +100,7 @@ export async function vendorEntries({ grammar, source, filetypes, trees, pins, s
     writeQuery(grammar, name, found.text);
     if (name === "highlights") for (const capture of unresolvedCaptures(found.text, scopes)) (report.captures[capture] ??= []).push(grammar.id);
     report.counts[name] = (report.counts[name] ?? 0) + 1;
-    entries.push({ name, url: queryUrl(grammar, name), path: queryPath(grammar, name), sha256: sha256(Buffer.from(found.text)), vendor: { ...vendor, paths: found.paths } });
+    entries.push({ name, path: queryPath(grammar, name), sha256: sha256(Buffer.from(found.text)), vendor: { ...vendor, paths: found.paths } });
   }
   return { entries, unavailable };
 }

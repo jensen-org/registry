@@ -1,7 +1,7 @@
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, checksumsText, dump, loadEntries, readYaml, validator, writeText } from "./lib.mjs";
-import { QUERIES_DIR } from "./grammars/queries.mjs";
+import { buildBundle, verifyBundle } from "./grammars/render.mjs";
 import { baselineProblems, formatReport, loadCoverage, writeBaseline } from "./report.mjs";
 import { trackRuntimes } from "./runtimes/track.mjs";
 import { validateRuntimes } from "./runtimes/validate.mjs";
@@ -88,8 +88,7 @@ const [command, flag] = process.argv.slice(2);
 const commands = {
   track,
   queries: async () => {
-    rmSync(join(ROOT, QUERIES_DIR), { recursive: true, force: true });
-    await track();
+    console.log((await buildBundle()).tag);
   },
   report: async () => {
     const result = loadCoverage();
@@ -111,9 +110,11 @@ const commands = {
     console.log(`${entries.length} built`);
   },
   "verify-built": async () => {
-    const { problems, tags } = await verifyBuilt({ ledger: loadLedger() });
+    const wasm = await verifyBuilt({ ledger: loadLedger() });
+    const queries = await verifyBundle({ published: readYaml("grammars/grammars.yaml") });
+    const problems = [...wasm.problems, ...queries.problems];
     if (problems.length) throw new Error(problems.join("\n"));
-    console.log(tags.join("\n"));
+    console.log([...wasm.tags, ...queries.tags].join("\n"));
   },
   record: async () => {
     const failed = await recordBuilt({ tag: flag, env: process.env });

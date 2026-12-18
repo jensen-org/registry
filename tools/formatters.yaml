@@ -1,4 +1,4 @@
-schema_version: 4
+schema_version: 5
 upstream:
   repo: stevearc/conform.nvim
   sha: 016802de402556da54c36bd7359b441266b01cdd

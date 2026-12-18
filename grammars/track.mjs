@@ -1,21 +1,20 @@
 //! Tracks every grammar of the catalog: the pinned upstream wasm of those a release carries, the source pin of the others, and the queries of both.
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import pMap from "p-map";
 import { join } from "node:path";
 import { PINS_FILE, trackPins } from "./pins.mjs";
 import { BUILT_FILE, builtEntry, loadLedger, recordFor } from "./built.mjs";
 import { SOURCES_FILE, loadCatalog } from "./discover.mjs";
 import { latestParsersPin, refreshSources, requireCatalog } from "./refresh.mjs";
-import { collectQueries, composeQueries, pruneQueries } from "./queries.mjs";
+import { QUERIES_DIR, collectQueries, composeQueries, hostedFile } from "./queries.mjs";
+import { bundleUrl, hostedQueries, queriesZip, sourceOf } from "./render.mjs";
 import { compilerFor } from "./compiles.mjs";
 import { scopesOf, vendorEntries, withUnavailable } from "./vendor.mjs";
 import { repoFiles } from "../tools/sources/fetch.mjs";
-import { ROOT, SCHEMA_VERSION, dump, readYaml, schemaHeader, writeText } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, dump, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
 
 export const GRAMMARS_FILE = "grammars/grammars.yaml";
-
-export const sourceOf = (grammar) => ({ repo: `https://github.com/${grammar.repo}`, revision: grammar.revision, location: grammar.location });
 
 export function installableEntry(grammar, queries) {
   const up = grammar.upstream_wasm;
@@ -41,6 +40,7 @@ async function installableQueries({ sources, previous, gaps }) {
 }
 
 export async function trackGrammars({ log = console.log } = {}) {
+  rmSync(join(ROOT, QUERIES_DIR), { recursive: true, force: true });
   const filetypes = readYaml("tools/filetypes.yaml");
   const pinned = await latestParsersPin(readYaml(SOURCES_FILE));
   const { catalog, conflicts } = await loadCatalog({ sources: pinned, filetypes });
@@ -71,8 +71,8 @@ export async function trackGrammars({ log = console.log } = {}) {
   const built = sourceOnly.filter((entry) => recordFor(ledger, entry)).map((entry) => builtEntry(recordFor(ledger, entry), entry));
   const pins = sourceOnly.map(withUnavailable);
   const installable = [...entries, ...built].map(withUnavailable).sort((a, b) => (a.id < b.id ? -1 : 1));
-  writeText(GRAMMARS_FILE, schemaHeader("grammars", "installableFile") + dump({ schema_version: SCHEMA_VERSION, grammars: installable }));
+  const digest = sha256(queriesZip(new Map(installable.flatMap(hostedQueries).map((query) => [query.path, readFileSync(hostedFile(query.path))]))));
+  writeText(GRAMMARS_FILE, schemaHeader("grammars", "installableFile") + dump({ schema_version: SCHEMA_VERSION, queries_bundle: { url: bundleUrl(digest), sha256: digest }, grammars: installable }));
   writeText(PINS_FILE, schemaHeader("grammars", "pinsFile") + dump({ schema_version: SCHEMA_VERSION, grammars: pins }));
-  pruneQueries([...installable, ...pins]);
   return { entries: installable, pins, gaps: [...new Set(gaps)].sort(), vendor: vendor.report };
 }

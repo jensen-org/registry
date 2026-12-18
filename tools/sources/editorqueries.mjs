@@ -21,9 +21,11 @@ export function queryChain(files, id, name, seen = new Set(), missing = []) {
   return [...inherited, { path, text }];
 }
 
+export const joinChain = (texts) => texts.map((text) => text.replace(INHERITS, "").trim()).filter(Boolean).join("\n\n");
+
 export function flattenedQuery(files, id, name) {
   const missing = [];
   const chain = queryChain(files, id, name, new Set(), missing);
-  const text = chain.map((entry) => entry.text.replace(INHERITS, "").trim()).filter(Boolean).join("\n\n");
+  const text = joinChain(chain.map((entry) => entry.text));
   return text ? { text: `${text}\n`, paths: chain.map((entry) => entry.path), missing } : undefined;
 }

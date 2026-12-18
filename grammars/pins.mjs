@@ -5,7 +5,7 @@ import { join } from "node:path";
 import pMap from "p-map";
 import { ROOT, getBytes, github, readYaml, sha256 } from "../lib.mjs";
 import { FULL_COMMIT, rawPrefix, repoAddress } from "./hosts.mjs";
-import { collectQueries, defaultIo as queryIo, queryEntries } from "./queries.mjs";
+import { collectQueries, defaultIo as queryIo } from "./queries.mjs";
 
 export const PINS_FILE = "grammars/pins.yaml";
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
@@ -68,8 +68,10 @@ export function pinsFileProblems({ published, installedIds }) {
     }
     for (const query of entry.queries) {
       if (!/^[0-9a-f]{64}$/.test(query.sha256 ?? "")) problems.push(`${label}: ${entry.id} ${query.name} has no sha256`);
-      const generated = queryEntries(entry).find((candidate) => candidate.name === query.name && (candidate.generated || query.vendor));
-      if (generated ? generated.url !== query.url || generated.sha256 !== query.sha256 : !prefix || !query.url.startsWith(prefix)) problems.push(`${label}: ${entry.id} ${query.name} does not come from its repository at the pinned commit or from a generated query`);
+      if (query.path) {
+        if (query.path !== `${entry.id}/${entry.version}/${query.name}.scm`) problems.push(`${label}: ${entry.id} ${query.name} is hosted at ${query.path}, not at its own id, version and name`);
+        if ([query.vendor, query.generated, query.compose].filter(Boolean).length !== 1) problems.push(`${label}: ${entry.id} ${query.name} is hosted and must name exactly one of vendor, generated or compose`);
+      } else if (!prefix || !query.url?.startsWith(prefix)) problems.push(`${label}: ${entry.id} ${query.name} does not come from its repository at the pinned commit`);
     }
   }
   return problems;
@@ -78,7 +80,7 @@ export function pinsFileProblems({ published, installedIds }) {
 export async function pinsOnlineProblems({ published, label = PINS_FILE }) {
   const problems = [];
   await pMap(
-    (published.grammars ?? []).flatMap((entry) => entry.queries.filter((query) => !query.generated).map((query) => ({ entry, query }))),
+    (published.grammars ?? []).flatMap((entry) => entry.queries.filter((query) => query.url).map((query) => ({ entry, query }))),
     async ({ entry, query }) => {
       if (sha256(await getBytes(query.url)) !== query.sha256) problems.push(`${label}: ${entry.id} ${query.name} at ${query.url} does not match its sha256`);
     },

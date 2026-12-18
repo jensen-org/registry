@@ -1,4 +1,4 @@
-schema_version: 4
+schema_version: 5
 upstream:
   repo: nvim-treesitter/nvim-treesitter
   sha: a7250f678e38943f12cd72c6d962ad564626c0aa

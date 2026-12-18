@@ -1,51 +1,33 @@
 //! Collects the queries of every grammar from its repository at the pinned revision and generates the ones it does not publish.
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { RAW_BASE, ROOT, getBytes, registryRef, sha256 } from "../lib.mjs";
+import { ROOT, getBytes, sha256 } from "../lib.mjs";
 import { GENERATED_NAMES, generateQueries, isGenerated } from "./generate.mjs";
 import { rawPrefix, rawUrl } from "./hosts.mjs";
 
-export const QUERIES_DIR = "grammars/queries";
+export const QUERIES_DIR = "dist/queries";
 export const QUERY_NAMES = ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents"];
 const UPSTREAM_QUERIES = ["tags", "locals", "injections", "imports"];
 
-export const queryPath = (grammar, name) => `${QUERIES_DIR}/${grammar.id}/${grammar.version}/${name}.scm`;
-export const queryUrl = (grammar, name) => `${RAW_BASE}/${registryRef()}/${queryPath(grammar, name)}`;
-const hosted = (grammar, name) => existsSync(join(ROOT, queryPath(grammar, name)));
+export const queryPath = (grammar, name) => `${grammar.id}/${grammar.version}/${name}.scm`;
+export const hostedFile = (path) => join(ROOT, QUERIES_DIR, path);
+const hosted = (grammar, name) => existsSync(hostedFile(queryPath(grammar, name)));
 
 export function queryEntries(grammar) {
   return QUERY_NAMES.filter((name) => hosted(grammar, name)).map((name) => {
-    const bytes = readFileSync(join(ROOT, queryPath(grammar, name)));
-    return { name, url: queryUrl(grammar, name), path: queryPath(grammar, name), sha256: sha256(bytes), ...(isGenerated(bytes.toString("utf8")) ? { generated: true } : {}) };
+    const bytes = readFileSync(hostedFile(queryPath(grammar, name)));
+    return { name, path: queryPath(grammar, name), sha256: sha256(bytes), ...(isGenerated(bytes.toString("utf8")) ? { generated: true } : {}) };
   });
 }
 
 export function writeQuery(grammar, name, text) {
-  mkdirSync(dirname(join(ROOT, queryPath(grammar, name))), { recursive: true });
-  writeFileSync(join(ROOT, queryPath(grammar, name)), text);
+  mkdirSync(dirname(hostedFile(queryPath(grammar, name))), { recursive: true });
+  writeFileSync(hostedFile(queryPath(grammar, name)), text);
 }
-
-const hostedVersions = () => {
-  const dir = join(ROOT, QUERIES_DIR);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir).flatMap((id) => readdirSync(join(dir, id)).map((version) => `${id}/${version}`));
-};
-const wanted = (grammars) => new Set(grammars.map((grammar) => `${grammar.id}/${grammar.version}`));
-
-export function pruneQueries(published) {
-  const keep = wanted(published);
-  for (const name of hostedVersions()) if (!keep.has(name)) rmSync(join(ROOT, QUERIES_DIR, name), { recursive: true, force: true });
-  const dir = join(ROOT, QUERIES_DIR);
-  if (existsSync(dir)) for (const id of readdirSync(dir)) if (!readdirSync(join(dir, id)).length) rmSync(join(dir, id), { recursive: true });
-}
-
-export const orphanQueryProblems = (entries) => {
-  const keep = wanted(entries);
-  return hostedVersions().filter((name) => !keep.has(name)).map((name) => `${QUERIES_DIR}/${name} belongs to no published grammar, run npm run track`);
-};
 
 export const defaultIo = {
+  url: (url) => getBytes(url),
   async raw(repo, revision, path) {
     try {
       return await getBytes(rawUrl(repo, revision, path));
@@ -83,7 +65,7 @@ export async function grammarJsonOf(source, io = defaultIo) {
 
 async function generatedQueries(grammar, source, upstream, io, gaps) {
   const missing = GENERATED_NAMES.filter((name) => !upstream.some((query) => query.name === name));
-  for (const name of GENERATED_NAMES.filter((candidate) => !missing.includes(candidate))) rmSync(join(ROOT, queryPath(grammar, name)), { force: true });
+  for (const name of GENERATED_NAMES.filter((candidate) => !missing.includes(candidate))) rmSync(hostedFile(queryPath(grammar, name)), { force: true });
   const fresh = missing.filter((name) => !hosted(grammar, name));
   const nodeTypes = fresh.length ? await nodeTypesOf(source, io) : null;
   if (fresh.length && !nodeTypes) gaps.push(`${grammar.id}: ${source.repo} publishes no src/node-types.json at ${source.revision}, so ${fresh.join(", ")} cannot be generated`);
@@ -93,19 +75,23 @@ async function generatedQueries(grammar, source, upstream, io, gaps) {
 
 export async function collectQueries({ grammar, source, previous, io = defaultIo, gaps = [] }) {
   const prefix = rawPrefix(source.repo, source.revision);
-  const reusable = previous?.filter((query) => !query.generated && query.url.startsWith(prefix));
-  const upstream = previous && reusable.length === previous.filter((query) => !query.generated).length ? reusable : await upstreamQueries(source, io);
+  const kept = previous?.filter((query) => !query.generated);
+  const upstream = kept?.every((query) => query.url?.startsWith(prefix)) ? kept : await upstreamQueries(source, io);
   return [...upstream, ...(await generatedQueries(grammar, source, upstream, io, gaps))];
 }
 
-const textOf = async (query) => (query.path ? readFileSync(join(ROOT, query.path)) : await getBytes(query.url)).toString("utf8");
+const inputOf = (query) => {
+  if (!query.url) throw new Error(`${query.name} is hosted, and a composed query can only read upstream files`);
+  return { url: query.url, sha256: query.sha256 };
+};
+const textOf = async (query) => (await getBytes(inputOf(query).url)).toString("utf8");
 
 export async function composeQueries({ grammar, queries, parents }) {
   const composed = [];
   for (const query of queries) {
     const inherited = parents.flatMap((parent) => parent.queries.filter((candidate) => candidate.name === query.name));
     writeQuery(grammar, query.name, [...(await Promise.all(inherited.map(textOf))), await textOf(query)].join("\n"));
-    composed.push(queryEntries(grammar).find((entry) => entry.name === query.name));
+    composed.push({ ...queryEntries(grammar).find((entry) => entry.name === query.name), compose: [...inherited.map(inputOf), inputOf(query)] });
   }
   return composed;
 }

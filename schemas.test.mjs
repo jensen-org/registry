@@ -43,7 +43,7 @@ test("the tools schema reaches every kind and refuses a broken server file", () 
 
 test("an entry marked not runnable must say why, and a reason without the mark is refused", () => {
   const linters = schemaCheck("tools/schema/linters.json");
-  const file = (entry) => ({ schema_version: 4, upstream: {}, linters: [{ id: "x", ...entry }] });
+  const file = (entry) => ({ schema_version: 5, upstream: {}, linters: [{ id: "x", ...entry }] });
   assert.deepEqual(linters(file({ runnable: false, unavailable: [{ cause: "missing_field", detail: "parser" }] }), "ok"), []);
   assert.ok(linters(file({ runnable: false }), "no reason").length > 0);
   assert.ok(linters(file({ unavailable: [{ cause: "missing_field", detail: "parser" }] }), "no mark").length > 0);

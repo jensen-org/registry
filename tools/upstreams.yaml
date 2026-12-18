@@ -1,4 +1,4 @@
-schema_version: 4
+schema_version: 5
 mason:
   repo: mason-org/mason-registry
   tag: 2026-11-28-chief-loan

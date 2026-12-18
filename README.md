@@ -17,7 +17,7 @@ There are eleven folders. Each holds its entries, the assets generated from them
 |---|---|---|---|
 | `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `exceptions.yaml` (the one hand data file, every entry justified and checked) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
 | `clients/` | `<id>.yaml`: how to install a package of one type, or launch a binary through one runtime | | `schema.json`, `validate.mjs` |
-| `grammars/` | `sources.yaml`: the grammars `track` resolved from upstream releases and the parser lists it read | `grammars.yaml` and `buildable.yaml` (generated), `queries/` | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `hosts.mjs`, `upstream.mjs`, `pins.mjs`, `build.mjs`, `built.mjs`, `generate.mjs`, `validate.mjs` |
+| `grammars/` | `sources.yaml`: the grammars `track` resolved from upstream releases and the parser lists it read | `grammars.yaml` and `pins.yaml` (generated, each query a pointer to its upstream revision and digest, the files are fetched and packed into `queries.zip` by CI) | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `hosts.mjs`, `upstream.mjs`, `pins.mjs`, `build.mjs`, `built.mjs`, `generate.mjs`, `validate.mjs` |
 | `skills/` | `<id>.yaml`: the repo, path and ref a skill tracks | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `agents/` | `<id>.yaml`: a preset agent, its prompt, its wake rule (`ask` or `diff`) and the skills it relies on | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `runtimes/` | `<id>.yaml`: an agent runtime Jensen can drive, its program, its ACP adapter and how it takes an MCP server | | `schema.json`, `track.mjs`, `validate.mjs` |
@@ -75,7 +75,7 @@ Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`R
 
 Only `exceptions.yaml`, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
 at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime and no download of any
-tool, and writes generic YAML. Every file has `schema_version: 4`, an `upstream` block naming the pin it
+tool, and writes generic YAML. Every file has `schema_version: 5`, an `upstream` block naming the pin it
 was generated from (`source: hand maintained in registry` for the two hand written catalogs), and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
 order, so `node registry.mjs validate --online` regenerates everything from the pins and requires the
 same bytes.

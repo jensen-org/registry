@@ -1,7 +1,0 @@
-[
-  (parenthesized)
-] @indent
-
-[
-  ")"
-] @outdent

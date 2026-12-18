@@ -1,4 +1,4 @@
-schema_version: 4
+schema_version: 5
 upstream:
   repo: mfussenegger/nvim-lint
   sha: 6bf29b9dbdad60b38b489b23309c22ba6d4c915a

@@ -130,6 +130,40 @@ jobs:
             Built on develop from pinned upstream commits by `registry.mjs build`, each digest read back from the GitHub release asset by `registry.mjs record`.
             Nothing here merges on its own.
 
+  queries:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Fetch every pinned query, check its digest and pack the bundle
+        id: bundle
+        run: |
+          set -euo pipefail
+          echo "tag=$(node registry.mjs queries)" >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Publish the bundle as a pre-release of the develop channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.bundle.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" dist/queries.zip --draft --prerelease --target "$GITHUB_SHA" --title "$TAG" --notes "Queries fetched from their pinned upstream revisions, each checked against the digest in grammars/grammars.yaml."
+          fi
+          published="$(gh release view "$TAG" --json assets --jq '.assets[] | select(.name == "queries.zip") | .digest | ltrimstr("sha256:")')"
+          test "$published" = "$(sha256sum dist/queries.zip | cut -d' ' -f1)"
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = "true" ]; then
+            gh release edit "$TAG" --draft=false --prerelease
+          fi
+
   verify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

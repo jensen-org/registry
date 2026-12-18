@@ -1,4 +1,4 @@
-schema_version: 4
+schema_version: 5
 max_entries: 54
 entries:
   - id: python-environment

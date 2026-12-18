@@ -21,13 +21,19 @@
     "query": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "url", "sha256"],
+      "required": ["name", "sha256"],
+      "oneOf": [{ "required": ["url"], "not": { "required": ["path"] } }, { "required": ["path"], "not": { "required": ["url"] } }],
       "properties": {
         "name": { "enum": ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents"] },
         "url": { "$ref": "#/$defs/https" },
-        "path": { "type": "string" },
+        "path": { "type": "string", "pattern": "^[^/]+/[^/]+/[a-z]+\\.scm$" },
         "sha256": { "$ref": "#/$defs/sha256" },
         "generated": { "const": true },
+        "compose": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "object", "additionalProperties": false, "required": ["url", "sha256"], "properties": { "url": { "$ref": "#/$defs/https" }, "sha256": { "$ref": "#/$defs/sha256" } } }
+        },
         "vendor": {
           "type": "object",
           "additionalProperties": false,
@@ -127,16 +133,22 @@
       "additionalProperties": false,
       "required": ["schema_version", "grammars"],
       "properties": {
-        "schema_version": { "const": 4 },
+        "schema_version": { "const": 5 },
         "grammars": { "type": "array", "items": { "$ref": "#/$defs/record" } }
       }
     },
     "installableFile": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["schema_version", "grammars"],
+      "required": ["schema_version", "queries_bundle", "grammars"],
       "properties": {
-        "schema_version": { "const": 4 },
+        "schema_version": { "const": 5 },
+        "queries_bundle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "sha256"],
+          "properties": { "url": { "$ref": "#/$defs/https" }, "sha256": { "$ref": "#/$defs/sha256" } }
+        },
         "grammars": { "type": "array", "items": { "$ref": "#/$defs/installable" } }
       }
     },
@@ -145,7 +157,7 @@
       "additionalProperties": false,
       "required": ["schema_version", "grammars"],
       "properties": {
-        "schema_version": { "const": 4 },
+        "schema_version": { "const": 5 },
         "grammars": { "type": "array", "items": { "$ref": "#/$defs/pin" } }
       }
     }
