@@ -198,6 +198,9 @@ export function readModule(source, { helpers = HELPERS } = {}) {
         const result = evaluate(init, scope, variable.name, localMisses);
         if (result !== MISSING) scope.set(variable.name, result);
       });
+    } else if (statement.type === "FunctionDeclaration" && statement.isLocal && statement.identifier?.type === "Identifier") {
+      const path = bufferPath(statement);
+      if (path) scope.set(statement.identifier.name, path);
     } else if (statement.type === "AssignmentStatement") {
       statement.variables.forEach((variable, index) => {
         const init = statement.init[index];

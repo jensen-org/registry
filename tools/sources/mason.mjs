@@ -1,3 +1,5 @@
+import pMap from "p-map";
+import semver from "semver";
 import { resolveDeep } from "./mason-template.mjs";
 
 const list = (value) => (value === undefined ? [] : Array.isArray(value) ? value : [value]);
@@ -18,16 +20,10 @@ export function parsePurl(text) {
   return { type, coordinate, version: version === undefined ? "" : decodeURIComponent(version), qualifiers };
 }
 
-const numbers = (version) => version.replace(/^[^\d]*/, "").split(/[.\-+]/).map((part) => parseInt(part, 10) || 0);
-
 function atMost(version, limit) {
-  const a = numbers(version);
-  const b = numbers(limit);
-  for (let index = 0; index < Math.max(a.length, b.length); index += 1) {
-    const difference = (a[index] ?? 0) - (b[index] ?? 0);
-    if (difference !== 0) return difference < 0;
-  }
-  return true;
+  const [found, bound] = [version, limit].map((text) => semver.coerce(text));
+  if (!found || !bound) throw new Error(`${version} or ${limit} is not a version`);
+  return semver.lte(found, bound);
 }
 
 function withVersionOverride(source, version) {
@@ -142,7 +138,11 @@ function hashicorpRelease(url) {
 
 async function digestFor(pkg, file, digests) {
   const release = hashicorpRelease(file.url);
-  if (release) return (await digests.hashicorp(release.product, release.version)).get(release.name);
+  if (release) {
+    const digest = (await digests.hashicorp(release.product, release.version)).get(release.name);
+    if (!digest) throw new Error(`${file.url} is not listed in the SHA256SUMS HashiCorp publishes for it`);
+    return digest;
+  }
   if (pkg.source === "github") {
     const published = (await digests.github(pkg.coordinate, pkg.version)).get(file.name);
     if (published) return published;
@@ -150,24 +150,26 @@ async function digestFor(pkg, file, digests) {
   return (await digests.sidecar(file.url)) ?? (await digests.download(file.url));
 }
 
-const isMutable = (url) => !/\d/.test(new URL(url).pathname);
+export const isMutable = (url) => {
+  const { pathname } = new URL(url);
+  return !/\d/.test(/\/releases\/download\/([^/]+)\//.exec(pathname)?.[1] ?? pathname);
+};
 
 const GONE = [404, 410];
 
-export async function buildPackages(registry, { digests, known = new Map(), concurrency = 4 }) {
+export async function buildPackages(registry, { digests, known = new Map(), pinned = false, concurrency = 4 }) {
   const misses = [];
   const miss = (message) => misses.push(message);
   const live = registry.filter((pkg) => !pkg.deprecation).sort((a, b) => byText(a.name, b.name));
   const packages = live.map((pkg) => normalizePackage(pkg, { miss }));
-  let cursor = 0;
-  const worker = async () => {
-    while (cursor < packages.length) {
-      const pkg = packages[cursor++];
+  await pMap(
+    packages,
+    async (pkg) => {
       for (const artifact of pkg.artifacts ?? []) {
         for (const file of artifact.files ?? []) {
           if (!file.url) continue;
           const recorded = known.get(file.url);
-          if (recorded && !isMutable(file.url)) {
+          if (recorded && (pinned || !isMutable(file.url))) {
             file.sha256 = recorded;
             continue;
           }
@@ -176,14 +178,14 @@ export async function buildPackages(registry, { digests, known = new Map(), conc
           } catch (error) {
             if (!GONE.includes(error.status)) throw error;
             artifact.gone = true;
-            miss(`${pkg.id}: ${file.url} answers ${error.status}, so its artifact is not published`);
+            (pkg.unavailable ??= []).push({ cause: "asset_missing", detail: `${artifact.targets.join(", ")}: ${file.url} answers ${error.status}` });
           }
         }
       }
       if (pkg.artifacts) pkg.artifacts = pkg.artifacts.filter((artifact) => !artifact.gone);
-    }
-  };
-  await Promise.all(Array.from({ length: concurrency }, worker));
+    },
+    { concurrency },
+  );
   return {
     packages,
     summary: {

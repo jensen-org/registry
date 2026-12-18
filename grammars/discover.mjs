@@ -1,123 +1,98 @@
-import { basename } from "node:path";
-import { gunzipSync } from "fflate";
-import { getBytes, getJson } from "../lib.mjs";
-import { crateLatest } from "../latest.mjs";
-import { rawText, untar } from "../tools/sources/fetch.mjs";
+//! Reads the grammar catalog from the three upstream lists that name a repository and a revision per grammar: nvim-treesitter, Helix and tree-sitter-language-pack.
+
+import { github } from "../lib.mjs";
+import { readHelixSource } from "../tools/sources/helix.mjs";
+import { rawText } from "../tools/sources/fetch.mjs";
+import { repoAddress, repoKey } from "./hosts.mjs";
 
 export const SOURCES_FILE = "grammars/sources.yaml";
 const PARSERS_FILE = "lua/nvim-treesitter/parsers.lua";
-export const CRATES_PAUSE_MS = 1100;
-
-export const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const repositoryKey = (url) => url.replace(/\.git$/, "").replace(/\/$/, "").toLowerCase();
+const PACK_FILE = "sources/language_definitions.json";
 
 export function parseParsers(lua) {
   const parsers = new Map();
   const parts = lua.split(/\n {2}([A-Za-z0-9_]+) = \{\n/).slice(1);
   for (let index = 0; index < parts.length; index += 2) {
-    const url = /url = '([^']+)'/.exec(parts[index + 1])?.[1];
-    if (!url) continue;
     const block = parts[index + 1];
+    const url = /url = '([^']+)'/.exec(block)?.[1];
+    if (!url) continue;
+    const revision = /revision = '([^']+)'/.exec(block)?.[1];
+    if (!revision) throw new Error(`${PARSERS_FILE}: ${parts[index]} has a url and no revision`);
     parsers.set(parts[index], {
       url,
+      revision,
       location: /location = '([^']+)'/.exec(block)?.[1],
-      revision: /revision = '([^']+)'/.exec(block)?.[1],
       generate: /generate = true/.test(block),
     });
   }
   return parsers;
 }
 
-const detectable = (filetypes) => {
-  const names = new Set();
-  for (const filetype of filetypes.filetypes) {
-    names.add(filetype.id);
-    for (const related of filetype.related ?? []) names.add(related);
-  }
-  return names;
-};
-
-export function wantedParsers(parsers, filetypes) {
-  const names = detectable(filetypes);
-  return [...parsers].filter(([name]) => names.has(name));
+export function parsePack(text, pack) {
+  return Object.entries(JSON.parse(text)).map(([id, definition]) => {
+    const own = definition.local ? { url: `https://github.com/${pack.repo}`, revision: pack.sha, location: definition.local } : { url: definition.repo, revision: definition.rev, location: definition.directory };
+    if (!own.url || !own.revision) throw new Error(`${PACK_FILE}: ${id} names neither a repository with a revision nor a local folder`);
+    return { id, ...own, generate: definition.generate === true };
+  });
 }
 
-const REPOSITORY_ALIASES = {
-  haskell: "https://github.com/tree-sitter/tree-sitter-haskell",
-  julia: "https://github.com/tree-sitter/tree-sitter-julia",
+export function catalogOf({ nvim, helix, pack = [] }) {
+  const byKey = new Map();
+  const ids = new Map();
+  const conflicts = [];
+  const claim = (id, source) => {
+    const key = `${repoKey(source.url)}#${source.location ?? ""}`;
+    const held = byKey.get(key);
+    if (held) {
+      held.origins.push(...source.origins);
+      return;
+    }
+    if (ids.has(id)) {
+      conflicts.push(`${id}: ${source.origins[0]} names ${source.url}${source.location ? ` at ${source.location}` : ""}, and ${ids.get(id)} already holds the id, so it is left out`);
+      return;
+    }
+    ids.set(id, source.url);
+    byKey.set(key, { id, ...source });
+  };
+  for (const [id, parser] of nvim) claim(id, { url: repoAddress(parser.url).url, revision: parser.revision, location: parser.location, generate: parser.generate, origins: ["nvim-treesitter"] });
+  for (const grammar of helix) claim(grammar.name, { url: repoAddress(grammar.git).url, revision: grammar.rev, location: grammar.subpath, generate: false, origins: ["helix"] });
+  for (const grammar of pack) claim(grammar.id, { url: repoAddress(grammar.url).url, revision: grammar.revision, location: grammar.location, generate: grammar.generate, origins: ["tree-sitter-language-pack"] });
+  return { catalog: new Map([...byKey.values()].map(({ id, ...source }) => [id, source])), conflicts };
+}
+
+export async function loadCatalog({ sources, filetypes }) {
+  const nvim = parseParsers(await rawText(sources.upstream.repo, sources.upstream.sha, PARSERS_FILE));
+  const helix = (await readHelixSource(filetypes.upstream)).grammars;
+  const pack = parsePack(await rawText(sources.language_pack.repo, sources.language_pack.sha, PACK_FILE), sources.language_pack);
+  return catalogOf({ nvim, helix, pack });
+}
+
+export const defaultRepositories = {
+  async lineage(repo) {
+    const found = await github(`/repos/${repo}`);
+    return found.fork ? [found.full_name, found.parent.full_name] : [found.full_name];
+  },
 };
 
-export const canonical = (name, parser) => (REPOSITORY_ALIASES[name] ? { ...parser, url: REPOSITORY_ALIASES[name] } : parser);
+const lineages = new Map();
+
+export async function repositoriesOf(url, io = defaultRepositories) {
+  const { host, path } = repoAddress(url);
+  if (host !== "github.com") return [];
+  if (!lineages.has(path)) lineages.set(path, io.lineage(path));
+  return lineages.get(path);
+}
 
 export function repoPath(url) {
-  const { hostname, pathname } = new URL(url);
-  const parts = pathname.replace(/\.git$/, "").split("/").filter(Boolean);
-  if (hostname !== "github.com" || parts.length !== 2) throw new Error(`${url} is not a github.com repository, the only host the registry resolves`);
-  return parts.join("/");
+  const { host, path } = repoAddress(url);
+  if (host !== "github.com") throw new Error(`${url} is not a github.com repository, the only host with releases the registry reads`);
+  return path;
 }
 
-const stem = (name) => name.replace(/\.wasm$/, "").replace(/^tree-sitter-/, "").replace(/_/g, "-").toLowerCase();
-
-export function assetFor(id, grammar, parser, assets) {
-  const wasm = assets.filter((asset) => asset.name.endsWith(".wasm"));
-  const wanted = [grammar.path ? basename(grammar.path) : repoPath(parser.url).split("/")[1], id].map(stem);
-  return wasm.find((asset) => wanted.includes(stem(asset.name))) ?? (wasm.length === 1 && !grammar.path ? wasm[0] : undefined);
-}
-
-const CRATE_ALIASES = { markdown: ["tree-sitter-md"], markdown_inline: ["tree-sitter-md"] };
-
-export function crateNames(name, parser) {
-  const last = parser.url.replace(/\/$/, "").split("/").at(-1).replace(/\.git$/, "");
-  return [...new Set([last, `tree-sitter-${name.replace(/_/g, "-")}`, ...(CRATE_ALIASES[name] ?? [])])];
-}
-
-export async function release(crate, parser) {
-  let found;
-  try {
-    found = await getJson(`https://crates.io/api/v1/crates/${crate}`);
-  } catch (error) {
-    if (String(error).includes("answered 404")) return null;
-    throw error;
-  }
-  const repository = found.crate.repository ?? "";
-  if (repositoryKey(repository) !== repositoryKey(parser.url)) return null;
-  return crateLatest(found);
-}
-
-async function buildsFromTheRoot(crate, version, location) {
-  const archive = await getBytes(`https://static.crates.io/crates/${crate}/${crate}-${version}.crate`);
-  return untar(gunzipSync(archive)).has(location ? `${location}/src/parser.c` : "src/parser.c");
-}
-
-export async function resolveCrates(wanted, { known, log, lookup = release, builds = buildsFromTheRoot, pauseMs = CRATES_PAUSE_MS }) {
-  const added = [];
-  const skipped = [];
-  for (const [name, nvim] of wanted) {
-    if (known.has(name)) continue;
-    const parser = canonical(name, nvim);
-    let chosen = null;
-    for (const crate of crateNames(name, parser)) {
-      await pause(pauseMs);
-      const version = await lookup(crate, parser);
-      if (version) {
-        chosen = { crate, version };
-        break;
-      }
-    }
-    if (!chosen) {
-      skipped.push({ id: name, reason: `no crates.io release published from ${parser.url}` });
-      continue;
-    }
-    if (!(await builds(chosen.crate, chosen.version, parser.location))) {
-      skipped.push({ id: name, reason: `${chosen.crate} ${chosen.version} has no grammar at ${parser.location ?? "its root"}` });
-      continue;
-    }
-    added.push({ id: name, ...chosen, ...(parser.location ? { path: parser.location } : {}) });
-  }
-  log(`resolved ${added.length} grammars and left ${skipped.length} out`);
-  return { added, skipped };
-}
-
-export async function loadParsers(sources) {
-  return parseParsers(await rawText(sources.upstream.repo, sources.upstream.sha, PARSERS_FILE));
+export function assetFor(id, config, assets) {
+  const key = id.replaceAll("-", "_");
+  if (!config.grammars.some((grammar) => grammar.name.replaceAll("-", "_") === key)) return { problem: `tree-sitter.json lists no grammar named ${id}` };
+  const name = `tree-sitter-${key}.wasm`;
+  const asset = assets.find((candidate) => candidate.name === name);
+  return asset ? { asset } : { problem: `the release has no asset named ${name}` };
 }

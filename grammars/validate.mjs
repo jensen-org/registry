@@ -1,13 +1,14 @@
-import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
-import { join } from "node:path";
-import pMap from "p-map";
-import { ROOT, SCHEMA_VERSION, getBytes, readYaml } from "../lib.mjs";
-import { Language, Parser, Query } from "web-tree-sitter";
+import { LANGUAGE_VERSION, Language, MIN_COMPATIBLE_VERSION, Parser, Query } from "web-tree-sitter";
+import { isGrammarMismatch, queryError } from "./compiles.mjs";
+import { publishedDigest } from "../integrity.mjs";
+import { SCHEMA_VERSION, getBytes, readYaml, sha256 } from "../lib.mjs";
+import { PINS_FILE, pinsFileProblems } from "./pins.mjs";
+import { BUILT_FILE, REGISTRY_REPO, loadLedger } from "./built.mjs";
+import { SOURCES_FILE } from "./discover.mjs";
+import { bundleProblems, renderQueries, targetsOf } from "./render.mjs";
+import { withUnavailable } from "./vendor.mjs";
+import { GRAMMARS_FILE, installableEntry } from "./track.mjs";
 import { upstreamBytes, upstreamProblems } from "./upstream.mjs";
-import { BUILDABLE_FILE, buildableOnlineProblems, buildableProblems } from "./buildable.mjs";
-import { repoPath } from "./discover.mjs";
-import { generateQueries } from "./generate.mjs";
-import { GRAMMARS_FILE, QUERIES_DIR, expectedEntries, fetchCrate, queryPath, readNodeTypes } from "./track.mjs";
 
 const METRIC_CAPTURES = new Set(["function", "parameter", "branch", "loop", "boolean", "nesting"]);
 
@@ -40,7 +41,7 @@ export function tagsProblems(text, language, label) {
 
 export function importsProblems(text, language, label) {
   const problems = [];
-  if (!/@import\b/.test(text)) problems.push(`${label} has no @import capture`);
+  for (const capture of ["@import.statement", "@import.leaf"]) if (!text.includes(capture)) problems.push(`${label} has no ${capture} capture`);
   try {
     new Query(language, text).delete();
   } catch (error) {
@@ -49,80 +50,80 @@ export function importsProblems(text, language, label) {
   return problems;
 }
 
+export function compileProblems(text, language, label) {
+  const error = queryError(text, language);
+  return isGrammarMismatch(error) ? [`${label} does not compile: ${error}`] : [];
+}
+
+const CHECKS = { tags: tagsProblems, imports: importsProblems, metrics: metricsProblems, highlights: compileProblems, indents: compileProblems, folds: compileProblems };
+
+function pinProblems(grammar, entry) {
+  const problems = upstreamProblems(grammar);
+  if (JSON.stringify({ ...withUnavailable(installableEntry(grammar, entry.queries)), unavailable: undefined }) !== JSON.stringify({ ...entry, unavailable: undefined })) problems.push(`${GRAMMARS_FILE}: ${grammar.id} differs from its pin in ${SOURCES_FILE}, run npm run track`);
+  if (!Number.isInteger(grammar.upstream_wasm.abi) || grammar.upstream_wasm.abi < MIN_COMPATIBLE_VERSION || grammar.upstream_wasm.abi > LANGUAGE_VERSION) problems.push(`${SOURCES_FILE}: ${grammar.id} has tree-sitter abi ${grammar.upstream_wasm.abi}, outside ${MIN_COMPATIBLE_VERSION} to ${LANGUAGE_VERSION} that the runtime loads`);
+  return problems;
+}
+
+async function queryTexts(entry, problems, rendered) {
+  const texts = new Map();
+  for (const query of entry.queries) {
+    const bytes = rendered.get(query.path);
+    if (!bytes) continue;
+    if (sha256(bytes) !== query.sha256) problems.push(`${GRAMMARS_FILE}: ${entry.id} ${query.name} does not match its sha256`);
+    if (bytes.toString("utf8").trim() === "") problems.push(`${GRAMMARS_FILE}: ${entry.id} ${query.name} is empty`);
+    texts.set(query.name, bytes.toString("utf8"));
+  }
+  return texts;
+}
+
 export async function validateGrammars({ check, problems, online }) {
-  problems.push(...check("grammars", "installableFile")(readYaml(GRAMMARS_FILE), GRAMMARS_FILE), ...check("grammars", "buildableFile")(readYaml(BUILDABLE_FILE), BUILDABLE_FILE));
-  await Parser.init();
-  const uncovered = [];
-  const sources = readYaml("grammars/sources.yaml");
-  if (sources.schema_version !== SCHEMA_VERSION) problems.push("grammars/sources.yaml: wrong schema_version");
-  const ids = new Set();
-  for (const { grammar, entry } of expectedEntries()) {
-    if (ids.has(grammar.id)) problems.push(`grammars/sources.yaml: ${grammar.id} is listed twice`);
-    ids.add(grammar.id);
-    problems.push(...upstreamProblems(grammar));
-    const bytes = online ? await upstreamBytes(grammar, problems) : null;
-    const language = bytes && entry.queries.length ? await Language.load(bytes) : null;
-    for (const query of entry.queries) {
-      const text = readFileSync(join(ROOT, queryPath(grammar, query.name)), "utf8");
-      if (text.trim() === "") problems.push(`${queryPath(grammar, query.name)} is empty`);
-      if (!language) continue;
-      const checks = { tags: tagsProblems, imports: importsProblems, metrics: metricsProblems };
-      if (checks[query.name]) problems.push(...checks[query.name](text, language, queryPath(grammar, query.name)));
-    }
-    language?.delete?.();
-    if (!entry.queries.some((query) => query.name === "metrics")) uncovered.push(grammar.id);
-  }
-  console.log(`metrics queries: ${ids.size - uncovered.length} of ${ids.size} grammars covered${uncovered.length ? `, missing ${uncovered.join(", ")}` : ""}`);
   const published = readYaml(GRAMMARS_FILE);
-  if (published.schema_version !== SCHEMA_VERSION) problems.push(`${GRAMMARS_FILE}: wrong schema_version`);
-  const expected = JSON.stringify(expectedEntries().map(({ entry }) => entry));
-  if (JSON.stringify(published.grammars ?? []) !== expected) problems.push(`${GRAMMARS_FILE}: differs from grammars/sources.yaml and the upstream wasm, run npm run track`);
-  const buildable = readYaml(BUILDABLE_FILE);
-  problems.push(...buildableProblems({ published: buildable, installedIds: ids }));
-  problems.push(...orphanQueryProblems([...expectedEntries().map(({ entry }) => entry), ...(buildable.grammars ?? [])]));
-  if (online) {
-    problems.push(...(await buildableOnlineProblems({ published: buildable })));
-    problems.push(...(await generatedProblems({ installable: expectedEntries(), buildable: buildable.grammars ?? [] })));
+  const pinned = readYaml(PINS_FILE);
+  problems.push(...check("grammars", "installableFile")(published, GRAMMARS_FILE), ...check("grammars", "pinsFile")(pinned, PINS_FILE), ...check("grammars", "builtFile")(readYaml(BUILT_FILE), BUILT_FILE));
+  await Parser.init();
+  const sources = readYaml(SOURCES_FILE);
+  if (sources.schema_version !== SCHEMA_VERSION || published.schema_version !== SCHEMA_VERSION) problems.push("grammars: wrong schema_version");
+  const entries = new Map((published.grammars ?? []).map((entry) => [entry.id, entry]));
+  const ledger = loadLedger();
+  const expected = new Set([...sources.grammars.map((grammar) => grammar.id), ...ledger.map((record) => record.id)]);
+  if (entries.size !== expected.size || [...expected].some((id) => !entries.has(id))) problems.push(`${GRAMMARS_FILE}: lists other grammars than ${SOURCES_FILE} and ${BUILT_FILE}, run npm run track`);
+  for (const record of ledger) problems.push(...(await builtProblems({ record, entry: entries.get(record.id), online })));
+  const targets = targetsOf({ entries, sources, pinned });
+  const rendered = online ? await renderQueries({ targets }) : { files: new Map(), problems: [] };
+  problems.push(...rendered.problems, ...bundleProblems({ published, files: online ? rendered.files : null }));
+  const uncovered = { metrics: [], highlights: [] };
+  for (const grammar of sources.grammars) {
+    const entry = entries.get(grammar.id);
+    if (!entry) continue;
+    problems.push(...pinProblems(grammar, entry));
+    const bytes = online ? await upstreamBytes(grammar, problems) : null;
+    if (online) {
+      const language = await Language.load(bytes);
+      if (language.abiVersion !== grammar.upstream_wasm.abi) problems.push(`${SOURCES_FILE}: ${grammar.id} records abi ${grammar.upstream_wasm.abi} and its wasm loads as abi ${language.abiVersion}`);
+      const texts = await queryTexts(entry, problems, rendered.files);
+      for (const [name, text] of texts) if (CHECKS[name]) problems.push(...CHECKS[name](text, language, `${entry.id} ${name}`));
+      language.delete?.();
+    }
+    for (const kind of Object.keys(uncovered)) if (!entry.queries.some((query) => query.name === kind)) uncovered[kind].push(grammar.id);
   }
+  for (const [kind, ids] of Object.entries(uncovered)) console.log(`${kind} queries: ${sources.grammars.length - ids.length} of ${sources.grammars.length} installable grammars covered${ids.length ? `, missing ${ids.join(", ")}` : ""}`);
+  problems.push(...pinsFileProblems({ published: pinned, installedIds: new Set(sources.grammars.map((grammar) => grammar.id)) }));
 }
 
-export function orphanQueryProblems(entries) {
-  const keep = new Set(entries.map((entry) => `${entry.id}-${entry.version}`));
-  const dir = join(ROOT, QUERIES_DIR);
-  return existsSync(dir) ? readdirSync(dir).filter((name) => !keep.has(name)).map((name) => `${QUERIES_DIR}/${name} belongs to no published grammar, run npm run track`) : [];
-}
-
-const generatedNames = (entry) => (entry.queries ?? []).filter((query) => query.generated).map((query) => query.name);
-
-function regenerated(grammar, names, nodeTypes, problems) {
-  const wanted = nodeTypes ? generateQueries(nodeTypes, names) : {};
-  for (const name of names) {
-    if (wanted[name] !== readFileSync(join(ROOT, queryPath(grammar, name)), "utf8")) problems.push(`${queryPath(grammar, name)} differs from what its node-types.json generates, run npm run queries`);
-  }
-}
-
-export async function generatedProblems({ installable, buildable }) {
+async function builtProblems({ record, entry, online }) {
+  const label = `${BUILT_FILE}: ${record.id}`;
+  if (!entry) return [`${label} has no entry in ${GRAMMARS_FILE}, run npm run track`];
   const problems = [];
-  await pMap(
-    installable.filter(({ entry }) => generatedNames(entry).length),
-    async ({ grammar, entry }) => {
-      const { work, source } = await fetchCrate(grammar);
-      try {
-        regenerated(grammar, generatedNames(entry), readNodeTypes(join(source, grammar.path ?? ".", "src/node-types.json"), source), problems);
-      } finally {
-        rmSync(work, { recursive: true, force: true });
-      }
-    },
-    { concurrency: 4 },
-  );
-  await pMap(
-    buildable.filter((entry) => generatedNames(entry).length),
-    async (entry) => {
-      const location = [entry.source.location, "src/node-types.json"].filter(Boolean).join("/");
-      const bytes = await getBytes(`https://raw.githubusercontent.com/${repoPath(entry.source.repo)}/${entry.source.revision}/${location}`);
-      regenerated({ id: entry.id, version: entry.version }, generatedNames(entry), JSON.parse(bytes.toString("utf8")), problems);
-    },
-    { concurrency: 8 },
-  );
+  const { built } = entry;
+  if (entry.provenance !== "jensen-built" || built?.revision !== record.revision || entry.sha256 !== record.sha256 || entry.url !== record.url) problems.push(`${GRAMMARS_FILE}: ${record.id} differs from its record in ${BUILT_FILE}, run npm run track`);
+  if (record.abi < MIN_COMPATIBLE_VERSION || record.abi > LANGUAGE_VERSION) problems.push(`${label} has tree-sitter abi ${record.abi}, outside ${MIN_COMPATIBLE_VERSION} to ${LANGUAGE_VERSION} that the runtime loads`);
+  if (!online) return problems;
+  const [, tag, name] = /\/releases\/download\/([^/]+)\/([^/]+)$/.exec(record.url) ?? [];
+  const bytes = await getBytes(record.url);
+  if (sha256(bytes) !== record.sha256) problems.push(`${label} wasm at ${record.url} does not match its sha256`);
+  else if ((await publishedDigest({ repo: REGISTRY_REPO, tag, name, bytes }))?.provenance !== "github-digest") problems.push(`${label} wasm carries no digest GitHub published for the registry release asset`);
+  const language = await Language.load(bytes);
+  if (language.abiVersion !== record.abi) problems.push(`${label} records abi ${record.abi} and its wasm loads as abi ${language.abiVersion}`);
+  language.delete?.();
   return problems;
 }

@@ -2,15 +2,24 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { zipSync } from "fflate";
 import { architectureCheck, architectureFiles } from "./architecture/validate.mjs";
-import { ROOT, SCHEMA_VERSION, entryFiles, readYaml, sha256 } from "./lib.mjs";
+import { ROOT, SCHEMA_VERSION, entryFiles, expandShared, readYaml, sha256 } from "./lib.mjs";
 
 export const DIST_DIR = "dist";
-export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "tools"];
-const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "noise"];
+export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "toolchains", "tools"];
+const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "schemas", "exceptions"];
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
 
+const readTool = (kind) => {
+  const doc = readYaml(`tools/${kind}.yaml`);
+  return doc.shared ? expandShared(doc, kind) : doc;
+};
+
 const json = (value) => `${JSON.stringify(value)}\n`;
-const fromIndex = (key) => () => ({ [key]: readYaml("index.yaml")[key] ?? [] });
+const fromIndex = (key) => () => {
+  const list = readYaml("index.yaml")[key];
+  if (!Array.isArray(list)) throw new Error(`index.yaml has no ${key} list, so no ${key} bundle can be built`);
+  return { [key]: list };
+};
 
 export const architectureOf = () => ({ schema_version: 1, types: architectureFiles().flatMap(({ entry }) => entry.types) });
 
@@ -21,9 +30,10 @@ const SOURCES = {
   integrations: fromIndex("integrations"),
   runtimes: fromIndex("runtimes"),
   plugins: () => JSON.parse(readFileSync(join(ROOT, "plugins/index.json"), "utf8")),
+  toolchains: () => ({ toolchains: readYaml("tools/toolchains.yaml").toolchains }),
   clients: () => ({ clients: entryFiles("clients").map((path) => readYaml(path)) }),
-  grammars: () => ({ installable: readYaml("grammars/grammars.yaml"), buildable: readYaml("grammars/buildable.yaml") }),
-  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readYaml(`tools/${kind}.yaml`)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf() }),
+  grammars: () => ({ installable: readYaml("grammars/grammars.yaml") }),
+  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readTool(kind)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf() }),
 };
 
 export function bundleOf(resource) {
@@ -57,8 +67,9 @@ const LISTS = {
   runtimes: ["runtimes"],
   plugins: ["plugins"],
   clients: ["clients"],
-  grammars: ["installable.grammars", "buildable.grammars"],
-  tools: ["packages.packages", "servers.servers", "formatters.formatters", "linters.linters", "debuggers.debuggers"],
+  toolchains: ["toolchains"],
+  grammars: ["installable.grammars"],
+  tools: ["packages.packages", "servers.servers", "formatters.formatters", "linters.linters", "debuggers.debuggers", "exceptions.entries"],
 };
 
 const at = (value, path) => path.split(".").reduce((found, key) => found?.[key], value);
@@ -69,7 +80,12 @@ export function bundleProblems(files = buildBundles()) {
     if (!files.has(`${resource}.json.zip`)) problems.push(`${resource}.json.zip is not built`);
     const { data } = bundleOf(resource);
     for (const path of LISTS[resource]) {
-      const ids = (at(data, path) ?? []).map((entry) => entry.id);
+      const list = at(data, path);
+      if (!Array.isArray(list)) {
+        problems.push(`${resource}.json: ${path} is not a list`);
+        continue;
+      }
+      const ids = list.map((entry) => entry.id);
       const seen = new Set();
       for (const id of ids) {
         if (seen.has(id)) problems.push(`${resource}.json: ${path} lists ${id} twice`);
@@ -78,8 +94,5 @@ export function bundleProblems(files = buildBundles()) {
     }
   }
   problems.push(...architectureCheck()("architectureBundle", bundleOf("tools").data.architecture, "tools.json architecture"));
-  const grammars = bundleOf("grammars").data;
-  const installable = new Set(grammars.installable.grammars.map((entry) => entry.id));
-  for (const entry of grammars.buildable.grammars) if (installable.has(entry.id)) problems.push(`grammars.json: ${entry.id} is both installable and built from source`);
   return problems;
 }

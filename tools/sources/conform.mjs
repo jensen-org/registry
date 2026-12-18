@@ -16,11 +16,12 @@ const rewrite = (args, unknown) =>
 export function readFormatters(files, packages) {
   const unextractable = tally();
   const unknownPlaceholders = new Set();
+  const ambiguous = [];
   const bins = bySource(packages);
-  const { entries, unreadable } = readEntries(files, "lua/conform/formatters", {
+  const { entries, unreadable, unevaluated } = readEntries(files, "lua/conform/formatters", {
     onFile(id, value, misses) {
       for (const path of new Set(misses.map((miss) => miss.split(".")[0]))) unextractable.add(path);
-      const pkg = typeof value.command === "string" ? packageForBin(bins, value.command, "Formatter") : undefined;
+      const pkg = typeof value.command === "string" ? packageForBin(bins, value.command, "Formatter", (text) => ambiguous.push(text)) : undefined;
       return compact({
         id,
         package: pkg?.id,
@@ -36,5 +37,5 @@ export function readFormatters(files, packages) {
     },
   });
   const formatters = entries;
-  return { formatters, summary: { formatters: formatters.length, unextractable, unknown_placeholders: [...unknownPlaceholders].sort(), unreadable } };
+  return { formatters, summary: { formatters: formatters.length, unextractable, unknown_placeholders: [...unknownPlaceholders].sort(), unreadable, unevaluated, ambiguous_packages: ambiguous } };
 }

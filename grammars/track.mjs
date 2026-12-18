@@ -1,125 +1,80 @@
-import { execFileSync } from "node:child_process";
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join, sep } from "node:path";
-import { trackBuildable } from "./buildable.mjs";
-import { SOURCES_FILE, loadParsers } from "./discover.mjs";
-import { generateQueries, isGenerated } from "./generate.mjs";
-import { latestParsersPin, refreshSources, requireParsers } from "./refresh.mjs";
-import { RAW_BASE, REF, ROOT, SCHEMA_VERSION, dump, getBytes, getJson, readYaml, sha256, schemaHeader, writeText } from "../lib.mjs";
+//! Tracks every grammar of the catalog: the pinned upstream wasm of those a release carries, the source pin of the others, and the queries of both.
+
+import { existsSync, readFileSync, rmSync } from "node:fs";
+import pMap from "p-map";
+import { join } from "node:path";
+import { PINS_FILE, trackPins } from "./pins.mjs";
+import { BUILT_FILE, builtEntry, loadLedger, recordFor } from "./built.mjs";
+import { SOURCES_FILE, loadCatalog } from "./discover.mjs";
+import { latestParsersPin, refreshSources, requireCatalog } from "./refresh.mjs";
+import { QUERIES_DIR, collectQueries, composeQueries, hostedFile } from "./queries.mjs";
+import { bundleUrl, hostedQueries, queriesZip, sourceOf } from "./render.mjs";
+import { compilerFor } from "./compiles.mjs";
+import { scopesOf, vendorEntries, withUnavailable } from "./vendor.mjs";
+import { repoFiles } from "../tools/sources/fetch.mjs";
+import { ROOT, SCHEMA_VERSION, dump, dumpLines, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
 
 export const GRAMMARS_FILE = "grammars/grammars.yaml";
-export const QUERIES_DIR = "grammars/queries";
-export const QUERY_NAMES = ["tags", "locals", "injections", "metrics", "imports"];
-const MAX_QUERY_BYTES = 256 * 1024;
-const MAX_NODE_TYPES_BYTES = 8 * 1024 * 1024;
-export const queryPath = (grammar, name) => `${QUERIES_DIR}/${grammar.id}-${grammar.version}/${name}.scm`;
-export const queryUrl = (grammar, name) => `${RAW_BASE}/${REF}/${queryPath(grammar, name)}`;
 
-export function queryEntries(grammar) {
-  return QUERY_NAMES.filter((name) => existsSync(join(ROOT, queryPath(grammar, name)))).map((name) => {
-    const bytes = readFileSync(join(ROOT, queryPath(grammar, name)));
-    return { name, url: queryUrl(grammar, name), path: queryPath(grammar, name), sha256: sha256(bytes), ...(isGenerated(bytes.toString("utf8")) ? { generated: true } : {}) };
-  });
+export function installableEntry(grammar, queries) {
+  const up = grammar.upstream_wasm;
+  return { id: grammar.id, version: grammar.version, url: up.url, sha256: up.sha256, provenance: up.provenance, abi: up.abi, ...(up.attested ? { attested: up.attested } : {}), ...(up.computed ? { computed: up.computed } : {}), queries };
 }
 
-export function expectedEntries() {
-  const sources = readYaml(SOURCES_FILE);
-  return sources.grammars.map((grammar) => {
-    const up = grammar.upstream_wasm;
-    return { grammar, entry: { id: grammar.id, version: grammar.version, url: up.url, sha256: up.sha256, provenance: up.provenance, queries: queryEntries(grammar) } };
-  });
-}
-
-export async function fetchCrate(grammar) {
-  const published = await getJson(`https://crates.io/api/v1/crates/${grammar.crate}/${grammar.version}`);
-  const archive = await getBytes(`https://static.crates.io/crates/${grammar.crate}/${grammar.crate}-${grammar.version}.crate`);
-  if (sha256(archive) !== published.version.checksum) {
-    throw new Error(`${grammar.crate} ${grammar.version} does not match the checksum crates.io publishes`);
+async function installableQueries({ sources, gaps }) {
+  const done = new Map();
+  const collected = new Map(await pMap(sources.grammars, async (grammar) => [grammar.id, await collectQueries({ grammar, source: sourceOf(grammar), gaps })], { concurrency: 8 }));
+  const own = new Map([...collected].map(([id, found]) => [id, found.queries]));
+  const ordered = [...sources.grammars].sort((a, b) => (a.inherit_queries ? 1 : 0) - (b.inherit_queries ? 1 : 0));
+  for (const grammar of ordered) {
+    const mine = own.get(grammar.id);
+    const parents = (grammar.inherit_queries ?? []).map((id) => {
+      if (!done.has(id)) throw new Error(`${grammar.id} inherits queries from ${id}, which grammars/sources.yaml does not list`);
+      return { id, queries: done.get(id) };
+    });
+    const composed = parents.length ? composeQueries({ grammar, queries: mine.filter((query) => !query.generated), parents }) : [];
+    done.set(grammar.id, [...mine.filter((query) => !composed.some((entry) => entry.name === query.name)), ...composed]);
   }
-  const work = mkdtempSync(join(tmpdir(), "grammar-"));
-  writeFileSync(join(work, "crate.tar.gz"), archive);
-  execFileSync("tar", ["-xzf", "crate.tar.gz"], { cwd: work });
-  return { work, source: join(work, `${grammar.crate}-${grammar.version}`) };
+  return { done, unavailable: new Map([...collected].map(([id, found]) => [id, found.unavailable])) };
 }
 
-export function regularFileWithin(file, crateRoot, maxBytes = MAX_QUERY_BYTES) {
-  const stat = lstatSync(file);
-  if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`${file} is not a regular file, refusing to publish it`);
-  if (stat.size > maxBytes) throw new Error(`${file} is larger than ${maxBytes} bytes`);
-  if (!realpathSync(file).startsWith(realpathSync(crateRoot) + sep)) throw new Error(`${file} resolves outside the crate`);
-}
-
-function inheritedQueries(grammar, name) {
-  const sources = readYaml("grammars/sources.yaml");
-  return (grammar.inherit_queries ?? [])
-    .map((id) => sources.grammars.find((candidate) => candidate.id === id))
-    .map((parent) => (parent && existsSync(join(ROOT, queryPath(parent, name))) ? readFileSync(join(ROOT, queryPath(parent, name)), "utf8") : ""))
-    .filter((text) => text !== "");
-}
-
-export function readNodeTypes(file, crateRoot) {
-  if (!existsSync(file)) return null;
-  regularFileWithin(file, crateRoot, MAX_NODE_TYPES_BYTES);
-  return JSON.parse(readFileSync(file, "utf8"));
-}
-
-export function writeQuery(grammar, name, text) {
-  mkdirSync(dirname(join(ROOT, queryPath(grammar, name))), { recursive: true });
-  writeFileSync(join(ROOT, queryPath(grammar, name)), text);
-}
-
-function copyCrateQueries(grammar, source) {
-  const folders = grammar.path ? [join(source, grammar.path, "queries"), join(source, "queries")] : [join(source, "queries")];
-  const folder = folders.find((candidate) => existsSync(candidate));
-  if (!folder) return;
-  if (lstatSync(folder).isSymbolicLink() || !realpathSync(folder).startsWith(realpathSync(source) + sep)) {
-    throw new Error(`${folder} is not a folder inside the crate, refusing to publish it`);
-  }
-  for (const name of QUERY_NAMES) {
-    const from = join(folder, `${name}.scm`);
-    if (!existsSync(from)) continue;
-    regularFileWithin(from, source);
-    const inherited = inheritedQueries(grammar, name);
-    writeQuery(grammar, name, inherited.length === 0 ? readFileSync(from, "utf8") : `${inherited.join("\n")}\n${readFileSync(from, "utf8")}`);
-  }
-}
-
-async function extractQueries(grammar) {
-  const { work, source } = await fetchCrate(grammar);
-  try {
-    copyCrateQueries(grammar, source);
-    const nodeTypes = readNodeTypes(join(source, grammar.path ?? ".", "src/node-types.json"), source);
-    if (!nodeTypes) return;
-    for (const [name, text] of Object.entries(generateQueries(nodeTypes))) {
-      if (!existsSync(join(ROOT, queryPath(grammar, name)))) writeQuery(grammar, name, text);
-    }
-  } finally {
-    rmSync(work, { recursive: true, force: true });
-  }
-}
-
-export function pruneQueries(published) {
-  const keep = new Set(published.map((grammar) => `${grammar.id}-${grammar.version}`));
-  const dir = join(ROOT, QUERIES_DIR);
-  if (!existsSync(dir)) return;
-  for (const name of readdirSync(dir)) if (!keep.has(name)) rmSync(join(dir, name), { recursive: true, force: true });
-}
-
-export async function trackGrammars() {
+export async function trackGrammars({ log = console.log, move = true } = {}) {
+  rmSync(join(ROOT, QUERIES_DIR), { recursive: true, force: true });
   const filetypes = readYaml("tools/filetypes.yaml");
-  const pinned = await latestParsersPin(readYaml(SOURCES_FILE));
-  const parsers = await loadParsers(pinned);
-  requireParsers(parsers, pinned.upstream);
-  const sources = await refreshSources({ sources: pinned, parsers, filetypes });
-  writeText(SOURCES_FILE, dump(sources));
-  const ordered = expectedEntries().sort((a, b) => (a.grammar.inherit_queries ? 1 : 0) - (b.grammar.inherit_queries ? 1 : 0));
-  for (const { grammar } of ordered) {
-    if (!QUERY_NAMES.some((name) => existsSync(join(ROOT, queryPath(grammar, name))))) await extractQueries(grammar);
-  }
-  const entries = expectedEntries().map(({ entry }) => entry);
-  writeText(GRAMMARS_FILE, schemaHeader("grammars", "installableFile") + dump({ schema_version: SCHEMA_VERSION, grammars: entries }));
-  const buildable = await trackBuildable({ parsers, installed: entries, filetypes });
-  pruneQueries([...entries, ...buildable]);
-  return entries;
+  const pinned = move ? await latestParsersPin(readYaml(SOURCES_FILE)) : readYaml(SOURCES_FILE);
+  const { catalog, conflicts } = await loadCatalog({ sources: pinned, filetypes });
+  requireCatalog(catalog, `${pinned.upstream.repo}, ${filetypes.upstream.repo} and ${pinned.language_pack.repo}`);
+  const gaps = [...conflicts];
+  const sources = move ? await refreshSources({ sources: pinned, catalog, gaps }) : pinned;
+  if (move) writeText(SOURCES_FILE, dumpLines(sources, "grammars"));
+  const previous = new Map(existsSync(join(ROOT, GRAMMARS_FILE)) ? (readYaml(GRAMMARS_FILE).grammars ?? []).map((entry) => [entry.id, entry]) : []);
+  const { done: queries, unavailable: leafless } = await installableQueries({ sources, gaps });
+  const upstream = readYaml("tools/upstreams.yaml").sources;
+  const trees = { helix: await repoFiles(upstream.helix.repo, upstream.helix.sha), nvimts: await repoFiles(upstream.nvimts.repo, upstream.nvimts.sha) };
+  const vendor = { filetypes: filetypes.filetypes, trees, pins: upstream, scopes: scopesOf(trees.helix), gaps, report: { counts: {}, captures: {} } };
+  const vendored = async (grammar, source, compile) => vendorEntries({ grammar, source, ...vendor, compile });
+  const entries = await pMap(
+    sources.grammars,
+    async (grammar) => {
+      const { entries: found, unavailable } = await vendored(grammar, sourceOf(grammar), await compilerFor({ id: grammar.id, url: grammar.upstream_wasm.url, sha256: grammar.upstream_wasm.sha256 }));
+      const own = [...queries.get(grammar.id), ...found];
+      const lacking = own.some((query) => query.name === "imports") ? [] : leafless.get(grammar.id);
+      const reasons = [...lacking, ...(unavailable ?? [])];
+      return { ...installableEntry(grammar, own), ...(reasons.length ? { unavailable: reasons } : {}) };
+    },
+    { concurrency: 8 },
+  );
+  const withoutHighlights = (grammars) => grammars.filter((grammar) => !grammar.queries.some((query) => query.name === "highlights")).length;
+  log(`installable grammars with no highlights query: ${withoutHighlights([...previous.values()])} before, ${withoutHighlights(entries)} after`);
+  const unfinished = await trackPins({ catalog, installed: entries, gaps });
+  const sourceOnly = await pMap(unfinished, async (entry) => ({ ...entry, queries: [...entry.queries, ...(await vendored(entry, entry.source)).entries] }), { concurrency: 8 });
+  const ledger = loadLedger();
+  if (move) writeText(BUILT_FILE, schemaHeader("grammars", "builtFile") + dump({ schema_version: SCHEMA_VERSION, grammars: ledger }));
+  const built = sourceOnly.filter((entry) => recordFor(ledger, entry)).map((entry) => builtEntry(recordFor(ledger, entry), entry));
+  const pins = sourceOnly.map(withUnavailable);
+  const installable = [...entries, ...built].map(withUnavailable).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const digest = sha256(queriesZip(new Map(installable.flatMap(hostedQueries).map((query) => [query.path, readFileSync(hostedFile(query.path))]))));
+  writeText(GRAMMARS_FILE, schemaHeader("grammars", "installableFile") + dump({ schema_version: SCHEMA_VERSION, queries_bundle: { url: bundleUrl(digest), sha256: digest }, grammars: installable }));
+  writeText(PINS_FILE, schemaHeader("grammars", "pinsFile") + dump({ schema_version: SCHEMA_VERSION, grammars: pins }));
+  return { entries: installable, pins, gaps: [...new Set(gaps)].sort(), vendor: vendor.report };
 }

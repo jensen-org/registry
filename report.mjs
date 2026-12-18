@@ -4,7 +4,7 @@ import { ROOT, readYaml } from "./lib.mjs";
 
 const QUERY_KINDS = ["tags", "locals", "injections", "imports", "metrics"];
 
-export function coverage({ filetypes, grammars, servers, formatters, linters }) {
+export function coverage({ filetypes, grammars, formatters, linters }) {
   const grammarIds = new Set(grammars.map((grammar) => grammar.id));
   const covered = (type, lists) => lists.some((list) => list.some((entry) => (entry.filetypes ?? []).includes(type.id)));
   const grammarOf = (type) => [type.id, type.grammar, ...(type.related ?? [])].some((name) => name && grammarIds.has(name));
@@ -20,11 +20,11 @@ export function coverage({ filetypes, grammars, servers, formatters, linters }) 
     queryIds,
     generated,
     withGrammar: filetypes.length - missing(grammarOf).length,
-    withServer: filetypes.length - missing((type) => covered(type, [servers])).length,
+    withServer: filetypes.length - missing((type) => type.servers?.length).length,
     withFormatter: filetypes.length - missing((type) => covered(type, [formatters])).length,
     withLinter: filetypes.length - missing((type) => covered(type, [linters])).length,
     withoutGrammar: missing(grammarOf),
-    withoutServer: missing((type) => covered(type, [servers])),
+    withoutServer: missing((type) => type.servers?.length),
     grammarsWithoutImports: grammars.filter((grammar) => !(grammar.queries ?? []).some((query) => query.name === "imports")).map((grammar) => grammar.id),
   };
 }
@@ -32,8 +32,7 @@ export function coverage({ filetypes, grammars, servers, formatters, linters }) 
 export function loadCoverage() {
   return coverage({
     filetypes: readYaml("tools/filetypes.yaml").filetypes,
-    grammars: [...readYaml("grammars/grammars.yaml").grammars, ...readYaml("grammars/buildable.yaml").grammars],
-    servers: readYaml("tools/servers.yaml").servers,
+    grammars: [...readYaml("grammars/grammars.yaml").grammars, ...readYaml("grammars/pins.yaml").grammars],
     formatters: readYaml("tools/formatters.yaml").formatters,
     linters: readYaml("tools/linters.yaml").linters,
   });

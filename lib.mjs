@@ -1,22 +1,70 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
-import { parse, stringify } from "yaml";
+import pRetry from "p-retry";
+import { Document, parse, stringify } from "yaml";
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
-export const SCHEMA_VERSION = 1;
-export const TOOLS_SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 5;
 export const RAW_BASE = "https://raw.githubusercontent.com/jensen-org/registry";
-export const REF = process.env.REGISTRY_REF || "main";
+export const registryRef = () => {
+  const ref = process.env.REGISTRY_REF;
+  if (!ref) throw new Error("REGISTRY_REF is not set, so the branch the published urls point at is unknown");
+  return ref;
+};
 export const SCHEMA_BASE = "https://github.com/jensen-org/registry";
+
+export const schemaProblem = (label, error) => `${label}: ${error.instancePath === "" ? "/" : error.instancePath} ${error.message}`;
 
 export const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 export const readYaml = (path) => parse(readFileSync(join(ROOT, path), "utf8"));
 
-export const dump = (value) => stringify(value, { lineWidth: 0, sortMapEntries: false });
+export function expandShared(doc, listKey) {
+  const { shared, ...rest } = doc;
+  const entries = doc[listKey].map((entry) => {
+    const out = { ...entry };
+    for (const [key, name] of Object.entries(entry).filter(([key]) => key.endsWith("_ref"))) {
+      const field = key.slice(0, -4);
+      if (shared?.[field]?.[name] === undefined) throw new Error(`${listKey} entry ${entry.id} names the shared ${field} ${name}, which the file does not define`);
+      out[field] = structuredClone(shared[field][name]);
+      delete out[key];
+    }
+    return out;
+  });
+  return { ...rest, [listKey]: entries };
+}
+
+export function factorShared(doc, listKey, fields) {
+  const shared = {};
+  const entries = doc[listKey].map((entry) => ({ ...entry }));
+  for (const field of fields) {
+    const counts = new Map();
+    for (const entry of entries) if (entry[field] !== undefined) counts.set(JSON.stringify(entry[field]), (counts.get(JSON.stringify(entry[field])) ?? 0) + 1);
+    const repeated = [...counts].filter(([, count]) => count > 1).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+    const names = new Map(repeated.map(([text], index) => [text, `${field}-${index + 1}`]));
+    for (const entry of entries) {
+      const name = entry[field] === undefined ? undefined : names.get(JSON.stringify(entry[field]));
+      if (name) {
+        entry[`${field}_ref`] = name;
+        delete entry[field];
+      }
+    }
+    shared[field] = Object.fromEntries(repeated.map(([text]) => [names.get(text), JSON.parse(text)]));
+  }
+  return { ...doc, shared, [listKey]: entries };
+}
+
+export const dump = (value) => stringify(value, { lineWidth: 0, sortMapEntries: false, aliasDuplicateObjects: false });
+
+export function dumpLines(value, listKey) {
+  const doc = new Document(value, { aliasDuplicateObjects: false });
+  for (const item of doc.get(listKey).items) item.flow = true;
+  return doc.toString({ lineWidth: 0 });
+}
 
 export const schemaHeader = (resource, def) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/${resource}/schema.json#/$defs/${def}\n`;
 
@@ -53,21 +101,29 @@ export function purl(ecosystem, name, version) {
   return `pkg:${ecosystem}/${encoded}@${version}`;
 }
 
-const SCHEMAS = ["skills", "mcp", "integrations", "agents", "runtimes", "grammars"];
+const SCHEMA_ROOTS = ["skills", "mcp", "integrations", "agents", "runtimes", "grammars", "architecture", "clients", "plugins", "sandbox/schema", "tools", "tools/schema"];
+const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
+let schemasLoaded = false;
 
-export function validator() {
-  const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
-  const schemas = SCHEMAS.map((folder) => JSON.parse(readFileSync(join(ROOT, folder, "schema.json"), "utf8")));
-  for (const schema of schemas) ajv.addSchema(schema);
-  return (folder, name) => {
-    const schema = schemas[SCHEMAS.indexOf(folder)];
-    const validate = ajv.getSchema(`${schema.$id}#/$defs/${name}`);
-    return (value, label) => {
-      if (validate(value)) return [];
-      return validate.errors.map((e) => `${label}: ${e.instancePath || "/"} ${e.message}`);
-    };
-  };
+function loadSchemas() {
+  if (schemasLoaded) return;
+  for (const folder of SCHEMA_ROOTS) {
+    const files = folder.endsWith("schema") ? readdirSync(join(ROOT, folder)).filter((name) => name.endsWith(".json")).map((name) => `${folder}/${name}`) : [`${folder}/schema.json`];
+    for (const file of files) ajv.addSchema(JSON.parse(readFileSync(join(ROOT, file), "utf8")));
+  }
+  schemasLoaded = true;
 }
+
+const PROBLEM_LIMIT = 20;
+
+export function schemaCheck(file, definition) {
+  loadSchemas();
+  const validate = ajv.getSchema(`${SCHEMA_BASE}/${file}${definition ? `#/$defs/${definition}` : ""}`);
+  if (!validate) throw new Error(`${file} is not a registered schema${definition ? ` or has no ${definition}` : ""}`);
+  return (value, label) => (validate(value) ? [] : validate.errors.slice(0, PROBLEM_LIMIT).map((error) => schemaProblem(label, error)));
+}
+
+export const validator = () => (folder, name) => schemaCheck(`${folder}/schema.json`, name);
 
 export function retryAfterSeconds(headers, now = Date.now()) {
   const wait = Number(headers.get("retry-after"));
@@ -81,7 +137,7 @@ const BODY_LIMIT = 240;
 
 export async function answeredError(url, response) {
   const retryAfter = retryAfterSeconds(response.headers);
-  const detail = (await response.text().catch(() => "")).replace(/\s+/g, " ").trim().slice(0, BODY_LIMIT);
+  const detail = (await response.text()).replace(/\s+/g, " ").trim().slice(0, BODY_LIMIT);
   const remaining = response.headers.get("x-ratelimit-remaining");
   const hints = [
     retryAfter ? `retry in ${retryAfter}s` : null,
@@ -94,24 +150,41 @@ export async function answeredError(url, response) {
   return error;
 }
 
-const FETCH_ATTEMPTS = 4;
-const MAX_RETRY_WAIT_SECONDS = 30;
+export const FETCH_ATTEMPTS = 6;
+export const LONGEST_WAIT_SECONDS = 15 * 60;
 
-const transientStatus = (status) => status === 429 || status >= 500;
+const rateLimited = (response) => response.status === 403 && retryAfterSeconds(response.headers) !== null;
+const transientStatus = (response) => response.status === 429 || response.status >= 500 || rateLimited(response);
 
-export async function fetchWithRetry(url, options, { attempts = FETCH_ATTEMPTS, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) } = {}) {
-  for (let attempt = 1; ; attempt += 1) {
-    let response;
-    try {
-      response = await fetch(url, options);
-    } catch (error) {
-      if (attempt >= attempts) throw error;
-      await sleep(2 ** attempt * 500);
-      continue;
-    }
-    if (response.ok || !transientStatus(response.status) || attempt >= attempts) return response;
-    const wait = retryAfterSeconds(response.headers);
-    await sleep(Math.min(wait ?? 2 ** attempt, MAX_RETRY_WAIT_SECONDS) * (wait ? 1000 : 500));
+class TransientAnswer extends Error {
+  constructor(response) {
+    super(`${response.url} answered ${response.status}`);
+    this.response = response;
+    this.waitSeconds = retryAfterSeconds(response.headers) ?? 0;
+  }
+}
+
+export async function fetchWithRetry(url, options, { attempts = FETCH_ATTEMPTS, minTimeout = 1000 } = {}) {
+  try {
+    return await pRetry(
+      async () => {
+        const response = await fetch(url, options);
+        if (response.ok || !transientStatus(response)) return response;
+        throw new TransientAnswer(response);
+      },
+      {
+        retries: attempts - 1,
+        minTimeout,
+        factor: 2,
+        shouldRetry: ({ error }) => !(error instanceof TransientAnswer) || error.waitSeconds <= LONGEST_WAIT_SECONDS,
+        onFailedAttempt: async ({ error, retryDelay }) => {
+          if (error instanceof TransientAnswer && error.waitSeconds <= LONGEST_WAIT_SECONDS) await sleep(Math.max(0, error.waitSeconds * 1000 - retryDelay));
+        },
+      },
+    );
+  } catch (error) {
+    if (error instanceof TransientAnswer) return error.response;
+    throw error;
   }
 }
 
@@ -135,25 +208,8 @@ export async function hashUrl(url, retry) {
   return hash.digest("hex");
 }
 
-const githubHeaders = process.env.GITHUB_TOKEN
-  ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: "application/vnd.github+json" }
-  : { accept: "application/vnd.github+json" };
-
-const anonymousHeaders = { accept: "application/vnd.github+json" };
-const anonymousOwners = new Set();
-
-export const refusedByAllowList = (error) => error?.status === 403 && /IP allow list/i.test(String(error.message));
-
 export async function github(path) {
-  const url = `https://api.github.com${path}`;
-  const owner = path.split("/")[2] ?? "";
-  if (!githubHeaders.authorization || anonymousOwners.has(owner)) return getJson(url, anonymousHeaders);
-  try {
-    return await getJson(url, githubHeaders);
-  } catch (error) {
-    if (!refusedByAllowList(error)) throw error;
-    anonymousOwners.add(owner);
-    return getJson(url, anonymousHeaders);
-  }
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) throw new Error(`GITHUB_TOKEN is not set, so ${path} would be read anonymously at a rate limit that cannot finish a run`);
+  return getJson(`https://api.github.com${path}`, { authorization: `Bearer ${token}`, accept: "application/vnd.github+json" });
 }
-

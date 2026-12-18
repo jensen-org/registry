@@ -1,7 +1,4 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import Ajv2020 from "ajv/dist/2020.js";
-import { ROOT, entryFiles, readYaml } from "../lib.mjs";
+import { entryFiles, readYaml, schemaCheck } from "../lib.mjs";
 
 export const POLICIES_FILE = "sandbox/policies.yaml";
 
@@ -30,11 +27,10 @@ export function policyProblems(policies, runtimeIds) {
 }
 
 export function validateSandbox({ problems }) {
-  const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
-  const validate = ajv.compile(JSON.parse(readFileSync(join(ROOT, "sandbox/schema/policies.json"), "utf8")));
   const value = readYaml(POLICIES_FILE);
-  if (!validate(value)) {
-    for (const error of validate.errors.slice(0, 20)) problems.push(`${POLICIES_FILE}: ${error.instancePath || "/"} ${error.message}`);
+  const invalid = schemaCheck("sandbox/schema/policies.json")(value, POLICIES_FILE);
+  if (invalid.length) {
+    problems.push(...invalid);
     return;
   }
   const runtimeIds = new Set(entryFiles("runtimes").map((path) => readYaml(path).id));
