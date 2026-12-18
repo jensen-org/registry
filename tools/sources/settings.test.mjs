@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
-import { DESCRIPTION_LIMIT, localized, nest, pinnedUrl, prune, readIndex, readSettingsSchemas, settingsSchema } from "./settings.mjs";
+import { DESCRIPTION_LIMIT, headCommit, hoistRepeats, localized, nest, pinnedUrl, prune, readIndex, readSettingsSchemas, settingsSchema } from "./settings.mjs";
 
 const lua = `local index = {
   rust_analyzer = 'https://raw.githubusercontent.com/rust-analyzer/rust-analyzer/master/editors/code/package.json',
@@ -83,6 +83,10 @@ test("a document with no configuration fails loudly", () => {
   assert.throws(() => settingsSchema({ contributes: { configuration: { properties: {} } } }), /declares no settings/);
 });
 
+test("a translation key the nls table lacks fails instead of shipping the raw key", () => {
+  assert.throws(() => localized({ description: "%missing%" }, {}), /no translation/);
+});
+
 test("localized descriptions are looked up in the nls table", () => {
   const out = localized({ description: "%a.b%", nested: { markdownDescription: "%c%", other: "%keep%" } }, { "a.b": "Hello", c: { message: "World" } });
   assert.equal(out.description, "Hello");
@@ -146,4 +150,28 @@ test("bytes that no longer match the pinned sha256 fail the run", async () => {
 
 test("a source that was never pinned fails unless the run re-pins", async () => {
   await assert.rejects(readSettingsSchemas(lua, new Set(["zls"]), options(pages)), /is not pinned/);
+});
+
+test("a subtree repeated in one schema becomes one definition and the schema keeps its meaning", () => {
+  const big = { type: "object", properties: { a: { type: "string" }, b: { type: "number" }, c: { enum: ["x", "y"] }, d: { type: "boolean" } } };
+  const out = hoistRepeats({ type: "object", properties: { one: big, two: big, three: { type: "string" } } });
+  const [name] = Object.keys(out.$defs);
+  assert.deepEqual(out.properties.one, { $ref: `#/$defs/${name}` });
+  assert.deepEqual(out.properties.two, out.properties.one);
+  assert.deepEqual(out.$defs[name], big);
+  assert.deepEqual(out.properties.three, { type: "string" });
+  assert.equal(hoistRepeats({ type: "object", properties: { only: big } }).$defs, undefined);
+});
+
+test("a branch is resolved through the branches endpoint, which follows a renamed default branch", async () => {
+  const realFetch = globalThis.fetch;
+  const asked = [];
+  process.env.GITHUB_TOKEN ??= "test";
+  globalThis.fetch = async (url) => (asked.push(String(url)), new Response(JSON.stringify({ name: "main", commit: { sha: "a".repeat(40) } }), { status: 200, headers: { "content-type": "application/json" } }));
+  try {
+    assert.equal(await headCommit("https://raw.githubusercontent.com/bash-lsp/bash-language-server/master/vscode-client/package.json"), "a".repeat(40));
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  assert.deepEqual(asked, ["https://api.github.com/repos/bash-lsp/bash-language-server/branches/master"]);
 });

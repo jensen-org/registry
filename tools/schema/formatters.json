@@ -5,12 +5,12 @@
   "additionalProperties": false,
   "required": ["schema_version", "upstream", "formatters"],
   "properties": {
-    "schema_version": { "const": 3 },
+    "schema_version": { "const": 5 },
     "upstream": { "type": "object" },
-    "formatters": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+    "formatters": { "type": "array", "items": { "$ref": "#/$defs/entry" } },
+    "shared": { "type": "object" }
   },
   "$defs": {
-    "strings": { "type": "array", "items": { "type": "string" } },
     "entry": {
       "type": "object",
       "additionalProperties": false,
@@ -19,8 +19,43 @@
         "id": { "type": "string" },
         "package": { "type": "string" },
         "runnable": { "const": false },
-        "filetypes": { "$ref": "#/$defs/strings" }, "command": { "type": "string" }, "args": { "$ref": "#/$defs/strings" }, "range_args": { "$ref": "#/$defs/strings" }, "stdin": { "type": "boolean" }, "cwd_markers": { "$ref": "#/$defs/strings" }, "require_cwd": { "type": "boolean" }, "exit_codes": { "type": "array", "items": { "type": "integer" } }, "env": { "type": "object" }, "config": { "type": "array" }, "priority": { "type": "integer" }, "remedies": { "type": "array" }
-      }
+        "filetypes": { "$ref": "common.json#/$defs/strings" },
+        "command": { "type": "string" },
+        "args": {
+          "$ref": "common.json#/$defs/strings",
+          "description": "Arguments after the program, translated from conform.nvim. {file} stands for the path of the file being formatted."
+        },
+        "range_args": {
+          "$ref": "common.json#/$defs/strings",
+          "description": "Arguments used instead of args when only a selection is formatted (conform runner: `if ctx.range and config.range_args`)."
+        },
+        "stdin": {
+          "type": "boolean",
+          "description": "conform `stdin`: send the text on standard input (default true). When false, conform writes the text to a temporary file named by tmpfile_format, runs the program on it and reads the formatted text back from that file."
+        },
+        "cwd_markers": {
+          "$ref": "common.json#/$defs/strings",
+          "description": "conform `cwd = util.root_file(markers)`, which is `vim.fs.root(dirname of the file, markers)`: the working directory is the nearest ancestor of the file that holds one of these names. Absent means no cwd rule."
+        },
+        "require_cwd": {
+          "type": "boolean",
+          "description": "conform: when no working directory is found from cwd_markers, do not run the formatter (default false)."
+        },
+        "exit_codes": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "description": "conform: exit codes that indicate success (default [0]). Any other code is a failed run and the formatted text is not used."
+        },
+        "env": {
+          "type": "object",
+          "description": "conform passes it to `vim.system`, which sets these variables for the process and inherits the current environment otherwise."
+        },
+        "config": { "$ref": "common.json#/$defs/config" },
+        "priority": { "type": "integer" },
+        "unavailable": { "$ref": "unavailable.json#/$defs/unavailable" },
+        "args_ref": { "type": "string", "minLength": 1 }
+      },
+      "dependentRequired": { "runnable": ["unavailable"], "unavailable": ["runnable"] }
     }
   }
 }

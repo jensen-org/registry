@@ -1,50 +1,68 @@
-//! Brings the grammars that grammars/sources.yaml pins up to date: newer crate releases of the ones it lists and parsers it does not list yet.
+//! Brings the pinned grammars up to date: the newest settled release of each that attaches a loadable wasm, and every catalog grammar not pinned yet.
 
-import semver from "semver";
+import { pMap } from "../lib.mjs";
 import { githubCommitLatest } from "../latest.mjs";
-import { CRATES_PAUSE_MS, canonical, pause, release, resolveCrates, wantedParsers } from "./discover.mjs";
-import { adoptUpstreamWasm } from "./upstream.mjs";
+import { defaultRepositories, repositoriesOf } from "./discover.mjs";
+import { repoAddress } from "./hosts.mjs";
+import { defaultIo, newestWasm, reclassify, versionOf } from "./upstream.mjs";
 
-const MINIMUM_PARSERS = 100;
+const MINIMUM_CATALOG = 250;
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
 export async function latestParsersPin(sources, io = { head: githubCommitLatest }) {
-  return { ...sources, upstream: { ...sources.upstream, sha: await io.head(sources.upstream.repo) } };
+  return {
+    ...sources,
+    upstream: { ...sources.upstream, sha: await io.head(sources.upstream.repo) },
+    language_pack: { ...sources.language_pack, sha: await io.head(sources.language_pack.repo) },
+  };
 }
 
-export function requireParsers(parsers, upstream) {
-  if (parsers.size < MINIMUM_PARSERS) throw new Error(`${upstream.repo} at ${upstream.sha} lists ${parsers.size} parsers, fewer than the ${MINIMUM_PARSERS} expected, so its parsers file changed shape`);
+export function requireCatalog(catalog, upstreams) {
+  if (catalog.size < MINIMUM_CATALOG) throw new Error(`${upstreams} list ${catalog.size} grammars, fewer than the ${MINIMUM_CATALOG} expected, so a parsers file changed shape`);
 }
 
-export async function refreshSources({ sources, parsers, filetypes, lookup = release, resolve = resolveCrates, adopt = adoptUpstreamWasm, pauseMs = CRATES_PAUSE_MS, log = console.log }) {
-  const kept = [];
-  const bumped = [];
-  for (const grammar of sources.grammars) {
-    const nvim = parsers.get(grammar.id);
-    if (!nvim) {
-      kept.push(grammar);
-      continue;
-    }
-    await pause(pauseMs);
-    const latest = await lookup(grammar.crate, canonical(grammar.id, nvim));
-    if (!latest || !semver.gt(latest, grammar.version)) {
-      kept.push(grammar);
-      continue;
-    }
-    const { upstream_wasm: previous, ...bare } = grammar;
-    const { sources: next, adopted } = await adopt({ sources: { ...sources, grammars: [{ ...bare, version: latest }] }, parsers, log });
-    if (adopted.length) {
-      bumped.push(grammar.id);
-      kept.push(next.grammars[0]);
-    } else {
-      kept.push({ ...grammar, upstream_wasm: previous });
-    }
-  }
-  const known = new Set(kept.map((grammar) => grammar.id));
-  const wanted = wantedParsers(parsers, filetypes).filter(([name]) => !known.has(name));
-  const { added } = await resolve(wanted, { known, log, pauseMs });
-  const { sources: withNew } = await adopt({ sources: { ...sources, grammars: added }, parsers, log });
-  const fresh = withNew.grammars.filter((grammar) => grammar.upstream_wasm);
-  log(`${bumped.length} grammars moved to a newer release, ${fresh.length} parsers are installable for the first time`);
-  return { ...sources, grammars: [...kept, ...fresh].sort(byId) };
+export async function refreshSources({ sources, catalog, io = defaultIo, repositories = defaultRepositories, classify = reclassify, log = console.log, gaps = [] }) {
+  const pinned = new Map(sources.grammars.map((grammar) => [grammar.id, grammar]));
+  const releases = new Map();
+  const releasesOf = (repo) => {
+    if (!releases.has(repo)) releases.set(repo, io.releases(repo));
+    return releases.get(repo);
+  };
+  const moved = [];
+  const resolved = await pMap(
+    [...catalog].filter(([, source]) => repoAddress(source.url).host === "github.com"),
+    async ([id, source]) => {
+      const before = pinned.get(id);
+      let repo = null;
+      let found = null;
+      for (const candidate of await repositoriesOf(source.url, repositories)) {
+        found = await newestWasm({ id, repo: candidate, releases: await releasesOf(candidate), io, gaps });
+        if (found) {
+          repo = candidate;
+          break;
+        }
+      }
+      if (!found && !before) return null;
+      repo ??= before.repo ?? new URL(before.upstream_wasm.url).pathname.split("/").slice(1, 3).join("/");
+      if (!found) gaps.push(`${id}: ${repo} has no settled release with a loadable wasm any more, so it stays at ${before.version}`);
+      const same = !found || before?.upstream_wasm.tag === found.tag;
+      const upstreamWasm = same ? (await classify({ grammar: before, io })).upstream_wasm : found;
+      if (!same) moved.push(id);
+      return {
+        id,
+        repo,
+        version: versionOf(upstreamWasm.tag),
+        revision: same && before.revision ? before.revision : await io.tagCommit(repo, upstreamWasm.tag),
+        ...(source.location ? { location: source.location } : {}),
+        ...(before?.inherit_queries ? { inherit_queries: before.inherit_queries } : {}),
+        upstream_wasm: upstreamWasm,
+      };
+    },
+    { concurrency: 8 },
+  );
+  const left = [...pinned.values()].filter((grammar) => !catalog.has(grammar.id));
+  if (left.length) throw new Error(`${left.map((grammar) => grammar.id).join(", ")} are pinned but no catalog upstream lists them any more, so their pins have no source to follow`);
+  const grammars = resolved.filter(Boolean).sort(byId);
+  log(`${moved.length} grammars moved or became installable, ${grammars.length} grammars carry an upstream wasm`);
+  return { ...sources, grammars };
 }

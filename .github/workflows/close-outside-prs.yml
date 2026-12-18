@@ -1,8 +1,12 @@
 name: close outside pull requests
 
+# GitHub blocks pull_request_target on public repositories unless an Actions event policy allows it
+# (https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/),
+# so the open pull requests are read on a schedule and never run their code.
 on:
-  pull_request_target:
-    types: [opened, reopened]
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -10,18 +14,19 @@ permissions:
 
 jobs:
   close:
-    if: ${{ github.event.pull_request.user.type != 'Bot' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Close the pull request unless its author can write to the repository
+      - name: Close each open pull request whose author cannot write to the repository
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
-          permission="$(gh api "repos/$REPO/collaborators/$AUTHOR/permission" --jq .permission)" || { echo "could not read the permission of $AUTHOR, closing" >&2; permission=none; }
-          case "$permission" in
-            admin|maintain|write) exit 0 ;;
-          esac
-          gh pr close "$PR" --repo "$REPO" --comment "This registry takes no pull requests from outside the organisation. To suggest a tool, a grammar or any other entry, open an issue with the suggestion form: https://github.com/$REPO/issues/new/choose"
+          set -euo pipefail
+          gh pr list --repo "$REPO" --state open --limit 200 --json number,author --jq '.[] | select(.author.is_bot | not) | "\(.number) \(.author.login)"' | while read -r PR AUTHOR; do
+            permission="$(gh api "repos/$REPO/collaborators/$AUTHOR/permission" --jq .permission)"
+            case "$permission" in
+              admin|maintain|write) continue ;;
+            esac
+            gh pr close "$PR" --repo "$REPO" --comment "This registry takes no pull requests from outside the organisation. To suggest a tool, a grammar or any other entry, open an issue with the suggestion form: https://github.com/$REPO/issues/new/choose"
+          done

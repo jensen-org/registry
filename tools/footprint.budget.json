@@ -1,0 +1,10 @@
+{
+  "lines": 1820,
+  "kinds": {
+    "code": 7912,
+    "tests": 2468,
+    "schemas": 2740,
+    "workflows": 476,
+    "locks": 1314
+  }
+}

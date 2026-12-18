@@ -1,6 +1,7 @@
 import { dump, getBytes, readYaml, writeText } from "../lib.mjs";
 import { githubCommitLatest, githubReleaseLatest } from "../latest.mjs";
-import { generate, settingsPinned } from "./generate.mjs";
+import { censusOf, compare, publishedCatalog } from "./census.mjs";
+import { DERIVED, generate, settingsPinned } from "./generate.mjs";
 import { newestNpm } from "./sources/npmpins.mjs";
 import { newestRelease } from "./sources/releases.mjs";
 
@@ -31,10 +32,15 @@ async function newestPins(current) {
 
 export async function trackTools({ log = console.log, move = true } = {}) {
   const pins = move ? await newestPins(upstreams()) : upstreams();
-  if (move) writeText("tools/upstreams.yaml", dump(pins));
-  const { files, summary } = await generate(pins, { repin: move || !settingsPinned() });
-  for (const [path, text] of files) writeText(path, text);
-  const brief = (key, value) => (["template_misses", "unreadable", "untranslatable", "language_misses"].includes(key) && Array.isArray(value) ? { count: value.length, first: value.slice(0, 5) } : value);
-  log(JSON.stringify(summary, brief, 2));
+  const { files, summary, catalog } = await generate(pins, { repin: move || !settingsPinned(), pinned: !move });
+  log(JSON.stringify(summary, null, 2));
+  log(`configuration fields typed unavailable: ${summary.configuration.unavailable.length}`);
+  if (move) {
+    const { lines, problems } = compare(censusOf(catalog), censusOf(await publishedCatalog()));
+    log(lines.join("\n"));
+    if (problems.length) throw new Error(`the run loses too much of what is published, nothing was written:\n${problems.join("\n")}`);
+    writeText("tools/upstreams.yaml", dump(pins));
+  }
+  for (const [path, text] of files) if (move || DERIVED.includes(path)) writeText(path, text);
   return summary;
 }

@@ -1,8 +1,5 @@
 id: shell
 kind: builder
-requires:
-  program: sh
-  probe: [sh, -c, "exit 0"]
 runs_script: true
 bin_root:
   unix: "."

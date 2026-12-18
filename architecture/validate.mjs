@@ -1,18 +1,7 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import Ajv2020 from "ajv/dist/2020.js";
-import { ROOT, entryFiles, readYaml } from "../lib.mjs";
+import { entryFiles, readYaml, schemaCheck } from "../lib.mjs";
 import { awsCoverage } from "./coverage-aws.mjs";
 
-export const architectureCheck = () => {
-  const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
-  const schema = JSON.parse(readFileSync(join(ROOT, "architecture/schema.json"), "utf8"));
-  ajv.addSchema(schema);
-  return (name, value, label) => {
-    const validate = ajv.getSchema(`${schema.$id}#/$defs/${name}`);
-    return validate(value) ? [] : validate.errors.slice(0, 20).map((error) => `${label}: ${error.instancePath || "/"} ${error.message}`);
-  };
-};
+export const architectureCheck = () => (name, value, label) => schemaCheck("architecture/schema.json", name)(value, label);
 
 export function architectureProblems(files, check = architectureCheck()) {
   const problems = [];

@@ -1,4 +1,6 @@
+import { buffer } from "node:stream/consumers";
 import { gunzipSync, unzipSync } from "fflate";
+import { extract } from "tar-stream";
 import { getBytes, github, hashUrl, sha256 } from "../../lib.mjs";
 
 const memo = new Map();
@@ -10,23 +12,14 @@ const once = (key, make) => {
 export const rawText = (repo, sha, path) =>
   once(`raw:${repo}@${sha}:${path}`, async () => (await getBytes(`https://raw.githubusercontent.com/${repo}/${sha}/${path}`)).toString("utf8"));
 
-export function untar(bytes) {
+export async function untar(bytes, keep = () => true) {
   const files = new Map();
-  let offset = 0;
-  let longName = null;
-  while (offset + 512 <= bytes.length) {
-    const header = bytes.subarray(offset, offset + 512);
-    if (header.every((byte) => byte === 0)) break;
-    const field = (start, length) => Buffer.from(header.subarray(start, start + length)).toString("utf8").replace(/\0.*$/s, "");
-    const size = parseInt(field(124, 12).trim() || "0", 8);
-    const type = field(156, 1);
-    const prefix = field(345, 155);
-    let name = longName ?? (prefix ? `${prefix}/${field(0, 100)}` : field(0, 100));
-    longName = null;
-    const body = bytes.subarray(offset + 512, offset + 512 + size);
-    if (type === "L") longName = Buffer.from(body).toString("utf8").replace(/\0.*$/s, "");
-    else if (type === "0" || type === "") files.set(name.split("/").slice(1).join("/"), Buffer.from(body));
-    offset += 512 + Math.ceil(size / 512) * 512;
+  const archive = extract();
+  archive.end(Buffer.from(bytes));
+  for await (const entry of archive) {
+    const name = entry.header.name.split("/").slice(1).join("/");
+    if (entry.header.type === "file" && keep(name)) files.set(name, await buffer(entry));
+    else entry.resume();
   }
   return files;
 }
@@ -47,49 +40,14 @@ export async function masonRegistry({ repo, tag, sha256: pinned }) {
   });
 }
 
-const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-export const RETRY_ATTEMPTS = 6;
-export const LONGEST_WAIT_MS = 15 * 60 * 1000;
-
-export function retryDelay(error, attempt) {
-  if (![403, 429, 502, 503].includes(error.status) || attempt >= RETRY_ATTEMPTS) return null;
-  const wait = error.retryAfter ? error.retryAfter * 1000 : 2000 * 2 ** attempt;
-  return wait <= LONGEST_WAIT_MS ? wait : null;
-}
-
 export const releaseDigests = (repo, tag) =>
   once(`release:${repo}@${tag}`, async () => {
-    for (let attempt = 0; ; attempt += 1) {
-      try {
-        const release = await github(`/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`);
-        return new Map(
-          (release.assets ?? [])
-            .filter((asset) => asset.digest?.startsWith("sha256:"))
-            .map((asset) => [asset.name, asset.digest.slice("sha256:".length)]),
-        );
-      } catch (error) {
-        if ([404, 451].includes(error.status)) return new Map();
-        const wait = retryDelay(error, attempt);
-        if (wait === null) throw error;
-        await pause(wait);
-      }
-    }
-  });
-
-export const HASHICORP_RELEASES = "https://releases.hashicorp.com";
-
-export const hashicorpDigests = (product, version) =>
-  once(`hashicorp:${product}@${version}`, async () => {
     try {
-      const sums = await getBytes(`${HASHICORP_RELEASES}/${product}/${version}/${product}_${version}_SHA256SUMS`);
+      const release = await github(`/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`);
       return new Map(
-        sums
-          .toString("utf8")
-          .split("\n")
-          .map((line) => line.trim().split(/\s+/))
-          .filter(([digest, name]) => digest && name)
-          .map(([digest, name]) => [name, digest]),
+        (release.assets ?? [])
+          .filter((asset) => asset.digest?.startsWith("sha256:"))
+          .map((asset) => [asset.name, asset.digest.slice("sha256:".length)]),
       );
     } catch (error) {
       if (error.status === 404) return new Map();
@@ -97,15 +55,35 @@ export const hashicorpDigests = (product, version) =>
     }
   });
 
-const SIDECAR_DIGEST = /^[0-9a-f]{64}\b/i;
+export const HASHICORP_RELEASES = "https://releases.hashicorp.com";
+
+export const hashicorpDigests = (product, version) =>
+  once(`hashicorp:${product}@${version}`, async () => {
+    const sums = await getBytes(`${HASHICORP_RELEASES}/${product}/${version}/${product}_${version}_SHA256SUMS`);
+    return new Map(
+      sums
+        .toString("utf8")
+        .split("\n")
+        .map((line) => line.trim().split(/\s+/))
+        .filter(([digest, name]) => digest && name)
+        .map(([digest, name]) => [name, digest]),
+    );
+  });
+
+const SIDECAR_DIGEST = /(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])/gi;
+
+export function sidecarDigestOf(url, text) {
+  const found = [...new Set(text.match(SIDECAR_DIGEST)?.map((digest) => digest.toLowerCase()))];
+  if (found.length !== 1) throw new Error(`${url}.sha256 holds ${found.length} sha256 digests, expected exactly one`);
+  return found[0];
+}
 
 export const sidecarDigest = (url) =>
   once(`sidecar:${url}`, async () => {
     try {
-      const text = (await getBytes(`${url}.sha256`)).toString("utf8").trim();
-      return SIDECAR_DIGEST.test(text) ? text.slice(0, 64).toLowerCase() : undefined;
+      return sidecarDigestOf(url, (await getBytes(`${url}.sha256`)).toString("utf8"));
     } catch (error) {
-      if ([403, 404].includes(error.status)) return undefined;
+      if (error.status === 404) return undefined;
       throw error;
     }
   });

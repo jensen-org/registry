@@ -4,8 +4,9 @@ import { bySource, compact, packageForBin, readEntries, tally } from "./common.m
 export function readLinters(files, packages) {
   const unextractable = tally();
   const untranslatable = [];
+  const ambiguous = [];
   const bins = bySource(packages);
-  const { entries, unreadable } = readEntries(files, "lua/lint/linters", {
+  const { entries, unreadable, unevaluated } = readEntries(files, "lua/lint/linters", {
     onFile(id, value, misses) {
       for (const path of new Set(misses.map((miss) => miss.split(".")[0]))) unextractable.add(path);
       let parser;
@@ -17,7 +18,7 @@ export function readLinters(files, packages) {
           untranslatable.push(`${id}: ${error.message}`);
         }
       }
-      const pkg = typeof value.cmd === "string" ? packageForBin(bins, value.cmd, "Linter") : undefined;
+      const pkg = typeof value.cmd === "string" ? packageForBin(bins, value.cmd, "Linter", (text) => ambiguous.push(text)) : undefined;
       return compact({
         id,
         package: pkg?.id,
@@ -33,5 +34,5 @@ export function readLinters(files, packages) {
     },
   });
   const linters = entries;
-  return { linters, summary: { linters: linters.length, with_parser: linters.filter((entry) => entry.parser).length, unextractable, untranslatable, unreadable } };
+  return { linters, summary: { linters: linters.length, with_parser: linters.filter((entry) => entry.parser).length, unextractable, untranslatable, unreadable, unevaluated, ambiguous_packages: ambiguous } };
 }

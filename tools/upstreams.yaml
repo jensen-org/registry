@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 5
 mason:
   repo: mason-org/mason-registry
   tag: 2026-11-28-chief-loan
@@ -19,9 +19,21 @@ sources:
   dap:
     repo: jay-babu/mason-nvim-dap.nvim
     sha: 9a10e096703966335bd5c46c8c875d5b0690dade
+  schemastore:
+    repo: SchemaStore/schemastore
+    sha: 9a94e1924a56546ef6e574467672d6be5a25f2b0
+  nonels:
+    repo: nvimtools/none-ls.nvim
+    sha: 838f6f9df491bf0d3e5afc91866a052ed5d6e680
   linguist:
     repo: github-linguist/linguist
     sha: f6e9adfc7240b5b1f098bc9d4722cb6b3b210049
+  vscode:
+    repo: microsoft/vscode
+    sha: 47cf821645b79f626aa7f519555ab69ca0d4dc89
+  nvimts:
+    repo: nvim-treesitter/nvim-treesitter
+    sha: 194492ac65136f5ad94e1815624cc8c2c59851c1
 releases:
   ripgrep:
     repo: BurntSushi/ripgrep

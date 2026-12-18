@@ -3,9 +3,13 @@ kind: package-manager
 source: luarocks
 requires:
   program: luarocks
+  runtime: lua
+  runs: lua
   probe: [luarocks, --version]
 hosts:
   - luarocks.org
+dependency_dirs:
+  - lua_modules
 bin_root:
   unix: bin
   windows: bin

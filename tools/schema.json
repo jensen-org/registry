@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/jensen-org/registry/tools/schema.json",
   "title": "Jensen registry tools",
-  "description": "The tools resource. Packages, servers, formatters, linters, debuggers, filetypes, entrypoints, noise folders and test runners are kinds inside it, each file described by its own schema under tools/schema/.",
+  "description": "The tools resource. Packages, servers, formatters, linters, debuggers, filetypes, entrypoints and test runners are kinds inside it, each file described by its own schema under tools/schema/.",
   "$defs": {
     "packages": { "$ref": "https://github.com/jensen-org/registry/tools/schema/packages.json" },
     "servers": { "$ref": "https://github.com/jensen-org/registry/tools/schema/servers.json" },
@@ -11,7 +11,6 @@
     "debuggers": { "$ref": "https://github.com/jensen-org/registry/tools/schema/debuggers.json" },
     "filetypes": { "$ref": "https://github.com/jensen-org/registry/tools/schema/filetypes.json" },
     "entrypoints": { "$ref": "https://github.com/jensen-org/registry/tools/schema/entrypoints.json" },
-    "noise": { "$ref": "https://github.com/jensen-org/registry/tools/schema/noise.json" },
     "testrunners": { "$ref": "https://github.com/jensen-org/registry/tools/schema/testrunners.json" }
   }
 }

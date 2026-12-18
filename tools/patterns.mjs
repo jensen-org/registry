@@ -95,7 +95,8 @@ export function luaPatternToRegex(pattern, names) {
       if (next === "b" || next === "f" || /\d/.test(next)) throw new Untranslatable(`%${next}`);
       if (next in CLASS) item = `[${CLASS[next]}]`;
       else if (next in NEGATED) item = NEGATED[next];
-      else if (/[A-Z]/.test(next)) item = `[^${CLASS[next.toLowerCase()] ?? ""}]`;
+      else if (/[A-Z]/.test(next) && next.toLowerCase() in CLASS) item = `[^${CLASS[next.toLowerCase()]}]`;
+      else if (/[A-Z]/.test(next)) throw new Untranslatable(`%${next}`);
       else item = escapeLiteral(next);
       index += 2;
     } else if (char === "[") {

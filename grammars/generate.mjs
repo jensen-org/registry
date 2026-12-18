@@ -67,12 +67,74 @@ export function generateTags(nodeTypes) {
   return lines(rules);
 }
 
+const LEAF_TYPE = /(identifier|name|string|word|symbol|ident|variable|module|id)$/;
+const ALIAS_FIELD = /^(alias|as|rename|local)$/;
+const QUALIFIER_FIELD = /^(path|scope|qualifier|module|namespace|prefix)$/;
+const IMPORT_CONTAINER = /(import|use|export|require|include|list|clause|specifier|spec|alias|tree|group|names|items|path|selector|dotted|namespace|extern|from|binding)/;
+const NOT_A_NAME = /wildcard|glob|asterisk|star/;
+
+function importLeafRules(nodeTypes, statements) {
+  const { byType, expand } = expander(nodeTypes);
+  const edgesOf = (type) =>
+    [
+      ...Object.entries(byType.get(type)?.fields ?? {}).flatMap(([field, spec]) => spec.types.flatMap((reference) => expand(reference)).map((target) => ({ field, type: target }))),
+      ...(byType.get(type)?.children?.types ?? []).flatMap((reference) => expand(reference)).map((target) => ({ field: null, type: target })),
+    ].filter((edge) => byType.has(edge.type));
+  const childless = (type) => edgesOf(type).length === 0;
+  const isLeaf = (type) => LEAF_TYPE.test(type) && Object.keys(byType.get(type).fields ?? {}).length === 0 && !(edgesOf(type).length > 0 && edgesOf(type).every((edge) => LEAF_TYPE.test(edge.type)));
+  const qualified = (type) => hasField(byType.get(type), "name") && Object.keys(byType.get(type).fields).some((field) => QUALIFIER_FIELD.test(field));
+  const tailEdges = (type) => edgesOf(type).filter((edge) => !QUALIFIER_FIELD.test(edge.field ?? ""));
+  const segmented = (type) => !qualified(type) && tailEdges(type).length > 0 && Object.keys(byType.get(type).fields ?? {}).every((field) => QUALIFIER_FIELD.test(field)) && tailEdges(type).every((edge) => isLeaf(edge.type));
+  const container = (type) => IMPORT_CONTAINER.test(type) && !/modifier|attribute|comment/.test(type) && !childless(type) && !isLeaf(type) && !qualified(type) && !segmented(type) && !NOT_A_NAME.test(type);
+  const parents = new Map();
+  for (const node of concreteNamed(nodeTypes)) for (const edge of edgesOf(node.type)) parents.set(edge.type, new Set([...(parents.get(edge.type) ?? []), node.type]));
+  const roots = new Set(statements.filter((type) => ![...(parents.get(type) ?? [])].some((parent) => statements.includes(parent))));
+  const inside = new Set();
+  const frontier = [...roots];
+  while (frontier.length && inside.size < 40) {
+    for (const edge of edgesOf(frontier.pop())) if (container(edge.type) && !inside.has(edge.type) && !roots.has(edge.type)) {
+      inside.add(edge.type);
+      frontier.push(edge.type);
+    }
+  }
+  const leafRules = (owner, edges, stringModule) => {
+    const nested = edges.some((edge) => inside.has(edge.type));
+    const rules = [];
+    for (const { field, type } of edges) {
+      if (ALIAS_FIELD.test(field ?? "") || (field && QUALIFIER_FIELD.test(field) && nested)) continue;
+      const aliased = Object.keys(byType.get(owner)?.fields ?? {}).some((name) => ALIAS_FIELD.test(name));
+      const at = field ? `${field}: ` : aliased ? ". " : "";
+      if (isLeaf(type) && !/string/.test(type)) rules.push(`(${owner} ${at}(${type}) @import.leaf)`);
+      else if (stringModule && /string/.test(type)) rules.push(`(${owner} ${at}(${type}) @import.leaf)`);
+      else if (qualified(type)) rules.push(`(${owner} ${at}(${type} name: (_) @import.leaf))`);
+      else if (segmented(type)) rules.push(`(${owner} ${at}(${type} ${alternation([...new Set(tailEdges(type).map((edge) => edge.type))])} @import.leaf .))`);
+    }
+    return rules;
+  };
+  const rules = [...roots].map((type) => `(${type}) @import.statement`);
+  for (const type of inside) rules.push(...leafRules(type, edgesOf(type), false));
+  for (const type of roots) {
+    const node = byType.get(type);
+    const field = IMPORT_FIELDS.find((candidate) => hasField(node, candidate));
+    const edges = edgesOf(type);
+    const module = edges.filter((edge) => field && edge.field === field);
+    const stringModule = module.some((edge) => /string/.test(edge.type));
+    const others = edges.filter((edge) => !module.includes(edge) && !(stringModule && field !== "name" && edge.field === "name"));
+    const named = leafRules(type, others, stringModule);
+    const direct = named.length || others.some((edge) => inside.has(edge.type)) ? named : leafRules(type, module, stringModule);
+    if (direct.length) rules.push(...direct);
+    else if (stringModule && !others.some((edge) => inside.has(edge.type))) rules.push(`(${type} ${field}: (_) @import.leaf)`);
+  }
+  return rules;
+}
+
 export function generateImports(nodeTypes) {
   const { childTypes } = expander(nodeTypes);
   const rules = [];
+  const statements = [];
   for (const node of concreteNamed(nodeTypes)) {
     if (MODULE_DECLARATION.test(node.type) && hasField(node, "name") && node.fields.body?.required === false) {
-      rules.push(`(${node.type} name: (_) @import !body)`);
+      rules.push(`(${node.type} name: (_) @import !body)`, `(${node.type} name: (_) @import.leaf !body)`, `(${node.type} !body) @import.statement`);
       continue;
     }
     if (!IMPORT_TYPE.test(node.type)) continue;
@@ -81,8 +143,11 @@ export function generateImports(nodeTypes) {
     else {
       const paths = childTypes(node).filter((type) => PATH_CHILD.test(type));
       if (paths.length) rules.push(`(${node.type} ${alternation(paths)} @import)`);
+      else continue;
     }
+    statements.push(node.type);
   }
+  rules.push(...importLeafRules(nodeTypes, statements));
   return lines(rules);
 }
 
@@ -122,8 +187,10 @@ export function generateMetrics(nodeTypes) {
 
 const GENERATORS = { tags: generateTags, imports: generateImports, metrics: generateMetrics };
 
+export const hasImportLeaf = (text) => text !== null && text.includes("@import.leaf");
+
 export function generateQueries(nodeTypes, names = GENERATED_NAMES) {
-  return Object.fromEntries(names.map((name) => [name, GENERATORS[name](nodeTypes)]).filter(([, text]) => text !== null));
+  return Object.fromEntries(names.map((name) => [name, GENERATORS[name](nodeTypes)]).filter(([name, text]) => text !== null && (name !== "imports" || hasImportLeaf(text))));
 }
 
 export const isGenerated = (text) => text.startsWith(GENERATED_MARK);

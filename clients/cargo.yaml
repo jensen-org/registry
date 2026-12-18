@@ -3,11 +3,14 @@ kind: package-manager
 source: cargo
 requires:
   program: cargo
+  runtime: rust
   probe: [cargo, --version]
 hosts:
   - crates.io
   - index.crates.io
   - static.crates.io
+output_dirs:
+  - target
 bin_root:
   unix: bin
   windows: bin

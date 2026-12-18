@@ -7,3 +7,14 @@ node_modules
 grammars/.failed/
 dist/
 reports/
+tools/packages.yaml
+tools/servers.yaml
+tools/formatters.yaml
+tools/linters.yaml
+tools/debuggers.yaml
+tools/filetypes.yaml
+tools/toolchains.yaml
+tools/schemas.yaml
+tools/provenance.yaml
+grammars/grammars.yaml
+grammars/pins.yaml

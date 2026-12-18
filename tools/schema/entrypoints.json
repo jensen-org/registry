@@ -3,77 +3,30 @@
   "$id": "https://github.com/jensen-org/registry/tools/schema/entrypoints.json",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schema_version",
-    "entrypoints"
-  ],
+  "required": ["schema_version", "entrypoints"],
   "properties": {
-    "schema_version": {
-      "const": 3
-    },
-    "upstream": {
-      "type": "object"
-    },
+    "schema_version": { "const": 5 },
+    "upstream": { "type": "object" },
     "entrypoints": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "id",
-          "manifest",
-          "format",
-          "declarations",
-          "implicit"
-        ],
+        "required": ["id", "manifest", "format", "declarations", "implicit"],
         "properties": {
-          "id": {
-            "type": "string"
-          },
-          "manifest": {
-            "type": "string"
-          },
-          "format": {
-            "enum": [
-              "toml",
-              "json",
-              "yaml",
-              "xml",
-              "ruby",
-              "gradle"
-            ]
-          },
+          "id": { "type": "string" },
+          "manifest": { "type": "string" },
+          "format": { "enum": ["toml", "json", "yaml", "xml", "ruby", "gradle"] },
           "declarations": {
             "type": "array",
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "kind",
-                "selector"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "binary",
-                    "script",
-                    "export",
-                    "test_target",
-                    "main"
-                  ]
-                },
-                "selector": {
-                  "type": "string"
-                }
-              }
+              "required": ["kind", "selector"],
+              "properties": { "kind": { "enum": ["binary", "script", "export", "test_target", "main"] }, "selector": { "type": "string" } }
             }
           },
-          "implicit": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
+          "implicit": { "type": "array", "items": { "type": "string" } }
         }
       }
     }

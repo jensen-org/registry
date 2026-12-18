@@ -1,2 +1,10 @@
-tools.yaml -text
-checksums.txt -text
+checksums.txt -text linguist-generated
+index.yaml linguist-generated
+plugins/index.json linguist-generated
+grammars/sources.yaml linguist-generated
+grammars/built.yaml linguist-generated
+tools/settings_sources.yaml linguist-generated
+mcp/locks/** linguist-generated
+architecture/*.yaml linguist-generated
+architecture/*.json linguist-generated
+tools/digests.yaml linguist-generated

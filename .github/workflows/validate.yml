@@ -12,18 +12,21 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/materialize
         with:
-          node-version: lts/*
-      - run: npm ci --ignore-scripts --no-audit --no-fund
+          token: ${{ secrets.GITHUB_TOKEN }}
       - run: npm test
       - uses: suzuki-shunsuke/pinact-action@b1a1f46bb10f2908950d95f626ca8cc109e2cf7d # v3.1.0
         with:
           skip_push: true
       - run: git diff --exit-code .github
-      - run: node registry.mjs validate --online
+      - run: bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/393031adb9afb225ee52ae2ccd7a5af5525e03e8/scripts/download-actionlint.bash) 1.7.11 && ./actionlint -color
+      - run: node registry.mjs validate
+      - if: github.event_name == 'push'
+        run: node registry.mjs validate --online
         env:
-          REGISTRY_REF: develop
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

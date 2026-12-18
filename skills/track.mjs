@@ -42,8 +42,10 @@ async function trackSkill(entry, previous) {
     }
     files.sort((a, b) => (a.path < b.path ? -1 : 1));
     const meta = frontmatter(skillText);
-    name = String(meta.name ?? entry.id);
-    description = String(meta.description ?? "");
+    for (const field of ["name", "description"]) {
+      if (typeof meta?.[field] !== "string" || !meta[field].trim()) throw new Error(`${entry.repo}/${entry.path}/SKILL.md at ${commit} has no ${field} in its frontmatter`);
+    }
+    ({ name, description } = meta);
   }
   const license = entry.license ?? (await repoLicense(entry.repo)) ?? undefined;
   return {

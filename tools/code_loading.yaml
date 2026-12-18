@@ -1,0 +1,59 @@
+schema_version: 5
+rules:
+  - id: luacheckrc
+    names: [.luacheckrc]
+    executes: true
+    evidence:
+      - url: https://raw.githubusercontent.com/lunarmodules/luacheck/master/docsrc/config.rst
+        quote: Config is simply a Lua script executed by ``luacheck``.
+  - id: mix-project
+    names: [mix.exs]
+    executes: true
+    attach: [linter:credo, linter:dialyxir, formatter:mix]
+    evidence:
+      - url: https://raw.githubusercontent.com/rrrene/credo/master/README.md
+        quote: Add `:credo` as a dependency to your project's `mix.exs`
+  - id: credo-config
+    names: [.credo.exs]
+    executes: true
+    attach: [linter:credo]
+    evidence:
+      - url: https://raw.githubusercontent.com/rrrene/credo/master/lib/credo/config_file.ex
+        quote: the config files are loaded using static analysis rather than `Code.eval
+  - id: mix-formatter-config
+    names: [.formatter.exs]
+    executes: true
+    attach: [formatter:mix]
+    evidence:
+      - url: https://raw.githubusercontent.com/elixir-lang/elixir/main/lib/mix/lib/mix/tasks/format.ex
+        quote: The formatter will read a `.formatter.exs` file in the current directory for formatter configuration. Evaluating this file should return a keyword list.
+  - id: rubocop-erb
+    names: [.rubocop.yml]
+    executes: true
+    evidence:
+      - url: https://raw.githubusercontent.com/rubocop/rubocop/master/docs/modules/ROOT/pages/configuration.adoc
+        quote: Configuration files are pre-processed using the ERB templating mechanism.
+  - id: oxlint-js-plugins
+    names: [.oxlintrc.json, .oxlintrc.jsonc]
+    code_keys: [jsPlugins, plugins]
+    evidence:
+      - url: https://raw.githubusercontent.com/oxc-project/website/main/src/docs/guide/usage/linter/js-plugins.md
+        quote: Add a path to the plugin to the `.oxlintrc.json` config file, under `jsPlugins`.
+  - id: mypy-plugins
+    names: [mypy.ini, .mypy.ini, setup.cfg]
+    code_keys: [plugins]
+    evidence:
+      - url: https://raw.githubusercontent.com/python/mypy/master/docs/source/config_file.rst
+        quote: A comma-separated list of mypy plugins.
+  - id: golangci-custom-linters
+    names: [.golangci.yml, .golangci.yaml, .golangci.toml]
+    code_keys: [linters.settings.custom, linters-settings.custom]
+    evidence:
+      - url: https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/.golangci.reference.yml
+        quote: The custom section can be used to define linter plugins to be loaded at runtime.
+  - id: buf-plugins
+    names: [buf.yaml]
+    code_keys: [plugins]
+    evidence:
+      - url: https://raw.githubusercontent.com/bufbuild/buf/main/private/bufpkg/bufconfig/plugin_config.go
+        quote: NewLocalPluginConfig returns a new PluginConfig for a local plugin.

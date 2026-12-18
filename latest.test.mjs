@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { crateLatest, cutoff, newestSettled, settled } from "./latest.mjs";
+import { cutoff, newestSettled, settled } from "./latest.mjs";
 
 const NOW = Date.parse("2026-11-28T12:00:00Z");
 const daysAgo = (days) => new Date(NOW - days * 24 * 60 * 60 * 1000).toISOString();
@@ -37,16 +37,6 @@ test("the cooldown boundary is inclusive and measured in days", () => {
   assert.equal(settled(daysAgo(7), NOW, 7), true);
   assert.equal(settled(daysAgo(6.9), NOW, 7), false);
   assert.equal(cutoff(NOW, 7).toISOString(), daysAgo(7));
-});
-
-test("a crate release is chosen from its versions list with the same cooldown", async () => {
-  const found = {
-    versions: [
-      { num: "0.3.0", created_at: daysAgo(100), yanked: false },
-      { num: "0.4.0", created_at: daysAgo(3), yanked: false },
-    ],
-  };
-  assert.equal(await crateLatest(found, { now: NOW, days: 7 }), "0.3.0");
 });
 
 test("an npm that ignores min-release-age is refused instead of silently skipping the cooldown", async () => {

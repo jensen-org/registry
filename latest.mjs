@@ -1,7 +1,15 @@
 import semver from "semver";
 import { getJson, github } from "./lib.mjs";
 
-export const MIN_RELEASE_AGE_DAYS = Number(process.env.REGISTRY_COOLDOWN_DAYS ?? 7);
+const cooldownDays = () => {
+  const text = process.env.REGISTRY_COOLDOWN_DAYS;
+  if (text === undefined) return 7;
+  const days = Number(text);
+  if (text.trim() === "" || !Number.isFinite(days) || days < 0) throw new Error(`REGISTRY_COOLDOWN_DAYS is ${JSON.stringify(text)}, which is not a number of days`);
+  return days;
+};
+
+export const MIN_RELEASE_AGE_DAYS = cooldownDays();
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -39,13 +47,6 @@ export async function pypiLatest(name, options) {
 
 export async function pypiPythonRequirement(name, version) {
   return (await getJson(`https://pypi.org/pypi/${name}/${version}/json`)).info.requires_python ?? null;
-}
-
-export async function crateLatest(found, options) {
-  return newestSettled(
-    (found.versions ?? []).map((entry) => ({ version: entry.num, at: entry.created_at, yanked: entry.yanked })),
-    options,
-  );
 }
 
 export async function githubReleaseLatest(repo, { now = Date.now(), days = MIN_RELEASE_AGE_DAYS, filter = () => true } = {}) {

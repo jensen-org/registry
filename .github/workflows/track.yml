@@ -11,7 +11,7 @@ permissions:
 jobs:
   track:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     permissions:
       contents: write
       pull-requests: write
@@ -20,15 +20,12 @@ jobs:
         with:
           ref: develop
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: lts/*
+      - uses: ./.github/actions/setup
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
-      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node registry.mjs track
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REGISTRY_REF: develop
+      - run: node registry.mjs validate
       - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
           token: ${{ secrets.REGISTRY_BUMP_TOKEN }}
@@ -38,5 +35,5 @@ jobs:
           commit-message: "chore: bump tracked upstreams"
           title: "chore: bump tracked upstreams"
           body: |
-            Resolved by `registry.mjs track`, taking only releases older than 7 days. Review what moved before merging.
+            Resolved by `registry.mjs track`, taking only releases older than 7 days. Only the lock moves: upstream shas, grammar lines and digests. Derived tables are built by the pipeline and never committed.
             Nothing here merges on its own.

@@ -3,6 +3,8 @@ kind: package-manager
 source: nuget
 requires:
   program: dotnet
+  runtime: dotnet
+  runs: dotnet
   probe: [dotnet, --version]
 hosts:
   - api.nuget.org
