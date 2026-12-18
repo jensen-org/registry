@@ -3,6 +3,7 @@ kind: package-manager
 source: golang
 requires:
   program: go
+  runtime: go
   probe: [go, version]
 hosts:
   - proxy.golang.org

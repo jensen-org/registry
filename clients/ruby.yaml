@@ -2,6 +2,7 @@ id: ruby
 kind: launcher
 requires:
   program: "ruby"
+  runtime: ruby
   probe: [ruby, --version]
 launcher:
   runner: [ruby]

@@ -22,20 +22,54 @@ import { linguistLookup, linguistNames, programmingExtensions } from "./sources/
 import { configNames, schemaStoreLookup } from "./sources/schemastore.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
 import { buildPackages } from "./sources/mason.mjs";
+import { withInstallClass } from "./sources/installclass.mjs";
 import { buildNpmPackages } from "./sources/npmpins.mjs";
 import { buildReleasePackages } from "./sources/releases.mjs";
 
-export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources", "provenance"].map((name) => `tools/${name}.yaml`);
+export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources", "toolchains", "provenance"].map((name) => `tools/${name}.yaml`);
 
 export const HELIX_LICENSE = "MPL-2.0";
 export const HELIX_OUTPUTS = ["tools/servers.yaml", "tools/filetypes.yaml"];
 
-export function requiresOf(pkg, programs) {
-  const found = new Set([programs.get(pkg.source), ...Object.values(pkg.bin ?? {}).map((bin) => programs.get(bin.client))].filter(Boolean));
-  return found.size ? [...found].sort(byText) : undefined;
+export function requiresOf(pkg, clients) {
+  const wanted = new Map();
+  const want = (runtime, phase, program) => {
+    const key = `${runtime}:${phase}`;
+    const held = wanted.get(key) ?? { runtime, programs: [], phase };
+    if (!held.programs.includes(program)) held.programs.push(program);
+    wanted.set(key, held);
+  };
+  const source = clients.get(pkg.source);
+  if (source) {
+    want(source.runtime, "install", source.program);
+    if (source.runs) want(source.runtime, "run", source.runs);
+  }
+  for (const bin of Object.values(pkg.bin ?? {})) {
+    const client = clients.get(bin.client);
+    if (client && client !== source) want(client.runtime, "run", client.program);
+  }
+  const found = [...wanted.values()].map((entry) => ({ ...entry, programs: entry.programs.sort(byText) }));
+  const node = pkg.qualifiers?.node;
+  for (const entry of found) if (entry.runtime === "node" && entry.phase === "run" && node) entry.constraint = node;
+  return found.length ? found.sort((a, b) => byText(`${a.runtime}:${a.phase}`, `${b.runtime}:${b.phase}`)) : undefined;
 }
 
-const clientPrograms = () => new Map(entryFiles("clients").map((path) => readYaml(path)).map((client) => [client.id, client.requires?.program]));
+const clientRequires = () => new Map(entryFiles("clients").map((path) => readYaml(path)).filter((client) => client.requires).map((client) => [client.id, client.requires]));
+
+export function toolchainBases(clientFiles) {
+  const byRuntime = new Map();
+  for (const client of clientFiles.filter((entry) => entry.requires)) {
+    const { runtime, program, runs, probe } = client.requires;
+    const held = byRuntime.get(runtime) ?? { id: runtime, programs: new Set(), probes: [] };
+    held.programs.add(program);
+    if (runs) held.programs.add(runs);
+    held.probes.push({ launcher: client.kind === "launcher", probe: probe ?? [program, "--version"], id: client.id });
+    byRuntime.set(runtime, held);
+  }
+  return [...byRuntime.values()]
+    .map(({ id, programs, probes }) => ({ id, programs: [...programs].sort(byText), probe: probes.sort((a, b) => Number(b.launcher) - Number(a.launcher) || byText(a.id, b.id))[0].probe }))
+    .sort((a, b) => byText(a.id, b.id));
+}
 
 const previousDigests = () => {
   const known = new Map();
@@ -100,10 +134,11 @@ export async function generate(upstreams, { repin = false } = {}) {
     digests: { github: releaseDigests, hashicorp: hashicorpDigests, sidecar: sidecarDigest, download: downloadDigest },
     known: previousDigests(),
   });
-  const programs = clientPrograms();
+  const programs = clientRequires();
   const released = [...(await buildReleasePackages(upstreams.releases)), ...(await buildNpmPackages(upstreams.npm))];
   for (const pkg of released) if (built.packages.some((entry) => entry.id === pkg.id)) throw new Error(`tools/upstreams.yaml: ${pkg.id} repeats a package of the Mason registry`);
-  const packages = [...built.packages, ...released].sort((a, b) => byText(a.id, b.id)).map((pkg) => {
+  const ordered = [...built.packages, ...released].sort((a, b) => byText(a.id, b.id));
+  const packages = (await withInstallClass(ordered)).map((pkg) => {
     const requires = requiresOf(pkg, programs);
     return requires ? { ...pkg, requires } : pkg;
   });
@@ -144,14 +179,14 @@ export async function generate(upstreams, { repin = false } = {}) {
   const generated = { server: servers, formatter: withConfig(formatterSet.kept), linter: withConfig(linterSet.kept), debugger: debuggerSet.kept };
 
   const exceptions = loadExceptions();
-  const first = applyExceptions({ ...generated, interpreter: [] }, exceptions, ["server", "formatter", "linter", "debugger", "package", "interpreter"]);
-  const provenance = { server: {}, formatter: {}, linter: {}, debugger: {}, interpreter: {}, filetype: {} };
+  const first = applyExceptions({ ...generated, interpreter: [], toolchain: toolchainBases(entryFiles("clients").map((path) => readYaml(path))) }, exceptions, ["server", "formatter", "linter", "debugger", "package", "interpreter", "toolchain"]);
+  const provenance = { server: {}, formatter: {}, linter: {}, debugger: {}, interpreter: {}, toolchain: {}, filetype: {} };
   const note = (kind, id, field, source) => {
     provenance[kind][id] = { ...provenance[kind][id], [field]: source };
   };
   for (const kind of ["formatter", "linter"]) for (const entry of generated[kind]) if (entry.config) note(kind, entry.id, "config", "schemastore");
   for (const { table, id, field, source } of first.notes) note(table, id, field, source);
-  const { interpreter: interpreters, ...applied } = first.tables;
+  const { interpreter: interpreters, toolchain: toolchains, ...applied } = first.tables;
   const programming = programmingExtensions(linguistText);
   const executes = (item) => {
     const entry = typeof item === "string" ? { name: item } : item;
@@ -321,6 +356,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     ["tools/debuggers.yaml", dump({ ...upstream(sources.dap), debuggers: merged.debugger })],
     ["tools/settings_sources.yaml", dump({ ...upstream(sources.lspconfig), sources: [...settings.pins].sort(([a], [b]) => byText(a, b)).map(([url, pin]) => ({ url, commit: pin.commit, sha256: pin.sha256 })) })],
     ["tools/filetypes.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), filetypes })],
+    ["tools/toolchains.yaml", dump({ schema_version: SCHEMA_VERSION, toolchains })],
     ["tools/provenance.yaml", dump({ schema_version: SCHEMA_VERSION, sources: { mason: { repo: mason.repo, tag: mason.tag }, ...sources }, entries: provenance })],
   ]);
   const summary = {

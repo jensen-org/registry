@@ -3,6 +3,8 @@ kind: package-manager
 source: pypi
 requires:
   program: python3
+  runtime: python
+  runs: python3
   probe: [python3, --version]
 hosts:
   - pypi.org

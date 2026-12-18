@@ -2,6 +2,7 @@ id: java-jar
 kind: launcher
 requires:
   program: "java"
+  runtime: java
   probe: [java, --version]
 launcher:
   runner: [java, -jar]

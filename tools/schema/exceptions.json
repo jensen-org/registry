@@ -40,7 +40,8 @@
             "debugger",
             "package",
             "interpreter",
-            "language"
+            "language",
+            "toolchain"
           ]
         },
         "id": {
@@ -445,8 +446,65 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "set"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "toolchain"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "set": {
+                "$ref": "#/$defs/toolchainSet"
+              },
+              "remove_when": {
+                "type": "object",
+                "required": [
+                  "generated_has"
+                ]
+              }
+            }
+          }
         }
       ]
+    },
+    "toolchainSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "version_pattern": {
+          "$ref": "toolchains.json#/$defs/toolchain/properties/version_pattern"
+        },
+        "constraint_syntax": {
+          "$ref": "toolchains.json#/$defs/toolchain/properties/constraint_syntax"
+        },
+        "docs": {
+          "$ref": "toolchains.json#/$defs/toolchain/properties/docs"
+        },
+        "managers": {
+          "$ref": "toolchains.json#/$defs/toolchain/properties/managers"
+        },
+        "installer": {
+          "$ref": "toolchains.json#/$defs/toolchain/properties/installer"
+        },
+        "known_dirs": {
+          "$ref": "toolchains.json#/$defs/toolchain/properties/known_dirs"
+        }
+      }
     }
   }
 }

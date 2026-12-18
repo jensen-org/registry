@@ -2,6 +2,7 @@ id: dotnet
 kind: launcher
 requires:
   program: "dotnet"
+  runtime: dotnet
   probe: [dotnet, --version]
 launcher:
   runner: [dotnet]

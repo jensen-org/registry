@@ -1,0 +1,256 @@
+schema_version: 4
+toolchains:
+  - id: dotnet
+    programs:
+      - dotnet
+    probe:
+      - dotnet
+      - --version
+    version_pattern: (\d+\.\d+\.\d+)
+    constraint_syntax: nuget
+    docs:
+      macos: https://dotnet.microsoft.com/download
+      linux: https://dotnet.microsoft.com/download
+      windows: https://dotnet.microsoft.com/download
+    managers:
+      macos:
+        - manager: brew
+          package: dotnet
+      linux:
+        - manager: apt
+          package: dotnet-sdk-9.0
+      windows:
+        - manager: winget
+          package: Microsoft.DotNet.SDK.9
+    installer:
+      macos:
+        label: Official installer script (dotnet-install)
+        command: curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel LTS
+        url: https://learn.microsoft.com/dotnet/core/tools/dotnet-install-script
+      linux:
+        label: Official installer script (dotnet-install)
+        command: curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel LTS
+        url: https://learn.microsoft.com/dotnet/core/tools/dotnet-install-script
+    known_dirs:
+      - ~/.dotnet
+      - /usr/local/share/dotnet
+  - id: go
+    programs:
+      - go
+    probe:
+      - go
+      - version
+    version_pattern: go version go(\d+\.\d+(?:\.\d+)?)
+    constraint_syntax: go
+    docs:
+      macos: https://go.dev/doc/install
+      linux: https://go.dev/doc/install
+      windows: https://go.dev/doc/install
+    managers:
+      macos:
+        - manager: brew
+          package: go
+      linux:
+        - manager: apt
+          package: golang-go
+      windows:
+        - manager: winget
+          package: GoLang.Go
+    known_dirs:
+      - /usr/local/go/bin
+      - /opt/homebrew/bin
+  - id: java
+    programs:
+      - java
+    probe:
+      - java
+      - --version
+    version_pattern: (\d+(?:\.\d+){0,2})
+    constraint_syntax: maven
+    docs:
+      macos: https://adoptium.net/
+      linux: https://adoptium.net/
+      windows: https://adoptium.net/
+    managers:
+      macos:
+        - manager: brew
+          package: openjdk
+      linux:
+        - manager: apt
+          package: default-jre
+      windows:
+        - manager: winget
+          package: EclipseAdoptium.Temurin.21.JDK
+    known_dirs:
+      - /opt/homebrew/opt/openjdk/bin
+  - id: lua
+    programs:
+      - lua
+      - luarocks
+    probe:
+      - luarocks
+      - --version
+    version_pattern: (\d+\.\d+\.\d+)
+    constraint_syntax: luarocks
+    docs:
+      macos: https://www.lua.org/start.html
+      linux: https://www.lua.org/start.html
+      windows: https://www.lua.org/start.html
+    managers:
+      macos:
+        - manager: brew
+          package: luarocks
+      linux:
+        - manager: apt
+          package: luarocks
+    known_dirs:
+      - /opt/homebrew/bin
+  - id: node
+    programs:
+      - node
+      - npm
+    probe:
+      - node
+      - --version
+    version_pattern: v?(\d+\.\d+\.\d+)
+    constraint_syntax: semver
+    docs:
+      macos: https://nodejs.org/en/download
+      linux: https://nodejs.org/en/download
+      windows: https://nodejs.org/en/download
+    managers:
+      macos:
+        - manager: brew
+          package: node
+      linux:
+        - manager: apt
+          package: nodejs
+      windows:
+        - manager: winget
+          package: OpenJS.NodeJS
+    known_dirs:
+      - /opt/homebrew/bin
+      - /usr/local/bin
+  - id: ocaml
+    programs:
+      - opam
+    probe:
+      - opam
+      - --version
+    version_pattern: (\d+\.\d+\.\d+)
+    constraint_syntax: opam
+    docs:
+      macos: https://ocaml.org/install
+      linux: https://ocaml.org/install
+      windows: https://ocaml.org/install
+    managers:
+      macos:
+        - manager: brew
+          package: opam
+      linux:
+        - manager: apt
+          package: opam
+    known_dirs:
+      - ~/.opam/default/bin
+  - id: php
+    programs:
+      - composer
+      - php
+    probe:
+      - php
+      - --version
+    version_pattern: PHP (\d+\.\d+\.\d+)
+    constraint_syntax: composer
+    docs:
+      macos: https://www.php.net/manual/en/install.php
+      linux: https://www.php.net/manual/en/install.php
+      windows: https://www.php.net/manual/en/install.php
+    managers:
+      macos:
+        - manager: brew
+          package: php
+      linux:
+        - manager: apt
+          package: php-cli
+    known_dirs:
+      - /opt/homebrew/bin
+  - id: python
+    programs:
+      - python3
+    probe:
+      - python3
+      - --version
+    version_pattern: Python (\d+\.\d+\.\d+)
+    constraint_syntax: pep440
+    docs:
+      macos: https://www.python.org/downloads/
+      linux: https://www.python.org/downloads/
+      windows: https://www.python.org/downloads/
+    managers:
+      macos:
+        - manager: brew
+          package: python
+      linux:
+        - manager: apt
+          package: python3
+      windows:
+        - manager: winget
+          package: Python.Python.3.13
+    known_dirs:
+      - /opt/homebrew/bin
+      - /usr/local/bin
+  - id: ruby
+    programs:
+      - gem
+      - ruby
+    probe:
+      - ruby
+      - --version
+    version_pattern: ruby (\d+\.\d+\.\d+)
+    constraint_syntax: gem
+    docs:
+      macos: https://www.ruby-lang.org/en/documentation/installation/
+      linux: https://www.ruby-lang.org/en/documentation/installation/
+      windows: https://www.ruby-lang.org/en/documentation/installation/
+    managers:
+      macos:
+        - manager: brew
+          package: ruby
+      linux:
+        - manager: apt
+          package: ruby
+      windows:
+        - manager: winget
+          package: RubyInstallerTeam.Ruby.3.4
+    known_dirs:
+      - /opt/homebrew/opt/ruby/bin
+  - id: rust
+    programs:
+      - cargo
+    probe:
+      - cargo
+      - --version
+    version_pattern: cargo (\d+\.\d+\.\d+)
+    constraint_syntax: cargo
+    docs:
+      macos: https://www.rust-lang.org/tools/install
+      linux: https://www.rust-lang.org/tools/install
+      windows: https://www.rust-lang.org/tools/install
+    managers:
+      macos:
+        - manager: brew
+          package: rustup
+      windows:
+        - manager: winget
+          package: Rustlang.Rustup
+    installer:
+      macos:
+        label: Official installer script (rustup)
+        command: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+        url: https://rustup.rs
+      linux:
+        label: Official installer script (rustup)
+        command: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+        url: https://rustup.rs
+    known_dirs:
+      - ~/.cargo/bin

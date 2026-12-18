@@ -11,7 +11,7 @@ import { REQUIRED, missingFields } from "./sources/langconfig.mjs";
 import { exceptionProblems, exceptionUrlProblems, loadExceptions } from "./exceptions.mjs";
 
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
-const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints" };
+const FILES = { packages: "packages", servers: "servers", formatters: "formatters", linters: "linters", debuggers: "debuggers", filetypes: "filetypes", testrunners: "testrunners", entrypoints: "entrypoints", toolchains: "toolchains" };
 const FULL_SHA = /^[0-9a-f]{40}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 
@@ -139,8 +139,6 @@ export function rootProblems(servers) {
   return problems;
 }
 
-const RUNTIME_NAME =/^[a-z0-9][a-z0-9._+-]*$/;
-
 export function packageDigestProblems(packages) {
   const problems = [];
   for (const pkg of packages) {
@@ -153,17 +151,22 @@ export function packageDigestProblems(packages) {
   return problems;
 }
 
-export function packageRequirementProblems(packages) {
+export function packageRequirementProblems(packages, toolchains) {
   const problems = [];
+  const known = new Map(toolchains.map((toolchain) => [toolchain.id, toolchain]));
   for (const pkg of packages) {
-    if (pkg.requires === undefined) continue;
-    if (!pkg.requires.length) problems.push(`tools/packages.yaml: ${pkg.id} lists an empty requires`);
     const seen = new Set();
-    for (const name of pkg.requires) {
-      if (!RUNTIME_NAME.test(name)) problems.push(`tools/packages.yaml: ${pkg.id} requires ${name}, which is not a lowercase program name`);
-      else if (seen.has(name)) problems.push(`tools/packages.yaml: ${pkg.id} lists requirement ${name} twice`);
-      seen.add(name);
+    for (const need of pkg.requires ?? []) {
+      const toolchain = known.get(need.runtime);
+      if (!toolchain) problems.push(`tools/packages.yaml: ${pkg.id} requires the runtime ${need.runtime}, which tools/toolchains.yaml does not define`);
+      else for (const program of need.programs) if (!toolchain.programs.includes(program)) problems.push(`tools/packages.yaml: ${pkg.id} requires ${program} of ${need.runtime}, which the toolchain does not list`);
+      const key = `${need.runtime}:${need.phase}`;
+      if (seen.has(key)) problems.push(`tools/packages.yaml: ${pkg.id} lists the ${need.phase} requirement of ${need.runtime} twice`);
+      seen.add(key);
     }
+    const sealed = pkg.qualifiers?.integrity !== undefined && pkg.qualifiers?.url !== undefined;
+    if (pkg.class === "A" && !sealed) problems.push(`tools/packages.yaml: ${pkg.id} is class A and carries no integrity and url`);
+    if (pkg.class !== "A" && pkg.class !== undefined && pkg.qualifiers?.url !== undefined) problems.push(`tools/packages.yaml: ${pkg.id} is class ${pkg.class} and carries an artifact url`);
   }
   return problems;
 }
@@ -207,7 +210,7 @@ export function validateOffline({ problems }) {
   problems.push(...configurationProblems(data.filetypes, new Set(readYaml("grammars/grammars.yaml").grammars.map((entry) => entry.id))));
   problems.push(...filetypeMarkerProblems(data.filetypes));
   problems.push(...duplicationProblems(repeatedBlocks(Object.fromEntries(DUPLICATED.map((name) => [name, data[name]]))), readBaseline()));
-  problems.push(...rootProblems(data.servers), ...peerProblems(data.servers, data.filetypes), ...interpreterProblems(data.servers, data.interpreters), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));
+  problems.push(...rootProblems(data.servers), ...peerProblems(data.servers, data.filetypes), ...interpreterProblems(data.servers, data.interpreters), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages, data.toolchains), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name]) {
       if (entry.package && !packageIds.has(entry.package)) problems.push(`tools/${name}.yaml: ${entry.id} names package ${entry.package}, which does not exist`);
@@ -224,7 +227,7 @@ export function validateOffline({ problems }) {
   }
   validateClients({ problems, packages: data.packages });
   const exceptions = loadExceptions();
-  const tables = { server: data.servers, formatter: data.formatters, linter: data.linters, debugger: data.debuggers, interpreter: data.interpreters, language: data.filetypes };
+  const tables = { server: data.servers, formatter: data.formatters, linter: data.linters, debugger: data.debuggers, interpreter: data.interpreters, toolchain: data.toolchains, language: data.filetypes };
   problems.push(...exceptionProblems(exceptions, { tables, provenance: readYaml("tools/provenance.yaml").entries }));
   return { data, exceptions };
 }

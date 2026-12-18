@@ -1,5 +1,5 @@
 schema_version: 4
-max_entries: 52
+max_entries: 62
 entries:
   - id: python-environment
     target:
@@ -1157,3 +1157,303 @@ entries:
     upstream_to_ask: https://github.com/helix-editor/helix/issues
     remove_when:
       generated_has: configuration
+  - id: node-toolchain
+    target:
+      kind: toolchain
+      id: node
+    set:
+      version_pattern: v?(\d+\.\d+\.\d+)
+      constraint_syntax: semver
+      docs:
+        macos: https://nodejs.org/en/download
+        linux: https://nodejs.org/en/download
+        windows: https://nodejs.org/en/download
+      managers:
+        macos:
+          - manager: brew
+            package: node
+        linux:
+          - manager: apt
+            package: nodejs
+        windows:
+          - manager: winget
+            package: OpenJS.NodeJS
+      known_dirs:
+        - /opt/homebrew/bin
+        - /usr/local/bin
+    fact: The node runtime is installed from https://nodejs.org/en/download, detected by the pattern of its version output, and its tools state constraints in the semver syntax.
+    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/nodejs/node/issues
+    remove_when:
+      generated_has: docs
+  - id: python-toolchain
+    target:
+      kind: toolchain
+      id: python
+    set:
+      version_pattern: Python (\d+\.\d+\.\d+)
+      constraint_syntax: pep440
+      docs:
+        macos: https://www.python.org/downloads/
+        linux: https://www.python.org/downloads/
+        windows: https://www.python.org/downloads/
+      managers:
+        macos:
+          - manager: brew
+            package: python
+        linux:
+          - manager: apt
+            package: python3
+        windows:
+          - manager: winget
+            package: Python.Python.3.13
+      known_dirs:
+        - /opt/homebrew/bin
+        - /usr/local/bin
+    fact: The python runtime is installed from https://www.python.org/downloads/, detected by the pattern of its version output, and its tools state constraints in the pep440 syntax.
+    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/python/cpython/issues
+    remove_when:
+      generated_has: docs
+  - id: go-toolchain
+    target:
+      kind: toolchain
+      id: go
+    set:
+      version_pattern: go version go(\d+\.\d+(?:\.\d+)?)
+      constraint_syntax: go
+      docs:
+        macos: https://go.dev/doc/install
+        linux: https://go.dev/doc/install
+        windows: https://go.dev/doc/install
+      managers:
+        macos:
+          - manager: brew
+            package: go
+        linux:
+          - manager: apt
+            package: golang-go
+        windows:
+          - manager: winget
+            package: GoLang.Go
+      known_dirs:
+        - /usr/local/go/bin
+        - /opt/homebrew/bin
+    fact: The go runtime is installed from https://go.dev/doc/install, detected by the pattern of its version output, and its tools state constraints in the go syntax.
+    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/golang/go/issues
+    remove_when:
+      generated_has: docs
+  - id: rust-toolchain
+    target:
+      kind: toolchain
+      id: rust
+    set:
+      version_pattern: cargo (\d+\.\d+\.\d+)
+      constraint_syntax: cargo
+      docs:
+        macos: https://www.rust-lang.org/tools/install
+        linux: https://www.rust-lang.org/tools/install
+        windows: https://www.rust-lang.org/tools/install
+      managers:
+        macos:
+          - manager: brew
+            package: rustup
+        windows:
+          - manager: winget
+            package: Rustlang.Rustup
+      installer:
+        macos:
+          label: Official installer script (rustup)
+          command: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+          url: https://rustup.rs
+        linux:
+          label: Official installer script (rustup)
+          command: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+          url: https://rustup.rs
+      known_dirs:
+        - ~/.cargo/bin
+    fact: The rust runtime is installed from https://www.rust-lang.org/tools/install, detected by the pattern of its version output, and its tools state constraints in the cargo syntax.
+    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/rust-lang/rustup/issues
+    remove_when:
+      generated_has: docs
+  - id: java-toolchain
+    target:
+      kind: toolchain
+      id: java
+    set:
+      version_pattern: (\d+(?:\.\d+){0,2})
+      constraint_syntax: maven
+      docs:
+        macos: https://adoptium.net/
+        linux: https://adoptium.net/
+        windows: https://adoptium.net/
+      managers:
+        macos:
+          - manager: brew
+            package: openjdk
+        linux:
+          - manager: apt
+            package: default-jre
+        windows:
+          - manager: winget
+            package: EclipseAdoptium.Temurin.21.JDK
+      known_dirs:
+        - /opt/homebrew/opt/openjdk/bin
+    fact: The java runtime is installed from https://adoptium.net/, detected by the pattern of its version output, and its tools state constraints in the maven syntax.
+    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/adoptium/adoptium-support/issues
+    remove_when:
+      generated_has: docs
+  - id: dotnet-toolchain
+    target:
+      kind: toolchain
+      id: dotnet
+    set:
+      version_pattern: (\d+\.\d+\.\d+)
+      constraint_syntax: nuget
+      docs:
+        macos: https://dotnet.microsoft.com/download
+        linux: https://dotnet.microsoft.com/download
+        windows: https://dotnet.microsoft.com/download
+      managers:
+        macos:
+          - manager: brew
+            package: dotnet
+        linux:
+          - manager: apt
+            package: dotnet-sdk-9.0
+        windows:
+          - manager: winget
+            package: Microsoft.DotNet.SDK.9
+      installer:
+        macos:
+          label: Official installer script (dotnet-install)
+          command: curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel LTS
+          url: https://learn.microsoft.com/dotnet/core/tools/dotnet-install-script
+        linux:
+          label: Official installer script (dotnet-install)
+          command: curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel LTS
+          url: https://learn.microsoft.com/dotnet/core/tools/dotnet-install-script
+      known_dirs:
+        - ~/.dotnet
+        - /usr/local/share/dotnet
+    fact: The dotnet runtime is installed from https://dotnet.microsoft.com/download, detected by the pattern of its version output, and its tools state constraints in the nuget syntax.
+    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/dotnet/core/issues
+    remove_when:
+      generated_has: docs
+  - id: php-toolchain
+    target:
+      kind: toolchain
+      id: php
+    set:
+      version_pattern: PHP (\d+\.\d+\.\d+)
+      constraint_syntax: composer
+      docs:
+        macos: https://www.php.net/manual/en/install.php
+        linux: https://www.php.net/manual/en/install.php
+        windows: https://www.php.net/manual/en/install.php
+      managers:
+        macos:
+          - manager: brew
+            package: php
+        linux:
+          - manager: apt
+            package: php-cli
+      known_dirs:
+        - /opt/homebrew/bin
+    fact: The php runtime is installed from https://www.php.net/manual/en/install.php, detected by the pattern of its version output, and its tools state constraints in the composer syntax.
+    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/php/php-src/issues
+    remove_when:
+      generated_has: docs
+  - id: ruby-toolchain
+    target:
+      kind: toolchain
+      id: ruby
+    set:
+      version_pattern: ruby (\d+\.\d+\.\d+)
+      constraint_syntax: gem
+      docs:
+        macos: https://www.ruby-lang.org/en/documentation/installation/
+        linux: https://www.ruby-lang.org/en/documentation/installation/
+        windows: https://www.ruby-lang.org/en/documentation/installation/
+      managers:
+        macos:
+          - manager: brew
+            package: ruby
+        linux:
+          - manager: apt
+            package: ruby
+        windows:
+          - manager: winget
+            package: RubyInstallerTeam.Ruby.3.4
+      known_dirs:
+        - /opt/homebrew/opt/ruby/bin
+    fact: The ruby runtime is installed from https://www.ruby-lang.org/en/documentation/installation/, detected by the pattern of its version output, and its tools state constraints in the gem syntax.
+    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://bugs.ruby-lang.org/
+    remove_when:
+      generated_has: docs
+  - id: lua-toolchain
+    target:
+      kind: toolchain
+      id: lua
+    set:
+      version_pattern: (\d+\.\d+\.\d+)
+      constraint_syntax: luarocks
+      docs:
+        macos: https://www.lua.org/start.html
+        linux: https://www.lua.org/start.html
+        windows: https://www.lua.org/start.html
+      managers:
+        macos:
+          - manager: brew
+            package: luarocks
+        linux:
+          - manager: apt
+            package: luarocks
+      known_dirs:
+        - /opt/homebrew/bin
+    fact: The lua runtime is installed from https://www.lua.org/start.html, detected by the pattern of its version output, and its tools state constraints in the luarocks syntax.
+    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://www.lua.org/bugs.html
+    remove_when:
+      generated_has: docs
+  - id: ocaml-toolchain
+    target:
+      kind: toolchain
+      id: ocaml
+    set:
+      version_pattern: (\d+\.\d+\.\d+)
+      constraint_syntax: opam
+      docs:
+        macos: https://ocaml.org/install
+        linux: https://ocaml.org/install
+        windows: https://ocaml.org/install
+      managers:
+        macos:
+          - manager: brew
+            package: opam
+        linux:
+          - manager: apt
+            package: opam
+      known_dirs:
+        - ~/.opam/default/bin
+    fact: The ocaml runtime is installed from https://ocaml.org/install, detected by the pattern of its version output, and its tools state constraints in the opam syntax.
+    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/ocaml/ocaml/issues
+    remove_when:
+      generated_has: docs

@@ -3,6 +3,7 @@ kind: package-manager
 source: cargo
 requires:
   program: cargo
+  runtime: rust
   probe: [cargo, --version]
 hosts:
   - crates.io

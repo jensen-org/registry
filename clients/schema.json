@@ -47,8 +47,13 @@
         "requires": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["program"],
-          "properties": { "program": { "type": "string", "minLength": 1 }, "probe": { "$ref": "#/$defs/argv" } }
+          "required": ["program", "runtime"],
+          "properties": {
+            "program": { "type": "string", "minLength": 1 },
+            "runtime": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+            "runs": { "type": "string", "minLength": 1 },
+            "probe": { "$ref": "#/$defs/argv" }
+          }
         },
         "hosts": {
           "type": "array",

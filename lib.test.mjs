@@ -59,20 +59,34 @@ test("a server that is not offered without a marker needs a root marker", () => 
   assert.deepEqual(rootProblems(servers), ["tools/servers.yaml: a has when_none not-offered and lists no root marker"]);
 });
 
-test("package requirements are unique lowercase program tokens", () => {
-  const packages = [{ id: "ok", requires: ["node", "npm", "python3"] }, { id: "dup", requires: ["node", "node"] }, { id: "space", requires: ["Node js"] }, { id: "empty", requires: [""] }, { id: "none", requires: [] }];
-  assert.deepEqual(packageRequirementProblems(packages), [
-    "tools/packages.yaml: dup lists requirement node twice",
-    "tools/packages.yaml: space requires Node js, which is not a lowercase program name",
-    "tools/packages.yaml: empty requires , which is not a lowercase program name",
-    "tools/packages.yaml: none lists an empty requires",
+test("a requirement names a runtime and programs of a toolchain, once per phase, and class A carries a sealed artifact", () => {
+  const toolchains = [{ id: "node", programs: ["node", "npm"] }];
+  const packages = [
+    { id: "ok", requires: [{ runtime: "node", programs: ["npm"], phase: "install" }, { runtime: "node", programs: ["node"], phase: "run" }] },
+    { id: "unknown", requires: [{ runtime: "zig", programs: ["zig"], phase: "install" }] },
+    { id: "program", requires: [{ runtime: "node", programs: ["yarn"], phase: "install" }] },
+    { id: "twice", requires: [{ runtime: "node", programs: ["npm"], phase: "install" }, { runtime: "node", programs: ["node"], phase: "install" }] },
+    { id: "bare", class: "A" },
+  ];
+  assert.deepEqual(packageRequirementProblems(packages, toolchains), [
+    "tools/packages.yaml: unknown requires the runtime zig, which tools/toolchains.yaml does not define",
+    "tools/packages.yaml: program requires yarn of node, which the toolchain does not list",
+    "tools/packages.yaml: twice lists the install requirement of node twice",
+    "tools/packages.yaml: bare is class A and carries no integrity and url",
   ]);
 });
 
-test("a package requires the programs its client and its launchers need", () => {
-  const clients = new Map([["npm", "npm"], ["node", "node"], ["pypi", "python3"], ["path", undefined]]);
-  assert.deepEqual(requiresOf({ source: "npm", bin: { a: { client: "node" }, b: { client: "path" } } }, clients), ["node", "npm"]);
-  assert.deepEqual(requiresOf({ source: "pypi", bin: { a: { client: "path" } } }, clients), ["python3"]);
+test("a package requires the runtimes its client and its launchers need, with the node range it publishes", () => {
+  const clients = new Map([["npm", { program: "npm", runtime: "node", runs: "node" }], ["node", { program: "node", runtime: "node" }], ["pypi", { program: "python3", runtime: "python", runs: "python3" }], ["cargo", { program: "cargo", runtime: "rust" }]]);
+  assert.deepEqual(requiresOf({ source: "npm", qualifiers: { node: ">=18" }, bin: { a: { client: "node" }, b: { client: "path" } } }, clients), [
+    { runtime: "node", programs: ["npm"], phase: "install" },
+    { runtime: "node", programs: ["node"], phase: "run", constraint: ">=18" },
+  ]);
+  assert.deepEqual(requiresOf({ source: "pypi", bin: { a: { client: "path" } } }, clients), [
+    { runtime: "python", programs: ["python3"], phase: "install" },
+    { runtime: "python", programs: ["python3"], phase: "run" },
+  ]);
+  assert.deepEqual(requiresOf({ source: "cargo", bin: {} }, clients), [{ runtime: "rust", programs: ["cargo"], phase: "install" }]);
   assert.equal(requiresOf({ source: "github", bin: { a: { client: "path" } } }, clients), undefined);
 });
 

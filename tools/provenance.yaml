@@ -475,6 +475,69 @@ entries:
       marker: exception:python-environment
       active_env: exception:python-environment
       executable: exception:python-environment
+  toolchain:
+    node:
+      version_pattern: exception:node-toolchain
+      constraint_syntax: exception:node-toolchain
+      docs: exception:node-toolchain
+      managers: exception:node-toolchain
+      known_dirs: exception:node-toolchain
+    python:
+      version_pattern: exception:python-toolchain
+      constraint_syntax: exception:python-toolchain
+      docs: exception:python-toolchain
+      managers: exception:python-toolchain
+      known_dirs: exception:python-toolchain
+    go:
+      version_pattern: exception:go-toolchain
+      constraint_syntax: exception:go-toolchain
+      docs: exception:go-toolchain
+      managers: exception:go-toolchain
+      known_dirs: exception:go-toolchain
+    rust:
+      version_pattern: exception:rust-toolchain
+      constraint_syntax: exception:rust-toolchain
+      docs: exception:rust-toolchain
+      managers: exception:rust-toolchain
+      installer: exception:rust-toolchain
+      known_dirs: exception:rust-toolchain
+    java:
+      version_pattern: exception:java-toolchain
+      constraint_syntax: exception:java-toolchain
+      docs: exception:java-toolchain
+      managers: exception:java-toolchain
+      known_dirs: exception:java-toolchain
+    dotnet:
+      version_pattern: exception:dotnet-toolchain
+      constraint_syntax: exception:dotnet-toolchain
+      docs: exception:dotnet-toolchain
+      managers: exception:dotnet-toolchain
+      installer: exception:dotnet-toolchain
+      known_dirs: exception:dotnet-toolchain
+    php:
+      version_pattern: exception:php-toolchain
+      constraint_syntax: exception:php-toolchain
+      docs: exception:php-toolchain
+      managers: exception:php-toolchain
+      known_dirs: exception:php-toolchain
+    ruby:
+      version_pattern: exception:ruby-toolchain
+      constraint_syntax: exception:ruby-toolchain
+      docs: exception:ruby-toolchain
+      managers: exception:ruby-toolchain
+      known_dirs: exception:ruby-toolchain
+    lua:
+      version_pattern: exception:lua-toolchain
+      constraint_syntax: exception:lua-toolchain
+      docs: exception:lua-toolchain
+      managers: exception:lua-toolchain
+      known_dirs: exception:lua-toolchain
+    ocaml:
+      version_pattern: exception:ocaml-toolchain
+      constraint_syntax: exception:ocaml-toolchain
+      docs: exception:ocaml-toolchain
+      managers: exception:ocaml-toolchain
+      known_dirs: exception:ocaml-toolchain
   filetype:
     rust:
       configuration.comments: vscode

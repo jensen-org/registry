@@ -2,6 +2,7 @@ id: php
 kind: launcher
 requires:
   program: "php"
+  runtime: php
   probe: [php, --version]
 launcher:
   runner: [php]

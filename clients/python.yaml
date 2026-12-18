@@ -2,6 +2,7 @@ id: python
 kind: launcher
 requires:
   program: "python3"
+  runtime: python
   probe: [python3, --version]
 launcher:
   runner: [python3]

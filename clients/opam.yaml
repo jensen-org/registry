@@ -3,6 +3,7 @@ kind: package-manager
 source: opam
 requires:
   program: opam
+  runtime: ocaml
   probe: [opam, --version]
 hosts:
   - opam.ocaml.org

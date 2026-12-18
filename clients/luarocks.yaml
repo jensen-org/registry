@@ -3,6 +3,8 @@ kind: package-manager
 source: luarocks
 requires:
   program: luarocks
+  runtime: lua
+  runs: lua
   probe: [luarocks, --version]
 hosts:
   - luarocks.org

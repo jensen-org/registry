@@ -5,7 +5,7 @@ import { architectureCheck, architectureFiles } from "./architecture/validate.mj
 import { ROOT, SCHEMA_VERSION, entryFiles, readYaml, sha256 } from "./lib.mjs";
 
 export const DIST_DIR = "dist";
-export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "tools"];
+export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "toolchains", "tools"];
 const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "exceptions"];
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
 
@@ -25,6 +25,7 @@ const SOURCES = {
   integrations: fromIndex("integrations"),
   runtimes: fromIndex("runtimes"),
   plugins: () => JSON.parse(readFileSync(join(ROOT, "plugins/index.json"), "utf8")),
+  toolchains: () => ({ toolchains: readYaml("tools/toolchains.yaml").toolchains }),
   clients: () => ({ clients: entryFiles("clients").map((path) => readYaml(path)) }),
   grammars: () => ({ installable: readYaml("grammars/grammars.yaml") }),
   tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readYaml(`tools/${kind}.yaml`)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf() }),
@@ -61,6 +62,7 @@ const LISTS = {
   runtimes: ["runtimes"],
   plugins: ["plugins"],
   clients: ["clients"],
+  toolchains: ["toolchains"],
   grammars: ["installable.grammars"],
   tools: ["packages.packages", "servers.servers", "formatters.formatters", "linters.linters", "debuggers.debuggers", "exceptions.entries"],
 };

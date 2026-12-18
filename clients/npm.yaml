@@ -3,6 +3,8 @@ kind: package-manager
 source: npm
 requires:
   program: npm
+  runtime: node
+  runs: node
   probe: [npm, --version]
 hosts:
   - registry.npmjs.org

@@ -3,6 +3,8 @@ kind: package-manager
 source: composer
 requires:
   program: composer
+  runtime: php
+  runs: php
   probe: [composer, --version]
 hosts:
   - repo.packagist.org
