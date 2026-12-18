@@ -14,8 +14,8 @@ import { quarantined } from "./quarantine.mjs";
 import { readHelixSource } from "./sources/helix.mjs";
 import { fenceTable, linguistFenceNames, PROBES } from "./sources/fences.mjs";
 import { flattenedQuery } from "./sources/editorqueries.mjs";
-import { defaultIo as queryIo, nodeTypesOf } from "../grammars/queries.mjs";
-import { FIELDS, REQUIRED, bracketsOfNodeTypes, conflictLines, configurationClaims, configurationOf, coverage, hasCommentNode, isStated, missingFields } from "./sources/langconfig.mjs";
+import { defaultIo as queryIo, grammarJsonOf, nodeTypesOf } from "../grammars/queries.mjs";
+import { FIELDS, REQUIRED, bracketsOfNodeTypes, commentsOfGrammar, conflictLines, configurationClaims, configurationOf, coverage, hasCommentNode, isStated, missingFields } from "./sources/langconfig.mjs";
 import { joinGrammars, linguistCatalog, treeSitterCatalog, vscodeCatalog } from "./sources/grammarjoin.mjs";
 import { readVscodeLanguages } from "./sources/vscode.mjs";
 import { readLinters } from "./sources/lint.mjs";
@@ -172,7 +172,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     ],
   });
   const helix = { ...everything, languages: [...fromHelix, ...grammarJoin.joined.map(({ joined, ...language }) => language)] };
-  const resolve = harmonizer(fromHelix);
+  const resolve = harmonizer(helix.languages);
   const resolveLanguage = harmonizer(helix.languages);
   const linguist = linguistLookup(linguistText);
   const evidence = [(term) => linguist.get(String(term).toLowerCase())];
@@ -279,9 +279,10 @@ export async function generate(upstreams, { repin = false } = {}) {
     const nodeTypes = source ? await nodeTypesOf(source) : null;
     if (!nodeTypes) return;
     const found = bracketsOfNodeTypes(nodeTypes);
+    const derived = hasCommentNode(nodeTypes) ? commentsOfGrammar(await grammarJsonOf(source)) : {};
     claims.get(language.id).grammar = {
       ...(isStated(stated.get(language.id).configuration.brackets) ? {} : Object.keys(found).length ? found : { brackets: NO_PAIR, autoClosingPairs: NO_PAIR, surroundingPairs: NO_PAIR }),
-      ...(hasCommentNode(nodeTypes) ? {} : { comments: NO_COMMENT }),
+      ...(!hasCommentNode(nodeTypes) ? { comments: NO_COMMENT } : Object.keys(derived).length ? { comments: derived } : {}),
     };
   }, { concurrency: 8 });
   const configurations = configurationOf(claims);
@@ -418,7 +419,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     harmonization: { terms: terms.length, unresolved: harmonization },
     configuration: configurationSummary,
     fence_names: { languages: filetypes.length, names: fences.owners.size, shadowed: fences.shadowed, linguist_unresolved: fence.unresolved.length, probes_missing: PROBES.filter((name) => !fences.owners.has(name)), linguist_unresolved_sample: fence.unresolved.slice(0, 40) },
-    grammar_join: { joined: grammarJoin.joined.map((record) => `${record.id}: ${record.joined}`), unjoined: grammarJoin.unjoined.map((entry) => `${entry.id}: ${entry.reason}`) },
+    grammar_join: { joined: grammarJoin.joined.map((record) => `${record.id}: ${record.joined}`), unjoined: grammarJoin.unjoined.map((entry) => `${entry.id}: ${entry.kind ?? "unnamed"}${entry.of?.length ? ` of ${entry.of.join(", ")}` : ""}, ${entry.reason}`) },
     gaps: { ...gaps, lspconfig_file_missing: rootGaps, grammar: grammarGaps, unmatchable_markers: markerGaps },
   };
   const catalog = { servers: merged.server, formatters: merged.formatter, linters: merged.linter, debuggers: merged.debugger, packages, filetypes };

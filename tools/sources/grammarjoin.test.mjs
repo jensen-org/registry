@@ -24,3 +24,12 @@ test("a name that matches two languages, an alias that takes keys of another rec
 test("a language_id another language holds fails the run", () => {
   assert.throws(() => run(["foo"], [{ id: "bar", language_id: "foo language" }], [entry("Foo Language", { terms: ["Foo Language", "foo"], extensions: ["foo"] })]), /already claimed/);
 });
+
+test("a key Linguist gives to another language is not taken from a source that lists it for the grammar", () => {
+  const catalogs = [
+    { source: "Linguist", entries: [entry("Text", { extensions: ["txt"] })] },
+    { source: "tree-sitter.json", entries: [entry("vimdoc", { extensions: ["txt", "vimdoc"] })] },
+  ];
+  const { joined } = joinGrammars({ grammarIds: ["vimdoc"], languages: [], catalogs });
+  assert.deepEqual(joined.map(({ file_types }) => file_types), [["vimdoc"]]);
+});

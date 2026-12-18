@@ -1,5 +1,5 @@
 schema_version: 4
-max_entries: 53
+max_entries: 50
 entries:
   - id: python-environment
     target:
@@ -568,25 +568,6 @@ entries:
     upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
     remove_when:
       generated_has: parser
-  - id: blade-configuration
-    target:
-      kind: language
-      id: blade
-    set:
-      configuration:
-        comments:
-          blockComment:
-            - "{{--"
-            - --}}
-    fact: A Blade template comment is written {{-- comment --}}.
-    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-    evidence:
-      - url: https://laravel.com/docs/blade
-        quote: "{{-- This comment will not be present"
   - id: org-configuration
     target:
       kind: language
@@ -652,23 +633,6 @@ entries:
     evidence:
       - url: https://docs.ruby-lang.org/en/master/ERB.html
         quote: each begins with '<%=', ends with '%>'
-  - id: kconfig-configuration
-    target:
-      kind: language
-      id: kconfig
-    set:
-      configuration:
-        comments:
-          lineComment: "#"
-    fact: "A Kconfig source line comment starts with #."
-    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-    evidence:
-      - url: https://docs.kernel.org/kbuild/kconfig-language.html
-        quote: An unquoted ‘#’ character anywhere in a source file line indicates the beginning of a source file comment.
   - id: pip-requirements-configuration
     target:
       kind: language
@@ -891,28 +855,6 @@ entries:
     evidence:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/book/src/editor.md
         quote: "The default pairs are <code>(){}[]''\"\"``</code>"
-  - id: hdl-configuration
-    target:
-      kind: language
-      id: hdl
-    set:
-      configuration:
-        comments:
-          lineComment: //
-          blockComment:
-            - /*
-            - "*/"
-    fact: An HDL line comment starts with // and a block comment is written between /* and */.
-    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-    evidence:
-      - url: https://learnxinyminutes.com/hdl/
-        quote: Single line comments start with two forward slashes.
-      - url: https://learnxinyminutes.com/hdl/
-        quote: "Multiline comments can be written using '/*' and 'star/'."
   - id: pem-configuration
     target:
       kind: language

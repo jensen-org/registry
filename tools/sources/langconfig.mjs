@@ -66,6 +66,37 @@ export function bracketsOfQuery(text) {
 
 export const hasCommentNode = (nodeTypes) => nodeTypes.some((node) => /comment/i.test(node.type));
 
+const WRAPPERS = new Set(["TOKEN", "IMMEDIATE_TOKEN", "PREC", "PREC_LEFT", "PREC_RIGHT", "PREC_DYNAMIC", "ALIAS", "FIELD"]);
+const TO_LINE_END = /^(?:\.\*|\[\^(?:\\[nr])+\]\*)$/;
+
+const unwrapped = (node) => (WRAPPERS.has(node?.type) && node.content ? unwrapped(node.content) : node);
+
+function commentAlternatives(rules, node, seen) {
+  const rule = unwrapped(node);
+  if (rule?.type === "CHOICE") return rule.members.flatMap((member) => commentAlternatives(rules, member, seen));
+  if (rule?.type === "SYMBOL" && rules[rule.name] && !seen.has(rule.name)) return commentAlternatives(rules, rules[rule.name], new Set([...seen, rule.name]));
+  return [rule];
+}
+
+export function commentsOfGrammar(grammar) {
+  const names = (grammar.extras ?? []).filter((extra) => extra.type === "SYMBOL" && /comment/i.test(extra.name)).map((extra) => extra.name);
+  if (!names.length) return {};
+  const alternatives = names.flatMap((name) => commentAlternatives(grammar.rules, grammar.rules[name], new Set([name])));
+  const lines = [];
+  const blocks = [];
+  for (const alternative of alternatives) {
+    const members = alternative?.type === "SEQ" ? alternative.members.map(unwrapped) : [];
+    const [first] = members;
+    const last = members.at(-1);
+    if (members.length < 2 || first.type !== "STRING") return {};
+    if (last.type === "PATTERN" && members.length === 2 && TO_LINE_END.test(last.value)) lines.push(first.value);
+    else if (last.type === "STRING") blocks.push([first.value, last.value]);
+    else return {};
+  }
+  if (lines.length > 1 || blocks.length > 1) return {};
+  return { ...(lines.length ? { lineComment: lines[0] } : {}), ...(blocks.length ? { blockComment: blocks[0] } : {}) };
+}
+
 export const bracketsOfNodeTypes = (nodeTypes) => pairsOfTokens(new Set(nodeTypes.filter((node) => node.named === false).map((node) => node.type)));
 
 function pairsOfTokens(tokens) {

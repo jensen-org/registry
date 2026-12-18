@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { bracketsOfQuery, fromHelix, fromVscode, mergeConfiguration } from "./langconfig.mjs";
+import { bracketsOfQuery, commentsOfGrammar, fromHelix, fromVscode, mergeConfiguration } from "./langconfig.mjs";
 
 test("a VS Code file with brackets only closes and surrounds them, as VS Code does", () => {
   const claim = fromVscode({ comments: { lineComment: "//", blockComment: ["/*", "*/"] }, brackets: [["{", "}"], ["(", ")"]] });
@@ -39,4 +39,16 @@ test("a line comment from one source and a block comment from another are joined
   assert.deepEqual(merged.configuration.comments, { lineComment: "//", blockComment: ["/*", "*/"] });
   assert.equal(merged.provenance.comments, "vscode+helix");
   assert.equal(merged.conflicts.length, 0);
+});
+
+const str = (value) => ({ type: "STRING", value });
+const grammar = (comment) => ({ extras: [{ type: "SYMBOL", name: "comment" }], rules: { comment } });
+
+test("a grammar comment rule gives its line and block tokens only when every alternative is classified", () => {
+  const line = { type: "TOKEN", content: { type: "SEQ", members: [str("//"), { type: "PATTERN", value: ".*" }] } };
+  const block = { type: "SEQ", members: [str("/*"), { type: "PATTERN", value: "[^*]*" }, str("*/")] };
+  assert.deepEqual(commentsOfGrammar(grammar({ type: "CHOICE", members: [line, block] })), { lineComment: "//", blockComment: ["/*", "*/"] });
+  const second = { type: "SEQ", members: [str("#"), { type: "PATTERN", value: ".*" }] };
+  assert.deepEqual(commentsOfGrammar(grammar({ type: "CHOICE", members: [line, second] })), {});
+  assert.deepEqual(commentsOfGrammar(grammar({ type: "PATTERN", value: "#.*" })), {});
 });

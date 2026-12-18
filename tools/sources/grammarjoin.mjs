@@ -45,10 +45,18 @@ export function joinGrammars({ grammarIds, languages, catalogs }) {
     for (const entry of entries) for (const term of new Set(entry.terms.map(normalize))) index.set(term, [...(index.get(term) ?? []), entry]);
     return { source, index };
   });
+  const linguistOwners = new Map();
+  for (const { source, entries } of catalogs) {
+    if (source !== "Linguist") continue;
+    for (const entry of entries) for (const key of [...entry.extensions, ...entry.filenames]) linguistOwners.set(key, new Set([...(linguistOwners.get(key) ?? []), normalize(entry.name)]));
+  }
+  const sharedWithAnother = (key, entry) => [...(linguistOwners.get(key) ?? [])].some((name) => name !== normalize(entry.name));
+  const ownersOf = (keys) => [...new Set(keys.filter((key) => claimed.has(key)).map((key) => claimed.get(key)))].sort(byText);
   const joined = [];
   const unjoined = [];
   for (const id of [...grammarIds].sort(byText)) {
     const reasons = [];
+    const classes = [];
     let record;
     for (const { source, index } of indexes) {
       const named = [...new Set(index.get(normalize(id)) ?? [])];
@@ -62,23 +70,26 @@ export function joinGrammars({ grammarIds, languages, catalogs }) {
       const partlyServed = all.filter((key) => claimed.has(key));
       if (normalize(entry.name) !== normalize(id) && partlyServed.length) {
         reasons.push(`${source} ${entry.name} names the grammar only as an alias and ${partlyServed.length} of its keys belong to ${[...new Set(partlyServed.map((key) => claimed.get(key)))].sort(byText).join(", ")}`);
+        classes.push({ kind: "dialect", of: ownersOf(partlyServed) });
         continue;
       }
-      const keys = all.filter((key) => !claimed.has(key)).sort(byText);
+      const keys = all.filter((key) => !claimed.has(key) && !sharedWithAnother(key, entry)).sort(byText);
       const interpreters = [...new Set(entry.interpreters)].filter((name) => !shebangs.has(name)).sort(byText);
       if (!keys.length && !interpreters.length) {
-        reasons.push(`every detection key of ${source} ${entry.name} is claimed by ${[...new Set([...entry.extensions, ...entry.filenames].map((key) => claimed.get(key)))].sort(byText).join(", ")}`);
+        reasons.push(`every detection key of ${source} ${entry.name} is claimed by ${ownersOf(all).join(", ")}`);
+        const owners = ownersOf(all);
+        classes.push(!owners.length ? { kind: "helper grammar, its source states no detection key", of: [] } : owners.includes(id) ? { kind: "alternative grammar", of: [id] } : { kind: "separate without a key of its own", of: owners });
         continue;
       }
       record = { id, language_id: entry.name.toLowerCase(), file_types: keys, shebangs: interpreters, grammar: id, joined: `${source} ${entry.name}` };
       break;
     }
     if (!record) {
-      unjoined.push({ id, reason: reasons.length ? reasons.join("; ") : "no Linguist or VS Code language is named like the grammar" });
+      unjoined.push({ id, reason: reasons.length ? reasons.join("; ") : "no Linguist or VS Code language is named like the grammar", ...(classes[0] ?? {}) });
       continue;
     }
     if (taken.has(record.id)) {
-      unjoined.push({ id, reason: `the language ${id} already exists and uses another grammar` });
+      unjoined.push({ id, reason: `the language ${id} already exists and uses another grammar`, kind: "dialect", of: [id] });
       continue;
     }
     if (taken.has(record.language_id)) throw new Error(`the language_id ${record.language_id} joined from ${record.joined} for the grammar ${id} is already claimed by another language`);

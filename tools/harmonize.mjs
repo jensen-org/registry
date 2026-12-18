@@ -15,7 +15,7 @@ export function harmonizer(all) {
   }
   const owners = new Map();
   for (const language of languages) {
-    for (const type of language.file_types ?? []) owners.set(type, [...(owners.get(type) ?? []), language.id]);
+    for (const type of [...(language.file_types ?? []), ...(language.globs ?? []).filter((glob) => !/[*?[]/.test(glob))]) owners.set(type, [...(owners.get(type) ?? []), language.id]);
   }
   const patterns = languages.filter((language) => language.injection_regex).map((language) => ({ id: language.id, test: new RegExp(`^(?:${language.injection_regex})$`) }));
 

@@ -76,6 +76,11 @@ export async function nodeTypesOf(source, io = defaultIo) {
   return bytes ? JSON.parse(bytes.toString("utf8")) : null;
 }
 
+export async function grammarJsonOf(source, io = defaultIo) {
+  const bytes = await io.raw(source.repo, source.revision, withLocation(source.location, "src/grammar.json"));
+  return bytes ? JSON.parse(bytes.toString("utf8")) : null;
+}
+
 async function generatedQueries(grammar, source, upstream, io, gaps) {
   const missing = GENERATED_NAMES.filter((name) => !upstream.some((query) => query.name === name));
   for (const name of GENERATED_NAMES.filter((candidate) => !missing.includes(candidate))) rmSync(join(ROOT, queryPath(grammar, name)), { force: true });
