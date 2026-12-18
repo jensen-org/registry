@@ -1219,6 +1219,7 @@ packages:
         phase: run
     filetypes:
       - bash
+      - zsh
   - id: basics-language-server
     source: npm
     coordinate: basics-language-server
@@ -1365,6 +1366,7 @@ packages:
         phase: run
     filetypes:
       - bash
+      - zsh
   - id: bibtex-tidy
     source: npm
     coordinate: bibtex-tidy
@@ -17672,6 +17674,7 @@ packages:
           shfmt: shfmt_v3.14.1_windows_amd64.exe
     filetypes:
       - bash
+      - zsh
   - id: shopify-cli
     source: npm
     coordinate: "@shopify/cli"
@@ -17770,6 +17773,7 @@ packages:
           shuck: shuck.exe
     filetypes:
       - bash
+      - zsh
   - id: sith-language-server
     source: github
     coordinate: LaBatata101/sith-language-server

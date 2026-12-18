@@ -20,6 +20,9 @@
       "items": {
         "$ref": "#/$defs/entry"
       }
+    },
+    "shared": {
+      "type": "object"
     }
   },
   "$defs": {
@@ -84,6 +87,10 @@
         },
         "unavailable": {
           "$ref": "unavailable.json#/$defs/unavailable"
+        },
+        "args_ref": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "dependentRequired": {

@@ -1132,10 +1132,10 @@ grammars:
     queries:
       - name: highlights
         path: comment/66272d2b6c73fb61157541b69dd0a7ce7b42a5ad/highlights.scm
-        sha256: e86f25d2355053c4ff8fe8739597719c433d2eaf5951d02b5ab52e6916388fea
+        sha256: 4af6b0ff86b02b801cc382b4b9825b015596299499f7f0316304cb48eeef1fc1
         vendor:
-          repo: nvim-treesitter/nvim-treesitter
-          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          repo: helix-editor/helix
+          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
           paths:
             - runtime/queries/comment/highlights.scm
   - id: commonlisp
@@ -3190,11 +3190,15 @@ grammars:
     source:
       repo: https://codeberg.org/kpbaks/tree-sitter-go-format-string
       revision: 06587ea641155db638f46a32c959d68796cd36bb
-    queries: []
-    unavailable:
+    queries:
       - name: highlights
-        cause: no_upstream_query
-        detail: none of helix, nvimts, grammar publishes a highlights query for the grammar go-format-string
+        path: go-format-string/06587ea641155db638f46a32c959d68796cd36bb/highlights.scm
+        sha256: 657d059cb58bfe4de3ff229040e4b5b2434c83b54c2f469cd8cd03266979b4ca
+        vendor:
+          repo: helix-editor/helix
+          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          paths:
+            - runtime/queries/go-format-string/highlights.scm
   - id: goctl
     version: 49c43532689fe1f53e8b9e009d0521cab02c432b
     source:
@@ -4945,11 +4949,15 @@ grammars:
     source:
       repo: https://codeberg.org/kpbaks/tree-sitter-lua-format-string
       revision: b667c8cab109df307e1b4d56b0b43f5c4a353533
-    queries: []
-    unavailable:
+    queries:
       - name: highlights
-        cause: no_upstream_query
-        detail: none of helix, nvimts, grammar publishes a highlights query for the grammar lua-format-string
+        path: lua-format-string/b667c8cab109df307e1b4d56b0b43f5c4a353533/highlights.scm
+        sha256: 30dffd69fd31d4f47de5caf8491f0cebcde25cb76867ebe2c1f17ae84cbe8221
+        vendor:
+          repo: helix-editor/helix
+          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          paths:
+            - runtime/queries/lua-format-string/highlights.scm
   - id: luadoc
     version: 4d04632a3a398b78af52e83be074883e722f40be
     source:
@@ -7146,11 +7154,15 @@ grammars:
     source:
       repo: https://github.com/nik-rev/tree-sitter-rust-format-args
       revision: 84ffe550e261cf5ea40a0ec31849ba2443bae99f
-    queries: []
-    unavailable:
+    queries:
       - name: highlights
-        cause: no_upstream_query
-        detail: none of helix, nvimts, grammar publishes a highlights query for the grammar rust-format-args
+        path: rust-format-args/84ffe550e261cf5ea40a0ec31849ba2443bae99f/highlights.scm
+        sha256: 4b27ed32addfa4844e79d731bc34c99a84daf3cc72f633dc889eace2e778a15d
+        vendor:
+          repo: helix-editor/helix
+          revision: 1a3fdfda6dfdda4567af6093a6249bb2bb422fc6
+          paths:
+            - runtime/queries/rust-format-args/highlights.scm
   - id: scfg
     version: d850fd470445d73de318a21d734d1e09e29b773c
     source:

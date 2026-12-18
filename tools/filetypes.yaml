@@ -592,13 +592,7 @@ filetypes:
       - mksh
       - sh
       - tcshrc
-      - zlogin
-      - zlogout
-      - zprofile
-      - zsh
       - zsh-theme
-      - zshenv
-      - zshrc
       - zshrc_Apple_Terminal
     globs:
       - .Renviron
@@ -646,7 +640,6 @@ filetypes:
       - sh
       - shell
       - shell-script
-      - zsh
     servers:
       - bash-language-server
     highlights:
@@ -708,7 +701,6 @@ filetypes:
       - sh
       - shell
       - shell-script
-      - zsh
   - id: basic
     language_id: basic
     file_types:
@@ -1464,18 +1456,33 @@ filetypes:
           close: "`"
     fence_names:
       - cabal
+  - id: caddy
+    language_id: caddy
+    file_types:
+      - Caddyfile
+    grammar: caddy
+    configuration:
+      comments:
+        lineComment: "#"
+      brackets:
+        - - "{"
+          - "}"
+      autoClosingPairs:
+        - open: "{"
+          close: "}"
+      surroundingPairs:
+        - open: "{"
+          close: "}"
+    fence_names:
+      - caddy
   - id: caddyfile
     language_id: caddyfile
     file_types:
-      - Caddyfile
       - caddyfile
     globs:
-      - Caddyfile
       - Caddyfile.*
       - caddyfile
       - caddyfile.*
-    aliases:
-      - caddy
     highlights:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/caddyfile/highlights.scm
         sha256: 08d4d390bbb1d877d7ba28b70d944e1875d6dd69894633a81957945f5e67f90e
@@ -1496,7 +1503,6 @@ filetypes:
         unit: "    "
         tabSize: 4
     fence_names:
-      - caddy
       - caddyfile
   - id: cairo
     language_id: cairo
@@ -2180,8 +2186,6 @@ filetypes:
       - cc
       - cpp
       - cppm
-      - cu
-      - cuh
       - cxx
       - h
       - h++
@@ -2453,6 +2457,38 @@ filetypes:
         not_applicable: its tree-sitter grammar declares no paired bracket tokens
     fence_names:
       - csv
+  - id: cuda
+    language_id: cuda
+    file_types:
+      - cu
+      - cuh
+    grammar: cuda
+    configuration:
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      comments:
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
+    fence_names:
+      - cuda
   - id: cue
     language_id: cue
     file_types:
@@ -7248,7 +7284,6 @@ filetypes:
       - js
       - mjs
       - pac
-      - rules
     globs:
       - .node_repl_history
       - jakefile
@@ -10670,8 +10705,6 @@ filetypes:
     language_id: objc
     file_types:
       - objc
-    servers:
-      - clice
     grammar: objc
     configuration:
       brackets:
@@ -12830,6 +12863,37 @@ filetypes:
         unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - rasi
+  - id: rbs
+    language_id: rbs
+    file_types:
+      - rbs
+    grammar: rbs
+    configuration:
+      comments:
+        lineComment: "#"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+    fence_names:
+      - rbs
   - id: readline
     language_id: readline config
     file_types:
@@ -13321,7 +13385,6 @@ filetypes:
       - rake
       - rb
       - rbi
-      - rbs
       - rjs
     globs:
       - "*.Brewfile"
@@ -13422,7 +13485,6 @@ filetypes:
       - macruby
       - rake
       - rb
-      - rbs
       - rbx
       - ruby
   - id: runescript
@@ -16417,6 +16479,25 @@ filetypes:
     fence_names:
       - typ
       - typst
+  - id: udev
+    language_id: udev
+    file_types:
+      - rules
+    grammar: udev
+    configuration:
+      brackets:
+        - - "{"
+          - "}"
+      autoClosingPairs:
+        - open: "{"
+          close: "}"
+      surroundingPairs:
+        - open: "{"
+          close: "}"
+      comments:
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
+    fence_names:
+      - udev
   - id: ungrammar
     language_id: ungrammar
     file_types:
@@ -17833,3 +17914,41 @@ filetypes:
         tabSize: 4
     fence_names:
       - zig
+  - id: zsh
+    language_id: zsh
+    file_types:
+      - zlogin
+      - zlogout
+      - zprofile
+      - zsh
+      - zshenv
+      - zshrc
+    servers:
+      - shuck
+    grammar: zsh
+    configuration:
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      comments:
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
+    fence_names:
+      - zsh

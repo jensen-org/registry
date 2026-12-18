@@ -99,5 +99,32 @@ export function joinGrammars({ grammarIds, languages, catalogs }) {
     for (const name of record.shebangs) shebangs.add(name);
     joined.push(record);
   }
-  return { joined, unjoined };
+  const moves = [];
+  const own = indexes.find((index) => index.source === "tree-sitter.json");
+  const linguist = indexes.find((index) => index.source === "Linguist");
+  const stillUnjoined = [];
+  for (const row of unjoined) {
+    const ownKeys = [...new Set((own?.index.get(normalize(row.id)) ?? []).flatMap((entry) => entry.extensions))].sort(byText);
+    const named = [...new Set(linguist?.index.get(normalize(row.id)) ?? [])];
+    const guard = named.length === 1 ? named[0] : { name: row.id };
+    const keys = row.of?.includes(row.id) ? [] : ownKeys.filter((key) => claimed.has(key) && !sharedWithAnother(key, guard));
+    const languageId = named.length === 1 && normalize(named[0].name) === normalize(row.id) ? named[0].name.toLowerCase() : row.id;
+    if (taken.has(row.id)) {
+      stillUnjoined.push({ id: row.id, reason: `the language ${row.id} already exists and uses another grammar, so ${row.id} stays an alternative grammar of it; ${row.reason}`, kind: "alternative grammar", of: [row.id] });
+      continue;
+    }
+    if (!keys.length || taken.has(languageId)) {
+      stillUnjoined.push(row);
+      continue;
+    }
+    const from = [...new Set(keys.map((key) => claimed.get(key)))].sort(byText);
+    for (const key of keys) {
+      moves.push({ key, from: claimed.get(key), to: row.id });
+      claimed.set(key, row.id);
+    }
+    taken.add(row.id);
+    taken.add(languageId);
+    joined.push({ id: row.id, language_id: languageId, file_types: keys, shebangs: [], grammar: row.id, joined: `tree-sitter.json ${row.id}, keys taken from ${from.join(", ")}` });
+  }
+  return { joined, unjoined: stillUnjoined, moves };
 }

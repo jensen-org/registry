@@ -1,5 +1,5 @@
 schema_version: 5
-max_entries: 54
+max_entries: 59
 entries:
   - id: python-environment
     target:
@@ -1229,3 +1229,125 @@ entries:
     evidence:
       - url: https://raw.githubusercontent.com/elixir-lsp/vscode-elixir-ls/master/src/debugAdapter.ts
         quote: new vscode.DebugAdapterExecutable(
+  - id: chrome-js-debug
+    target:
+      kind: debugger
+      id: chrome
+    set:
+      package: js-debug-adapter
+      adapter:
+        type: server
+        port: ${port}
+        bin: js-debug-adapter
+        args:
+          - ${port}
+      configurations:
+        - name: "Chrome: Debug"
+          type: pwa-chrome
+          request: attach
+          program: ${file}
+          sourceMaps: true
+          protocol: inspector
+          port: 9222
+          webRoot: ${workspaceFolder}
+    fact: The Chrome debug adapter is deprecated and the JavaScript debugger js-debug-adapter debugs Chrome with the type pwa-chrome.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: package
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode-chrome-debug/master/README.md
+        quote: "This extension has been deprecated as Visual Studio Code now has a bundled JavaScript Debugger"
+      - url: https://raw.githubusercontent.com/microsoft/vscode-js-debug/main/src/common/contributionUtils.ts
+        quote: "Chrome = 'pwa-chrome',"
+  - id: node2-js-debug
+    target:
+      kind: debugger
+      id: node2
+    set:
+      package: js-debug-adapter
+      adapter:
+        type: server
+        port: ${port}
+        bin: js-debug-adapter
+        args:
+          - ${port}
+      configurations:
+        - name: "Node2: Launch"
+          type: pwa-node
+          request: launch
+          program: ${file}
+          sourceMaps: true
+          protocol: inspector
+          console: integratedTerminal
+        - name: "Node2: Attach to process"
+          type: pwa-node
+          request: attach
+    fact: The Node2 debug adapter delegates to js-debug, which debugs Node.js with the type pwa-node.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: package
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode-node-debug2/main/README.md
+        quote: "this extension now delegates to"
+      - url: https://raw.githubusercontent.com/microsoft/vscode-js-debug/main/src/common/contributionUtils.ts
+        quote: "Node = 'pwa-node',"
+  - id: puppet-adapter
+    target:
+      kind: debugger
+      id: puppet
+    set:
+      adapter:
+        type: server
+        port: ${port}
+        bin: puppet-debugserver
+        args:
+          - --port=${port}
+    fact: The Puppet debug server listens on the TCP port given with --port.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: adapter
+    evidence:
+      - url: https://raw.githubusercontent.com/puppetlabs/puppet-editor-services/main/lib/puppet_debugserver.rb
+        quote: "TCP Port to listen on."
+  - id: javadbg-plugin
+    target:
+      kind: debugger
+      id: javadbg
+    set:
+      runnable: false
+      unavailable:
+        - cause: missing_field
+          detail: "adapter: the Java debug server is an Eclipse plugin that runs inside the Java language server, it has no program of its own"
+    fact: The Java debug server is a plugin of the Eclipse JDT language server and no standalone adapter program.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: unavailable
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/java-debug/main/README.md
+        quote: "wraps the debug server into an Eclipse plugin to work with Eclipse JDT Language Server"
+  - id: javatest-plugin
+    target:
+      kind: debugger
+      id: javatest
+    set:
+      runnable: false
+      unavailable:
+        - cause: missing_field
+          detail: "adapter: the Java test runner works through the Java language server and the Java debugger, it has no program of its own"
+    fact: The Java test runner is an add-on of the Java language server and the Java debugger.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: unavailable
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode-java-test/main/README.md
+        quote: "works with [Language Support for Java by Red Hat](https://marketplace.visualstudio.com/items?itemName=redhat.java)"

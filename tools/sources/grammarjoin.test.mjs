@@ -33,3 +33,15 @@ test("a key Linguist gives to another language is not taken from a source that l
   const { joined } = joinGrammars({ grammarIds: ["vimdoc"], languages: [], catalogs });
   assert.deepEqual(joined.map(({ file_types }) => file_types), [["vimdoc"]]);
 });
+
+test("a dialect takes the keys its own grammar states from the record that held them, unless Linguist gives them to another language", () => {
+  const languages = [{ id: "bash", language_id: "bash", file_types: ["sh", "zsh", "txt"] }];
+  const catalogs = [
+    { source: "Linguist", entries: [entry("Shell", { terms: ["Shell", "zsh"], extensions: ["sh", "zsh"] }), entry("Text", { extensions: ["txt"] })] },
+    { source: "tree-sitter.json", entries: [entry("zsh", { extensions: ["zsh"] }), entry("vimdoc", { extensions: ["txt"] })] },
+  ];
+  const { joined, unjoined, moves } = joinGrammars({ grammarIds: ["zsh", "vimdoc"], languages, catalogs });
+  assert.deepEqual(joined.map(({ id, file_types }) => ({ id, file_types })), [{ id: "zsh", file_types: ["zsh"] }]);
+  assert.deepEqual(moves, [{ key: "zsh", from: "bash", to: "zsh" }]);
+  assert.deepEqual(unjoined.map((row) => row.id), ["vimdoc"]);
+});

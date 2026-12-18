@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { validateClients } from "../clients/validate.mjs";
-import { ROOT, SCHEMA_VERSION, readYaml, schemaCheck } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, expandShared, readYaml, schemaCheck } from "../lib.mjs";
 import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
 import { interpreterKeyProblems } from "./interpreters.mjs";
 import { evidenceProblems } from "./sources/evidence.mjs";
-import { DUPLICATED, duplicationProblems, readBaseline, repeatedBlocks } from "./duplication.mjs";
+import { duplicationProblems, loadTables, readBaseline, repeatedBlocks } from "./duplication.mjs";
 import { HELIX_LICENSE, HELIX_OUTPUTS, OUTPUTS, generate } from "./generate.mjs";
 import { REQUIRED, missingFields } from "./sources/langconfig.mjs";
 import { exceptionProblems, exceptionUrlProblems, loadExceptions } from "./exceptions.mjs";
@@ -190,7 +190,7 @@ export function validateOffline({ problems }) {
       problems.push(...invalid);
       continue;
     }
-    data[name] = value[key];
+    data[name] = (value.shared ? expandShared(value, key) : value)[key];
     if (name === "servers") data.interpreters = value.interpreters;
     const seen = new Set();
     for (const entry of value[key]) {
@@ -209,7 +209,7 @@ export function validateOffline({ problems }) {
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes), ...fenceProblems(data.filetypes));
   problems.push(...configurationProblems(data.filetypes));
   problems.push(...filetypeMarkerProblems(data.filetypes));
-  problems.push(...duplicationProblems(repeatedBlocks(Object.fromEntries(DUPLICATED.map((name) => [name, data[name]]))), readBaseline()));
+  problems.push(...duplicationProblems(repeatedBlocks(loadTables()), readBaseline()));
   problems.push(...rootProblems(data.servers), ...peerProblems(data.servers, data.filetypes), ...interpreterProblems(data.servers, data.interpreters), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages, data.toolchains), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"]) {
     for (const entry of data[name]) {

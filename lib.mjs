@@ -23,6 +23,41 @@ export const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex"
 
 export const readYaml = (path) => parse(readFileSync(join(ROOT, path), "utf8"));
 
+export function expandShared(doc, listKey) {
+  const { shared, ...rest } = doc;
+  const entries = doc[listKey].map((entry) => {
+    const out = { ...entry };
+    for (const [key, name] of Object.entries(entry).filter(([key]) => key.endsWith("_ref"))) {
+      const field = key.slice(0, -4);
+      if (shared?.[field]?.[name] === undefined) throw new Error(`${listKey} entry ${entry.id} names the shared ${field} ${name}, which the file does not define`);
+      out[field] = structuredClone(shared[field][name]);
+      delete out[key];
+    }
+    return out;
+  });
+  return { ...rest, [listKey]: entries };
+}
+
+export function factorShared(doc, listKey, fields) {
+  const shared = {};
+  const entries = doc[listKey].map((entry) => ({ ...entry }));
+  for (const field of fields) {
+    const counts = new Map();
+    for (const entry of entries) if (entry[field] !== undefined) counts.set(JSON.stringify(entry[field]), (counts.get(JSON.stringify(entry[field])) ?? 0) + 1);
+    const repeated = [...counts].filter(([, count]) => count > 1).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+    const names = new Map(repeated.map(([text], index) => [text, `${field}-${index + 1}`]));
+    for (const entry of entries) {
+      const name = entry[field] === undefined ? undefined : names.get(JSON.stringify(entry[field]));
+      if (name) {
+        entry[`${field}_ref`] = name;
+        delete entry[field];
+      }
+    }
+    shared[field] = Object.fromEntries(repeated.map(([text]) => [names.get(text), JSON.parse(text)]));
+  }
+  return { ...doc, shared, [listKey]: entries };
+}
+
 export const dump = (value) => stringify(value, { lineWidth: 0, sortMapEntries: false, aliasDuplicateObjects: false });
 
 export const schemaHeader = (resource, def) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/${resource}/schema.json#/$defs/${def}\n`;

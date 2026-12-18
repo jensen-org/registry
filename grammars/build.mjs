@@ -6,9 +6,10 @@ import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, normalize, sep } from "node:path";
 import { gunzipSync } from "fflate";
 import { Language, LANGUAGE_VERSION, MIN_COMPATIBLE_VERSION, Parser } from "web-tree-sitter";
-import { getBytes, sha256 } from "../lib.mjs";
+import { sha256 } from "../lib.mjs";
 import { untar } from "../tools/sources/fetch.mjs";
 import { archiveUrl } from "./hosts.mjs";
+import { archiveBytes } from "./queries.mjs";
 
 export const WASM_DIR = "dist/grammars";
 export const wasmName = (entry) => `tree-sitter-${entry.id}-${entry.source.revision.slice(0, 12)}.wasm`;
@@ -29,7 +30,7 @@ export function cliVersion(cli = "tree-sitter") {
 export async function buildGrammar({ entry, cli = "tree-sitter", work = tmpdir() }) {
   const dir = mkdtempSync(join(work, `grammar-${entry.id}-`));
   try {
-    writeTree(await untar(gunzipSync(await getBytes(archiveUrl(entry.source.repo, entry.source.revision)))), dir);
+    writeTree(await untar(gunzipSync(await archiveBytes(archiveUrl(entry.source.repo, entry.source.revision)))), dir);
     const folder = entry.source.location ? join(dir, entry.source.location) : dir;
     if (entry.source.generate) execFileSync(cli, ["generate"], { cwd: folder, stdio: "inherit" });
     const out = join(dir, wasmName(entry));

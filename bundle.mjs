@@ -2,12 +2,17 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { zipSync } from "fflate";
 import { architectureCheck, architectureFiles } from "./architecture/validate.mjs";
-import { ROOT, SCHEMA_VERSION, entryFiles, readYaml, sha256 } from "./lib.mjs";
+import { ROOT, SCHEMA_VERSION, entryFiles, expandShared, readYaml, sha256 } from "./lib.mjs";
 
 export const DIST_DIR = "dist";
 export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "toolchains", "tools"];
 const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "exceptions"];
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
+
+const readTool = (kind) => {
+  const doc = readYaml(`tools/${kind}.yaml`);
+  return doc.shared ? expandShared(doc, kind) : doc;
+};
 
 const json = (value) => `${JSON.stringify(value)}\n`;
 const fromIndex = (key) => () => {
@@ -28,7 +33,7 @@ const SOURCES = {
   toolchains: () => ({ toolchains: readYaml("tools/toolchains.yaml").toolchains }),
   clients: () => ({ clients: entryFiles("clients").map((path) => readYaml(path)) }),
   grammars: () => ({ installable: readYaml("grammars/grammars.yaml") }),
-  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readYaml(`tools/${kind}.yaml`)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf() }),
+  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readTool(kind)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf() }),
 };
 
 export function bundleOf(resource) {

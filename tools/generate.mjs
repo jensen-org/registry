@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import pMap from "p-map";
 import { join } from "node:path";
-import { ROOT, SCHEMA_VERSION, dump, entryFiles, readYaml, sha256 } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, dump, entryFiles, factorShared, readYaml, sha256 } from "../lib.mjs";
 import { applyExceptions, loadExceptions } from "./exceptions.mjs";
 import { unverifiedInterpreterKeys } from "./interpreters.mjs";
 import { grammarResolver, harmonizer, reachable, resolveAll } from "./harmonize.mjs";
@@ -171,7 +171,9 @@ export async function generate(upstreams, { repin = false } = {}) {
       { source: "tree-sitter.json", entries: await treeSitterCatalog({ grammars: orphans.map((entry) => ({ id: entry.id, source: pinSources.get(entry.id) })), raw: queryIo.raw }) },
     ],
   });
-  const helix = { ...everything, languages: [...fromHelix, ...grammarJoin.joined.map(({ joined, ...language }) => language)] };
+  const movedKeys = new Set(grammarJoin.moves.map(({ key, from }) => `${from}\0${key}`));
+  const withoutTaken = (language) => ({ ...language, file_types: (language.file_types ?? []).filter((key) => !movedKeys.has(`${language.id}\0${key}`)), globs: (language.globs ?? []).filter((key) => !movedKeys.has(`${language.id}\0${key}`)) });
+  const helix = { ...everything, languages: [...fromHelix, ...grammarJoin.joined.map(({ joined, ...language }) => language)].map(withoutTaken) };
   const resolve = harmonizer(helix.languages);
   const resolveLanguage = harmonizer(helix.languages);
   const linguist = linguistLookup(linguistText);
@@ -264,10 +266,11 @@ export async function generate(upstreams, { repin = false } = {}) {
   const grammarGaps = [];
   const markerGaps = [];
   const aliasesOf = new Map();
+  const languageIds = new Set(helix.languages.map((language) => language.id));
   for (const { name, names } of linguistNames(linguistText)) {
     const { ids, how } = resolveLanguage(name, ...evidence);
     if (ids.length !== 1 || !["name", "language_id", "injection"].includes(how)) continue;
-    aliasesOf.set(ids[0], union([...(aliasesOf.get(ids[0]) ?? []), ...names.filter((term) => term !== ids[0])]));
+    aliasesOf.set(ids[0], union([...(aliasesOf.get(ids[0]) ?? []), ...names.filter((term) => term !== ids[0] && !languageIds.has(term))]));
   }
   const fence = linguistFenceNames(linguistNames(linguistText), resolveLanguage, evidence);
   const nvimFiles = await repoFiles(sources.nvimts.repo, sources.nvimts.sha);
@@ -279,7 +282,8 @@ export async function generate(upstreams, { repin = false } = {}) {
     const nodeTypes = source ? await nodeTypesOf(source) : null;
     if (!nodeTypes) return;
     const found = bracketsOfNodeTypes(nodeTypes);
-    const derived = hasCommentNode(nodeTypes) ? commentsOfGrammar(await grammarJsonOf(source)) : {};
+    const grammarJson = hasCommentNode(nodeTypes) ? await grammarJsonOf(source) : null;
+    const derived = grammarJson ? commentsOfGrammar(grammarJson) : {};
     claims.get(language.id).grammar = {
       ...(isStated(stated.get(language.id).configuration.brackets) ? {} : Object.keys(found).length ? found : { brackets: NO_PAIR, autoClosingPairs: NO_PAIR, surroundingPairs: NO_PAIR }),
       ...(!hasCommentNode(nodeTypes) ? { comments: NO_COMMENT } : Object.keys(derived).length ? { comments: derived } : {}),
@@ -368,6 +372,7 @@ export async function generate(upstreams, { repin = false } = {}) {
   const unresolved = [];
   for (const [kind, fields] of Object.entries(required)) {
     merged[kind] = merged[kind].map((entry) => {
+      if (entry.runnable === false) return entry;
       const missing = fields.filter((name) => entry[name] === undefined);
       const unknown = (entry.filetypes ?? []).filter((id) => !ids.has(id));
       if (unknown.length) missing.push("filetype");
@@ -402,8 +407,8 @@ export async function generate(upstreams, { repin = false } = {}) {
   const upstream = (pin) => ({ schema_version: SCHEMA_VERSION, upstream: pin });
   const files = new Map([
     ["tools/packages.yaml", dump({ ...upstream({ repo: mason.repo, tag: mason.tag, sha256: mason.sha256 }), packages })],
-    ["tools/servers.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), interpreters: [...interpreters].sort((a, b) => byText(a.id, b.id)), servers: merged.server.map((entry) => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "filetypes"))) })],
-    ["tools/formatters.yaml", dump({ ...upstream(sources.conform), formatters: merged.formatter })],
+    ["tools/servers.yaml", dump(factorShared({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), interpreters: [...interpreters].sort((a, b) => byText(a.id, b.id)), servers: merged.server.map((entry) => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "filetypes"))) }, "servers", ["root"]))],
+    ["tools/formatters.yaml", dump(factorShared({ ...upstream(sources.conform), formatters: merged.formatter }, "formatters", ["args"]))],
     ["tools/linters.yaml", dump({ ...upstream(sources.lint), linters: merged.linter })],
     ["tools/debuggers.yaml", dump({ ...upstream(sources.dap), debuggers: merged.debugger })],
     ["tools/settings_sources.yaml", dump({ ...upstream(sources.lspconfig), sources: [...settings.pins].sort(([a], [b]) => byText(a, b)).map(([url, pin]) => ({ url, commit: pin.commit, sha256: pin.sha256 })) })],
@@ -424,7 +429,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     harmonization: { terms: terms.length, unresolved: harmonization },
     configuration: configurationSummary,
     fence_names: { languages: filetypes.length, names: fences.owners.size, shadowed: fences.shadowed, linguist_unresolved: fence.unresolved.length, probes_missing: PROBES.filter((name) => !fences.owners.has(name)), linguist_unresolved_sample: fence.unresolved.slice(0, 40) },
-    grammar_join: { joined: grammarJoin.joined.map((record) => `${record.id}: ${record.joined}`), unjoined: grammarJoin.unjoined.map((entry) => `${entry.id}: ${entry.kind ?? "unnamed"}${entry.of?.length ? ` of ${entry.of.join(", ")}` : ""}, ${entry.reason}`) },
+    grammar_join: { joined: grammarJoin.joined.map((record) => `${record.id}: ${record.joined}`), moved_keys: grammarJoin.moves.length, unjoined: grammarJoin.unjoined.map((entry) => `${entry.id}: ${entry.kind ?? "unnamed"}${entry.of?.length ? ` of ${entry.of.join(", ")}` : ""}, ${entry.reason}`) },
     gaps: { ...gaps, lspconfig_file_missing: rootGaps, grammar: grammarGaps, unmatchable_markers: markerGaps },
   };
   const catalog = { servers: merged.server, formatters: merged.formatter, linters: merged.linter, debuggers: merged.debugger, packages, filetypes };

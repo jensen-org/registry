@@ -30,16 +30,12 @@ servers:
     cmd:
       - ada_language_server
       - --language-gpr
-    root:
-      markers:
-        - alire.toml
+    root_ref: root-9
   - id: ada-language-server
     package: ada-language-server
     cmd:
       - ada_language_server
-    root:
-      markers:
-        - alire.toml
+    root_ref: root-9
   - id: amber-lsp
     package: amber-lsp
     cmd:
@@ -47,10 +43,7 @@ servers:
   - id: ameba-ls
     cmd:
       - ameba-ls
-    root:
-      markers:
-        - shard.lock
-        - shard.yml
+    root_ref: root-14
   - id: ansible-language-server
     package: ansible-language-server
     cmd:
@@ -476,10 +469,7 @@ servers:
                   description: Follow redirection operators with a space.
                   type: boolean
                   default: false
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: bass
     cmd:
       - bass
@@ -488,10 +478,7 @@ servers:
     package: beancount-language-server
     cmd:
       - beancount-language-server
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: bicep-langserver
     cmd:
       - bicep-langserver
@@ -539,9 +526,7 @@ servers:
     package: circom-lsp
     cmd:
       - circom-lsp
-    root:
-      markers:
-        - package.json
+    root_ref: root-3
   - id: cl-lsp
     cmd:
       - cl-lsp
@@ -689,10 +674,7 @@ servers:
     cmd:
       - crystalline
       - --stdio
-    root:
-      markers:
-        - shard.lock
-        - shard.yml
+    root_ref: root-14
   - id: cs
     cmd:
       - cs
@@ -708,11 +690,7 @@ servers:
     package: csharp-language-server
     cmd:
       - csharp-ls
-    root:
-      markers:
-        - "*.csproj"
-        - "*.sln"
-        - "*.slnx"
+    root_ref: root-5
   - id: cuelsp
     package: cue
     cmd:
@@ -737,21 +715,13 @@ servers:
     package: dhall-lsp
     cmd:
       - dhall-lsp-server
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: docker-compose-langserver
     package: docker-compose-language-service
     cmd:
       - docker-compose-langserver
       - --stdio
-    root:
-      markers:
-        - compose.yaml
-        - compose.yml
-        - docker-compose.yaml
-        - docker-compose.yml
+    root_ref: root-10
   - id: docker-langserver
     package: dockerfile-language-server
     cmd:
@@ -780,10 +750,7 @@ servers:
     cmd:
       - dot-language-server
       - --stdio
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: drools-lsp
     cmd:
       - drools-lsp
@@ -811,10 +778,6 @@ servers:
     package: elixir-ls
     cmd:
       - elixir-ls
-    root:
-      markers:
-        - mix.exs
-        - mix.lock
     settings:
       elixirLS:
         dialyzerEnabled: false
@@ -946,6 +909,7 @@ servers:
               description: Set a specific port for the MCP server. If not set, uses `3789 + hash(workspace_path)` for predictable port assignment per workspace
               type: integer
               default: 0
+    root_ref: root-12
   - id: elm-language-server
     package: elm-language-server
     cmd:
@@ -1017,9 +981,7 @@ servers:
     cmd:
       - elp
       - server
-    root:
-      markers:
-        - rebar.config
+    root_ref: root-13
   - id: elvish
     cmd:
       - elvish
@@ -1029,26 +991,18 @@ servers:
     cmd:
       - ember-language-server
       - --stdio
-    root:
-      markers:
-        - ember-cli-build.js
-        - package.json
+    root_ref: root-11
   - id: erlang-ls
     package: erlang-ls
     cmd:
       - erlang_ls
-    root:
-      markers:
-        - rebar.config
+    root_ref: root-13
   - id: expert
     package: expert
     cmd:
       - expert
       - --stdio
-    root:
-      markers:
-        - mix.exs
-        - mix.lock
+    root_ref: root-12
   - id: fennel-ls
     package: fennel-ls
     cmd:
@@ -1606,10 +1560,7 @@ servers:
     package: glsl_analyzer
     cmd:
       - glsl_analyzer
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: glsld
     cmd:
       - glsld
@@ -1626,10 +1577,6 @@ servers:
     package: golangci-lint-langserver
     cmd:
       - golangci-lint-langserver
-    root:
-      markers:
-        - go.mod
-        - go.work
     settings:
       command:
         - golangci-lint
@@ -1637,14 +1584,11 @@ servers:
         - --output.json.path=stdout
         - --show-stats=false
         - --issues-exit-code=1
+    root_ref: root-8
   - id: gopls
     package: gopls
     cmd:
       - gopls
-    root:
-      markers:
-        - go.mod
-        - go.work
     settings:
       hints:
         assignVariableTypes: true
@@ -3590,6 +3534,7 @@ servers:
             - verticalgreen
             - verticalblue
             - verticalyellow
+    root_ref: root-8
   - id: graphql-language-service
     package: graphql-language-service-cli
     cmd:
@@ -5445,12 +5390,6 @@ servers:
     package: jedi-language-server
     cmd:
       - jedi-language-server
-    root:
-      markers:
-        - poetry.lock
-        - pyproject.toml
-        - pyrightconfig.json
-        - setup.py
     interpreter:
       id: python
       receives:
@@ -5459,14 +5398,12 @@ servers:
         path:
           - workspace
           - environmentPath
+    root_ref: root-4
   - id: jq-lsp
     package: jq-lsp
     cmd:
       - jq-lsp
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: jsonnet-language-server
     package: jsonnet-language-server
     cmd:
@@ -5492,20 +5429,14 @@ servers:
     package: just-lsp
     cmd:
       - just-lsp
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: kcl-lsp
     package: kcl
     cmd:
       - kcl-language-server
       - server
       - --stdio
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: koka
     cmd:
       - koka
@@ -7993,17 +7924,13 @@ servers:
     package: markdown-oxide
     cmd:
       - markdown-oxide
-    root:
-      markers:
-        - .marksman.toml
+    root_ref: root-6
   - id: marksman
     package: marksman
     cmd:
       - marksman
       - server
-    root:
-      markers:
-        - .marksman.toml
+    root_ref: root-6
   - id: mesonlsp
     package: mesonlsp
     cmd:
@@ -8169,10 +8096,7 @@ servers:
                   description: Logs the communication between VS Code and the language server.
                   type: boolean
                   default: false
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: nu-lint
     cmd:
       - nu-lint
@@ -8421,11 +8345,6 @@ servers:
     cmd:
       - OmniSharp
       - --languageserver
-    root:
-      markers:
-        - "*.csproj"
-        - "*.sln"
-        - "*.slnx"
     settings_schema:
       type: object
       properties:
@@ -9104,15 +9023,13 @@ servers:
             description: "%generateOptionsSchema.expressionEvaluationOptions.showRawValues.description%"
             type: boolean
             default: false
+    root_ref: root-5
   - id: openscad-lsp
     package: openscad-lsp
     cmd:
       - openscad-lsp
       - --stdio
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: pasls
     cmd:
       - pasls
@@ -9259,18 +9176,12 @@ servers:
           "2": info
           "3": hint
           "4": none
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: pest-language-server
     package: pest-language-server
     cmd:
       - pest-language-server
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: pkl-lsp
     package: pkl-lsp
     cmd:
@@ -9291,20 +9202,15 @@ servers:
     cmd:
       - prisma-language-server
       - --stdio
-    root:
-      markers:
-        - package.json
     settings:
       prisma:
         enableDiagnostics: true
+    root_ref: root-3
   - id: protols
     package: protols
     cmd:
       - protols
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: puppet-languageserver
     package: puppet-editor-services
     cmd:
@@ -10122,10 +10028,7 @@ servers:
     package: qmlls
     cmd:
       - qmlls
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: quint-language-server
     cmd:
       - quint-language-server
@@ -10255,9 +10158,7 @@ servers:
     cmd:
       - ripple-language-server
       - --stdio
-    root:
-      markers:
-        - package.json
+    root_ref: root-3
   - id: robotcode
     package: robotcode
     cmd:
@@ -10295,20 +10196,13 @@ servers:
       - roslyn-language-server
       - --stdio
       - --autoLoadProjects
-    root:
-      markers:
-        - "*.csproj"
-        - "*.sln"
-        - "*.slnx"
+    root_ref: root-5
   - id: rshtml-analyzer
     package: rshtml-analyzer
     cmd:
       - rshtml-analyzer
       - --stdio
-    root:
-      markers:
-        - Cargo.lock
-        - Cargo.toml
+    root_ref: root-2
   - id: ruby-lsp
     package: ruby-lsp
     cmd:
@@ -10581,22 +10475,12 @@ servers:
               description: Controls the level of opacity for inline RBS comment signatures
               type: string
               default: "1"
-    root:
-      markers:
-        - Gemfile
-        - .git
-      pick: nearest
+    root_ref: root-7
   - id: ruff
     package: ruff
     cmd:
       - ruff
       - server
-    root:
-      markers:
-        - poetry.lock
-        - pyproject.toml
-        - pyrightconfig.json
-        - setup.py
     settings_schema:
       type: object
       properties:
@@ -11001,22 +10885,17 @@ servers:
           type:
             - boolean
             - "null"
+    root_ref: root-4
   - id: rumdl
     package: rumdl
     cmd:
       - rumdl
       - server
-    root:
-      markers:
-        - .marksman.toml
+    root_ref: root-6
   - id: rust-analyzer
     package: rust-analyzer
     cmd:
       - rust-analyzer
-    root:
-      markers:
-        - Cargo.lock
-        - Cargo.toml
     settings:
       inlayHints:
         bindingModeHints:
@@ -12678,6 +12557,7 @@ servers:
               - both
               - decimal
               - hexadecimal
+    root_ref: root-2
   - id: serve-d
     package: serve-d
     cmd:
@@ -12702,10 +12582,7 @@ servers:
     package: slint-lsp
     cmd:
       - slint-lsp
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: smalisp
     cmd:
       - smalisp
@@ -12844,11 +12721,7 @@ servers:
                 - warn
                 - info
                 - debug
-    root:
-      markers:
-        - Gemfile
-        - .git
-      pick: nearest
+    root_ref: root-7
   - id: solc
     package: solidity
     cmd:
@@ -12889,10 +12762,7 @@ servers:
     cmd:
       - superhtml
       - lsp
-    root:
-      markers:
-        - Cargo.lock
-        - Cargo.toml
+    root_ref: root-2
   - id: svelteserver
     package: svelte-language-server
     cmd:
@@ -13438,10 +13308,7 @@ servers:
     cmd:
       - templ
       - lsp
-    root:
-      markers:
-        - go.mod
-        - go.work
+    root_ref: root-8
   - id: termux-language-server
     package: termux-language-server
     cmd:
@@ -13574,10 +13441,7 @@ servers:
       - tilt
       - lsp
       - start
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: tinymist
     package: tinymist
     cmd:
@@ -13929,10 +13793,7 @@ servers:
                   description: "%extension.tinymist.config.tinymist.preview.pinPreviewFile.desc%"
                   type: boolean
                   default: false
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: tombi
     package: tombi
     cmd:
@@ -14010,12 +13871,6 @@ servers:
     cmd:
       - ty
       - server
-    root:
-      markers:
-        - poetry.lock
-        - pyproject.toml
-        - pyrightconfig.json
-        - setup.py
     interpreter:
       id: python
       receives:
@@ -14026,6 +13881,7 @@ servers:
           - configuration
           - environment
           - python
+    root_ref: root-4
   - id: typescript-language-server
     package: typescript-language-server
     cmd:
@@ -15604,10 +15460,6 @@ servers:
     cmd:
       - vscode-eslint-language-server
       - --stdio
-    root:
-      markers:
-        - ember-cli-build.js
-        - package.json
     settings:
       validate: on
       experimental:
@@ -16036,15 +15888,12 @@ servers:
                 - off
             rule:
               type: string
+    root_ref: root-11
   - id: vscode-html-language-server
     package: html-lsp
     cmd:
       - vscode-html-language-server
       - --stdio
-    root:
-      markers:
-        - Cargo.lock
-        - Cargo.toml
     settings:
       provideFormatter: true
     settings_schema:
@@ -16195,6 +16044,7 @@ servers:
                     - off
                     - messages
                     - verbose
+    root_ref: root-2
   - id: vscode-json-language-server
     package: json-lsp
     cmd:
@@ -16295,18 +16145,12 @@ servers:
                     https://developer.microsoft.com/json-schemas/: true
                   additionalProperties:
                     type: boolean
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: vuels
     package: vue-language-server
     cmd:
       - vue-language-server
       - --stdio
-    root:
-      markers:
-        - package.json
     settings:
       typescript:
         tsdk: node_modules/typescript/lib/
@@ -16604,6 +16448,7 @@ servers:
                   description: Enable underline `.value` when using composition API.
                   type: boolean
                   default: true
+    root_ref: root-3
   - id: wasm-language-tools
     package: wasm-language-tools
     cmd:
@@ -16612,10 +16457,7 @@ servers:
     package: wgsl-analyzer
     cmd:
       - wgsl-analyzer
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: wikitext-lsp
     cmd:
       - wikitext-lsp
@@ -16625,12 +16467,6 @@ servers:
     cmd:
       - yaml-language-server
       - --stdio
-    root:
-      markers:
-        - compose.yaml
-        - compose.yml
-        - docker-compose.yaml
-        - docker-compose.yml
     settings_schema:
       type: object
       properties:
@@ -16724,6 +16560,7 @@ servers:
               description: The maximum number of outline symbols and folding regions computed (limited for performance reasons).
               type: integer
               default: 5000
+    root_ref: root-10
   - id: yls
     package: yls-yara
     cmd:
@@ -16846,12 +16683,7 @@ servers:
     cmd:
       - zuban
       - server
-    root:
-      markers:
-        - poetry.lock
-        - pyproject.toml
-        - pyrightconfig.json
-        - setup.py
+    root_ref: root-4
   - id: air
     package: air
     cmd:
@@ -16871,10 +16703,7 @@ servers:
     package: bqls
     cmd:
       - bqls
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: brighterscript
     package: brighterscript
     cmd:
@@ -16887,43 +16716,23 @@ servers:
         - Makefile
         - .git
       pick: nearest
-  - id: clice
-    package: clice
-    cmd:
-      - clice
-      - serve
-    root:
-      markers:
-        - clice.toml
-        - compile_commands.json
-        - .git
-      pick: nearest
   - id: cobol-language-support
     package: cobol-language-support
     cmd:
       - cobol-language-support
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: cucumber-language-server
     package: cucumber-language-server
     cmd:
       - cucumber-language-server
       - --stdio
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: cypher-language-server
     package: cypher-language-server
     cmd:
       - cypher-language-server
       - --stdio
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: dbt
     package: dbt
     cmd:
@@ -16944,10 +16753,7 @@ servers:
     package: django-template-lsp
     cmd:
       - djlsp
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: esbonio
     package: esbonio
     cmd:
@@ -16962,18 +16768,12 @@ servers:
     package: facility-language-server
     cmd:
       - facility-language-server
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: flux-lsp
     package: flux-lsp
     cmd:
       - flux-lsp
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: foam-language-server
     package: foam-language-server
     cmd:
@@ -16983,10 +16783,7 @@ servers:
     package: ginko_ls
     cmd:
       - ginko_ls
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: gn-language-server
     package: gn-language-server
     cmd:
@@ -17028,18 +16825,12 @@ servers:
     package: hoon-language-server
     cmd:
       - hoon-language-server
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: jinja-lsp
     package: jinja-lsp
     cmd:
       - jinja-lsp
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: julia-lsp
     package: julia-lsp
     cmd:
@@ -17409,10 +17200,7 @@ servers:
     package: lemminx
     cmd:
       - lemminx
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: matlab-language-server
     package: matlab-language-server
     cmd:
@@ -17561,19 +17349,13 @@ servers:
     package: roc_language_server
     cmd:
       - roc_language_server
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: rpm_lsp_server
     package: rpm_lsp_server
     cmd:
       - rpm_lsp_server
       - --stdio
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: shopify-cli
     package: shopify-cli
     cmd:
@@ -17586,6 +17368,16 @@ servers:
         - .theme-check.yml
         - .theme-check.yaml
         - shopify.theme.toml
+      pick: nearest
+  - id: shuck
+    package: shuck
+    cmd:
+      - shuck
+      - server
+    root:
+      markers:
+        - .shuck.toml
+        - .git
       pick: nearest
   - id: smithy-language-server
     package: smithy-language-server
@@ -17653,20 +17445,13 @@ servers:
     cmd:
       - stan-language-server
       - --stdio
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: stimulus-language-server
     package: stimulus-language-server
     cmd:
       - stimulus-language-server
       - --stdio
-    root:
-      markers:
-        - Gemfile
-        - .git
-      pick: nearest
+    root_ref: root-7
   - id: tclint
     package: tclint
     cmd:
@@ -17682,10 +17467,7 @@ servers:
     package: textlsp
     cmd:
       - textlsp
-    root:
-      markers:
-        - .git
-      pick: nearest
+    root_ref: root-1
   - id: thriftls
     package: thriftls
     cmd:
@@ -17709,7 +17491,64 @@ servers:
     cmd:
       - vim-language-server
       - --stdio
-    root:
+    root_ref: root-1
+shared:
+  root:
+    root-1:
       markers:
         - .git
       pick: nearest
+    root-2:
+      markers:
+        - Cargo.lock
+        - Cargo.toml
+    root-3:
+      markers:
+        - package.json
+    root-4:
+      markers:
+        - poetry.lock
+        - pyproject.toml
+        - pyrightconfig.json
+        - setup.py
+    root-5:
+      markers:
+        - "*.csproj"
+        - "*.sln"
+        - "*.slnx"
+    root-6:
+      markers:
+        - .marksman.toml
+    root-7:
+      markers:
+        - Gemfile
+        - .git
+      pick: nearest
+    root-8:
+      markers:
+        - go.mod
+        - go.work
+    root-9:
+      markers:
+        - alire.toml
+    root-10:
+      markers:
+        - compose.yaml
+        - compose.yml
+        - docker-compose.yaml
+        - docker-compose.yml
+    root-11:
+      markers:
+        - ember-cli-build.js
+        - package.json
+    root-12:
+      markers:
+        - mix.exs
+        - mix.lock
+    root-13:
+      markers:
+        - rebar.config
+    root-14:
+      markers:
+        - shard.lock
+        - shard.yml

@@ -78,7 +78,7 @@ at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime a
 tool, and writes generic YAML. Every file has `schema_version: 5`, an `upstream` block naming the pin it
 was generated from (`source: hand maintained in registry` for the two hand written catalogs), and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
 order, so `node registry.mjs validate --online` regenerates everything from the pins and requires the
-same bytes.
+same bytes. A value that repeats in `servers.yaml` (`root`) or `formatters.yaml` (`args`) is stored once under `shared` and named by `root_ref` or `args_ref`; the `tools` bundle expands every reference, so consumers read full entries.
 
 | File | Source | Entry |
 |---|---|---|

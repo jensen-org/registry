@@ -297,8 +297,6 @@ entries:
       root: lspconfig
     brighterscript:
       root: lspconfig
-    clice:
-      root: lspconfig
     cobol-language-support:
       root: lspconfig
     cucumber-language-server:
@@ -354,6 +352,8 @@ entries:
     rpm_lsp_server:
       root: lspconfig
     shopify-cli:
+      root: lspconfig
+    shuck:
       root: lspconfig
     smithy-language-server:
       root: lspconfig
@@ -498,6 +498,22 @@ entries:
       adapter: exception:js-adapter
     elixir:
       adapter: exception:elixir-adapter
+    chrome:
+      package: exception:chrome-js-debug
+      adapter: exception:chrome-js-debug
+      configurations: exception:chrome-js-debug
+    node2:
+      package: exception:node2-js-debug
+      adapter: exception:node2-js-debug
+      configurations: exception:node2-js-debug
+    puppet:
+      adapter: exception:puppet-adapter
+    javadbg:
+      runnable: exception:javadbg-plugin
+      unavailable: exception:javadbg-plugin
+    javatest:
+      runnable: exception:javatest-plugin
+      unavailable: exception:javatest-plugin
   interpreter:
     python:
       label: exception:python-environment
@@ -3055,6 +3071,31 @@ entries:
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
     yang:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    caddy:
+      configuration.comments: grammar
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+    cuda:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    rbs:
+      configuration.comments: grammar
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+    udev:
+      configuration.brackets: nvim
+      configuration.autoClosingPairs: nvim
+      configuration.surroundingPairs: nvim
+      configuration.comments: unavailable
+    zsh:
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim

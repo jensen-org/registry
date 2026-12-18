@@ -572,6 +572,19 @@
         },
         "program_kind": {
           "$ref": "debuggers.json#/$defs/entry/properties/program_kind"
+        },
+        "package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "configurations": {
+          "$ref": "debuggers.json#/$defs/entry/properties/configurations"
+        },
+        "runnable": {
+          "const": false
+        },
+        "unavailable": {
+          "$ref": "unavailable.json#/$defs/unavailable"
         }
       }
     }

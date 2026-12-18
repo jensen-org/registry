@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/schema.json#/$defs/installableFile
 schema_version: 5
 queries_bundle:
-  url: https://github.com/jensen-org/registry/releases/download/queries-ae6826883635/queries.zip
-  sha256: ae682688363559ee88dd6326a66277f78b2027aa2d7e220d6b257aa102fd2764
+  url: https://github.com/jensen-org/registry/releases/download/queries-07b56f60531e/queries.zip
+  sha256: 07b56f60531e8361bd43dd9f76191a9c49d8695b679c9e334599b75fe5733a45
 grammars:
   - id: abl
     version: 0.0.54
@@ -1669,6 +1669,20 @@ grammars:
     provenance: github-digest
     abi: 15
     queries:
+      - name: locals
+        path: julia/0.25.0/locals.scm
+        sha256: 78d0e89ff899e97a82a2ed092a370ca11fccee28c6b182086eb9aa9ed137dc28
+        upstream:
+          repo: https://github.com/tree-sitter/tree-sitter-julia
+          revision: e0f9dcd180fdcfcfa8d79a3531e11d99e79321d3
+          path: queries/locals.scm
+      - name: injections
+        path: julia/0.25.0/injections.scm
+        sha256: 8c9533faf169d4734d7f6b0e84dd063055eb63cd4966f2e5416deaf574965db8
+        upstream:
+          repo: https://github.com/tree-sitter/tree-sitter-julia
+          revision: e0f9dcd180fdcfcfa8d79a3531e11d99e79321d3
+          path: queries/injections.scm
       - name: tags
         path: julia/0.25.0/tags.scm
         sha256: 0ab6e6765267ce17ddd1b34c4bd96a7b7b71036a4c5efaa36710c6f31791ac6d

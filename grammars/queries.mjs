@@ -6,6 +6,8 @@ import { gunzipSync } from "fflate";
 import { ROOT, getBytes, sha256 } from "../lib.mjs";
 import { untar } from "../tools/sources/fetch.mjs";
 import { GENERATED_NAMES, generateQueries, isGenerated } from "./generate.mjs";
+import { get } from "node:https";
+import { setTimeout as sleep } from "node:timers/promises";
 import { archiveUrl } from "./hosts.mjs";
 
 export const QUERIES_DIR = "dist/queries";
@@ -28,12 +30,33 @@ export function writeQuery(grammar, name, text) {
   writeFileSync(hostedFile(queryPath(grammar, name)), text);
 }
 
-const WANTED = /\.scm$|(^|\/)(node-types|tree-sitter)\.json$/;
+const WANTED = /\.scm$|(^|\/)(node-types|grammar|tree-sitter)\.json$/;
 const trees = new Map();
+// GitLab answers 406 to the sec-fetch-mode header fetch always sends, and allows 5 archive downloads a minute: every host but GitHub is read with node:https, one at a time, 13 s apart
+const queues = new Map();
+const ARCHIVE_SPACING_MS = 13000;
+
+const viaHttps = (url) =>
+  new Promise((resolve, reject) => {
+    get(url, { headers: { "user-agent": "registry" } }, (response) => {
+      const chunks = [];
+      response.on("data", (chunk) => chunks.push(chunk));
+      response.on("error", reject);
+      response.on("end", () => (response.statusCode === 200 ? resolve(Buffer.concat(chunks)) : reject(new Error(`${url} answered ${response.statusCode}`))));
+    }).on("error", reject);
+  });
+
+export const archiveBytes = (url) => {
+  const { host } = new URL(url);
+  if (host === "codeload.github.com") return getBytes(url);
+  const turn = (queues.get(host) ?? Promise.resolve()).then(() => viaHttps(url));
+  queues.set(host, turn.then(() => sleep(ARCHIVE_SPACING_MS), () => sleep(ARCHIVE_SPACING_MS)));
+  return turn;
+};
 
 export const treeOf = (repo, revision) => {
   const key = `${repo}@${revision}`;
-  if (!trees.has(key)) trees.set(key, getBytes(archiveUrl(repo, revision)).then((archive) => untar(gunzipSync(archive), (name) => WANTED.test(name))));
+  if (!trees.has(key)) trees.set(key, archiveBytes(archiveUrl(repo, revision)).then((archive) => untar(gunzipSync(archive), (name) => WANTED.test(name))));
   return trees.get(key);
 };
 

@@ -57,7 +57,8 @@ export function applyExceptions(tables, exceptions, kinds) {
         continue;
       }
       const parsed = entry.parser !== undefined;
-      const replaces = (field) => table === "linter" && set.parser !== undefined && !parsed && OUTPUT_GROUP.has(field);
+      const unpackaged = table === "debugger" && entry.package === undefined;
+      const replaces = (field) => (table === "linter" && set.parser !== undefined && !parsed && OUTPUT_GROUP.has(field)) || (unpackaged && ["adapter", "configurations"].includes(field));
       for (const [field, value] of Object.entries(set)) {
         if (field === "configuration" && table === "language") {
           entry.configuration = { ...entry.configuration };

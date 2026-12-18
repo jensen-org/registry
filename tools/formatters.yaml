@@ -8,9 +8,6 @@ formatters:
     filetypes:
       - r
     command: air
-    args:
-      - format
-      - "{file}"
     stdin: false
     cwd_markers:
       - air.toml
@@ -18,6 +15,7 @@ formatters:
     config:
       - air.toml
       - .air.toml
+    args_ref: args-5
   - id: alejandra
     package: alejandra
     filetypes:
@@ -63,11 +61,10 @@ formatters:
       - cpp
       - java
     command: astyle
-    args:
-      - --quiet
     cwd_markers:
       - .astylerc
       - _astylerc
+    args_ref: args-7
   - id: autoflake
     package: autoflake
     filetypes:
@@ -82,37 +79,32 @@ formatters:
     filetypes:
       - python
     command: autopep8
-    args:
-      - "-"
+    args_ref: args-1
   - id: bake
     package: mbake
     filetypes:
       - make
     command: mbake
-    args:
-      - format
-      - --stdin
+    args_ref: args-11
   - id: bean-format
     filetypes:
       - beancount
     command: bean-format
-    args:
-      - "-"
+    args_ref: args-1
   - id: beautysh
     package: beautysh
     filetypes:
       - bash
+      - zsh
     command: beautysh
-    args:
-      - "-"
+    args_ref: args-1
   - id: bibtex-tidy
     package: bibtex-tidy
     filetypes:
       - latex
     command: bibtex-tidy
-    args:
-      - --quiet
     stdin: true
+    args_ref: args-7
   - id: biome-check
     package: biome
     filetypes:
@@ -179,39 +171,30 @@ formatters:
     filetypes:
       - python
     command: black
-    args:
-      - --stdin-filename
-      - "{file}"
-      - --quiet
-      - "-"
     cwd_markers:
       - pyproject.toml
+    args_ref: args-8
   - id: blade-formatter
     package: blade-formatter
     filetypes:
       - blade
     command: blade-formatter
-    args:
-      - --stdin
     stdin: true
     cwd_markers:
       - composer.json
       - composer.lock
+    args_ref: args-2
   - id: blue
     package: blue
     filetypes:
       - python
     command: blue
-    args:
-      - --stdin-filename
-      - "{file}"
-      - --quiet
-      - "-"
     cwd_markers:
       - setup.cfg
       - pyproject.toml
       - tox.ini
       - .blue
+    args_ref: args-8
   - id: buf
     package: buf
     filetypes:
@@ -267,10 +250,8 @@ formatters:
     filetypes:
       - clojure
     command: cljfmt
-    args:
-      - fix
-      - "-"
     stdin: true
+    args_ref: args-15
   - id: cljstyle
     filetypes:
       - clojure
@@ -284,8 +265,7 @@ formatters:
     filetypes:
       - cmake
     command: cmake-format
-    args:
-      - "-"
+    args_ref: args-1
   - id: codeql
     package: codeql
     filetypes:
@@ -300,10 +280,8 @@ formatters:
     filetypes:
       - go
     command: crlfmt
-    args:
-      - -w
-      - "{file}"
     stdin: false
+    args_ref: args-14
   - id: crystal
     filetypes:
       - crystal
@@ -318,18 +296,14 @@ formatters:
     filetypes:
       - cue
     command: cue
-    args:
-      - fmt
-      - "-"
     stdin: true
+    args_ref: args-4
   - id: d2
     filetypes:
       - d2
     command: d2
-    args:
-      - fmt
-      - "{file}"
     stdin: false
+    args_ref: args-10
   - id: darker
     package: darker
     filetypes:
@@ -341,31 +315,25 @@ formatters:
     filetypes:
       - dart
     command: dart
-    args:
-      - format
-      - "{file}"
     stdin: false
+    args_ref: args-5
   - id: dcm_fix
     package: dcm
     filetypes:
       - dart
     command: dcm
-    args:
-      - fix
-      - "{file}"
     stdin: false
+    args_ref: args-16
   - id: dcm_format
     package: dcm
     filetypes:
       - dart
     command: dcm
-    args:
-      - format
-      - "{file}"
     stdin: false
     exit_codes:
       - 0
       - 2
+    args_ref: args-5
   - id: deno_fmt
     package: deno
     filetypes:
@@ -427,32 +395,27 @@ formatters:
     filetypes:
       - markdown
     command: doctoc
-    args:
-      - "{file}"
     stdin: false
+    args_ref: args-6
   - id: elm_format
     package: elm-format
     filetypes:
       - elm
     command: elm-format
-    args:
-      - --stdin
+    args_ref: args-2
   - id: erb_format
     package: erb-formatter
     filetypes:
       - html
       - ruby
     command: erb-format
-    args:
-      - --stdin
+    args_ref: args-2
   - id: erlfmt
     filetypes:
       - erlang
     command: erlfmt
-    args:
-      - -w
-      - "{file}"
     stdin: false
+    args_ref: args-14
   - id: eslint_d
     package: eslint_d
     filetypes:
@@ -471,9 +434,8 @@ formatters:
     filetypes:
       - fsharp
     command: fantomas
-    args:
-      - "{file}"
     stdin: false
+    args_ref: args-6
   - id: findent
     package: findent
     filetypes:
@@ -493,16 +455,13 @@ formatters:
     filetypes:
       - fennel
     command: fnlfmt
-    args:
-      - "-"
+    args_ref: args-1
   - id: forge_fmt
     filetypes:
       - solidity
     command: forge
-    args:
-      - fmt
-      - "{file}"
     stdin: false
+    args_ref: args-10
   - id: format-dune-file
     filetypes:
       - dune
@@ -515,10 +474,8 @@ formatters:
     filetypes:
       - haskell
     command: fourmolu
-    args:
-      - --stdin-input-file
-      - "{file}"
     stdin: true
+    args_ref: args-13
   - id: fprettify
     package: fprettify
     filetypes:
@@ -544,8 +501,7 @@ formatters:
     filetypes:
       - gdscript
     command: gdformat
-    args:
-      - "-"
+    args_ref: args-1
   - id: gdscript-formatter
     package: gdscript-formatter
     filetypes:
@@ -565,16 +521,12 @@ formatters:
     filetypes:
       - gleam
     command: gleam
-    args:
-      - format
-      - --stdin
+    args_ref: args-11
   - id: gn
     filetypes:
       - gn
     command: gn
-    args:
-      - format
-      - --stdin
+    args_ref: args-11
   - id: gofmt
     filetypes:
       - go
@@ -606,13 +558,11 @@ formatters:
     filetypes:
       - go
     command: golangci-lint
-    args:
-      - fmt
-      - --stdin
     config:
       - .golangci.yml
       - .golangci.yaml
       - .golangci.toml
+    args_ref: args-9
   - id: golines
     package: golines
     filetypes:
@@ -623,8 +573,7 @@ formatters:
     filetypes:
       - java
     command: google-java-format
-    args:
-      - "-"
+    args_ref: args-1
   - id: hcl
     package: hclfmt
     filetypes:
@@ -644,9 +593,7 @@ formatters:
     filetypes:
       - inko
     command: inko
-    args:
-      - fmt
-      - "-"
+    args_ref: args-4
   - id: isort
     package: isort
     filetypes:
@@ -688,9 +635,8 @@ formatters:
     filetypes:
       - jsonnet
     command: jsonnetfmt
-    args:
-      - "-"
     stdin: true
+    args_ref: args-1
   - id: just
     filetypes:
       - just
@@ -706,26 +652,21 @@ formatters:
     filetypes:
       - kcl
     command: kcl
-    args:
-      - fmt
-      - "{file}"
     stdin: false
+    args_ref: args-10
   - id: kdlfmt
     package: kdlfmt
     filetypes:
       - kdl
     command: kdlfmt
-    args:
-      - format
-      - "-"
     stdin: true
+    args_ref: args-18
   - id: ktfmt
     package: ktfmt
     filetypes:
       - kotlin
     command: ktfmt
-    args:
-      - "-"
+    args_ref: args-1
   - id: ktlint
     package: ktlint
     filetypes:
@@ -740,24 +681,20 @@ formatters:
     filetypes:
       - http
     command: kulala-fmt
-    args:
-      - format
-      - "{file}"
     stdin: false
+    args_ref: args-5
   - id: latexindent
     package: latexindent
     filetypes:
       - latex
     command: latexindent
-    args:
-      - "-"
     stdin: true
+    args_ref: args-1
   - id: leptosfmt
     filetypes:
       - rust
     command: leptosfmt
-    args:
-      - --stdin
+    args_ref: args-2
   - id: lua-format
     package: luaformatter
     filetypes:
@@ -769,12 +706,11 @@ formatters:
     filetypes:
       - lua
     command: luafmt
-    args:
-      - --stdin
     stdin: true
     cwd_markers:
       - .luafmt.toml
       - luafmt.toml
+    args_ref: args-2
   - id: markdown-toc
     package: markdown-toc
     filetypes:
@@ -786,21 +722,16 @@ formatters:
     filetypes:
       - markdown
     command: markdownlint-cli2
-    args:
-      - --fix
-      - "{file}"
     stdin: false
     exit_codes:
       - 0
       - 1
+    args_ref: args-3
   - id: markdownlint
     package: markdownlint
     filetypes:
       - markdown
     command: markdownlint
-    args:
-      - --fix
-      - "{file}"
     stdin: false
     exit_codes:
       - 0
@@ -811,22 +742,20 @@ formatters:
       - .markdownlint.jsonc
       - .markdownlint.yaml
       - .markdownlint.yml
+    args_ref: args-3
   - id: mdformat
     package: mdformat
     filetypes:
       - markdown
     command: mdformat
-    args:
-      - "-"
+    args_ref: args-1
   - id: mdsf
     package: mdsf
     filetypes:
       - markdown
     command: mdsf
-    args:
-      - format
-      - "{file}"
     stdin: false
+    args_ref: args-5
   - id: mdslw
     package: mdslw
     filetypes:
@@ -846,38 +775,30 @@ formatters:
     filetypes:
       - matlab
     command: mh_style
-    args:
-      - --fix
-      - "{file}"
     stdin: false
     exit_codes:
       - 0
       - 1
+    args_ref: args-3
   - id: mix
     filetypes:
       - elixir
     command: mix
-    args:
-      - format
-      - --stdin-filename
-      - "{file}"
-      - "-"
     cwd_markers:
       - mix.exs
+    args_ref: args-19
   - id: nginxfmt
     package: nginx-config-formatter
     filetypes:
       - nginx
     command: nginxfmt
-    args:
-      - "-"
+    args_ref: args-1
   - id: nimpretty
     filetypes:
       - nim
     command: nimpretty
-    args:
-      - "{file}"
     stdin: false
+    args_ref: args-6
   - id: nixfmt
     package: nixfmt
     filetypes:
@@ -893,28 +814,23 @@ formatters:
     filetypes:
       - hcl
     command: nomad
-    args:
-      - fmt
-      - "-"
+    args_ref: args-4
   - id: npm-groovy-lint
     package: npm-groovy-lint
     filetypes:
       - groovy
     command: npm-groovy-lint
-    args:
-      - --fix
-      - "{file}"
     stdin: false
     exit_codes:
       - 0
       - 1
+    args_ref: args-3
   - id: nufmt
     filetypes:
       - nu
     command: nufmt
-    args:
-      - "{file}"
     stdin: false
+    args_ref: args-6
   - id: ocamlformat
     package: ocamlformat
     filetypes:
@@ -938,17 +854,14 @@ formatters:
     filetypes:
       - rego
     command: opa
-    args:
-      - fmt
+    args_ref: args-17
   - id: ormolu
     package: ormolu
     filetypes:
       - haskell
     command: ormolu
-    args:
-      - --stdin-input-file
-      - "{file}"
     stdin: true
+    args_ref: args-13
   - id: oxfmt
     package: oxfmt
     filetypes:
@@ -966,9 +879,6 @@ formatters:
       - vue
       - yaml
     command: oxfmt
-    args:
-      - --stdin-filepath
-      - "{file}"
     stdin: true
     cwd_markers:
       - .oxfmtrc.json
@@ -979,15 +889,13 @@ formatters:
     config:
       - .oxfmtrc.json
       - .oxfmtrc.jsonc
+    args_ref: args-12
   - id: oxlint
     package: oxlint
     filetypes:
       - javascript
       - typescript
     command: oxlint
-    args:
-      - --fix
-      - "{file}"
     stdin: false
     exit_codes:
       - 0
@@ -995,13 +903,12 @@ formatters:
     config:
       - .oxlintrc.json
       - .oxlintrc.jsonc
+    args_ref: args-3
   - id: packer_fmt
     filetypes:
       - hcl
     command: packer
-    args:
-      - fmt
-      - "-"
+    args_ref: args-4
   - id: palantir-java-format
     package: palantir-java-format
     filetypes:
@@ -1106,8 +1013,7 @@ formatters:
       - vue
       - yaml
     command: prettierd
-    args:
-      - "{file}"
+    args_ref: args-6
   - id: prettypst
     package: prettypst
     filetypes:
@@ -1121,13 +1027,11 @@ formatters:
     filetypes:
       - puppet
     command: puppet-lint
-    args:
-      - --fix
-      - "{file}"
     stdin: false
     exit_codes:
       - 0
       - 1
+    args_ref: args-3
   - id: purs-tidy
     package: purescript-tidy
     filetypes:
@@ -1141,12 +1045,8 @@ formatters:
     filetypes:
       - python
     command: pyink
-    args:
-      - --stdin-filename
-      - "{file}"
-      - --quiet
-      - "-"
     stdin: true
+    args_ref: args-8
   - id: pymarkdownlnt
     package: pymarkdownlnt
     filetypes:
@@ -1164,13 +1064,12 @@ formatters:
       - python
       - toml
     command: pyproject-fmt
-    args:
-      - "-"
     cwd_markers:
       - pyproject.toml
     exit_codes:
       - 0
       - 1
+    args_ref: args-1
   - id: pyupgrade
     package: pyupgrade
     filetypes:
@@ -1192,16 +1091,14 @@ formatters:
     filetypes:
       - racket
     command: raco
-    args:
-      - fmt
+    args_ref: args-17
   - id: reformat-gherkin
     package: reformat-gherkin
     filetypes:
       - gherkin
     command: reformat-gherkin
-    args:
-      - "-"
     stdin: true
+    args_ref: args-1
   - id: reorder-python-imports
     package: reorder-python-imports
     filetypes:
@@ -1248,10 +1145,8 @@ formatters:
     filetypes:
       - ruby
     command: rubyfmt
-    args:
-      - --stdin-filepath
-      - "{file}"
     stdin: true
+    args_ref: args-12
   - id: ruff_fix
     package: ruff
     filetypes:
@@ -1348,14 +1243,12 @@ formatters:
       - typescript
       - vue
     command: rustywind
-    args:
-      - --stdin
+    args_ref: args-2
   - id: scalafmt
     filetypes:
       - scala
     command: scalafmt
-    args:
-      - --stdin
+    args_ref: args-2
   - id: shellcheck
     package: shellcheck
     filetypes:
@@ -1374,6 +1267,7 @@ formatters:
     package: shfmt
     filetypes:
       - bash
+      - zsh
     command: shfmt
     config:
       - .editorconfig
@@ -1403,9 +1297,6 @@ formatters:
     filetypes:
       - sql
     command: sqlfluff
-    args:
-      - fix
-      - "-"
     stdin: true
     cwd_markers:
       - .sqlfluff
@@ -1414,25 +1305,23 @@ formatters:
       - setup.cfg
       - tox.ini
     require_cwd: true
+    args_ref: args-15
   - id: sqlfmt
     package: sqlfmt
     filetypes:
       - sql
     command: sqlfmt
-    args:
-      - "-"
+    args_ref: args-1
   - id: sqruff
     package: sqruff
     filetypes:
       - sql
     command: sqruff
-    args:
-      - fix
-      - "{file}"
     stdin: false
     cwd_markers:
       - .sqruff
     require_cwd: false
+    args_ref: args-16
   - id: standardjs
     package: standardjs
     filetypes:
@@ -1503,9 +1392,7 @@ formatters:
     filetypes:
       - html
     command: superhtml
-    args:
-      - fmt
-      - --stdin
+    args_ref: args-9
   - id: swift_format
     filetypes:
       - swift
@@ -1570,8 +1457,7 @@ formatters:
     filetypes:
       - tcl
     command: tclfmt
-    args:
-      - "-"
+    args_ref: args-1
   - id: templ
     package: templ
     filetypes:
@@ -1611,22 +1497,16 @@ formatters:
       - hcl
       - tfvars
     command: tofu
-    args:
-      - fmt
-      - "-"
+    args_ref: args-4
   - id: tombi
     package: tombi
     filetypes:
       - toml
     command: tombi
-    args:
-      - format
-      - --stdin-filename
-      - "{file}"
-      - "-"
     stdin: true
     config:
       - tombi.toml
+    args_ref: args-19
   - id: txtpbfmt
     filetypes:
       - textproto
@@ -1657,12 +1537,10 @@ formatters:
     filetypes:
       - python
     command: usort
-    args:
-      - format
-      - "-"
     stdin: true
     cwd_markers:
       - pyproject.toml
+    args_ref: args-18
   - id: verible
     package: verible
     filetypes:
@@ -1683,8 +1561,7 @@ formatters:
     filetypes:
       - xml
     command: xmlformat
-    args:
-      - "-"
+    args_ref: args-1
   - id: xmllint
     filetypes:
       - xml
@@ -1697,28 +1574,25 @@ formatters:
     filetypes:
       - yaml
     command: yamlfix
-    args:
-      - "-"
+    args_ref: args-1
   - id: yamlfmt
     package: yamlfmt
     filetypes:
       - yaml
     command: yamlfmt
-    args:
-      - "-"
     config:
       - .yamlfmt
       - yamlfmt.yml
       - yamlfmt.yaml
       - .yamlfmt.yaml
       - .yamlfmt.yml
+    args_ref: args-1
   - id: yapf
     package: yapf
     filetypes:
       - python
     command: yapf
-    args:
-      - --quiet
+    args_ref: args-7
   - id: yq
     package: yq
     filetypes:
@@ -1732,11 +1606,67 @@ formatters:
     filetypes:
       - zig
     command: zig
-    args:
-      - fmt
-      - --stdin
+    args_ref: args-9
   - id: zprint
     package: zprint
     filetypes:
       - clojure
     command: zprint
+shared:
+  args:
+    args-1:
+      - "-"
+    args-2:
+      - --stdin
+    args-3:
+      - --fix
+      - "{file}"
+    args-4:
+      - fmt
+      - "-"
+    args-5:
+      - format
+      - "{file}"
+    args-6:
+      - "{file}"
+    args-7:
+      - --quiet
+    args-8:
+      - --stdin-filename
+      - "{file}"
+      - --quiet
+      - "-"
+    args-9:
+      - fmt
+      - --stdin
+    args-10:
+      - fmt
+      - "{file}"
+    args-11:
+      - format
+      - --stdin
+    args-12:
+      - --stdin-filepath
+      - "{file}"
+    args-13:
+      - --stdin-input-file
+      - "{file}"
+    args-14:
+      - -w
+      - "{file}"
+    args-15:
+      - fix
+      - "-"
+    args-16:
+      - fix
+      - "{file}"
+    args-17:
+      - fmt
+    args-18:
+      - format
+      - "-"
+    args-19:
+      - format
+      - --stdin-filename
+      - "{file}"
+      - "-"

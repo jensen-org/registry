@@ -114,3 +114,11 @@ test("an interpreter must be defined, found and used, and a peer fills only the 
   const peer = { method: "m", language: "x", command: "c", reply: "p", shape: "tsserver", init_options: { location: "{package_dir}/x", other: "{home}" } };
   assert.equal(peerProblems([server("a", ["x"], { peers: [peer] })], [{ id: "x", servers: ["a"] }]).length, 1);
 });
+
+test("a repeated value is stored once in shared and expands back to the same entries", async () => {
+  const { expandShared, factorShared } = await import("./lib.mjs");
+  const doc = { servers: [{ id: "a", root: { m: [1] } }, { id: "b", root: { m: [1] } }, { id: "c", root: { m: [2] } }] };
+  const factored = factorShared(doc, "servers", ["root"]);
+  assert.deepEqual(factored.servers, [{ id: "a", root_ref: "root-1" }, { id: "b", root_ref: "root-1" }, { id: "c", root: { m: [2] } }]);
+  assert.deepEqual(expandShared(factored, "servers"), doc);
+});

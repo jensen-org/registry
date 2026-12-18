@@ -27,27 +27,27 @@ debuggers:
         terminalKind: integrated
     program_kind: source
   - id: chrome
+    package: js-debug-adapter
     filetypes:
       - javascript
       - jsx
       - tsx
       - typescript
     adapter:
-      type: executable
-      bin: chrome-debug-adapter
+      type: server
+      port: ${port}
+      bin: js-debug-adapter
+      args:
+        - ${port}
     configurations:
       - name: "Chrome: Debug"
-        type: chrome
+        type: pwa-chrome
         request: attach
         program: ${file}
         sourceMaps: true
         protocol: inspector
         port: 9222
         webRoot: ${workspaceFolder}
-    runnable: false
-    unavailable:
-      - cause: missing_field
-        detail: "package: the pinned mason-registry lists no package of the name mason-nvim-dap gives"
   - id: codelldb
     package: codelldb
     filetypes:
@@ -249,7 +249,7 @@ debuggers:
     runnable: false
     unavailable:
       - cause: missing_field
-        detail: "adapter: the package java-debug-adapter installs a plugin for another server and no program to start"
+        detail: "adapter: the Java debug server is an Eclipse plugin that runs inside the Java language server, it has no program of its own"
   - id: javatest
     package: java-test
     filetypes:
@@ -257,7 +257,7 @@ debuggers:
     runnable: false
     unavailable:
       - cause: missing_field
-        detail: "adapter: the package java-test installs a plugin for another server and no program to start"
+        detail: "adapter: the Java test runner works through the Java language server and the Java debugger, it has no program of its own"
   - id: js
     package: js-debug-adapter
     filetypes:
@@ -283,30 +283,30 @@ debuggers:
         name: launch - kotlin
         request: launch
   - id: node2
+    package: js-debug-adapter
     filetypes:
       - javascript
       - jsx
       - tsx
       - typescript
     adapter:
-      type: executable
-      bin: node-debug2-adapter
+      type: server
+      port: ${port}
+      bin: js-debug-adapter
+      args:
+        - ${port}
     configurations:
       - name: "Node2: Launch"
-        type: node2
+        type: pwa-node
         request: launch
         program: ${file}
         sourceMaps: true
         protocol: inspector
         console: integratedTerminal
       - name: "Node2: Attach to process"
-        type: node2
+        type: pwa-node
         request: attach
     program_kind: source
-    runnable: false
-    unavailable:
-      - cause: missing_field
-        detail: "package: the pinned mason-registry lists no package of the name mason-nvim-dap gives"
   - id: php
     package: php-debug-adapter
     filetypes:
@@ -323,10 +323,12 @@ debuggers:
     package: puppet-editor-services
     filetypes:
       - puppet
-    runnable: false
-    unavailable:
-      - cause: missing_field
-        detail: "adapter: mason-nvim-dap has no adapter file and no source states how to start puppet-languageserver, puppet-debugserver"
+    adapter:
+      type: server
+      port: ${port}
+      bin: puppet-debugserver
+      args:
+        - --port=${port}
   - id: python
     package: debugpy
     filetypes:
