@@ -16,6 +16,7 @@
     "ajv": "8.20.0",
     "bidi-js": "1.1.0",
     "fflate": "0.8.3",
+    "html-to-text": "9.0.5",
     "jsonc-parser": "3.3.1",
     "luaparse": "0.3.1",
     "p-map": "7.1.1",

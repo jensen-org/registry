@@ -290,6 +290,14 @@ export async function generate(upstreams, { repin = false } = {}) {
   for (const { table, id, field, source } of second.notes) note(table, id, field, source);
   const exceptionProblems = [...first.problems, ...second.problems];
   if (exceptionProblems.length) throw new Error(exceptionProblems.join("\n"));
+  const unavailableFields = [];
+  for (const entry of filetypes) {
+    for (const field of missingFields(new Map([[entry.id, entry.configuration ?? {}]]), [entry.id], REQUIRED).flatMap((row) => row.fields)) {
+      entry.configuration = { ...entry.configuration, [field]: { unavailable: "no upstream source states it and no quoted evidence supports a hand written value" } };
+      note("filetype", entry.id, `configuration.${field}`, "unavailable");
+      unavailableFields.push(`${entry.id}: ${field}`);
+    }
+  }
   const fences = fenceTable(filetypes, fence.joined);
   if (fences.collisions.length) throw new Error(`a fence name is claimed by two languages:\n${fences.collisions.join("\n")}`);
   for (const entry of filetypes) entry.fence_names = fences.names.get(entry.id);
@@ -303,6 +311,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     coverage_all: { languages: filetypes.length, ...rows([...finals.keys()]) },
     coverage_installable: { languages: gated.length, ...rows(gated) },
     required: REQUIRED,
+    unavailable: unavailableFields,
     missing_required: missingFields(finals, gated).map((row) => `${row.id}: ${row.fields.join(", ")}`),
     conflicts: conflictLines(configurations),
     vscode_unmatched: unmatched,

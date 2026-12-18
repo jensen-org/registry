@@ -212,6 +212,28 @@
         },
         "remove_when": {
           "$ref": "#/$defs/removeWhen"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "quote"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 8
+              }
+            }
+          }
         }
       },
       "oneOf": [

@@ -1,5 +1,5 @@
 schema_version: 4
-max_entries: 81
+max_entries: 51
 entries:
   - id: python-environment
     target:
@@ -568,33 +568,42 @@ entries:
     upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
     remove_when:
       generated_has: parser
-  - id: beancount-configuration
+  - id: blade-configuration
     target:
       kind: language
-      id: beancount
+      id: blade
     set:
       configuration:
-        brackets:
-          - - "{"
-            - "}"
-          - - (
-            - )
-        autoClosingPairs:
-          - open: "{"
-            close: "}"
-          - open: (
-            close: )
-        surroundingPairs:
-          - open: "{"
-            close: "}"
-          - open: (
-            close: )
-    fact: Beancount uses braces for cost specifications and parentheses in arithmetic expressions.
-    reason: The Beancount language syntax document describes it in prose, no editor configuration of it is published upstream. Described at https://beancount.github.io/docs/beancount_language_syntax.html.
+        comments:
+          blockComment:
+            - "{{--"
+            - --}}
+    fact: A Blade template comment is written {{-- comment --}}.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
     consumer: frontend/src/modules/editor/lib/setup.ts
     upstream_to_ask: https://github.com/helix-editor/helix/issues
     remove_when:
       generated_has: configuration
+    evidence:
+      - url: https://laravel.com/docs/blade
+        quote: "{{-- This comment will not be present"
+  - id: org-configuration
+    target:
+      kind: language
+      id: org
+    set:
+      configuration:
+        comments:
+          lineComment: "#"
+    fact: "An Org line that starts with # is a comment."
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://orgmode.org/manual/Comment-Lines.html
+        quote: followed by one ‘#’ and a whitespace are treated as comments
   - id: ejs-configuration
     target:
       kind: language
@@ -610,12 +619,15 @@ entries:
         surroundingPairs:
           - open: <%
             close: "%>"
-    fact: An EJS scriptlet is delimited by the tags <% and %>.
-    reason: EJS documents its tags in prose, no editor configuration of it is published upstream. Described at https://ejs.co/.
+    fact: An EJS scriptlet is delimited by <% and %>.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
     consumer: frontend/src/modules/editor/lib/setup.ts
     upstream_to_ask: https://github.com/helix-editor/helix/issues
     remove_when:
       generated_has: configuration
+    evidence:
+      - url: https://ejs.co/
+        quote: <%= EJS %>
   - id: erb-configuration
     target:
       kind: language
@@ -631,27 +643,141 @@ entries:
         surroundingPairs:
           - open: <%
             close: "%>"
-    fact: An ERB scriptlet is delimited by the tags <% and %>.
-    reason: The Ruby ERB documentation describes its tags in prose, no editor configuration of it is published upstream. Described at https://docs.ruby-lang.org/en/master/ERB.html.
+    fact: An ERB tag is delimited by <% and %>.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
     consumer: frontend/src/modules/editor/lib/setup.ts
     upstream_to_ask: https://github.com/helix-editor/helix/issues
     remove_when:
       generated_has: configuration
-  - id: hyprlang-configuration
+    evidence:
+      - url: https://docs.ruby-lang.org/en/master/ERB.html
+        quote: each begins with '<%=', ends with '%>'
+  - id: kconfig-configuration
     target:
       kind: language
-      id: hyprlang
+      id: kconfig
     set:
       configuration:
-        indent:
-          unit: "    "
-          tabSize: 4
-    fact: The Hyprland configuration documentation indents nested categories by four spaces.
-    reason: No upstream states an indent unit as data for hyprlang. Described at https://wiki.hypr.land/Configuring/Using-hyprlang/.
+        comments:
+          lineComment: "#"
+    fact: "A Kconfig source line comment starts with #."
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
     consumer: frontend/src/modules/editor/lib/setup.ts
     upstream_to_ask: https://github.com/helix-editor/helix/issues
     remove_when:
       generated_has: configuration
+    evidence:
+      - url: https://docs.kernel.org/kbuild/kconfig-language.html
+        quote: An unquoted ‘#’ character anywhere in a source file line indicates the beginning of a source file comment.
+  - id: pip-requirements-configuration
+    target:
+      kind: language
+      id: pip-requirements
+    set:
+      configuration:
+        comments:
+          lineComment: "#"
+    fact: "A requirements file line that starts with # is a comment."
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://pip.pypa.io/en/stable/reference/requirements-file-format/
+        quote: "# This is a comment, to show how #-prefixed lines are ignored."
+  - id: regex-configuration
+    target:
+      kind: language
+      id: regex
+    set:
+      configuration:
+        comments:
+          blockComment:
+            - (?#
+            - )
+    fact: A PCRE2 comment is written (?#comment).
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://www.pcre.org/current/doc/html/pcre2pattern.html
+        quote: The sequence (?# marks the start of a comment that continues up to the next closing parenthesis.
+  - id: rshtml-configuration
+    target:
+      kind: language
+      id: rshtml
+    set:
+      configuration:
+        comments:
+          blockComment:
+            - "@*"
+            - "*@"
+    fact: A Razor comment is written @* comment *@.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://learn.microsoft.com/aspnet/core/mvc/views/razor
+        quote: Razor uses @* *@ to delimit comments.
+  - id: wren-configuration
+    target:
+      kind: language
+      id: wren
+    set:
+      configuration:
+        comments:
+          lineComment: //
+          blockComment:
+            - /*
+            - "*/"
+    fact: Wren writes // line comments and /* */ block comments.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://wren.io/syntax.html
+        quote: Line comments start with // and end at the end of the line
+      - url: https://wren.io/syntax.html
+        quote: Block comments start with /* and end with */.
+  - id: robot-configuration
+    target:
+      kind: language
+      id: robot
+    set:
+      configuration:
+        brackets:
+          - - ${
+            - "}"
+          - - "["
+            - "]"
+        autoClosingPairs:
+          - open: ${
+            close: "}"
+          - open: "["
+            close: "]"
+        surroundingPairs:
+          - open: ${
+            close: "}"
+          - open: "["
+            close: "]"
+    fact: Robot Framework writes variables as ${name} and settings in square brackets.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html
+        quote: ${MESSAGE} Hello, world!
+      - url: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html
+        quote: "[Documentation] Example test."
   - id: jsdoc-configuration
     target:
       kind: language
@@ -662,97 +788,21 @@ entries:
           blockComment:
             - /**
             - "*/"
-    fact: A JSDoc block lives inside a /** */ comment, writes types in braces and marks optional parameters with square brackets.
-    reason: The JSDoc documentation describes its tags in prose, no editor configuration of it is published upstream. Described at https://jsdoc.app/tags-param.
+    fact: A JSDoc block lives inside a /** */ comment.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
     consumer: frontend/src/modules/editor/lib/setup.ts
     upstream_to_ask: https://github.com/helix-editor/helix/issues
     remove_when:
       generated_has: configuration
-  - id: json-ld-configuration
-    target:
-      kind: language
-      id: json-ld
-    set:
-      configuration:
-        comments:
-          not_applicable: JSON-LD is JSON, and JSON has no comment syntax
-    fact: JSON-LD is a JSON serialization and JSON defines no comment syntax.
-    reason: RFC 8259 defines JSON without comments. Described at https://www.rfc-editor.org/rfc/rfc8259.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: kconfig-configuration
-    target:
-      kind: language
-      id: kconfig
-    set:
-      configuration:
-        comments:
-          lineComment: "#"
-        indent:
-          unit: "\t"
-          tabSize: 8
-    fact: "Kconfig lines that start with # are comments, and the Linux kernel indents with tabs of width eight."
-    reason: The kernel documents Kconfig and its coding style in prose, no editor configuration is published upstream. Described at https://docs.kernel.org/kbuild/kconfig-language.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: kdl-configuration
-    target:
-      kind: language
-      id: kdl
-    set:
-      configuration:
-        indent:
-          unit: "    "
-          tabSize: 4
-    fact: The KDL specification indents child nodes by four spaces in every example.
-    reason: No upstream states an indent unit as data for KDL. Described at https://kdl.dev/spec/.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: pip-requirements-configuration
-    target:
-      kind: language
-      id: pip-requirements
-    set:
-      configuration:
-        comments:
-          lineComment: "#"
-        indent:
-          not_applicable: A pip requirements file is a flat list of lines with no nesting
-    fact: "A pip requirements file is a flat list where a line that starts with # is a comment."
-    reason: The pip documentation describes the format in prose, no editor configuration is published upstream. Described at https://pip.pypa.io/en/stable/reference/requirements-file-format/.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: pkgbuild-configuration
-    target:
-      kind: language
-      id: pkgbuild
-    set:
-      configuration:
-        indent:
-          unit: "  "
-          tabSize: 2
-    fact: A PKGBUILD is a bash script, and the bash language of Helix indents by two spaces.
-    reason: No upstream states an indent unit as data for PKGBUILD. Described at https://wiki.archlinux.org/title/PKGBUILD.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
+    evidence:
+      - url: https://jsdoc.app/tags-param
+        quote: /** * @param {string} somebody */
   - id: pod-configuration
     target:
       kind: language
       id: pod
     set:
       configuration:
-        comments:
-          not_applicable: POD is documentation markup and defines no comment syntax
         brackets:
           - - <
             - ">"
@@ -762,28 +812,15 @@ entries:
         surroundingPairs:
           - open: <
             close: ">"
-        indent:
-          not_applicable: POD has no nested block structure, a verbatim paragraph is any text that starts with whitespace
-    fact: POD writes formatting codes as a letter and angle brackets, and defines no comment or nesting syntax.
-    reason: The perlpod documentation describes the syntax in prose, no editor configuration of it is published upstream. Described at https://perldoc.perl.org/perlpod.
+    fact: POD writes formatting codes as a letter and angle brackets.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
     consumer: frontend/src/modules/editor/lib/setup.ts
     upstream_to_ask: https://github.com/helix-editor/helix/issues
     remove_when:
       generated_has: configuration
-  - id: properties-configuration
-    target:
-      kind: language
-      id: properties
-    set:
-      configuration:
-        indent:
-          not_applicable: A properties file is a flat list of key and value lines with no nesting
-    fact: A Java properties file is a flat list of key and value lines.
-    reason: The Properties.load documentation describes the format in prose. Described at https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Properties.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
+    evidence:
+      - url: https://perldoc.perl.org/perlpod
+        quote: I<text> -- italic text
   - id: quarto-configuration
     target:
       kind: language
@@ -795,211 +832,25 @@ entries:
             - "]"
           - - (
             - )
-          - - "{"
-            - "}"
         autoClosingPairs:
           - open: "["
             close: "]"
           - open: (
             close: )
-          - open: "{"
-            close: "}"
         surroundingPairs:
           - open: "["
             close: "]"
           - open: (
             close: )
-          - open: "{"
-            close: "}"
-    fact: A Quarto document is Pandoc Markdown, which writes links in brackets and parentheses and attributes in braces.
-    reason: The Quarto and Pandoc documentation describe the syntax in prose, no editor configuration of it is published upstream. Described at https://quarto.org/docs/authoring/markdown-basics.html.
+    fact: A Quarto link is written [text](url).
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
     consumer: frontend/src/modules/editor/lib/setup.ts
     upstream_to_ask: https://github.com/helix-editor/helix/issues
     remove_when:
       generated_has: configuration
-  - id: regex-configuration
-    target:
-      kind: language
-      id: regex
-    set:
-      configuration:
-        comments:
-          blockComment:
-            - (?#
-            - )
-        indent:
-          not_applicable: A regular expression has no block structure to indent
-    fact: A regular expression comment is written (?#comment).
-    reason: The PCRE documentation describes the syntax in prose, no editor configuration of it is published upstream. Described at https://www.pcre.org/current/doc/html/pcre2pattern.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: rmarkdown-configuration
-    target:
-      kind: language
-      id: rmarkdown
-    set:
-      configuration:
-        brackets:
-          - - "["
-            - "]"
-          - - (
-            - )
-          - - "{"
-            - "}"
-        autoClosingPairs:
-          - open: "["
-            close: "]"
-          - open: (
-            close: )
-          - open: "{"
-            close: "}"
-        surroundingPairs:
-          - open: "["
-            close: "]"
-          - open: (
-            close: )
-          - open: "{"
-            close: "}"
-    fact: An R Markdown document is Pandoc Markdown, which writes links in brackets and parentheses and attributes in braces.
-    reason: The R Markdown documentation describes the syntax in prose, no editor configuration of it is published upstream. Described at https://rmarkdown.rstudio.com/lesson-1.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: robot-configuration
-    target:
-      kind: language
-      id: robot
-    set:
-      configuration:
-        brackets:
-          - - ${
-            - "}"
-          - - "@{"
-            - "}"
-          - - "&{"
-            - "}"
-          - - "%{"
-            - "}"
-          - - "["
-            - "]"
-        autoClosingPairs:
-          - open: ${
-            close: "}"
-          - open: "@{"
-            close: "}"
-          - open: "&{"
-            close: "}"
-          - open: "%{"
-            close: "}"
-          - open: "["
-            close: "]"
-        surroundingPairs:
-          - open: ${
-            close: "}"
-          - open: "@{"
-            close: "}"
-          - open: "&{"
-            close: "}"
-          - open: "%{"
-            close: "}"
-          - open: "["
-            close: "]"
-    fact: Robot Framework writes variables as ${name}, @{list}, &{dict} and %{env}, and settings in square brackets.
-    reason: The Robot Framework user guide describes the syntax in prose, no editor configuration of it is published upstream. Described at https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: sourcepawn-configuration
-    target:
-      kind: language
-      id: sourcepawn
-    set:
-      configuration:
-        brackets:
-          - - "{"
-            - "}"
-          - - (
-            - )
-          - - "["
-            - "]"
-        autoClosingPairs:
-          - open: "{"
-            close: "}"
-          - open: (
-            close: )
-          - open: "["
-            close: "]"
-        surroundingPairs:
-          - open: "{"
-            close: "}"
-          - open: (
-            close: )
-          - open: "["
-            close: "]"
-    fact: SourcePawn groups blocks in braces, expressions in parentheses and indexes in square brackets, as Pawn does.
-    reason: The Pawn language guide describes the syntax in prose, no editor configuration of it is published upstream. Described at https://www.compuphase.com/pawn/Pawn_Language_Guide.pdf.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: teal-configuration
-    target:
-      kind: language
-      id: teal
-    set:
-      configuration:
-        indent:
-          unit: "   "
-          tabSize: 3
-    fact: The Teal compiler and its tutorial indent by three spaces.
-    reason: No upstream states an indent unit as data for Teal. Described at https://github.com/teal-language/tl/blob/main/docs/tutorial.md.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/teal-language/tl/blob/main/docs/tutorial.md
-    remove_when:
-      generated_has: configuration
-  - id: webc-configuration
-    target:
-      kind: language
-      id: webc
-    set:
-      configuration:
-        brackets:
-          - - <
-            - ">"
-          - - (
-            - )
-          - - "["
-            - "]"
-          - - "{"
-            - "}"
-        autoClosingPairs:
-          - open: <
-            close: ">"
-          - open: (
-            close: )
-          - open: "["
-            close: "]"
-          - open: "{"
-            close: "}"
-        surroundingPairs:
-          - open: <
-            close: ">"
-          - open: (
-            close: )
-          - open: "["
-            close: "]"
-          - open: "{"
-            close: "}"
-    fact: A WebC component is HTML, which pairs angle brackets, parentheses, square brackets and braces.
-    reason: The WebC documentation describes it as HTML with components, no editor configuration is published upstream. Described at https://www.11ty.dev/docs/languages/webc/.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
+    evidence:
+      - url: https://quarto.org/docs/authoring/markdown-basics.html
+        quote: "[Quarto](https://quarto.org)"
   - id: node-toolchain
     target:
       kind: toolchain
@@ -1015,21 +866,17 @@ entries:
         macos:
           - manager: brew
             package: node
-        linux:
-          - manager: apt
-            package: nodejs
-        windows:
-          - manager: winget
-            package: OpenJS.NodeJS
-      known_dirs:
-        - /opt/homebrew/bin
-        - /usr/local/bin
-    fact: The node runtime is installed from https://nodejs.org/en/download, detected by the pattern of its version output, and its tools state constraints in the semver syntax.
-    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    fact: The node runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
     consumer: backend/crates/host/src/application/runtimes.rs
     upstream_to_ask: https://github.com/nodejs/node/issues
     remove_when:
       generated_has: docs
+    evidence:
+      - url: https://nodejs.org/en/download
+        quote: DOWNLOAD NODE.JS
+      - url: https://formulae.brew.sh/api/formula/node.json
+        quote: '"full_name":"node"'
   - id: python-toolchain
     target:
       kind: toolchain
@@ -1044,22 +891,18 @@ entries:
       managers:
         macos:
           - manager: brew
-            package: python
-        linux:
-          - manager: apt
-            package: python3
-        windows:
-          - manager: winget
-            package: Python.Python.3.13
-      known_dirs:
-        - /opt/homebrew/bin
-        - /usr/local/bin
-    fact: The python runtime is installed from https://www.python.org/downloads/, detected by the pattern of its version output, and its tools state constraints in the pep440 syntax.
-    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+            package: python@3.13
+    fact: The python runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
     consumer: backend/crates/host/src/application/runtimes.rs
     upstream_to_ask: https://github.com/python/cpython/issues
     remove_when:
       generated_has: docs
+    evidence:
+      - url: https://www.python.org/downloads/
+        quote: DOWNLOAD THE LATEST SOURCE RELEASE
+      - url: https://formulae.brew.sh/api/formula/python@3.13.json
+        quote: '"full_name":"python@3.13"'
   - id: go-toolchain
     target:
       kind: toolchain
@@ -1075,21 +918,21 @@ entries:
         macos:
           - manager: brew
             package: go
-        linux:
-          - manager: apt
-            package: golang-go
-        windows:
-          - manager: winget
-            package: GoLang.Go
       known_dirs:
         - /usr/local/go/bin
-        - /opt/homebrew/bin
-    fact: The go runtime is installed from https://go.dev/doc/install, detected by the pattern of its version output, and its tools state constraints in the go syntax.
-    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    fact: The go runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
     consumer: backend/crates/host/src/application/runtimes.rs
     upstream_to_ask: https://github.com/golang/go/issues
     remove_when:
       generated_has: docs
+    evidence:
+      - url: https://go.dev/doc/install
+        quote: Download and install Go quickly with the steps described here.
+      - url: https://formulae.brew.sh/api/formula/go.json
+        quote: '"full_name":"go"'
+      - url: https://go.dev/doc/install
+        quote: Add /usr/local/go/bin to the PATH environment variable.
   - id: rust-toolchain
     target:
       kind: toolchain
@@ -1105,9 +948,6 @@ entries:
         macos:
           - manager: brew
             package: rustup
-        windows:
-          - manager: winget
-            package: Rustlang.Rustup
       installer:
         macos:
           label: Official installer script (rustup)
@@ -1119,12 +959,21 @@ entries:
           url: https://rustup.rs
       known_dirs:
         - ~/.cargo/bin
-    fact: The rust runtime is installed from https://www.rust-lang.org/tools/install, detected by the pattern of its version output, and its tools state constraints in the cargo syntax.
-    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    fact: The rust runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
     consumer: backend/crates/host/src/application/runtimes.rs
     upstream_to_ask: https://github.com/rust-lang/rustup/issues
     remove_when:
       generated_has: docs
+    evidence:
+      - url: https://www.rust-lang.org/tools/install
+        quote: INSTALL RUST USING RUSTUP
+      - url: https://formulae.brew.sh/api/formula/rustup.json
+        quote: '"full_name":"rustup"'
+      - url: https://rustup.rs
+        quote: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+      - url: https://www.rust-lang.org/tools/install
+        quote: all tools are installed to the ~/.cargo/bin
   - id: java-toolchain
     target:
       kind: toolchain
@@ -1140,20 +989,17 @@ entries:
         macos:
           - manager: brew
             package: openjdk
-        linux:
-          - manager: apt
-            package: default-jre
-        windows:
-          - manager: winget
-            package: EclipseAdoptium.Temurin.21.JDK
-      known_dirs:
-        - /opt/homebrew/opt/openjdk/bin
-    fact: The java runtime is installed from https://adoptium.net/, detected by the pattern of its version output, and its tools state constraints in the maven syntax.
-    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    fact: The java runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
     consumer: backend/crates/host/src/application/runtimes.rs
     upstream_to_ask: https://github.com/adoptium/adoptium-support/issues
     remove_when:
       generated_has: docs
+    evidence:
+      - url: https://adoptium.net/
+        quote: Download Temurin
+      - url: https://formulae.brew.sh/api/formula/openjdk.json
+        quote: '"full_name":"openjdk"'
   - id: dotnet-toolchain
     target:
       kind: toolchain
@@ -1169,12 +1015,6 @@ entries:
         macos:
           - manager: brew
             package: dotnet
-        linux:
-          - manager: apt
-            package: dotnet-sdk-9.0
-        windows:
-          - manager: winget
-            package: Microsoft.DotNet.SDK.9
       installer:
         macos:
           label: Official installer script (dotnet-install)
@@ -1184,15 +1024,19 @@ entries:
           label: Official installer script (dotnet-install)
           command: curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel LTS
           url: https://learn.microsoft.com/dotnet/core/tools/dotnet-install-script
-      known_dirs:
-        - ~/.dotnet
-        - /usr/local/share/dotnet
-    fact: The dotnet runtime is installed from https://dotnet.microsoft.com/download, detected by the pattern of its version output, and its tools state constraints in the nuget syntax.
-    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    fact: The dotnet runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
     consumer: backend/crates/host/src/application/runtimes.rs
     upstream_to_ask: https://github.com/dotnet/core/issues
     remove_when:
       generated_has: docs
+    evidence:
+      - url: https://dotnet.microsoft.com/download
+        quote: DOWNLOAD .NET
+      - url: https://formulae.brew.sh/api/formula/dotnet.json
+        quote: '"full_name":"dotnet"'
+      - url: https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script
+        quote: curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin
   - id: php-toolchain
     target:
       kind: toolchain
@@ -1208,17 +1052,17 @@ entries:
         macos:
           - manager: brew
             package: php
-        linux:
-          - manager: apt
-            package: php-cli
-      known_dirs:
-        - /opt/homebrew/bin
-    fact: The php runtime is installed from https://www.php.net/manual/en/install.php, detected by the pattern of its version output, and its tools state constraints in the composer syntax.
-    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    fact: The php runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
     consumer: backend/crates/host/src/application/runtimes.rs
     upstream_to_ask: https://github.com/php/php-src/issues
     remove_when:
       generated_has: docs
+    evidence:
+      - url: https://www.php.net/manual/en/install.php
+        quote: INSTALLATION AND CONFIGURATION
+      - url: https://formulae.brew.sh/api/formula/php.json
+        quote: '"full_name":"php"'
   - id: ruby-toolchain
     target:
       kind: toolchain
@@ -1234,20 +1078,17 @@ entries:
         macos:
           - manager: brew
             package: ruby
-        linux:
-          - manager: apt
-            package: ruby
-        windows:
-          - manager: winget
-            package: RubyInstallerTeam.Ruby.3.4
-      known_dirs:
-        - /opt/homebrew/opt/ruby/bin
-    fact: The ruby runtime is installed from https://www.ruby-lang.org/en/documentation/installation/, detected by the pattern of its version output, and its tools state constraints in the gem syntax.
-    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    fact: The ruby runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
     consumer: backend/crates/host/src/application/runtimes.rs
     upstream_to_ask: https://bugs.ruby-lang.org/
     remove_when:
       generated_has: docs
+    evidence:
+      - url: https://www.ruby-lang.org/en/documentation/installation/
+        quote: Installing Ruby
+      - url: https://formulae.brew.sh/api/formula/ruby.json
+        quote: '"full_name":"ruby"'
   - id: lua-toolchain
     target:
       kind: toolchain
@@ -1262,18 +1103,18 @@ entries:
       managers:
         macos:
           - manager: brew
-            package: luarocks
-        linux:
-          - manager: apt
-            package: luarocks
-      known_dirs:
-        - /opt/homebrew/bin
-    fact: The lua runtime is installed from https://www.lua.org/start.html, detected by the pattern of its version output, and its tools state constraints in the luarocks syntax.
-    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+            package: lua
+    fact: The lua runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
     consumer: backend/crates/host/src/application/runtimes.rs
     upstream_to_ask: https://www.lua.org/bugs.html
     remove_when:
       generated_has: docs
+    evidence:
+      - url: https://www.lua.org/start.html
+        quote: installing · learning
+      - url: https://formulae.brew.sh/api/formula/lua.json
+        quote: '"full_name":"lua"'
   - id: ocaml-toolchain
     target:
       kind: toolchain
@@ -1289,406 +1130,14 @@ entries:
         macos:
           - manager: brew
             package: opam
-        linux:
-          - manager: apt
-            package: opam
-      known_dirs:
-        - ~/.opam/default/bin
-    fact: The ocaml runtime is installed from https://ocaml.org/install, detected by the pattern of its version output, and its tools state constraints in the opam syntax.
-    reason: No upstream publishes the official install page, the package a manager installs it as, the version output pattern or the constraint syntax as data.
+    fact: The ocaml runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
     consumer: backend/crates/host/src/application/runtimes.rs
     upstream_to_ask: https://github.com/ocaml/ocaml/issues
     remove_when:
       generated_has: docs
-  - id: blade-configuration
-    target:
-      kind: language
-      id: blade
-    set:
-      configuration:
-        comments:
-          blockComment:
-            - "{{--"
-            - --}}
-    fact: A Blade template comment is written {{-- comment --}}.
-    reason: Laravel documents the syntax in prose, no editor configuration is published upstream. Described at https://laravel.com/docs/blade#comments.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: bovex-configuration
-    target:
-      kind: language
-      id: bovex
-    set:
-      configuration:
-        brackets:
-          - - (
-            - )
-          - - "["
-            - "]"
-        surroundingPairs:
-          - open: (
-            close: )
-          - open: "["
-            close: "]"
-    fact: A BibVex file delimits comments with (* *) and [* *], so parentheses and square brackets are its paired delimiters.
-    reason: Its grammar publishes no node-types.json and Helix states the comment tokens only. Described at https://github.com/helix-editor/helix/issues.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: cabal-configuration
-    target:
-      kind: language
-      id: cabal
-    set:
-      configuration:
-        brackets:
-          - - (
-            - )
-          - - "{"
-            - "}"
-        autoClosingPairs:
-          - open: (
-            close: )
-          - open: "{"
-            close: "}"
-        surroundingPairs:
-          - open: (
-            close: )
-          - open: "{"
-            close: "}"
-    fact: A Cabal file groups version ranges and conditions in parentheses and may delimit fields in braces.
-    reason: Its grammar publishes no node-types.json and the Cabal guide describes the syntax in prose. Described at https://cabal.readthedocs.io/en/stable/cabal-package-description-file.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: csv-configuration
-    target:
-      kind: language
-      id: csv
-    set:
-      configuration:
-        comments:
-          not_applicable: CSV has no comment syntax
-    fact: RFC 4180 defines CSV records without comments.
-    reason: The RFC defines the format, no editor configuration exists. Described at https://www.rfc-editor.org/rfc/rfc4180.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: edoc-configuration
-    target:
-      kind: language
-      id: edoc
-    set:
-      configuration:
-        comments:
-          not_applicable: An EDoc overview file, which is documentation markup, has no comment syntax
-    fact: EDoc files are documentation markup, not code.
-    reason: The EDoc user guide describes the markup in prose. Described at https://www.erlang.org/doc/apps/edoc/chapter.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: gemini-configuration
-    target:
-      kind: language
-      id: gemini
-    set:
-      configuration:
-        comments:
-          not_applicable: Gemtext has no comment syntax
-    fact: The Gemini text format is line oriented with no comment syntax.
-    reason: The Gemini specification defines the format. Described at https://geminiprotocol.net/docs/gemtext-specification.gmi.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: hdl-configuration
-    target:
-      kind: language
-      id: hdl
-    set:
-      configuration:
-        comments:
-          lineComment: //
-          blockComment:
-            - /*
-            - "*/"
-    fact: The Hack hardware description language of nand2tetris writes // and /* */ comments.
-    reason: The nand2tetris specification describes the syntax in prose. Described at https://www.nand2tetris.org/software.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: jjrevset-configuration
-    target:
-      kind: language
-      id: jjrevset
-    set:
-      configuration:
-        comments:
-          not_applicable: A Jujutsu revset expression has no comment syntax
-    fact: A revset is a single expression with no comment syntax.
-    reason: The Jujutsu revset documentation describes the language. Described at https://jj-vcs.github.io/jj/latest/revsets/.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: jjtemplate-configuration
-    target:
-      kind: language
-      id: jjtemplate
-    set:
-      configuration:
-        comments:
-          not_applicable: A Jujutsu template expression has no comment syntax
-    fact: A template is an expression with no comment syntax.
-    reason: The Jujutsu template documentation describes the language. Described at https://jj-vcs.github.io/jj/latest/templates/.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: klog-configuration
-    target:
-      kind: language
-      id: klog
-    set:
-      configuration:
-        comments:
-          not_applicable: A klog file has no comment syntax
-    fact: A klog file holds records and entries, free text goes into entry summaries.
-    reason: The klog file format documentation describes the syntax. Described at https://klog.jotaen.net/.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: log-configuration
-    target:
-      kind: language
-      id: log
-    set:
-      configuration:
-        comments:
-          not_applicable: A log file has no comment syntax
-    fact: A log file is program output with no comment syntax.
-    reason: No specification exists, any program writes its own format. Described at https://www.rfc-editor.org/rfc/rfc5424.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: mail-configuration
-    target:
-      kind: language
-      id: mail
-    set:
-      configuration:
-        comments:
-          not_applicable: An RFC 5322 message has no comment syntax
-    fact: A mail message has headers and a body with no comment line syntax.
-    reason: RFC 5322 defines the message format. Described at https://www.rfc-editor.org/rfc/rfc5322.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: mint-configuration
-    target:
-      kind: language
-      id: mint
-    set:
-      configuration:
-        brackets:
-          - - (
-            - )
-          - - "["
-            - "]"
-          - - "{"
-            - "}"
-        autoClosingPairs:
-          - open: (
-            close: )
-          - open: "["
-            close: "]"
-          - open: "{"
-            close: "}"
-        surroundingPairs:
-          - open: (
-            close: )
-          - open: "["
-            close: "]"
-          - open: "{"
-            close: "}"
-    fact: Mint groups expressions in parentheses, lists in square brackets and blocks in braces.
-    reason: Its grammar publishes no node-types.json and the Mint guide describes the syntax in prose. Described at https://mint-lang.com/guide.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: org-configuration
-    target:
-      kind: language
-      id: org
-    set:
-      configuration:
-        comments:
-          lineComment: "#"
-    fact: "An Org line that starts with # is a comment."
-    reason: The Org manual describes the syntax in prose. Described at https://orgmode.org/manual/Comment-Lines.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: passwd-configuration
-    target:
-      kind: language
-      id: passwd
-    set:
-      configuration:
-        comments:
-          not_applicable: /etc/passwd has no comment syntax
-    fact: passwd(5) defines one colon separated record per line with no comments.
-    reason: The man page defines the format. Described at https://man7.org/linux/man-pages/man5/passwd.5.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: pem-configuration
-    target:
-      kind: language
-      id: pem
-    set:
-      configuration:
-        comments:
-          not_applicable: A PEM file has no comment syntax
-    fact: RFC 7468 defines PEM text with no comment syntax.
-    reason: The RFC defines the format. Described at https://www.rfc-editor.org/rfc/rfc7468.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: qmv-configuration
-    target:
-      kind: language
-      id: qmv
-    set:
-      configuration:
-        comments:
-          not_applicable: A qmv rename list has no comment syntax
-        brackets:
-          not_applicable: A qmv rename list holds file names with no bracket syntax
-        autoClosingPairs:
-          not_applicable: A qmv rename list holds file names with no bracket syntax
-        surroundingPairs:
-          not_applicable: A qmv rename list holds file names with no bracket syntax
-    fact: qmv opens a plain list of file names to edit.
-    reason: The renameutils manual describes the file. Described at https://www.nongnu.org/renameutils/.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: rshtml-configuration
-    target:
-      kind: language
-      id: rshtml
-    set:
-      configuration:
-        comments:
-          blockComment:
-            - "@*"
-            - "*@"
-    fact: A Razor comment is written @* comment *@.
-    reason: Microsoft documents the Razor syntax in prose. Described at https://learn.microsoft.com/aspnet/core/mvc/views/razor.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: sgf-configuration
-    target:
-      kind: language
-      id: sgf
-    set:
-      configuration:
-        comments:
-          not_applicable: SGF has no comment syntax
-    fact: Smart Game Format stores comments as the C property of a node, not as comment syntax.
-    reason: The SGF specification defines the format. Described at https://www.red-bean.com/sgf/.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: strace-configuration
-    target:
-      kind: language
-      id: strace
-    set:
-      configuration:
-        comments:
-          not_applicable: strace output has no comment syntax
-    fact: strace output is a log of system calls with no comment syntax.
-    reason: The strace manual describes the output. Described at https://man7.org/linux/man-pages/man1/strace.1.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: todotxt-configuration
-    target:
-      kind: language
-      id: todotxt
-    set:
-      configuration:
-        comments:
-          not_applicable: todo.txt has no comment syntax
-    fact: The todo.txt format is one task per line with no comment syntax.
-    reason: The format specification describes it. Described at https://github.com/todotxt/todo.txt.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: wren-configuration
-    target:
-      kind: language
-      id: wren
-    set:
-      configuration:
-        comments:
-          lineComment: //
-          blockComment:
-            - /*
-            - "*/"
-    fact: Wren writes // line comments and /* */ block comments.
-    reason: The Wren syntax documentation describes them. Described at https://wren.io/syntax.html.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: xit-configuration
-    target:
-      kind: language
-      id: xit
-    set:
-      configuration:
-        comments:
-          not_applicable: "[x]it! has no comment syntax"
-    fact: The [x]it! format is checkbox items with no comment syntax.
-    reason: The format specification describes it. Described at https://xit.jotaen.net/.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-  - id: xwiki-configuration
-    target:
-      kind: language
-      id: xwiki
-    set:
-      configuration:
-        comments:
-          lineComment: "##"
-    fact: "An XWiki 2.1 line that starts with ## is a comment."
-    reason: The XWiki syntax guide describes it. Described at https://www.xwiki.org/xwiki/bin/view/Documentation/UserGuide/Features/XWikiSyntax/.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
+    evidence:
+      - url: https://ocaml.org/install
+        quote: INSTALL OCAML
+      - url: https://formulae.brew.sh/api/formula/opam.json
+        quote: '"full_name":"opam"'

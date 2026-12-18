@@ -208,6 +208,9 @@
             },
             {
               "$ref": "#/$defs/notApplicable"
+            },
+            {
+              "$ref": "#/$defs/unavailable"
             }
           ]
         },
@@ -222,6 +225,9 @@
             },
             {
               "$ref": "#/$defs/notApplicable"
+            },
+            {
+              "$ref": "#/$defs/unavailable"
             }
           ]
         },
@@ -236,6 +242,9 @@
             },
             {
               "$ref": "#/$defs/notApplicable"
+            },
+            {
+              "$ref": "#/$defs/unavailable"
             }
           ]
         },
@@ -250,6 +259,9 @@
             },
             {
               "$ref": "#/$defs/notApplicable"
+            },
+            {
+              "$ref": "#/$defs/unavailable"
             }
           ]
         },
@@ -274,6 +286,9 @@
             },
             {
               "$ref": "#/$defs/notApplicable"
+            },
+            {
+              "$ref": "#/$defs/unavailable"
             }
           ]
         },
@@ -305,6 +320,9 @@
             },
             {
               "$ref": "#/$defs/notApplicable"
+            },
+            {
+              "$ref": "#/$defs/unavailable"
             }
           ]
         },
@@ -315,6 +333,9 @@
             },
             {
               "$ref": "#/$defs/notApplicable"
+            },
+            {
+              "$ref": "#/$defs/unavailable"
             }
           ]
         },
@@ -325,6 +346,9 @@
             },
             {
               "$ref": "#/$defs/notApplicable"
+            },
+            {
+              "$ref": "#/$defs/unavailable"
             }
           ]
         },
@@ -339,8 +363,24 @@
             },
             {
               "$ref": "#/$defs/notApplicable"
+            },
+            {
+              "$ref": "#/$defs/unavailable"
             }
           ]
+        }
+      }
+    },
+    "unavailable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unavailable"
+      ],
+      "properties": {
+        "unavailable": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }

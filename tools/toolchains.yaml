@@ -16,12 +16,6 @@ toolchains:
       macos:
         - manager: brew
           package: dotnet
-      linux:
-        - manager: apt
-          package: dotnet-sdk-9.0
-      windows:
-        - manager: winget
-          package: Microsoft.DotNet.SDK.9
     installer:
       macos:
         label: Official installer script (dotnet-install)
@@ -31,9 +25,6 @@ toolchains:
         label: Official installer script (dotnet-install)
         command: curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel LTS
         url: https://learn.microsoft.com/dotnet/core/tools/dotnet-install-script
-    known_dirs:
-      - ~/.dotnet
-      - /usr/local/share/dotnet
   - id: go
     programs:
       - go
@@ -50,15 +41,8 @@ toolchains:
       macos:
         - manager: brew
           package: go
-      linux:
-        - manager: apt
-          package: golang-go
-      windows:
-        - manager: winget
-          package: GoLang.Go
     known_dirs:
       - /usr/local/go/bin
-      - /opt/homebrew/bin
   - id: java
     programs:
       - java
@@ -75,14 +59,6 @@ toolchains:
       macos:
         - manager: brew
           package: openjdk
-      linux:
-        - manager: apt
-          package: default-jre
-      windows:
-        - manager: winget
-          package: EclipseAdoptium.Temurin.21.JDK
-    known_dirs:
-      - /opt/homebrew/opt/openjdk/bin
   - id: lua
     programs:
       - lua
@@ -99,12 +75,7 @@ toolchains:
     managers:
       macos:
         - manager: brew
-          package: luarocks
-      linux:
-        - manager: apt
-          package: luarocks
-    known_dirs:
-      - /opt/homebrew/bin
+          package: lua
   - id: node
     programs:
       - node
@@ -122,15 +93,6 @@ toolchains:
       macos:
         - manager: brew
           package: node
-      linux:
-        - manager: apt
-          package: nodejs
-      windows:
-        - manager: winget
-          package: OpenJS.NodeJS
-    known_dirs:
-      - /opt/homebrew/bin
-      - /usr/local/bin
   - id: ocaml
     programs:
       - opam
@@ -147,11 +109,6 @@ toolchains:
       macos:
         - manager: brew
           package: opam
-      linux:
-        - manager: apt
-          package: opam
-    known_dirs:
-      - ~/.opam/default/bin
   - id: php
     programs:
       - composer
@@ -169,11 +126,6 @@ toolchains:
       macos:
         - manager: brew
           package: php
-      linux:
-        - manager: apt
-          package: php-cli
-    known_dirs:
-      - /opt/homebrew/bin
   - id: python
     programs:
       - python3
@@ -189,16 +141,7 @@ toolchains:
     managers:
       macos:
         - manager: brew
-          package: python
-      linux:
-        - manager: apt
-          package: python3
-      windows:
-        - manager: winget
-          package: Python.Python.3.13
-    known_dirs:
-      - /opt/homebrew/bin
-      - /usr/local/bin
+          package: python@3.13
   - id: ruby
     programs:
       - gem
@@ -216,14 +159,6 @@ toolchains:
       macos:
         - manager: brew
           package: ruby
-      linux:
-        - manager: apt
-          package: ruby
-      windows:
-        - manager: winget
-          package: RubyInstallerTeam.Ruby.3.4
-    known_dirs:
-      - /opt/homebrew/opt/ruby/bin
   - id: rust
     programs:
       - cargo
@@ -240,9 +175,6 @@ toolchains:
       macos:
         - manager: brew
           package: rustup
-      windows:
-        - manager: winget
-          package: Rustlang.Rustup
     installer:
       macos:
         label: Official installer script (rustup)

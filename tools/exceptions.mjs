@@ -87,6 +87,8 @@ export function exceptionProblems(file, outputs) {
     if (seen.has(entry.id)) problems.push(`${label} is declared twice`);
     seen.add(entry.id);
     if (entry.set && !(entry.remove_when.generated_has in entry.set)) problems.push(`${label} names ${entry.remove_when.generated_has} in remove_when, which its set does not hold`);
+    const stated = entry.target.kind === "toolchain" || (entry.target.kind === "language" && entry.set?.configuration);
+    if (stated && !entry.evidence?.length) problems.push(`${label} states a fact and quotes no evidence, add the sentence of the source that says it`);
     problems.push(...outputProblems(entry, outputs, label));
   }
   const count = file.entries.length;

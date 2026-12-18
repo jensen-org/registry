@@ -5,6 +5,7 @@ import { ROOT, SCHEMA_VERSION, readYaml, schemaCheck } from "../lib.mjs";
 import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
 import { interpreterKeyProblems } from "./interpreters.mjs";
+import { evidenceProblems } from "./sources/evidence.mjs";
 import { DUPLICATED, duplicationProblems, readBaseline, repeatedBlocks } from "./duplication.mjs";
 import { HELIX_LICENSE, HELIX_OUTPUTS, OUTPUTS, generate } from "./generate.mjs";
 import { REQUIRED, missingFields } from "./sources/langconfig.mjs";
@@ -234,7 +235,7 @@ export function validateOffline({ problems }) {
 export async function validateTools({ problems, online }) {
   const offline = validateOffline({ problems });
   if (!offline || !online) return;
-  problems.push(...(await exceptionUrlProblems(offline.exceptions)));
+  problems.push(...(await exceptionUrlProblems(offline.exceptions)), ...(await evidenceProblems(offline.exceptions.entries)));
   const { files } = await generate(readYaml("tools/upstreams.yaml"));
   for (const path of OUTPUTS) {
     if (readFileSync(join(ROOT, path), "utf8") !== files.get(path)) problems.push(`${path}: differs from what its pinned upstreams generate, run npm run track`);

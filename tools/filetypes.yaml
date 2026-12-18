@@ -499,20 +499,11 @@ filetypes:
         unit: "  "
         tabSize: 2
       brackets:
-        - - "{"
-          - "}"
-        - - (
-          - )
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       autoClosingPairs:
-        - open: "{"
-          close: "}"
-        - open: (
-          close: )
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       surroundingPairs:
-        - open: "{"
-          close: "}"
-        - open: (
-          close: )
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - beancount
   - id: bibtex
@@ -717,15 +708,9 @@ filetypes:
         unit: "  "
         tabSize: 2
       brackets:
-        - - (
-          - )
-        - - "["
-          - "]"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       surroundingPairs:
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - bovex
   - id: c
@@ -946,20 +931,11 @@ filetypes:
         unit: "  "
         tabSize: 2
       brackets:
-        - - (
-          - )
-        - - "{"
-          - "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       autoClosingPairs:
-        - open: (
-          close: )
-        - open: "{"
-          close: "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       surroundingPairs:
-        - open: (
-          close: )
-        - open: "{"
-          close: "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - cabal
   - id: caddyfile
@@ -1698,7 +1674,7 @@ filetypes:
       autoClosingPairs: *a27
       surroundingPairs: *a27
       comments:
-        not_applicable: CSV has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - csv
   - id: cue
@@ -2557,7 +2533,7 @@ filetypes:
         unit: "    "
         tabSize: 4
       comments:
-        not_applicable: An EDoc overview file, which is documentation markup, has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - edoc
   - id: eex
@@ -3345,7 +3321,7 @@ filetypes:
       autoClosingPairs: *a27
       surroundingPairs: *a27
       comments:
-        not_applicable: Gemtext has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - gemini
       - gemtext
@@ -4628,10 +4604,7 @@ filetypes:
         unit: "    "
         tabSize: 4
       comments:
-        lineComment: //
-        blockComment:
-          - /*
-          - "*/"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - hdl
   - id: heex
@@ -4967,9 +4940,6 @@ filetypes:
         - open: "{"
           close: "}"
       surroundingPairs: *a89
-      indent:
-        unit: "    "
-        tabSize: 4
     fence_names:
       - hyprlang
   - id: idris
@@ -5615,7 +5585,7 @@ filetypes:
           close: )
       surroundingPairs: *a96
       comments:
-        not_applicable: A Jujutsu revset expression has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - jjrevset
   - id: jjtemplate
@@ -5635,7 +5605,7 @@ filetypes:
           close: )
       surroundingPairs: *a97
       comments:
-        not_applicable: A Jujutsu template expression has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - jjtemplate
   - id: jq
@@ -5846,7 +5816,7 @@ filetypes:
         unit: "  "
         tabSize: 2
       comments:
-        not_applicable: JSON-LD is JSON, and JSON has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - json-ld
       - jsonld
@@ -6311,9 +6281,6 @@ filetypes:
       surroundingPairs: *a107
       comments:
         lineComment: "#"
-      indent:
-        unit: "\t"
-        tabSize: 8
     fence_names:
       - kconfig
   - id: kdl
@@ -6337,9 +6304,6 @@ filetypes:
         - open: "{"
           close: "}"
       surroundingPairs: *a108
-      indent:
-        unit: "    "
-        tabSize: 4
     fence_names:
       - kdl
   - id: klog
@@ -6364,7 +6328,7 @@ filetypes:
         unit: "    "
         tabSize: 4
       comments:
-        not_applicable: A klog file has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - klog
   - id: koka
@@ -7016,7 +6980,7 @@ filetypes:
           close: "}"
       surroundingPairs: *a116
       comments:
-        not_applicable: A log file has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - log
   - id: lpf
@@ -7164,7 +7128,7 @@ filetypes:
       autoClosingPairs: *a27
       surroundingPairs: *a27
       comments:
-        not_applicable: An RFC 5322 message has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - mail
   - id: make
@@ -7520,26 +7484,11 @@ filetypes:
         unit: "  "
         tabSize: 2
       brackets:
-        - - (
-          - )
-        - - "["
-          - "]"
-        - - "{"
-          - "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       autoClosingPairs:
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       surroundingPairs:
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - mint
   - id: miseconfig
@@ -8427,7 +8376,7 @@ filetypes:
       autoClosingPairs: *a27
       surroundingPairs: *a27
       comments:
-        not_applicable: /etc/passwd has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - passwd
   - id: pem
@@ -8445,7 +8394,7 @@ filetypes:
       autoClosingPairs: *a27
       surroundingPairs: *a27
       comments:
-        not_applicable: A PEM file has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - pem
   - id: penrose
@@ -8790,8 +8739,6 @@ filetypes:
       surroundingPairs: *a142
       comments:
         lineComment: "#"
-      indent:
-        not_applicable: A pip requirements file is a flat list of lines with no nesting
     fence_names:
       - pip-requirements
   - id: pkgbuild
@@ -8825,9 +8772,6 @@ filetypes:
         - open: "{"
           close: "}"
       surroundingPairs: *a143
-      indent:
-        unit: "  "
-        tabSize: 2
     fence_names:
       - pkgbuild
   - id: pkl
@@ -8896,8 +8840,6 @@ filetypes:
         sha256: 993aa7077dbffa1a586f8439b4615b70bfe668f23618e3545eb8af08aa5a57d1
     grammar: pod
     configuration:
-      comments:
-        not_applicable: POD is documentation markup and defines no comment syntax
       brackets:
         - - <
           - ">"
@@ -8907,8 +8849,8 @@ filetypes:
       surroundingPairs:
         - open: <
           close: ">"
-      indent:
-        not_applicable: POD has no nested block structure, a verbatim paragraph is any text that starts with whitespace
+      comments:
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - pod
   - id: ponylang
@@ -9142,8 +9084,6 @@ filetypes:
           close: '"'
         - open: "'"
           close: "'"
-      indent:
-        not_applicable: A properties file is a flat list of key and value lines with no nesting
     fence_names:
       - properties
   - id: protobuf
@@ -9638,13 +9578,13 @@ filetypes:
         unit: "        "
         tabSize: 8
       comments:
-        not_applicable: A qmv rename list has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       brackets:
-        not_applicable: A qmv rename list holds file names with no bracket syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       autoClosingPairs:
-        not_applicable: A qmv rename list holds file names with no bracket syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       surroundingPairs:
-        not_applicable: A qmv rename list holds file names with no bracket syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - qmv
   - id: quarto
@@ -9675,22 +9615,16 @@ filetypes:
           - "]"
         - - (
           - )
-        - - "{"
-          - "}"
       autoClosingPairs:
         - open: "["
           close: "]"
         - open: (
           close: )
-        - open: "{"
-          close: "}"
       surroundingPairs:
         - open: "["
           close: "]"
         - open: (
           close: )
-        - open: "{"
-          close: "}"
     fence_names:
       - qmd
       - quarto
@@ -9883,8 +9817,6 @@ filetypes:
         blockComment:
           - (?#
           - )
-      indent:
-        not_applicable: A regular expression has no block structure to indent
     fence_names:
       - regex
   - id: rego
@@ -10009,26 +9941,11 @@ filetypes:
         unit: "  "
         tabSize: 2
       brackets:
-        - - "["
-          - "]"
-        - - (
-          - )
-        - - "{"
-          - "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       autoClosingPairs:
-        - open: "["
-          close: "]"
-        - open: (
-          close: )
-        - open: "{"
-          close: "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       surroundingPairs:
-        - open: "["
-          close: "]"
-        - open: (
-          close: )
-        - open: "{"
-          close: "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - rmarkdown
       - rmd
@@ -10055,33 +9972,15 @@ filetypes:
       brackets:
         - - ${
           - "}"
-        - - "@{"
-          - "}"
-        - - "&{"
-          - "}"
-        - - "%{"
-          - "}"
         - - "["
           - "]"
       autoClosingPairs:
         - open: ${
           close: "}"
-        - open: "@{"
-          close: "}"
-        - open: "&{"
-          close: "}"
-        - open: "%{"
-          close: "}"
         - open: "["
           close: "]"
       surroundingPairs:
         - open: ${
-          close: "}"
-        - open: "@{"
-          close: "}"
-        - open: "&{"
-          close: "}"
-        - open: "%{"
           close: "}"
         - open: "["
           close: "]"
@@ -10664,7 +10563,7 @@ filetypes:
         unit: "  "
         tabSize: 2
       comments:
-        not_applicable: SGF has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - sgf
   - id: shellcheckrc
@@ -10991,26 +10890,11 @@ filetypes:
         unit: "  "
         tabSize: 4
       brackets:
-        - - "{"
-          - "}"
-        - - (
-          - )
-        - - "["
-          - "]"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       autoClosingPairs:
-        - open: "{"
-          close: "}"
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       surroundingPairs:
-        - open: "{"
-          close: "}"
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - sourcemod
       - sourcepawn
@@ -11252,7 +11136,7 @@ filetypes:
           close: "]"
       surroundingPairs: *a176
       comments:
-        not_applicable: strace output has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - strace
   - id: strictdoc
@@ -11766,9 +11650,6 @@ filetypes:
         - open: "{"
           close: "}"
       surroundingPairs: *a186
-      indent:
-        unit: "   "
-        tabSize: 3
     fence_names:
       - teal
   - id: templ
@@ -12031,7 +11912,7 @@ filetypes:
       autoClosingPairs: *a27
       surroundingPairs: *a27
       comments:
-        not_applicable: todo.txt has no comment syntax
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - todotxt
   - id: tolk
@@ -13087,32 +12968,11 @@ filetypes:
         unit: "  "
         tabSize: 2
       brackets:
-        - - <
-          - ">"
-        - - (
-          - )
-        - - "["
-          - "]"
-        - - "{"
-          - "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       autoClosingPairs:
-        - open: <
-          close: ">"
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
       surroundingPairs:
-        - open: <
-          close: ">"
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - webc
   - id: werk
@@ -13378,7 +13238,7 @@ filetypes:
         unit: "    "
         tabSize: 4
       comments:
-        not_applicable: "[x]it! has no comment syntax"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - xit
   - id: xml
@@ -13574,7 +13434,7 @@ filetypes:
         unit: "  "
         tabSize: 2
       comments:
-        lineComment: "##"
+        unavailable: no upstream source states it and no quoted evidence supports a hand written value
     fence_names:
       - xwiki
   - id: yaml
