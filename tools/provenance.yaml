@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 sources:
   mason:
     repo: mason-org/mason-registry
@@ -21,9 +21,18 @@ sources:
   schemastore:
     repo: SchemaStore/schemastore
     sha: 9a94e1924a56546ef6e574467672d6be5a25f2b0
+  nonels:
+    repo: nvimtools/none-ls.nvim
+    sha: 838f6f9df491bf0d3e5afc91866a052ed5d6e680
   linguist:
     repo: github-linguist/linguist
     sha: f6e9adfc7240b5b1f098bc9d4722cb6b3b210049
+  vscode:
+    repo: microsoft/vscode
+    sha: 47cf821645b79f626aa7f519555ab69ca0d4dc89
+  nvimts:
+    repo: nvim-treesitter/nvim-treesitter
+    sha: 194492ac65136f5ad94e1815624cc8c2c59851c1
 entries:
   server:
     jedi:
@@ -467,7 +476,1786 @@ entries:
       active_env: exception:python-environment
       executable: exception:python-environment
   filetype:
-    vue:
-      embeds: exception:vue-embeds
+    rust:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    sway:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    toml:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    awk:
+      configuration.comments: helix
+      configuration.indent: helix
+    protobuf:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    textproto:
+      configuration.comments: helix
+      configuration.indent: helix
+    eiffel:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    elixir:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    fennel:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    fish:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    flatbuffers:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    mint:
+      configuration.comments: helix
+      configuration.indent: helix
+    mojo:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    janet:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    json:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    jsonc:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    json-ld:
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+      configuration.comments: exception:json-ld-configuration
+    json5:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    c:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    cpp:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    crystal:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    c-sharp:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+      configuration.onEnterRules: vscode
+    c3:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    cel:
+      configuration.comments: helix
+      configuration.indent: helix
+    spicedb:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    go:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    gomod:
+      configuration.comments: helix
+      configuration.indent: helix
+    gotmpl:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    gowork:
+      configuration.comments: helix
+      configuration.indent: helix
+    javascript:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    jsx:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    typescript:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    typespec:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    tsx:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    css:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+    scss:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    less:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    html:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    python:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+      configuration.onEnterRules: vscode
+    nickel:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    nix:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ruby:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.indentationRules: vscode
+    rshtml:
+      configuration.indent: helix
+    bash:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+    php:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+      configuration.onEnterRules: vscode
+    blade:
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    twig:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    latex:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+    bibtex:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    lean:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    lpf:
+      configuration.comments: helix
+    julia:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+    java:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+      configuration.onEnterRules: vscode
+    smali:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ledger:
+      configuration.comments: helix
+      configuration.indent: helix
+    beancount:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:beancount-configuration
+      configuration.autoClosingPairs: exception:beancount-configuration
+      configuration.surroundingPairs: exception:beancount-configuration
+    ocaml:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ocaml-interface:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    dune:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    lua:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.indentationRules: vscode
+    teal:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: exception:teal-configuration
     svelte:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
       embeds: exception:svelte-embeds
+    vue:
+      configuration.comments: helix
+      configuration.indent: helix
+      embeds: exception:vue-embeds
+    yaml:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+    nestedtext:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    haskell:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    haskell-persistent:
+      configuration.comments: helix
+      configuration.indent: helix
+    haskell-literate:
+      configuration.comments: helix
+      configuration.indent: helix
+    purescript:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    zig:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    picat:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    prolog:
+      configuration.comments: helix
+    tsq:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    cmake:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    make:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+    glsl:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    penrose:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    perl:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+    embedded-perl:
+      configuration.comments: helix
+      configuration.indent: helix
+    racket:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    common-lisp:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    wesl:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    wgsl:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    llvm:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    llvm-mir-yaml:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    tablegen:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    markdown:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+    djot:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    dart:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+    scala:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    dockerfile:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.indentationRules: vscode
+    docker-compose:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+      configuration.indentationRules: vscode
+    git-commit:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+    git-notes:
+      configuration.comments: helix
+      configuration.indent: helix
+    github-action:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    diff:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+    git-rebase:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+    regex:
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.comments: exception:regex-configuration
+      configuration.indent: exception:regex-configuration
+    git-config:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    git-attributes:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    git-ignore:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    graphql:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    elm:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    iex:
+      configuration.comments: helix
+    rescript:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    erlang:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    kotlin:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    hcl:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    tfvars:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    org:
+      configuration.indent: helix
+    solidity:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    gleam:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    quarto:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:quarto-configuration
+      configuration.autoClosingPairs: exception:quarto-configuration
+      configuration.surroundingPairs: exception:quarto-configuration
+    ron:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    robot:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:robot-configuration
+      configuration.autoClosingPairs: exception:robot-configuration
+      configuration.surroundingPairs: exception:robot-configuration
+    r:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+    rmarkdown:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:rmarkdown-configuration
+      configuration.autoClosingPairs: exception:rmarkdown-configuration
+      configuration.surroundingPairs: exception:rmarkdown-configuration
+    swift:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.onEnterRules: vscode
+    erb:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:erb-configuration
+      configuration.autoClosingPairs: exception:erb-configuration
+      configuration.surroundingPairs: exception:erb-configuration
+    ejs:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:ejs-configuration
+      configuration.autoClosingPairs: exception:ejs-configuration
+      configuration.surroundingPairs: exception:ejs-configuration
+    eex:
+      configuration.comments: helix
+      configuration.indent: helix
+    heex:
+      configuration.comments: helix
+      configuration.indent: helix
+    sql:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+    gdscript:
+      configuration.comments: helix
+      configuration.indent: helix
+    godot-resource:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    nu:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    vala:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    hare:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    devicetree:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    cairo:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    cpon:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    odin:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    meson:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ssh_client_config:
+      configuration.comments: helix
+    scheme:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    v:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    verilog:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    systemverilog:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:systemverilog-configuration
+      configuration.autoClosingPairs: exception:systemverilog-configuration
+      configuration.surroundingPairs: exception:systemverilog-configuration
+    edoc:
+      configuration.indent: helix
+    jsdoc:
+      configuration.indent: helix
+      configuration.comments: exception:jsdoc-configuration
+      configuration.brackets: exception:jsdoc-configuration
+      configuration.autoClosingPairs: exception:jsdoc-configuration
+      configuration.surroundingPairs: exception:jsdoc-configuration
+    openscad:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    prisma:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    clojure:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+    starlark:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    elvish:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    idris:
+      configuration.comments: helix
+      configuration.indent: helix
+    fortran:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ungrammar:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    dot:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    cue:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    slang:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    slint:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    task:
+      configuration.comments: helix
+      configuration.indent: helix
+    xit:
+      configuration.indent: helix
+    esdl:
+      configuration.comments: helix
+      configuration.indent: helix
+    pascal:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    sml:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+    jsonnet:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ada:
+      configuration.comments: helix
+      configuration.indent: helix
+    astro:
+      configuration.comments: helix
+      configuration.indent: helix
+    bass:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    wat:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    wast:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    d:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    vhs:
+      configuration.comments: helix
+      configuration.indent: helix
+    kdl:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: exception:kdl-configuration
+    xml:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.wordPattern: vscode
+      configuration.folding: vscode
+    dtd:
+      configuration.comments: helix
+      configuration.autoClosingPairs: helix
+      configuration.indent: helix
+      configuration.brackets: exception:dtd-configuration
+      configuration.surroundingPairs: exception:dtd-configuration
+    wit:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    env:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    systemd:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    ini:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+    inko:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    bicep:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    qml:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    mermaid:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    matlab:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ponylang:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    dhall:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    sage:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    msbuild:
+      configuration.comments: helix
+      configuration.autoClosingPairs: helix
+      configuration.indent: helix
+      configuration.brackets: exception:msbuild-configuration
+      configuration.surroundingPairs: exception:msbuild-configuration
+    hosts:
+      configuration.comments: helix
+    uxntal:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+    yuck:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    prql:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    po:
+      configuration.comments: helix
+    nasm:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    gas:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    rst:
+      configuration.comments: helix
+    capnp:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    smithy:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    hdl:
+      configuration.indent: helix
+    vhdl:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    rego:
+      configuration.comments: helix
+    nim:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    cabal:
+      configuration.comments: helix
+      configuration.indent: helix
+    hurl:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:hurl-configuration
+      configuration.autoClosingPairs: exception:hurl-configuration
+      configuration.surroundingPairs: exception:hurl-configuration
+    markdoc:
+      configuration.comments: helix
+    opencl:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    just:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    gn:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    blueprint:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    forth:
+      configuration.comments: helix
+      configuration.indent: helix
+    fsharp:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+    t32:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    webc:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:webc-configuration
+      configuration.autoClosingPairs: exception:webc-configuration
+      configuration.surroundingPairs: exception:webc-configuration
+    typst:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    nunjucks:
+      configuration.comments: helix
+      configuration.indent: helix
+    jinja:
+      configuration.comments: helix
+      configuration.indent: helix
+    jjconfig:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    jjdescription:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:jjdescription-configuration
+      configuration.autoClosingPairs: exception:jjdescription-configuration
+      configuration.surroundingPairs: exception:jjdescription-configuration
+    jjrevset:
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    jjtemplate:
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    miseconfig:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    jq:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    wren:
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    unison:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    agda:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    templ:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    dbml:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    bitbake:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    hoon:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    hocon:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    koka:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    tolk:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    tact:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    pkl:
+      configuration.comments: helix
+      configuration.indent: helix
+    groovy:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.onEnterRules: vscode
+    fidl:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    powershell:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+    ld:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    hy:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    hyprlang:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: exception:hyprlang-configuration
+    tcl:
+      configuration.comments: helix
+      configuration.indent: helix
+    supercollider:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    rpmspec:
+      configuration.comments: helix
+    pkgbuild:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: exception:pkgbuild-configuration
+    helm:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    glimmer:
+      configuration.comments: helix
+      configuration.autoClosingPairs: helix
+    ohm:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    earthfile:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    adl:
+      configuration.comments: helix
+      configuration.autoClosingPairs: helix
+      configuration.indent: helix
+    ldif:
+      configuration.comments: helix
+    xtc:
+      configuration.comments: helix
+    move:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    pest:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    elisp:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+    gjs:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    gts:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    gherkin:
+      configuration.comments: helix
+      configuration.indent: helix
+    thrift:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    circom:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    snakemake:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    cylc:
+      configuration.comments: helix
+      configuration.indent: helix
+    quint:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    spade:
+      configuration.comments: helix
+      configuration.autoClosingPairs: helix
+      configuration.indent: helix
+    amber:
+      configuration.comments: helix
+      configuration.indent: helix
+    koto:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    gpr:
+      configuration.comments: helix
+      configuration.indent: helix
+    vento:
+      configuration.comments: helix
+      configuration.indent: helix
+    nginx:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    codeql:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    gren:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ghostty:
+      configuration.comments: helix
+      configuration.indent: helix
+    tera:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    fga:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    yara:
+      configuration.comments: helix
+      configuration.indent: helix
+    ink:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    sourcepawn:
+      configuration.comments: helix
+      configuration.indent: helix
+      configuration.brackets: exception:sourcepawn-configuration
+      configuration.autoClosingPairs: exception:sourcepawn-configuration
+      configuration.surroundingPairs: exception:sourcepawn-configuration
+    vim:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    tlaplus:
+      configuration.comments: helix
+      configuration.indent: helix
+    werk:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    debian:
+      configuration.comments: helix
+    pug:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+    dunstrc:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    clarity:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    alloy:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    luau:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    caddyfile:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    properties:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: exception:properties-configuration
+    robots.txt:
+      configuration.comments: helix
+    pip-requirements:
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.comments: exception:pip-requirements-configuration
+      configuration.indent: exception:pip-requirements-configuration
+    kconfig:
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.comments: exception:kconfig-configuration
+      configuration.indent: exception:kconfig-configuration
+    doxyfile:
+      configuration.comments: helix
+      configuration.indent: helix
+    cross-config:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    git-cliff-config:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    cython:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    shellcheckrc:
+      configuration.comments: helix
+    strictdoc:
+      configuration.comments: helix
+    docker-bake:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    gitlab-ci:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    wikitext:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    slisp:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    nearley:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    kcl:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    bovex:
+      configuration.comments: helix
+      configuration.autoClosingPairs: helix
+      configuration.indent: helix
+    haxe:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    basic:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    freebasic:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    scfg:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+    sgf:
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ripple:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    woodpecker-ci:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    chuck:
+      configuration.comments: helix
+      configuration.indent: helix
+    qmv:
+      configuration.indent: helix
+    klog:
+      configuration.autoClosingPairs: helix
+      configuration.indent: helix
+    styx:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    tilt:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    gnuplot:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ebnf:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    drools:
+      configuration.comments: helix
+    proverif:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    ptx:
+      configuration.comments: helix
+      configuration.indent: helix
+    tql:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    moonbit:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    concerto:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    puppet:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    p:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    xwiki:
+      configuration.indent: helix
+    varlink:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: highlights
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    metamath:
+      configuration.comments: helix
+      configuration.brackets: highlights
+      configuration.autoClosingPairs: helix
+      configuration.surroundingPairs: highlights
+      configuration.indent: helix
+    batch:
+      configuration.comments: vscode
+      configuration.brackets: vscode
+      configuration.autoClosingPairs: vscode
+      configuration.surroundingPairs: vscode
+      configuration.indent: helix
+      configuration.folding: vscode
+    pod:
+      configuration.comments: exception:pod-configuration
+      configuration.brackets: exception:pod-configuration
+      configuration.autoClosingPairs: exception:pod-configuration
+      configuration.surroundingPairs: exception:pod-configuration
+      configuration.indent: exception:pod-configuration

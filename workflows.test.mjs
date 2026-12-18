@@ -30,16 +30,41 @@ test("validate and track resolve urls against the same branch", () => {
   assert.equal(validate.env.REGISTRY_REF, track.env.REGISTRY_REF);
 });
 
-test("the grammar build runs upstream code with a read only token and the release job never builds", () => {
+test("one workflow builds and publishes the grammars, on a push and by hand, never from a pull request", () => {
   const workflow = load("grammars.yml");
-  const { build, publish } = workflow.jobs;
+  assert.deepEqual(Object.keys(workflow.on).sort(), ["push", "workflow_dispatch"]);
+  assert.deepEqual(workflow.on.push.branches, ["develop", "main"]);
+  assert.deepEqual(workflow.concurrency, { group: "grammars", "cancel-in-progress": false });
+  for (const other of readdirSync(folder).filter((file) => /\.ya?ml$/.test(file) && file !== "grammars.yml")) {
+    assert.ok(!/registry\.mjs (build|record)|gh release create "\$tag" dist\/grammars/.test(readFileSync(`${folder}${other}`, "utf8")), `${other} builds or publishes grammars`);
+  }
+});
+
+test("the grammar build runs upstream code with a read only token and the publish job never builds", () => {
+  const workflow = load("grammars.yml");
+  const { plan, build, publish } = workflow.jobs;
   assert.deepEqual(workflow.permissions, { contents: "read" });
   assert.equal(build.permissions, undefined, "the build job keeps the read only default");
-  assert.ok(!JSON.stringify(build).includes("REGISTRY_BUMP_TOKEN"));
+  assert.ok(!JSON.stringify(build).includes("REGISTRY_BUMP_TOKEN") && !JSON.stringify(build).includes("secrets."));
   assert.ok(!build.steps.some((step) => /gh release/.test(step.run ?? "")));
-  assert.ok(!publish.steps.some((step) => step.run === "node registry.mjs build"));
+  assert.ok(!publish.steps.some((step) => /registry\.mjs build/.test(step.run ?? "")));
+  assert.equal(plan.if, "github.ref == 'refs/heads/develop'");
+  assert.match(plan.steps.find((step) => step.id === "plan").run, /registry\.mjs plan 16/);
+  assert.equal(build.strategy["fail-fast"], false);
+  assert.match(build.strategy.matrix.include, /fromJSON\(needs\.plan\.outputs\.shards\)/);
+  assert.deepEqual(publish.needs, ["plan", "build"], "publish waits for every shard");
   const install = build.steps.find((step) => /sha256sum -c/.test(step.run ?? "")).run;
   assert.equal((install.match(/sha256sum -c/g) ?? []).length, 2, "both the CLI and the wasi-sdk are checked against a pinned digest");
+});
+
+test("a push to main verifies the ledger against the assets built on develop and promotes them, and never builds", () => {
+  const { verify, promote, plan, build, publish } = load("grammars.yml").jobs;
+  assert.equal(verify.if, "github.ref == 'refs/heads/main'");
+  assert.ok(verify.steps.some((step) => /registry\.mjs verify-built/.test(step.run ?? "")));
+  assert.equal(promote.needs, "verify");
+  assert.deepEqual(promote.permissions, { contents: "write" });
+  assert.ok(!promote.steps.some((step) => step.uses?.startsWith("actions/checkout@")), "the write token never runs repository code");
+  for (const job of [plan, build, publish]) assert.ok(JSON.stringify(job).includes("develop") && !JSON.stringify(job).includes("ref: main"), "building and publishing read develop only");
 });
 
 test("the nightly track needs no grammar build toolchain", () => {

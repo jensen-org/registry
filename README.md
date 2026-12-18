@@ -17,7 +17,7 @@ There are eleven folders. Each holds its entries, the assets generated from them
 |---|---|---|---|
 | `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `exceptions.yaml` (the one hand data file, every entry justified and checked) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
 | `clients/` | `<id>.yaml`: how to install a package of one type, or launch a binary through one runtime | | `schema.json`, `validate.mjs` |
-| `grammars/` | `sources.yaml`: the grammars `track` resolved from upstream releases and the parser lists it read | `grammars.yaml` and `buildable.yaml` (generated), `queries/` | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `hosts.mjs`, `upstream.mjs`, `buildable.mjs`, `build.mjs`, `built.mjs`, `generate.mjs`, `validate.mjs` |
+| `grammars/` | `sources.yaml`: the grammars `track` resolved from upstream releases and the parser lists it read | `grammars.yaml` and `buildable.yaml` (generated), `queries/` | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `hosts.mjs`, `upstream.mjs`, `pins.mjs`, `build.mjs`, `built.mjs`, `generate.mjs`, `validate.mjs` |
 | `skills/` | `<id>.yaml`: the repo, path and ref a skill tracks | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `agents/` | `<id>.yaml`: a preset agent, its prompt, its wake rule (`ask` or `diff`) and the skills it relies on | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `runtimes/` | `<id>.yaml`: an agent runtime Jensen can drive, its program, its ACP adapter and how it takes an MCP server | | `schema.json`, `track.mjs`, `validate.mjs` |
@@ -75,7 +75,7 @@ Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`R
 
 Only `exceptions.yaml`, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
 at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime and no download of any
-tool, and writes generic YAML. Every file has `schema_version: 3`, an `upstream` block naming the pin it
+tool, and writes generic YAML. Every file has `schema_version: 4`, an `upstream` block naming the pin it
 was generated from (`source: hand maintained in registry` for the two hand written catalogs), and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
 order, so `node registry.mjs validate --online` regenerates everything from the pins and requires the
 same bytes.
@@ -110,6 +110,8 @@ Besides the Mason packages, `tools/upstreams.yaml` can follow a GitHub release (
 
 All four are optional and say nothing a client may not ignore.
 
+- `filetypes[].configuration`: the editing behaviour of a language with VS Code field names (`comments`, `brackets`, `autoClosingPairs`, `surroundingPairs`, `indent`, `wordPattern`, `folding`, `indentationRules`, `onEnterRules`). Each field comes from the first source that states it: VS Code's built in `language-configuration.json` files (MIT, pinned in `upstreams.yaml`), then Helix, then, for brackets and pairs, the tokens the grammar's own highlights query captures as `@punctuation.bracket`, paired by the Unicode Bidi_Paired_Bracket property. `comments` joins the line and block comment from different sources. `provenance.yaml` names the source of each field and `track` prints every disagreement between VS Code and Helix. A field stated by hand sits in `exceptions.yaml`, and `{not_applicable: reason}` says a language has none by nature. `validate` fails when a language with a catalog grammar lacks `comments`, `brackets`, `autoClosingPairs`, `surroundingPairs` or `indent`.
+- `filetypes[].fence_names`: every lowercase name a Markdown fence may use for the language (id, `language_id`, aliases and the Linguist names joined to it). A language's own id always wins over an alias of another language, and a name two languages claim fails the run.
 - `filetypes[].markers`: a list of exact file names (no globs, no paths, never empty), derived from the language
   entry. A language counts in a project only when one of them exists at any
   depth, so a stray `.rb` file in a repository without a `Gemfile` does not bring Ruby tooling. A
@@ -235,10 +237,12 @@ through its own raw and archive addresses (`hosts.mjs`). Every catalog grammar e
   `github-attestation` (a Sigstore attestation verified by `integrity.mjs`), `upstream-checksum` (a checksum
   file of the release) or `jensen-computed` (nothing upstream published one, so the registry hashed the
   download and says so in a `computed` block). `validate --online` repeats every check.
-- Source only: `grammars/buildable.yaml` pins the repository at a commit (`source.repo`, `source.revision`,
-  `source.location`, `source.generate`) with its queries as raw urls at that commit. The grammars workflow
-  builds these with `tree-sitter build --wasm` from the pinned commit, publishes the wasm as a release asset of
-  this registry and records it in `grammars/built.yaml`. The entry then moves to `grammars.yaml` with
+- Source only: `grammars/pins.yaml` pins the repository at a commit (`source.repo`, `source.revision`,
+  `source.location`, `source.generate`) with its queries as raw urls at that commit. It is an input of the CI
+  and never ships in a bundle. The one `grammars` workflow builds these on a push to `develop` (or by hand) with
+  `tree-sitter build --wasm` from the pinned commit in 16 shards, publishes the wasm as a pre-release asset of
+  this registry and records it in `grammars/built.yaml`. A push to `main` builds nothing: it verifies every
+  ledger digest against the assets built on `develop` and marks those releases stable. The entry then moves to `grammars.yaml` with
   `provenance: jensen-built`, a `built` block (source, CLI version, wasi-sdk version) and the digest GitHub
   publishes for the registry asset. The tree-sitter ABI of every wasm is recorded and must lie in the range the
   runtime loads.
@@ -248,7 +252,7 @@ repository tags and `tree-sitter.json` carry the same facts. See `specs/language
 
 ### Queries
 
-Jensen's code index reads up to five queries per grammar: `tags` and `locals` (symbols), `imports` (the import
+Jensen reads up to eight queries per grammar: `tags` and `locals` (symbols), `imports` (the import
 graph), `metrics` (complexity) and `injections` (embedded languages). Nothing is written per language. A
 query is the one the grammar's upstream repository publishes at the pinned commit, or else one
 generated from the grammar's own `src/node-types.json`:
@@ -259,6 +263,8 @@ generated from the grammar's own `src/node-types.json`:
   node's `parameters` field, `if`, `case`, `catch` and `ternary` like nodes are `@branch`, `for`, `while` and `loop`
   like nodes are `@loop`, a node whose `operator` field holds `&&`, `||`, `and` or `or` is `@boolean`, and
   branches, loops, `try`, `switch`, `match` and `with` are `@nesting`.
+
+`highlights`, `indents` and `folds` are hosted copies of one vendor each, taken from a pinned tree with `; inherits:` parents written first: `highlights` and `indents` from Helix, `folds` from nvim-treesitter (`tools/upstreams.yaml` pins both). The entry carries a `vendor` block (repo, revision, paths). `track` prints the highlights capture names that no Helix scope documents.
 
 `locals` and `injections` come from upstream only. A generated file starts with the line `; generated from
 node-types.json by registry.mjs` and its entry carries `generated: true`. A grammar whose repository ships no

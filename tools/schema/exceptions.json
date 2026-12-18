@@ -10,7 +10,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": 3
+      "const": 4
     },
     "max_entries": {
       "type": "integer",
@@ -156,6 +156,9 @@
       "properties": {
         "embeds": {
           "$ref": "filetypes.json#/$defs/embeds"
+        },
+        "configuration": {
+          "$ref": "filetypes.json#/$defs/configuration"
         }
       }
     },

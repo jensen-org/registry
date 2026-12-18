@@ -59,6 +59,15 @@ export function applyExceptions(tables, exceptions, kinds) {
       const parsed = entry.parser !== undefined;
       const replaces = (field) => table === "linter" && set.parser !== undefined && !parsed && OUTPUT_GROUP.has(field);
       for (const [field, value] of Object.entries(set)) {
+        if (field === "configuration" && table === "language") {
+          entry.configuration = { ...entry.configuration };
+          for (const [part, fact] of Object.entries(value)) {
+            if (entry.configuration[part] !== undefined) problems.push(`${label} sets configuration.${part} of ${entry.id}, which upstream now carries, remove the field or the entry`);
+            else entry.configuration[part] = structuredClone(fact);
+            note(table, entry.id, `configuration.${part}`, id);
+          }
+          continue;
+        }
         if (field === "config" && entry.config !== undefined) mergeConfig(entry, value, label, problems);
         else if (entry[field] !== undefined && !replaces(field)) problems.push(`${label} sets ${field} of ${table} ${entry.id}, which upstream now carries, remove the field or the entry`);
         else entry[field] = structuredClone(value);
@@ -96,6 +105,13 @@ function outputProblems({ id, target, set, exclude }, { tables, provenance }, la
   const problems = [];
   for (const { table, entry } of hits) {
     for (const [field, value] of Object.entries(set)) {
+      if (field === "configuration" && table === "language") {
+        for (const [part, fact] of Object.entries(value)) {
+          if (!same(entry.configuration?.[part], fact)) problems.push(`${label} sets configuration.${part} of ${entry.id}, but the output differs, run npm run track`);
+          if (provenance.filetype?.[entry.id]?.[`configuration.${part}`] !== source(id)) problems.push(`${label} sets configuration.${part} of ${entry.id} without the provenance tag ${source(id)}`);
+        }
+        continue;
+      }
       if (!holds(entry[field], value, field)) problems.push(`${label} sets ${field} of ${entry.id}, but the output differs, run npm run track`);
       if (provenance[PROVENANCE_KIND[table] ?? table]?.[entry.id]?.[field] !== source(id)) problems.push(`${label} sets ${field} of ${entry.id} without the provenance tag ${source(id)}`);
     }

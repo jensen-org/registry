@@ -3,11 +3,13 @@
 import { existsSync } from "node:fs";
 import pMap from "p-map";
 import { join } from "node:path";
-import { BUILDABLE_FILE, trackBuildable } from "./buildable.mjs";
+import { PINS_FILE, trackPins } from "./pins.mjs";
 import { BUILT_FILE, builtEntry, loadLedger, recordFor } from "./built.mjs";
 import { SOURCES_FILE, loadCatalog } from "./discover.mjs";
 import { latestParsersPin, refreshSources, requireCatalog } from "./refresh.mjs";
 import { collectQueries, composeQueries, pruneQueries } from "./queries.mjs";
+import { scopesOf, vendorEntries } from "./vendor.mjs";
+import { repoFiles } from "../tools/sources/fetch.mjs";
 import { ROOT, SCHEMA_VERSION, dump, readYaml, schemaHeader, writeText } from "../lib.mjs";
 
 export const GRAMMARS_FILE = "grammars/grammars.yaml";
@@ -22,7 +24,7 @@ export function installableEntry(grammar, queries) {
 async function installableQueries({ sources, previous, gaps }) {
   const done = new Map();
   const own = new Map(
-    await pMap(sources.grammars, async (grammar) => [grammar.id, await collectQueries({ grammar, source: sourceOf(grammar), previous: previous.get(grammar.id)?.queries, gaps })], { concurrency: 8 }),
+    await pMap(sources.grammars, async (grammar) => [grammar.id, await collectQueries({ grammar, source: sourceOf(grammar), previous: previous.get(grammar.id)?.queries?.filter((query) => !query.vendor), gaps })], { concurrency: 8 }),
   );
   const ordered = [...sources.grammars].sort((a, b) => (a.inherit_queries ? 1 : 0) - (b.inherit_queries ? 1 : 0));
   for (const grammar of ordered) {
@@ -47,15 +49,19 @@ export async function trackGrammars() {
   writeText(SOURCES_FILE, dump(sources));
   const previous = new Map(existsSync(join(ROOT, GRAMMARS_FILE)) ? (readYaml(GRAMMARS_FILE).grammars ?? []).map((entry) => [entry.id, entry]) : []);
   const queries = await installableQueries({ sources, previous, gaps });
-  const entries = sources.grammars.map((grammar) => installableEntry(grammar, queries.get(grammar.id)));
-  const sourceOnly = await trackBuildable({ catalog, installed: entries, gaps });
+  const upstream = readYaml("tools/upstreams.yaml").sources;
+  const trees = { helix: await repoFiles(upstream.helix.repo, upstream.helix.sha), nvimts: await repoFiles(upstream.nvimts.repo, upstream.nvimts.sha) };
+  const vendor = { filetypes: filetypes.filetypes, trees, pins: upstream, scopes: scopesOf(trees.helix), gaps, report: { counts: {}, captures: {} } };
+  const entries = sources.grammars.map((grammar) => installableEntry(grammar, [...queries.get(grammar.id), ...vendorEntries({ grammar, ...vendor })]));
+  const unfinished = await trackPins({ catalog, installed: entries, gaps });
+  const sourceOnly = unfinished.map((entry) => ({ ...entry, queries: [...entry.queries, ...vendorEntries({ grammar: entry, ...vendor })] }));
   const ledger = loadLedger();
   writeText(BUILT_FILE, schemaHeader("grammars", "builtFile") + dump({ schema_version: SCHEMA_VERSION, grammars: ledger }));
   const built = sourceOnly.filter((entry) => recordFor(ledger, entry)).map((entry) => builtEntry(recordFor(ledger, entry), entry));
-  const buildable = sourceOnly.filter((entry) => !recordFor(ledger, entry));
+  const pins = sourceOnly;
   const installable = [...entries, ...built].sort((a, b) => (a.id < b.id ? -1 : 1));
   writeText(GRAMMARS_FILE, schemaHeader("grammars", "installableFile") + dump({ schema_version: SCHEMA_VERSION, grammars: installable }));
-  writeText(BUILDABLE_FILE, schemaHeader("grammars", "buildableFile") + dump({ schema_version: SCHEMA_VERSION, grammars: buildable }));
-  pruneQueries([...installable, ...buildable]);
-  return { entries: installable, buildable, gaps: [...new Set(gaps)].sort() };
+  writeText(PINS_FILE, schemaHeader("grammars", "pinsFile") + dump({ schema_version: SCHEMA_VERSION, grammars: pins }));
+  pruneQueries([...installable, ...pins]);
+  return { entries: installable, pins, gaps: [...new Set(gaps)].sort(), vendor: vendor.report };
 }

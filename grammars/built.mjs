@@ -1,20 +1,37 @@
 //! The ledger of wasm the registry CI built from a pinned commit, and the build and record steps that fill it.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import pMap from "p-map";
 import { defaultIo as integrityIo, publishedDigest } from "../integrity.mjs";
 import { ROOT, SCHEMA_VERSION, dump, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
+import { releaseDigests } from "../tools/sources/fetch.mjs";
 import { WASM_DIR, buildGrammar, cliVersion, wasmName } from "./build.mjs";
 
 export const BUILT_FILE = "grammars/built.yaml";
 export const REGISTRY_REPO = "jensen-org/registry";
-export const RESULT_FILE = `${WASM_DIR}/built.json`;
+export const RESULT_PREFIX = "built-";
+export const RELEASE_PATH = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/releases\/download\/([^/]+)\/([^/]+)$/;
 const CONCURRENCY = 4;
 
 export const loadLedger = () => (existsSync(join(ROOT, BUILT_FILE)) ? (readYaml(BUILT_FILE).grammars ?? []) : []);
 
-export const recordFor = (ledger, entry) => ledger.find((record) => record.id === entry.id && record.revision === entry.source.revision && (record.location ?? "") === (entry.source.location ?? ""));
+export const recordFor = (ledger, entry, toolchain) =>
+  ledger.find(
+    (record) =>
+      record.id === entry.id &&
+      record.revision === entry.source.revision &&
+      (record.location ?? "") === (entry.source.location ?? "") &&
+      (!toolchain || (record.cli === toolchain.cli && record.wasi_sdk === toolchain.wasi_sdk)),
+  );
+
+export const pendingOf = (pins, ledger, toolchain) => pins.filter((entry) => !recordFor(ledger, entry, toolchain));
+
+export function shardsOf(pending, count) {
+  const shards = Array.from({ length: Math.min(count, pending.length) }, () => []);
+  [...pending].sort((a, b) => (a.id < b.id ? -1 : 1)).forEach((entry, index) => shards[index % shards.length].push(entry.id));
+  return shards;
+}
 
 export function builtEntry(record, buildable) {
   const { repo, revision, location, generate } = buildable.source;
@@ -30,12 +47,11 @@ export function builtEntry(record, buildable) {
   };
 }
 
-export async function buildPending({ buildable, build = buildGrammar, log = console.log }) {
-  const pending = buildable.filter((entry) => !recordFor(loadLedger(), entry));
+export async function buildPending({ entries, shard, build = buildGrammar, log = console.log }) {
   mkdirSync(join(ROOT, WASM_DIR), { recursive: true });
   const failures = [];
   const built = await pMap(
-    pending,
+    entries,
     async (entry) => {
       try {
         const built = await build({ entry });
@@ -51,12 +67,39 @@ export async function buildPending({ buildable, build = buildGrammar, log = cons
     { concurrency: CONCURRENCY },
   );
   const results = [...built.filter(Boolean), ...failures];
-  writeFileSync(join(ROOT, RESULT_FILE), JSON.stringify({ cli: cliVersion(), results }, null, 2));
+  writeFileSync(join(ROOT, WASM_DIR, `${RESULT_PREFIX}${shard}.json`), JSON.stringify({ cli: cliVersion(), results }, null, 2));
+  if (failures.length) throw new Error(`${failures.length} grammars failed to build:\n${failures.map((failure) => `${failure.id}: ${failure.failed}`).join("\n")}`);
   return results;
 }
 
+export function shardResults() {
+  const files = readdirSync(join(ROOT, WASM_DIR)).filter((name) => name.startsWith(RESULT_PREFIX) && name.endsWith(".json")).sort();
+  if (!files.length) throw new Error(`${WASM_DIR} holds no ${RESULT_PREFIX}*.json, so nothing was built`);
+  const shards = files.map((name) => JSON.parse(readFileSync(join(ROOT, WASM_DIR, name), "utf8")));
+  const versions = new Set(shards.map((shard) => shard.cli));
+  if (versions.size > 1) throw new Error(`the shards built with different tree-sitter versions: ${[...versions].join(", ")}`);
+  return { cli: shards[0].cli, results: shards.flatMap((shard) => shard.results) };
+}
+
+export async function verifyBuilt({ ledger, digests = releaseDigests }) {
+  const problems = [];
+  const tags = new Set();
+  for (const record of ledger) {
+    const [, repo, tag, name] = RELEASE_PATH.exec(record.url) ?? [];
+    if (!repo || repo !== REGISTRY_REPO) {
+      problems.push(`${BUILT_FILE}: ${record.id} points at ${record.url}, which is not an asset of a ${REGISTRY_REPO} release`);
+      continue;
+    }
+    const published = (await digests(repo, tag)).get(name);
+    if (!published) problems.push(`${BUILT_FILE}: ${record.id} points at ${name} of release ${tag}, which GitHub does not list with a digest`);
+    else if (published !== record.sha256) problems.push(`${BUILT_FILE}: ${record.id} records ${record.sha256} and GitHub publishes ${published} for ${name} of ${tag}`);
+    else tags.add(tag);
+  }
+  return { problems, tags: [...tags].sort() };
+}
+
 export async function recordBuilt({ tag, env, io = integrityIo, today = () => new Date().toISOString().slice(0, 10), log = console.log }) {
-  const { cli, results } = JSON.parse(readFileSync(join(ROOT, RESULT_FILE), "utf8"));
+  const { cli, results } = shardResults();
   const ledger = loadLedger();
   for (const result of results.filter((candidate) => !candidate.failed)) {
     const bytes = readFileSync(join(ROOT, WASM_DIR, result.file));

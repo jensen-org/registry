@@ -1,12 +1,13 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { validateClients } from "../clients/validate.mjs";
-import { ROOT, readYaml, schemaCheck } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, readYaml, schemaCheck } from "../lib.mjs";
 import { npmPinProblems } from "./sources/npmpins.mjs";
 import { releasePinProblems } from "./sources/releases.mjs";
 import { interpreterKeyProblems } from "./interpreters.mjs";
 import { DUPLICATED, duplicationProblems, readBaseline, repeatedBlocks } from "./duplication.mjs";
 import { HELIX_LICENSE, HELIX_OUTPUTS, OUTPUTS, generate } from "./generate.mjs";
+import { REQUIRED, missingFields } from "./sources/langconfig.mjs";
 import { exceptionProblems, exceptionUrlProblems, loadExceptions } from "./exceptions.mjs";
 
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
@@ -24,7 +25,26 @@ export function filetypeGrammarProblems(filetypes, grammarIds) {
   const problems = [];
   for (const entry of filetypes) {
     for (const id of [entry.grammar, ...(entry.embeds ?? [])].filter(Boolean)) {
-      if (!grammarIds.has(id)) problems.push(`tools/filetypes.yaml: ${entry.id} names the grammar ${id}, which neither grammars/grammars.yaml nor grammars/buildable.yaml publishes`);
+      if (!grammarIds.has(id)) problems.push(`tools/filetypes.yaml: ${entry.id} names the grammar ${id}, which neither grammars/grammars.yaml nor grammars/pins.yaml publishes`);
+    }
+  }
+  return problems;
+}
+
+export function configurationProblems(filetypes, installedGrammars) {
+  const gated = filetypes.filter((entry) => installedGrammars.has(entry.grammar));
+  const configurations = new Map(gated.map((entry) => [entry.id, entry.configuration ?? {}]));
+  return missingFields(configurations, [...configurations.keys()], REQUIRED).map((row) => `tools/filetypes.yaml: ${row.id} has a catalog grammar and lacks ${row.fields.join(", ")} in its configuration, state it or add an exception with the fact`);
+}
+
+export function fenceProblems(filetypes) {
+  const problems = [];
+  const owner = new Map();
+  for (const entry of filetypes) {
+    if (!entry.fence_names.includes(entry.id)) problems.push(`tools/filetypes.yaml: ${entry.id} does not list its own id in fence_names`);
+    for (const name of entry.fence_names) {
+      if (owner.has(name) && owner.get(name) !== entry.id) problems.push(`tools/filetypes.yaml: the fence name ${name} is claimed by ${owner.get(name)} and ${entry.id}`);
+      owner.set(name, entry.id);
     }
   }
   return problems;
@@ -150,7 +170,7 @@ export function packageRequirementProblems(packages) {
 
 export function validateOffline({ problems }) {
   const upstreams = readYaml("tools/upstreams.yaml");
-  if (upstreams.schema_version !== 3) problems.push("tools/upstreams.yaml: schema_version must be 3");
+  if (upstreams.schema_version !== SCHEMA_VERSION) problems.push(`tools/upstreams.yaml: schema_version must be ${SCHEMA_VERSION}`);
   if (!SHA256.test(upstreams.mason?.sha256 ?? "") || !upstreams.mason?.tag) problems.push("tools/upstreams.yaml: mason needs a tag and a sha256");
   for (const [name, pin] of Object.entries(upstreams.sources)) {
     if (!FULL_SHA.test(pin.sha ?? "")) problems.push(`tools/upstreams.yaml: ${name} must be pinned to a full commit sha`);
@@ -179,11 +199,12 @@ export function validateOffline({ problems }) {
   if (Object.keys(FILES).some((name) => !data[name])) return;
   const packageIds = new Set(data.packages.map((pkg) => pkg.id));
   const filetypeIds = new Set(data.filetypes.map((entry) => entry.id));
-  const grammarIds = new Set(["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars).map((entry) => entry.id));
+  const grammarIds = new Set(["grammars/grammars.yaml", "grammars/pins.yaml"].flatMap((file) => readYaml(file).grammars).map((entry) => entry.id));
   const served = new Set([...data.filetypes.filter((entry) => entry.servers?.length).map((entry) => entry.id), ...["formatters", "linters", "debuggers"].flatMap((name) => data[name].flatMap((entry) => entry.filetypes ?? []))]);
   const conflictBaseline = JSON.parse(readFileSync(join(ROOT, CONFLICTS_FILE), "utf8"));
   problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
-  problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes));
+  problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes), ...fenceProblems(data.filetypes));
+  problems.push(...configurationProblems(data.filetypes, new Set(readYaml("grammars/grammars.yaml").grammars.map((entry) => entry.id))));
   problems.push(...filetypeMarkerProblems(data.filetypes));
   problems.push(...duplicationProblems(repeatedBlocks(Object.fromEntries(DUPLICATED.map((name) => [name, data[name]]))), readBaseline()));
   problems.push(...rootProblems(data.servers), ...peerProblems(data.servers, data.filetypes), ...interpreterProblems(data.servers, data.interpreters), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages), ...packageDigestProblems(data.packages));

@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 upstream:
   repo: mason-org/mason-registry
   tag: 2026-11-28-chief-loan
@@ -187,6 +187,9 @@ packages:
             sha256: 3eebf327cfcc191371d97110aac2131af978314e874af7d82f3963cb4a88c714
         bin:
           aiken: aiken-x86_64-pc-windows-msvc/aiken.exe
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_x64: https://github.com/aiken-lang/aiken/releases/download/v1.1.24/aiken-x86_64-apple-darwin.tar.gz answers 404"
   - id: air
     source: github
     coordinate: posit-dev/air
@@ -2075,6 +2078,13 @@ packages:
       clarinet:
         client: path
     artifacts: []
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_arm64: https://github.com/hirosystems/clarinet/releases/download/v15.16.0/clarinet-darwin-arm64.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "darwin_x64: https://github.com/hirosystems/clarinet/releases/download/v15.16.0/clarinet-darwin-x64.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "linux_x64: https://github.com/hirosystems/clarinet/releases/download/v15.16.0/clarinet-linux-x64-glibc.tar.gz answers 404"
     filetypes:
       - clarity
   - id: claude-agent-acp
@@ -2975,6 +2985,9 @@ packages:
     share:
       cql/cql-ls-service.jar: cql-ls-service.jar
     artifacts: []
+    unavailable:
+      - cause: asset_missing
+        detail: ": https://repo1.maven.org/maven2/org/opencds/cqf/cql/ls/cql-ls-service/5.1.0/cql-ls-service-5.1.0.jar answers 404"
     requires:
       - java
   - id: cqlls
@@ -3058,6 +3071,9 @@ packages:
             sha256: 0eb5647cec37029067b6c01c3a7bdd0b5c4e0dcc2cf2a8dc55d1297781e2a7fd
         bin:
           crystalline: crystalline_x86_64-unknown-linux-musl
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_x64: https://github.com/elbywan/crystalline/releases/download/v0.20.0/crystalline_x86_64-apple-darwin.gz answers 404"
     filetypes:
       - crystal
   - id: csharp-language-server
@@ -4469,6 +4485,11 @@ packages:
       edb:
         client: path
     artifacts: []
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin: https://github.com/WhatsApp/edb/releases/download/1.0.0/edb-macos-latest-otp-27.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "linux: https://github.com/WhatsApp/edb/releases/download/1.0.0/edb-ubuntu-22.04-otp-27.tar.gz answers 404"
     filetypes:
       - elixir
       - erlang
@@ -5667,6 +5688,11 @@ packages:
       fourmolu:
         client: path
     artifacts: []
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_x64, darwin_arm64: https://github.com/fourmolu/fourmolu/releases/download/v0.21.0.0/fourmolu-0.21.0.0-osx-x86_64 answers 404"
+      - cause: asset_missing
+        detail: "linux_x64_gnu: https://github.com/fourmolu/fourmolu/releases/download/v0.21.0.0/fourmolu-0.21.0.0-linux-x86_64 answers 404"
     filetypes:
       - haskell
   - id: fprettify
@@ -6085,6 +6111,13 @@ packages:
             sha256: d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e
         bin:
           gitleaks: gitleaks.exe
+    unavailable:
+      - cause: asset_missing
+        detail: "linux_armv7l: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_amrv7.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "win_armv6l: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_armv6.zip answers 404"
+      - cause: asset_missing
+        detail: "win_armv7l: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_armv7.zip answers 404"
   - id: gitlint
     source: pypi
     coordinate: gitlint
@@ -6658,6 +6691,11 @@ packages:
             sha256: 1266ad2e315fa11297c67d65093c7b8de83c29ddbd192221878d8eeaef4f5fe8
         bin:
           golangci-lint: golangci-lint-2.15.0-windows-386/golangci-lint.exe
+    unavailable:
+      - cause: asset_missing
+        detail: "win_armv6l: https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-windows-armv6.zip answers 404"
+      - cause: asset_missing
+        detail: "win_armv7l: https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-windows-armv7.zip answers 404"
     filetypes:
       - go
   - id: golangci-lint-langserver
@@ -8595,6 +8633,15 @@ packages:
       kcl-language-server:
         client: path
     artifacts: []
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_x64: https://github.com/kcl-lang/kcl/releases/download/v0.13.3/kclvm-v0.13.3-darwin-amd64.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "darwin_arm64: https://github.com/kcl-lang/kcl/releases/download/v0.13.3/kclvm-v0.13.3-darwin-arm64.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "linux_x64_gnu: https://github.com/kcl-lang/kcl/releases/download/v0.13.3/kclvm-v0.13.3-linux-amd64.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "win_x64: https://github.com/kcl-lang/kcl/releases/download/v0.13.3/kclvm-v0.13.3-windows.zip answers 404"
     filetypes:
       - kcl
   - id: kdlfmt
@@ -10896,6 +10943,9 @@ packages:
             sha256: 3c410a45fa502415203a94fcb88654af65bf8e3dac158a5527a722e7a6b9274a
         bin:
           netcoredbg: netcoredbg/netcoredbg.exe
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_arm64, darwin_x64: https://github.com/Samsung/netcoredbg/releases/download/3.2.0-1092/netcoredbg-osx-amd64.tar.gz answers 404"
     filetypes:
       - c-sharp
       - fsharp
@@ -11134,6 +11184,9 @@ packages:
             sha256: fbe8f121400cd0e243dbcd4397a5c01a73b8a8eabe193df86c1bc1a2c5744af1
         bin:
           nimlangserver: nimlangserver.exe
+    unavailable:
+      - cause: asset_missing
+        detail: "linux_x86: https://github.com/nim-lang/langserver/releases/download/v1.18.0/nimlangserver-linux-i686.tar.gz answers 404"
     filetypes:
       - nim
   - id: nimlsp
@@ -11576,6 +11629,19 @@ packages:
         client: dotnet
         target: libexec/OmniSharp.dll
     artifacts: []
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_x64: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-osx-x64-net6.0.zip answers 404"
+      - cause: asset_missing
+        detail: "darwin_arm64: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-osx-arm64-net6.0.zip answers 404"
+      - cause: asset_missing
+        detail: "linux_x64: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-linux-x64-net6.0.zip answers 404"
+      - cause: asset_missing
+        detail: "linux_arm64: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-linux-arm64-net6.0.zip answers 404"
+      - cause: asset_missing
+        detail: "win_x64: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-win-x64-net6.0.zip answers 404"
+      - cause: asset_missing
+        detail: "win_arm64: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-win-arm64-net6.0.zip answers 404"
     requires:
       - dotnet
     filetypes:
@@ -11621,6 +11687,11 @@ packages:
             sha256: 04fe6be9b60b4b3c1682dbd1c9ae92c0d97aca20b8dc4d66e5796339784a43dc
         bin:
           omnisharp-mono: OmniSharp.exe
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_arm64, darwin_x64: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-osx.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "linux_x86: https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v2.0.0/omnisharp-linux-x86.tar.gz answers 404"
     filetypes:
       - c-sharp
   - id: opa
@@ -14845,6 +14916,17 @@ packages:
       rust-glancer:
         client: path
     artifacts: []
+    unavailable:
+      - cause: asset_missing
+        detail: "linux_x64_gnu: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-x86_64-unknown-linux-gnu.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "linux_arm64_gnu: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-aarch64-unknown-linux-gnu.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "darwin_x64: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-x86_64-apple-darwin.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "darwin_arm64: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-aarch64-apple-darwin.tar.gz answers 404"
+      - cause: asset_missing
+        detail: "win_x64: https://github.com/rust-glancer/rust-glancer/releases/download/v0.5.2/rust-glancer-0.2.0-x86_64-pc-windows-msvc.tar.gz answers 404"
     filetypes:
       - rust
   - id: rust_hdl
@@ -15970,6 +16052,11 @@ packages:
             sha256: aedac9cf8a08f4b09845892c7502370a32340904673c8c1b52010b3ee39c0a50
         bin:
           solang: solang.exe
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_x64: https://github.com/hyperledger-labs/solang/releases/download/v0.4.0/solang-mac-intel answers 404"
+      - cause: asset_missing
+        detail: "darwin_arm64: https://github.com/hyperledger-labs/solang/releases/download/v0.4.0/solang-mac-arm answers 404"
     filetypes:
       - solidity
   - id: solang-llvm
@@ -17161,6 +17248,9 @@ packages:
             sha256: 5f2c90fea1be907a0ce082ef8d60cccc8fb1c9a207f0e1e3c91140bfa7952832
         bin:
           symfony-lsp: symfony-lsp-v0.24.2-windows-x64/symfony-lsp.exe
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_x64: https://github.com/symfony/language-tools/releases/download/v0.24.2/symfony-lsp-v0.24.2-macos-x64.tar.gz answers 404"
     filetypes:
       - javascript
       - php
@@ -18358,6 +18448,9 @@ packages:
             sha256: 226d9f069041117fd5cbd83babc12d60943246c9c0b0d06e935a52b18a9eacdb
         bin:
           tinymist: tinymist-win32-arm64.exe
+    unavailable:
+      - cause: asset_missing
+        detail: "linux_arm64_musl: https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.12/tinymist-alpine-arm64 answers 404"
     filetypes:
       - typst
   - id: tlint
@@ -20016,6 +20109,13 @@ packages:
       vls:
         client: path
     artifacts: []
+    unavailable:
+      - cause: asset_missing
+        detail: "darwin_x64, darwin_arm64: https://github.com/vlang/vls/releases/download/latest/vls_macos_x64 answers 404"
+      - cause: asset_missing
+        detail: "linux_x64: https://github.com/vlang/vls/releases/download/latest/vls_linux_x64 answers 404"
+      - cause: asset_missing
+        detail: "win_x64: https://github.com/vlang/vls/releases/download/latest/vls_windows_x64.exe answers 404"
     filetypes:
       - v
   - id: vscode-home-assistant
@@ -20918,6 +21018,9 @@ packages:
             sha256: 2ccf7e1707f80e1f46dc80102164fe57c34657384906b2707321515dd9c97495
         bin:
           yq: yq_windows_386.exe
+    unavailable:
+      - cause: asset_missing
+        detail: "linux_arm64_openbsd: https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_openbsd_arm64.tar.gz answers 404"
     filetypes:
       - yaml
   - id: zeek-language-server

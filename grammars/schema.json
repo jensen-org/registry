@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/jensen-org/registry/grammars/schema.json",
   "title": "Jensen registry grammars",
-  "description": "grammars/grammars.yaml, whose wasm is an upstream release asset, and grammars/buildable.yaml, whose grammars a client builds from a pinned commit.",
+  "description": "grammars/grammars.yaml, the catalog of built grammars whose wasm is an upstream release asset or was built by the registry CI, and grammars/pins.yaml, the pinned commits the registry CI builds from, which never ship.",
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "maxLength": 80 },
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
@@ -13,11 +13,21 @@
       "additionalProperties": false,
       "required": ["name", "url", "sha256"],
       "properties": {
-        "name": { "enum": ["tags", "locals", "injections", "metrics", "imports"] },
+        "name": { "enum": ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents"] },
         "url": { "$ref": "#/$defs/https" },
         "path": { "type": "string" },
         "sha256": { "$ref": "#/$defs/sha256" },
-        "generated": { "const": true }
+        "generated": { "const": true },
+        "vendor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repo", "revision", "paths"],
+          "properties": {
+            "repo": { "type": "string", "pattern": "^[^/]+/[^/]+$" },
+            "revision": { "$ref": "#/$defs/commit" },
+            "paths": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        }
       }
     },
     "attested": { "type": "object", "additionalProperties": false, "required": ["commit", "signer"], "properties": { "commit": { "$ref": "#/$defs/commit" }, "signer": { "$ref": "#/$defs/https" } } },
@@ -63,7 +73,7 @@
         "queries": { "type": "array", "items": { "$ref": "#/$defs/query" } }
       }
     },
-    "buildable": {
+    "pin": {
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "version", "source", "queries"],
@@ -105,7 +115,7 @@
       "additionalProperties": false,
       "required": ["schema_version", "grammars"],
       "properties": {
-        "schema_version": { "const": 1 },
+        "schema_version": { "const": 4 },
         "grammars": { "type": "array", "items": { "$ref": "#/$defs/record" } }
       }
     },
@@ -114,17 +124,17 @@
       "additionalProperties": false,
       "required": ["schema_version", "grammars"],
       "properties": {
-        "schema_version": { "const": 1 },
+        "schema_version": { "const": 4 },
         "grammars": { "type": "array", "items": { "$ref": "#/$defs/installable" } }
       }
     },
-    "buildableFile": {
+    "pinsFile": {
       "type": "object",
       "additionalProperties": false,
       "required": ["schema_version", "grammars"],
       "properties": {
-        "schema_version": { "const": 1 },
-        "grammars": { "type": "array", "items": { "$ref": "#/$defs/buildable" } }
+        "schema_version": { "const": 4 },
+        "grammars": { "type": "array", "items": { "$ref": "#/$defs/pin" } }
       }
     }
   }

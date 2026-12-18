@@ -26,7 +26,7 @@ const SOURCES = {
   runtimes: fromIndex("runtimes"),
   plugins: () => JSON.parse(readFileSync(join(ROOT, "plugins/index.json"), "utf8")),
   clients: () => ({ clients: entryFiles("clients").map((path) => readYaml(path)) }),
-  grammars: () => ({ installable: readYaml("grammars/grammars.yaml"), buildable: readYaml("grammars/buildable.yaml") }),
+  grammars: () => ({ installable: readYaml("grammars/grammars.yaml") }),
   tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readYaml(`tools/${kind}.yaml`)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf() }),
 };
 
@@ -61,7 +61,7 @@ const LISTS = {
   runtimes: ["runtimes"],
   plugins: ["plugins"],
   clients: ["clients"],
-  grammars: ["installable.grammars", "buildable.grammars"],
+  grammars: ["installable.grammars"],
   tools: ["packages.packages", "servers.servers", "formatters.formatters", "linters.linters", "debuggers.debuggers", "exceptions.entries"],
 };
 
@@ -87,8 +87,5 @@ export function bundleProblems(files = buildBundles()) {
     }
   }
   problems.push(...architectureCheck()("architectureBundle", bundleOf("tools").data.architecture, "tools.json architecture"));
-  const grammars = bundleOf("grammars").data;
-  const installable = new Set(grammars.installable.grammars.map((entry) => entry.id));
-  for (const entry of grammars.buildable.grammars) if (installable.has(entry.id)) problems.push(`grammars.json: ${entry.id} is both installable and built from source`);
   return problems;
 }

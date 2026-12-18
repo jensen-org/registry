@@ -7,10 +7,10 @@ import { GENERATED_NAMES, generateQueries, isGenerated } from "./generate.mjs";
 import { rawPrefix, rawUrl } from "./hosts.mjs";
 
 export const QUERIES_DIR = "grammars/queries";
-export const QUERY_NAMES = ["tags", "locals", "injections", "metrics", "imports"];
+export const QUERY_NAMES = ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents"];
 const UPSTREAM_QUERIES = ["tags", "locals", "injections", "imports"];
 
-export const queryPath = (grammar, name) => `${QUERIES_DIR}/${grammar.id}-${grammar.version}/${name}.scm`;
+export const queryPath = (grammar, name) => `${QUERIES_DIR}/${grammar.id}/${grammar.version}/${name}.scm`;
 export const queryUrl = (grammar, name) => `${RAW_BASE}/${registryRef()}/${queryPath(grammar, name)}`;
 const hosted = (grammar, name) => existsSync(join(ROOT, queryPath(grammar, name)));
 
@@ -26,17 +26,23 @@ export function writeQuery(grammar, name, text) {
   writeFileSync(join(ROOT, queryPath(grammar, name)), text);
 }
 
-export function pruneQueries(published) {
-  const keep = new Set(published.map((grammar) => `${grammar.id}-${grammar.version}`));
+const hostedVersions = () => {
   const dir = join(ROOT, QUERIES_DIR);
-  if (!existsSync(dir)) return;
-  for (const name of readdirSync(dir)) if (!keep.has(name)) rmSync(join(dir, name), { recursive: true, force: true });
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((id) => readdirSync(join(dir, id)).map((version) => `${id}/${version}`));
+};
+const wanted = (grammars) => new Set(grammars.map((grammar) => `${grammar.id}/${grammar.version}`));
+
+export function pruneQueries(published) {
+  const keep = wanted(published);
+  for (const name of hostedVersions()) if (!keep.has(name)) rmSync(join(ROOT, QUERIES_DIR, name), { recursive: true, force: true });
+  const dir = join(ROOT, QUERIES_DIR);
+  if (existsSync(dir)) for (const id of readdirSync(dir)) if (!readdirSync(join(dir, id)).length) rmSync(join(dir, id), { recursive: true });
 }
 
 export const orphanQueryProblems = (entries) => {
-  const keep = new Set(entries.map((entry) => `${entry.id}-${entry.version}`));
-  const dir = join(ROOT, QUERIES_DIR);
-  return existsSync(dir) ? readdirSync(dir).filter((name) => !keep.has(name)).map((name) => `${QUERIES_DIR}/${name} belongs to no published grammar, run npm run track`) : [];
+  const keep = wanted(entries);
+  return hostedVersions().filter((name) => !keep.has(name)).map((name) => `${QUERIES_DIR}/${name} belongs to no published grammar, run npm run track`);
 };
 
 export const defaultIo = {

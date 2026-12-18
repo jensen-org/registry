@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 upstream:
   repo: jay-babu/mason-nvim-dap.nvim
   sha: 9a10e096703966335bd5c46c8c875d5b0690dade

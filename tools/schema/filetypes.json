@@ -10,7 +10,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": 3
+      "const": 4
     },
     "upstream": {
       "type": "object"
@@ -22,7 +22,8 @@
         "additionalProperties": false,
         "required": [
           "id",
-          "language_id"
+          "language_id",
+          "fence_names"
         ],
         "properties": {
           "id": {
@@ -103,6 +104,18 @@
           },
           "markers": {
             "$ref": "common.json#/$defs/markers"
+          },
+          "configuration": {
+            "$ref": "#/$defs/configuration"
+          },
+          "fence_names": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[^A-Z\\s]+$"
+            }
           }
         }
       }
@@ -116,6 +129,219 @@
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "notApplicable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "not_applicable"
+      ],
+      "properties": {
+        "not_applicable": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "pair": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "openClose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "open",
+        "close"
+      ],
+      "properties": {
+        "open": {
+          "type": "string",
+          "minLength": 1
+        },
+        "close": {
+          "type": "string"
+        },
+        "notIn": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "string",
+              "comment",
+              "regex"
+            ]
+          }
+        }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "comments": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "lineComment": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "blockComment": {
+                  "$ref": "#/$defs/pair"
+                }
+              }
+            },
+            {
+              "$ref": "#/$defs/notApplicable"
+            }
+          ]
+        },
+        "brackets": {
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/pair"
+              }
+            },
+            {
+              "$ref": "#/$defs/notApplicable"
+            }
+          ]
+        },
+        "autoClosingPairs": {
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/openClose"
+              }
+            },
+            {
+              "$ref": "#/$defs/notApplicable"
+            }
+          ]
+        },
+        "surroundingPairs": {
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/openClose"
+              }
+            },
+            {
+              "$ref": "#/$defs/notApplicable"
+            }
+          ]
+        },
+        "indent": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "unit"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tabSize": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            {
+              "$ref": "#/$defs/notApplicable"
+            }
+          ]
+        },
+        "wordPattern": {
+          "oneOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "pattern"
+                  ],
+                  "properties": {
+                    "pattern": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "flags": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "$ref": "#/$defs/notApplicable"
+            }
+          ]
+        },
+        "folding": {
+          "oneOf": [
+            {
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/notApplicable"
+            }
+          ]
+        },
+        "indentationRules": {
+          "oneOf": [
+            {
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/notApplicable"
+            }
+          ]
+        },
+        "onEnterRules": {
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object"
+              }
+            },
+            {
+              "$ref": "#/$defs/notApplicable"
+            }
+          ]
+        }
       }
     }
   }

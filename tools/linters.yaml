@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 upstream:
   repo: mfussenegger/nvim-lint
   sha: 6bf29b9dbdad60b38b489b23309c22ba6d4c915a
@@ -20,6 +20,9 @@ linters:
       - actionlint.yaml
       - actionlint.yml
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: alex
     package: alex
     filetypes:
@@ -112,6 +115,9 @@ linters:
     config:
       - buf.yaml
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: buildifier
     package: buildifier
     filetypes:
@@ -121,6 +127,9 @@ linters:
     append_file: false
     stream: both
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: cfn_lint
     package: cfn-lint
     filetypes:
@@ -169,6 +178,9 @@ linters:
       - -c
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: clangtidy
     package: clang-tidy
     filetypes:
@@ -195,6 +207,18 @@ linters:
       - .clang-tidy
       - clang-tidy.yml
       - clang-tidy.yaml
+  - id: clazy
+    filetypes:
+      - cpp
+    cmd: clazy-standalone
+    stdin: false
+    stream: stderr
+    parser:
+      kind: regex
+      patterns:
+        - "(?<path>[^:]*):(?<line>[0-9]+):(?<column>[0-9]+): (?<severity>[A-Za-z0-9]+): (?<message>[^\\[]+) \\[\\-Wclazy\\-(?<code>.*)\\]"
+      defaults:
+        source: clazy
   - id: clj-kondo
     package: clj-kondo
     filetypes:
@@ -211,6 +235,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: cmake_lint
     package: cmakelang
     filetypes:
@@ -248,6 +275,25 @@ linters:
       defaults:
         source: cmakelint
         severity: 2
+  - id: cppcheck
+    filetypes:
+      - c
+      - cpp
+    cmd: cppcheck
+    stdin: false
+    stream: stderr
+    parser:
+      kind: regex
+      patterns:
+        - "(?<path>[^:]*):(?<line>[0-9]*):(?<column>[^:]*): \\[(?<code>[^\\]\\\\]*)\\] (?<severity>[^:]*): (?<message>.*)"
+      severity:
+        error: 1
+        warning: 2
+        performance: 2
+        style: 3
+        information: 3
+      defaults:
+        source: cppcheck
   - id: cpplint
     package: cpplint
     filetypes:
@@ -264,6 +310,32 @@ linters:
       defaults:
         source: cpplint
         severity: 2
+  - id: credo
+    filetypes:
+      - elixir
+    cmd: mix
+    args:
+      - credo
+      - list
+      - "{file}"
+      - --read-from-stdin
+      - --strict
+      - --format=oneline
+    stdin: true
+    stream: stdout
+    ignore_exitcode: true
+    parser:
+      kind: regex
+      patterns:
+        - \[[A-Za-z]\][\s]+(?<severity>.+)[\s]+[^:]+:(?<line>[0-9]+):?(?<column>[0-9]*)[\s]+(?<message>.*)
+      severity:
+        ↑: 1
+        ↗: 2
+        →: 3
+        ↘: 4
+        ↓: 4
+      defaults:
+        source: credo
   - id: cue
     package: cue
     filetypes:
@@ -275,6 +347,9 @@ linters:
     stream: stderr
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: curlylint
     package: curlylint
     filetypes:
@@ -314,6 +389,19 @@ linters:
         warning: 2
       defaults:
         source: dclint
+  - id: deadnix
+    filetypes:
+      - nix
+    cmd: deadnix
+    args:
+      - --output-format=json
+    stdin: false
+    append_file: true
+    ignore_exitcode: false
+    runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: deno
     package: deno
     filetypes:
@@ -326,6 +414,9 @@ linters:
     stdin: false
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: detekt
     package: detekt
     filetypes:
@@ -337,6 +428,25 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
+  - id: dialyxir
+    filetypes:
+      - elixir
+    cmd: mix
+    args:
+      - dialyzer
+      - --format
+      - github
+      - --quiet-with-result
+    stdin: true
+    stream: stderr
+    ignore_exitcode: true
+    runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: djlint
     package: djlint
     filetypes:
@@ -446,6 +556,22 @@ linters:
       - --format=json
     stdin: false
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
+  - id: fish
+    filetypes:
+      - fish
+    cmd: fish
+    args:
+      - --no-execute
+    stdin: false
+    stream: stderr
+    ignore_exitcode: true
+    runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: flake8
     package: flake8
     filetypes:
@@ -479,6 +605,9 @@ linters:
     append_file: true
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: gdlint
     package: gdtoolkit
     filetypes:
@@ -496,6 +625,26 @@ linters:
         Error: 2
       defaults:
         source: gdlint
+  - id: glslc
+    filetypes:
+      - glsl
+    cmd: glslc
+    args:
+      - -o
+      - "-"
+    stdin: false
+    stream: stderr
+    ignore_exitcode: true
+    parser:
+      kind: regex
+      patterns:
+        - "[\\s]*(?<path>[^:]+):(?<line>[0-9]+): (?<severity>.+): (?<message>.+: .+)"
+      severity:
+        error: 1
+        warning: 2
+      defaults:
+        source: glslc
+        severity: 2
   - id: golangcilint
     package: golangci-lint
     filetypes:
@@ -557,6 +706,9 @@ linters:
       - --json
       - --no-exit-code
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: htmlhint
     package: htmlhint
     filetypes:
@@ -592,6 +744,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: joker
     package: joker
     filetypes:
@@ -649,6 +804,9 @@ linters:
     stream: stderr
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: luacheck
     package: luacheck
     filetypes:
@@ -727,6 +885,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: mbake
     package: mbake
     filetypes:
@@ -739,6 +900,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: mh_lint
     package: miss_hit
     filetypes:
@@ -759,6 +923,30 @@ linters:
         check (low): 3
       defaults:
         source: mh_lint
+  - id: mlint
+    filetypes:
+      - matlab
+    cmd: mlint
+    args:
+      - -cyc
+      - -id
+      - -severity
+    stdin: false
+    stream: stderr
+    ignore_exitcode: true
+    parser:
+      kind: regex
+      patterns:
+        - "L (?<line>[0-9]+) \\(C (?<column>[0-9]+)[-]?(?<end_column>[0-9]*)\\): (?<code>.*?): (?<severity>.*?): (?<message>.*)"
+      severity:
+        ML2: 1
+        ML3: 1
+        ML4: 1
+        ML1: 2
+        ML0: 3
+        ML5: 4
+      defaults:
+        source: mlint
   - id: mypy
     package: mypy
     filetypes:
@@ -800,6 +988,9 @@ linters:
     stdin: true
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: oelint-adv
     package: oelint-adv
     filetypes:
@@ -838,6 +1029,9 @@ linters:
     stream: stderr
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: oxlint
     package: oxlint
     filetypes:
@@ -921,6 +1115,9 @@ linters:
     stdin: true
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: phpmd
     package: phpmd
     filetypes:
@@ -934,6 +1131,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: phpstan
     package: phpstan
     filetypes:
@@ -945,6 +1145,26 @@ linters:
       - --no-progress
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
+  - id: pmd
+    filetypes:
+      - html
+      - java
+    cmd: pmd
+    args:
+      - check
+      - --format
+      - sarif
+      - --rulesets
+      - --dir
+    stdin: false
+    ignore_exitcode: true
+    runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: proselint
     package: proselint
     filetypes:
@@ -957,6 +1177,9 @@ linters:
     stdin: false
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: protolint
     package: protolint
     filetypes:
@@ -970,6 +1193,28 @@ linters:
     stream: stderr
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
+  - id: puppet-lint
+    filetypes:
+      - puppet
+    cmd: puppet-lint
+    args:
+      - --no-autoloader_layout-check
+      - --log-format
+      - "%{path}:%{line}:%{column}:%{kind}:%{check}:%{message}"
+    stdin: false
+    ignore_exitcode: true
+    parser:
+      kind: regex
+      patterns:
+        - (?<path>.+):(?<line>[0-9]+):(?<column>[0-9]+):(?<severity>[a-z]+):(?<code>.+):(?<message>.+)
+      severity:
+        error: 1
+        warning: 2
+      defaults:
+        source: puppet-lint
   - id: pydocstyle
     package: pydocstyle
     filetypes:
@@ -978,6 +1223,9 @@ linters:
     stdin: false
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: pylint
     package: pylint
     filetypes:
@@ -992,6 +1240,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: pyrefly
     package: pyrefly
     filetypes:
@@ -1005,6 +1256,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: quick-lint-js
     package: quick-lint-js
     filetypes:
@@ -1057,6 +1311,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: revive
     package: revive
     filetypes:
@@ -1067,6 +1324,9 @@ linters:
       - json
     stdin: false
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: rpmlint
     package: rpmlint
     filetypes:
@@ -1077,6 +1337,23 @@ linters:
     stream: both
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
+  - id: rpmspec
+    filetypes:
+      - rpmspec
+    cmd: rpmspec
+    args:
+      - -P
+    stdin: false
+    append_file: true
+    stream: stderr
+    ignore_exitcode: true
+    runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: rstcheck
     package: rstcheck
     filetypes:
@@ -1190,6 +1467,9 @@ linters:
       - .rumdl.toml
       - rumdl.toml
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: selene
     package: selene
     filetypes:
@@ -1204,6 +1484,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: shellcheck
     package: shellcheck
     filetypes:
@@ -1269,6 +1552,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: solhint
     package: solhint
     filetypes:
@@ -1287,6 +1573,23 @@ linters:
         warning: 2
       defaults:
         source: solhint
+  - id: spectral
+    filetypes:
+      - json
+      - yaml
+    cmd: spectral
+    args:
+      - lint
+      - -f
+      - json
+    stdin: false
+    append_file: true
+    stream: both
+    ignore_exitcode: true
+    runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: sphinx-lint
     package: sphinx-lint
     filetypes:
@@ -1314,6 +1617,9 @@ linters:
     stdin: true
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: sqruff
     package: sqruff
     filetypes:
@@ -1326,6 +1632,9 @@ linters:
     stdin: true
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: squawk
     package: squawk
     filetypes:
@@ -1337,6 +1646,9 @@ linters:
     stream: stdout
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: standardjs
     package: standardjs
     filetypes:
@@ -1372,6 +1684,9 @@ linters:
       - json
     stdin: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: staticcheck
     package: staticcheck
     filetypes:
@@ -1383,6 +1698,9 @@ linters:
     stdin: false
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: statix
     package: statix
     filetypes:
@@ -1450,6 +1768,9 @@ linters:
     append_file: false
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: tfsec
     package: tfsec
     filetypes:
@@ -1462,6 +1783,41 @@ linters:
     stdin: true
     stream: stdout
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
+  - id: tidy
+    filetypes:
+      - html
+      - xml
+    cmd: tidy
+    args:
+      - -quiet
+      - -errors
+      - -language
+      - en
+      - --gnu-emacs
+      - yes
+    stdin: true
+    stream: stderr
+    ignore_exitcode: true
+    parser:
+      kind: regex
+      patterns:
+        - "line (?<line>[0-9]+) column (?<column>[0-9]+) \\- (?<severity>[A-Za-z]+): (?<message>.+)"
+      severity:
+        Info: 3
+        Warning: 2
+        Config: 1
+        Access: 3
+        Error: 1
+        Document: 1
+        Panic: 1
+        Summary: 3
+        Information: 3
+        Footnote: 3
+      defaults:
+        source: tidy
   - id: tlint
     package: tlint
     filetypes:
@@ -1473,6 +1829,9 @@ linters:
       - --json
     stdin: false
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: tombi
     package: tombi
     filetypes:
@@ -1488,6 +1847,9 @@ linters:
     config:
       - tombi.toml
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: trivy
     package: trivy
     filetypes:
@@ -1524,6 +1886,9 @@ linters:
       - .trivy.yaml
       - .trivy.yml
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: trivy_secret
     package: trivy
     filetypes:
@@ -1560,6 +1925,9 @@ linters:
       - .trivy.yaml
       - .trivy.yml
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: ts-standard
     package: ts-standard
     filetypes:
@@ -1633,6 +2001,32 @@ linters:
     cmd: vale
     stdin: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
+  - id: verilator
+    filetypes:
+      - systemverilog
+      - verilog
+    cmd: verilator
+    args:
+      - -sv
+      - -Wall
+      - --bbox-sys
+      - --bbox-unsup
+      - --lint-only
+    stdin: false
+    stream: stderr
+    ignore_exitcode: true
+    parser:
+      kind: regex
+      patterns:
+        - "^%(?<severity>.*?)\\-?(?<code>[A-Z]*): (?<path>.*?):(?<line>[0-9]+):(?<column>[0-9]+): (?<message>.*)"
+      severity:
+        Error: 1
+        Warning: 2
+      defaults:
+        source: verilator
   - id: vint
     package: vint
     filetypes:
@@ -1645,6 +2039,9 @@ linters:
     stdin: false
     ignore_exitcode: true
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: vulture
     package: vulture
     filetypes:
@@ -1731,6 +2128,9 @@ linters:
       - zizmor.yml
       - zizmor.yaml
     runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser
   - id: zlint
     package: zlint
     filetypes:
@@ -1752,3 +2152,17 @@ linters:
         warning: 2
       defaults:
         source: zlint
+  - id: zsh
+    filetypes:
+      - bash
+    cmd: zsh
+    args:
+      - --no-exec
+      - --no-rcs
+      - --no-globalrcs
+    stream: stderr
+    ignore_exitcode: true
+    runnable: false
+    unavailable:
+      - cause: missing_field
+        detail: parser

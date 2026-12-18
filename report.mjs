@@ -32,7 +32,7 @@ export function coverage({ filetypes, grammars, formatters, linters }) {
 export function loadCoverage() {
   return coverage({
     filetypes: readYaml("tools/filetypes.yaml").filetypes,
-    grammars: [...readYaml("grammars/grammars.yaml").grammars, ...readYaml("grammars/buildable.yaml").grammars],
+    grammars: [...readYaml("grammars/grammars.yaml").grammars, ...readYaml("grammars/pins.yaml").grammars],
     formatters: readYaml("tools/formatters.yaml").formatters,
     linters: readYaml("tools/linters.yaml").linters,
   });

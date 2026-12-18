@@ -8,7 +8,8 @@ import { validateRuntimes } from "./runtimes/validate.mjs";
 import { trackAgents } from "./agents/track.mjs";
 import { validateAgents } from "./agents/validate.mjs";
 import { trackGrammars } from "./grammars/track.mjs";
-import { buildPending, recordBuilt } from "./grammars/built.mjs";
+import { buildPending, loadLedger, pendingOf, recordBuilt, shardsOf, verifyBuilt } from "./grammars/built.mjs";
+import { PINS_FILE } from "./grammars/pins.mjs";
 import { validateGrammars } from "./grammars/validate.mjs";
 import { trackIntegrations } from "./integrations/track.mjs";
 import { validateIntegrations } from "./integrations/validate.mjs";
@@ -55,7 +56,7 @@ async function track() {
   await trackTools();
   writeText("index.yaml", dump({ schema_version: SCHEMA_VERSION, skills, mcp, integrations, agents, runtimes }));
   writeText("checksums.txt", checksumsText());
-  console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers, ${integrations.length} integrations and ${grammars.entries.length} installable and ${grammars.buildable.length} buildable grammars`);
+  console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers, ${integrations.length} integrations and ${grammars.entries.length} installable and ${grammars.pins.length} pins grammars`);
 }
 
 async function validate(online) {
@@ -78,6 +79,11 @@ async function validate(online) {
   console.log(`ok: ${index.skills?.length ?? 0} skills, ${index.mcp?.length ?? 0} mcp servers, ${index.integrations?.length ?? 0} integrations`);
 }
 
+const requiredEnv = (name) => {
+  if (!process.env[name]) throw new Error(`${name} is not set`);
+  return process.env[name];
+};
+
 const [command, flag] = process.argv.slice(2);
 const commands = {
   track,
@@ -90,10 +96,24 @@ const commands = {
     console.log(formatReport(result));
     if (flag === "--update") writeBaseline(result);
   },
+  plan: async () => {
+    const toolchain = { cli: requiredEnv("TREE_SITTER_VERSION"), wasi_sdk: requiredEnv("WASI_SDK_VERSION") };
+    const pending = pendingOf(readYaml(PINS_FILE).grammars, loadLedger(), toolchain);
+    const shards = shardsOf(pending, Number(flag));
+    console.log(JSON.stringify({ pending: pending.length, shards: shards.map((ids, index) => ({ shard: index, ids: ids.join(",") })) }));
+  },
   build: async () => {
-    const { buildable } = await trackGrammars();
-    const results = await buildPending({ buildable });
-    console.log(`${results.filter((result) => !result.failed).length} built, ${results.filter((result) => result.failed).length} failed`);
+    const [, shard, list] = process.argv.slice(2);
+    const wanted = new Set(list.split(","));
+    const entries = readYaml(PINS_FILE).grammars.filter((entry) => wanted.has(entry.id));
+    if (entries.length !== wanted.size) throw new Error(`${PINS_FILE} does not pin ${[...wanted].filter((id) => !entries.some((entry) => entry.id === id)).join(", ")}`);
+    await buildPending({ entries, shard });
+    console.log(`${entries.length} built`);
+  },
+  "verify-built": async () => {
+    const { problems, tags } = await verifyBuilt({ ledger: loadLedger() });
+    if (problems.length) throw new Error(problems.join("\n"));
+    console.log(tags.join("\n"));
   },
   record: async () => {
     const failed = await recordBuilt({ tag: flag, env: process.env });
@@ -106,7 +126,7 @@ const commands = {
   },
 };
 if (!commands[command]) {
-  console.error("usage: node registry.mjs track | build | record <tag> | bundle | queries | report [--update] | validate [--online]");
+  console.error("usage: node registry.mjs track | plan <shards> | build <shard> <ids> | record <tag> | verify-built | bundle | queries | report [--update] | validate [--online]");
   process.exit(2);
 }
 try {

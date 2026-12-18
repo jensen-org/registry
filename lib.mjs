@@ -8,8 +8,7 @@ import pRetry from "p-retry";
 import { parse, stringify } from "yaml";
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
-export const SCHEMA_VERSION = 1;
-export const TOOLS_SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 4;
 export const RAW_BASE = "https://raw.githubusercontent.com/jensen-org/registry";
 export const registryRef = () => {
   const ref = process.env.REGISTRY_REF;

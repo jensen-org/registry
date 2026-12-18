@@ -4,7 +4,7 @@ import pMap from "p-map";
 import { LANGUAGE_VERSION, Language, MIN_COMPATIBLE_VERSION, Parser, Query } from "web-tree-sitter";
 import { publishedDigest } from "../integrity.mjs";
 import { ROOT, SCHEMA_VERSION, getBytes, readYaml, sha256 } from "../lib.mjs";
-import { BUILDABLE_FILE, buildableOnlineProblems, buildableProblems } from "./buildable.mjs";
+import { PINS_FILE, pinsOnlineProblems, pinsFileProblems } from "./pins.mjs";
 import { BUILT_FILE, REGISTRY_REPO, loadLedger } from "./built.mjs";
 import { SOURCES_FILE } from "./discover.mjs";
 import { generateQueries } from "./generate.mjs";
@@ -52,7 +52,17 @@ export function importsProblems(text, language, label) {
   return problems;
 }
 
-const CHECKS = { tags: tagsProblems, imports: importsProblems, metrics: metricsProblems };
+export function compileProblems(text, language, label) {
+  const problems = [];
+  try {
+    new Query(language, text).delete();
+  } catch (error) {
+    problems.push(`${label} does not compile: ${String(error.message ?? error).split("\n")[0]}`);
+  }
+  return problems;
+}
+
+const CHECKS = { tags: tagsProblems, imports: importsProblems, metrics: metricsProblems, highlights: compileProblems, indents: compileProblems, folds: compileProblems };
 
 function pinProblems(grammar, entry) {
   const problems = upstreamProblems(grammar);
@@ -74,8 +84,8 @@ async function queryTexts(entry, problems) {
 
 export async function validateGrammars({ check, problems, online }) {
   const published = readYaml(GRAMMARS_FILE);
-  const buildable = readYaml(BUILDABLE_FILE);
-  problems.push(...check("grammars", "installableFile")(published, GRAMMARS_FILE), ...check("grammars", "buildableFile")(buildable, BUILDABLE_FILE), ...check("grammars", "builtFile")(readYaml(BUILT_FILE), BUILT_FILE));
+  const pinned = readYaml(PINS_FILE);
+  problems.push(...check("grammars", "installableFile")(published, GRAMMARS_FILE), ...check("grammars", "pinsFile")(pinned, PINS_FILE), ...check("grammars", "builtFile")(readYaml(BUILT_FILE), BUILT_FILE));
   await Parser.init();
   const sources = readYaml(SOURCES_FILE);
   if (sources.schema_version !== SCHEMA_VERSION || published.schema_version !== SCHEMA_VERSION) problems.push("grammars: wrong schema_version");
@@ -100,12 +110,12 @@ export async function validateGrammars({ check, problems, online }) {
     if (!entry.queries.some((query) => query.name === "metrics")) uncovered.push(grammar.id);
   }
   console.log(`metrics queries: ${sources.grammars.length - uncovered.length} of ${sources.grammars.length} installable grammars covered${uncovered.length ? `, missing ${uncovered.join(", ")}` : ""}`);
-  problems.push(...buildableProblems({ published: buildable, installedIds: new Set(entries.keys()) }));
-  problems.push(...orphanQueryProblems([...entries.values(), ...(buildable.grammars ?? [])]));
+  problems.push(...pinsFileProblems({ published: pinned, installedIds: new Set(sources.grammars.map((grammar) => grammar.id)) }));
+  problems.push(...orphanQueryProblems([...entries.values(), ...(pinned.grammars ?? [])]));
   if (online) {
     const built = [...entries.values()].filter((entry) => entry.provenance === "jensen-built");
-    problems.push(...(await buildableOnlineProblems({ published: { grammars: [...(buildable.grammars ?? []), ...built] }, label: GRAMMARS_FILE })));
-    problems.push(...(await generatedProblems({ installable: sources.grammars.map((grammar) => ({ entry: entries.get(grammar.id), source: sourceOf(grammar) })).filter(({ entry }) => entry), buildable: [...(buildable.grammars ?? []), ...built].map((entry) => ({ entry, source: entry.source ?? entry.built })) })));
+    problems.push(...(await pinsOnlineProblems({ published: pinned, label: GRAMMARS_FILE })));
+    problems.push(...(await generatedProblems({ installable: sources.grammars.map((grammar) => ({ entry: entries.get(grammar.id), source: sourceOf(grammar) })).filter(({ entry }) => entry), pinned: [...(pinned.grammars ?? []), ...built].map((entry) => ({ entry, source: entry.source ?? entry.built })) })));
   }
 }
 
@@ -138,10 +148,10 @@ async function regenerated(entry, source, problems) {
   }
 }
 
-export async function generatedProblems({ installable, buildable }) {
+export async function generatedProblems({ installable, pinned }) {
   const problems = [];
   await pMap(
-    [...installable, ...buildable].filter(({ entry }) => generatedNames(entry).length),
+    [...installable, ...pinned].filter(({ entry }) => generatedNames(entry).length),
     ({ entry, source }) => regenerated(entry, { repo: source.repo, revision: source.revision, location: source.location }, problems),
     { concurrency: 8 },
   );

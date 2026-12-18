@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, dump, entryFiles, readYaml, sha256 } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, dump, entryFiles, readYaml, sha256 } from "../lib.mjs";
 import { applyExceptions, loadExceptions } from "./exceptions.mjs";
 import { unverifiedInterpreterKeys } from "./interpreters.mjs";
 import { grammarResolver, harmonizer, reachable, resolveAll } from "./harmonize.mjs";
@@ -11,6 +11,10 @@ import { downloadDigest, hashicorpDigests, masonRegistry, rawText, releaseDigest
 import { lspconfigServers } from "./sources/lspservers.mjs";
 import { quarantined } from "./quarantine.mjs";
 import { readHelixSource } from "./sources/helix.mjs";
+import { fenceTable, linguistFenceNames, PROBES } from "./sources/fences.mjs";
+import { flattenedQuery } from "./sources/editorqueries.mjs";
+import { FIELDS, REQUIRED, conflictLines, configurationClaims, configurationOf, coverage, missingFields } from "./sources/langconfig.mjs";
+import { readVscodeLanguages } from "./sources/vscode.mjs";
 import { readLinters } from "./sources/lint.mjs";
 import { helixFormatterLanguages, readNonels } from "./sources/nonels.mjs";
 import { readServerRoot } from "./sources/lspconfig.mjs";
@@ -20,8 +24,6 @@ import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
 import { buildPackages } from "./sources/mason.mjs";
 import { buildNpmPackages } from "./sources/npmpins.mjs";
 import { buildReleasePackages } from "./sources/releases.mjs";
-
-export const SCHEMA_VERSION = 3;
 
 export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources", "provenance"].map((name) => `tools/${name}.yaml`);
 
@@ -198,7 +200,7 @@ export async function generate(upstreams, { repin = false } = {}) {
     return chain.filter((ref, index) => chain.findIndex((other) => other.sha256 === ref.sha256) === index);
   };
   const serverIds = new Set(merged.server.map((entry) => entry.id));
-  const grammarOf = grammarResolver(helix.grammars, ["grammars/grammars.yaml", "grammars/buildable.yaml"].flatMap((file) => readYaml(file).grammars));
+  const grammarOf = grammarResolver(helix.grammars, ["grammars/grammars.yaml", "grammars/pins.yaml"].flatMap((file) => readYaml(file).grammars));
   const grammarGaps = [];
   const markerGaps = [];
   const aliasesOf = new Map();
@@ -207,6 +209,11 @@ export async function generate(upstreams, { repin = false } = {}) {
     if (ids.length !== 1 || !["name", "language_id", "injection"].includes(how)) continue;
     aliasesOf.set(ids[0], union([...(aliasesOf.get(ids[0]) ?? []), ...names.filter((term) => term !== ids[0])]));
   }
+  const fence = linguistFenceNames(linguistNames(linguistText), resolve, evidence);
+  const vscode = await readVscodeLanguages(sources.vscode);
+  const { claims, unmatched, ignored } = configurationClaims({ languages: helix.languages, vscode, resolve, highlights: (id) => flattenedQuery(helixFiles, id, "highlights")?.text });
+  const configurations = configurationOf(claims);
+  for (const [id, entry] of configurations) for (const [field, source] of Object.entries(entry.provenance)) note("filetype", id, `configuration.${field}`, source);
   const generatedFiletypes = helix.languages
     .map((language) => {
       const grammar = grammarOf(language.grammar);
@@ -225,6 +232,7 @@ export async function generate(upstreams, { repin = false } = {}) {
         highlights: highlightsOf(language.id),
         grammar: grammar?.id,
         markers: plain,
+        configuration: Object.keys(configurations.get(language.id).configuration).length ? configurations.get(language.id).configuration : undefined,
       });
     })
     .sort((a, b) => byText(a.id, b.id));
@@ -233,7 +241,24 @@ export async function generate(upstreams, { repin = false } = {}) {
   for (const { table, id, field, source } of second.notes) note(table, id, field, source);
   const exceptionProblems = [...first.problems, ...second.problems];
   if (exceptionProblems.length) throw new Error(exceptionProblems.join("\n"));
+  const fences = fenceTable(filetypes, fence.joined);
+  if (fences.collisions.length) throw new Error(`a fence name is claimed by two languages:\n${fences.collisions.join("\n")}`);
+  for (const entry of filetypes) entry.fence_names = fences.names.get(entry.id);
   const ids = new Set(filetypes.map((entry) => entry.id));
+  const installableGrammars = new Set(readYaml("grammars/grammars.yaml").grammars.map((grammar) => grammar.id));
+  const gated = filetypes.filter((entry) => installableGrammars.has(entry.grammar)).map((entry) => entry.id);
+  const finals = new Map(filetypes.map((entry) => [entry.id, entry.configuration ?? {}]));
+  const rows = (list) => coverage(list.map((id) => finals.get(id)), FIELDS);
+  const configurationSummary = {
+    sources: { vscode: sources.vscode.sha, helix: sources.helix.sha },
+    coverage_all: { languages: filetypes.length, ...rows([...finals.keys()]) },
+    coverage_installable: { languages: gated.length, ...rows(gated) },
+    required: REQUIRED,
+    missing_required: missingFields(finals, gated).map((row) => `${row.id}: ${row.fields.join(", ")}`),
+    conflicts: conflictLines(configurations),
+    vscode_unmatched: unmatched,
+    vscode_ignored: ignored,
+  };
 
   const bins = new Map(packages.map((pkg) => [pkg.id, Object.keys(pkg.bin ?? {})]));
   const programOf = { server: (entry) => entry.cmd?.[0], formatter: (entry) => entry.command, linter: (entry) => entry.cmd };
@@ -309,6 +334,8 @@ export async function generate(upstreams, { repin = false } = {}) {
     unresolved: Object.fromEntries(Object.keys(required).map((kind) => [kind, unresolved.filter((entry) => entry.kind === kind).length])),
     dropped: { formatters: formatterSet.dropped, linters: linterSet.dropped, debuggers: debuggerSet.dropped },
     harmonization: { terms: terms.length, unresolved: harmonization },
+    configuration: configurationSummary,
+    fence_names: { languages: filetypes.length, names: fences.owners.size, shadowed: fences.shadowed, linguist_unresolved: fence.unresolved.length, probes_missing: PROBES.filter((name) => !fences.owners.has(name)), linguist_unresolved_sample: fence.unresolved.slice(0, 40) },
     gaps: { ...gaps, lspconfig_file_missing: rootGaps, grammar: grammarGaps, unmatchable_markers: markerGaps },
   };
   const catalog = { servers: merged.server, formatters: merged.formatter, linters: merged.linter, debuggers: merged.debugger, packages, filetypes };

@@ -1,5 +1,5 @@
-schema_version: 3
-max_entries: 28
+schema_version: 4
+max_entries: 52
 entries:
   - id: python-environment
     target:
@@ -568,3 +568,592 @@ entries:
     upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
     remove_when:
       generated_has: parser
+  - id: beancount-configuration
+    target:
+      kind: language
+      id: beancount
+    set:
+      configuration:
+        brackets:
+          - - "{"
+            - "}"
+          - - (
+            - )
+        autoClosingPairs:
+          - open: "{"
+            close: "}"
+          - open: (
+            close: )
+        surroundingPairs:
+          - open: "{"
+            close: "}"
+          - open: (
+            close: )
+    fact: Beancount uses braces for cost specifications and parentheses in arithmetic expressions.
+    reason: The Beancount language syntax document describes it in prose, no editor configuration of it is published upstream. Read at https://beancount.github.io/docs/beancount_language_syntax.html.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: dtd-configuration
+    target:
+      kind: language
+      id: dtd
+    set:
+      configuration:
+        brackets:
+          - - (
+            - )
+          - - "["
+            - "]"
+        surroundingPairs:
+          - open: (
+            close: )
+          - open: "["
+            close: "]"
+          - open: '"'
+            close: '"'
+          - open: "'"
+            close: "'"
+    fact: A DTD groups content models in parentheses and an internal subset in square brackets, and quotes literals with double or single quotes.
+    reason: The XML specification defines the syntax in prose, no editor configuration of it is published upstream. Read at https://www.w3.org/TR/xml/.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: ejs-configuration
+    target:
+      kind: language
+      id: ejs
+    set:
+      configuration:
+        brackets:
+          - - <%
+            - "%>"
+        autoClosingPairs:
+          - open: <%
+            close: "%>"
+        surroundingPairs:
+          - open: <%
+            close: "%>"
+    fact: An EJS scriptlet is delimited by the tags <% and %>.
+    reason: EJS documents its tags in prose, no editor configuration of it is published upstream. Read at https://ejs.co/.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: erb-configuration
+    target:
+      kind: language
+      id: erb
+    set:
+      configuration:
+        brackets:
+          - - <%
+            - "%>"
+        autoClosingPairs:
+          - open: <%
+            close: "%>"
+        surroundingPairs:
+          - open: <%
+            close: "%>"
+    fact: An ERB scriptlet is delimited by the tags <% and %>.
+    reason: The Ruby ERB documentation describes its tags in prose, no editor configuration of it is published upstream. Read at https://docs.ruby-lang.org/en/master/ERB.html.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: hurl-configuration
+    target:
+      kind: language
+      id: hurl
+    set:
+      configuration:
+        brackets:
+          - - "{{"
+            - "}}"
+          - - "{"
+            - "}"
+          - - "["
+            - "]"
+        autoClosingPairs:
+          - open: "{{"
+            close: "}}"
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+        surroundingPairs:
+          - open: "{{"
+            close: "}}"
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+    fact: A Hurl file writes templates in double braces, JSON bodies in braces and brackets, and section names in square brackets.
+    reason: The Hurl file format documentation describes it in prose, no editor configuration of it is published upstream. Read at https://hurl.dev/docs/hurl-file.html.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: hyprlang-configuration
+    target:
+      kind: language
+      id: hyprlang
+    set:
+      configuration:
+        indent:
+          unit: "    "
+          tabSize: 4
+    fact: The Hyprland configuration documentation indents nested categories by four spaces.
+    reason: No upstream states an indent unit as data for hyprlang. Read at https://wiki.hypr.land/Configuring/Using-hyprlang/.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: jjdescription-configuration
+    target:
+      kind: language
+      id: jjdescription
+    set:
+      configuration:
+        brackets:
+          not_applicable: A Jujutsu commit description is prose with no bracket structure
+        autoClosingPairs:
+          not_applicable: A Jujutsu commit description is prose with no bracket structure
+        surroundingPairs:
+          not_applicable: A Jujutsu commit description is prose with no bracket structure
+    fact: "A Jujutsu commit description is free text, and lines that start with JJ: are comments of the editor template."
+    reason: The Jujutsu documentation describes the description file in prose, no editor configuration of it is published upstream. Read at https://jj-vcs.github.io/jj/latest/config/.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: jsdoc-configuration
+    target:
+      kind: language
+      id: jsdoc
+    set:
+      configuration:
+        comments:
+          blockComment:
+            - /**
+            - "*/"
+        brackets:
+          - - "{"
+            - "}"
+          - - "["
+            - "]"
+          - - (
+            - )
+        autoClosingPairs:
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+          - open: (
+            close: )
+        surroundingPairs:
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+          - open: (
+            close: )
+    fact: A JSDoc block lives inside a /** */ comment, writes types in braces and marks optional parameters with square brackets.
+    reason: The JSDoc documentation describes its tags in prose, no editor configuration of it is published upstream. Read at https://jsdoc.app/tags-param.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: json-ld-configuration
+    target:
+      kind: language
+      id: json-ld
+    set:
+      configuration:
+        comments:
+          not_applicable: JSON-LD is JSON, and JSON has no comment syntax
+    fact: JSON-LD is a JSON serialization and JSON defines no comment syntax.
+    reason: RFC 8259 defines JSON without comments. Read at https://www.rfc-editor.org/rfc/rfc8259.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: kconfig-configuration
+    target:
+      kind: language
+      id: kconfig
+    set:
+      configuration:
+        comments:
+          lineComment: "#"
+        indent:
+          unit: "\t"
+          tabSize: 8
+    fact: "Kconfig lines that start with # are comments, and the Linux kernel indents with tabs of width eight."
+    reason: The kernel documents Kconfig and its coding style in prose, no editor configuration is published upstream. Read at https://docs.kernel.org/kbuild/kconfig-language.html.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: kdl-configuration
+    target:
+      kind: language
+      id: kdl
+    set:
+      configuration:
+        indent:
+          unit: "    "
+          tabSize: 4
+    fact: The KDL specification indents child nodes by four spaces in every example.
+    reason: No upstream states an indent unit as data for KDL. Read at https://kdl.dev/spec/.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: msbuild-configuration
+    target:
+      kind: language
+      id: msbuild
+    set:
+      configuration:
+        brackets:
+          - - <
+            - ">"
+          - - (
+            - )
+        surroundingPairs:
+          - open: <
+            close: ">"
+          - open: (
+            close: )
+          - open: '"'
+            close: '"'
+          - open: "'"
+            close: "'"
+    fact: An MSBuild project is XML, and it writes property, item and metadata references as $(Name), @(Name) and %(Name).
+    reason: The MSBuild documentation describes the syntax in prose, no editor configuration of it is published upstream. Read at https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-project-file-schema-reference.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: pip-requirements-configuration
+    target:
+      kind: language
+      id: pip-requirements
+    set:
+      configuration:
+        comments:
+          lineComment: "#"
+        indent:
+          not_applicable: A pip requirements file is a flat list of lines with no nesting
+    fact: "A pip requirements file is a flat list where a line that starts with # is a comment."
+    reason: The pip documentation describes the format in prose, no editor configuration is published upstream. Read at https://pip.pypa.io/en/stable/reference/requirements-file-format/.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: pkgbuild-configuration
+    target:
+      kind: language
+      id: pkgbuild
+    set:
+      configuration:
+        indent:
+          unit: "  "
+          tabSize: 2
+    fact: A PKGBUILD is a bash script, and the bash language of Helix indents by two spaces.
+    reason: No upstream states an indent unit as data for PKGBUILD. Read at https://wiki.archlinux.org/title/PKGBUILD.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: pod-configuration
+    target:
+      kind: language
+      id: pod
+    set:
+      configuration:
+        comments:
+          not_applicable: POD is documentation markup and defines no comment syntax
+        brackets:
+          - - <
+            - ">"
+        autoClosingPairs:
+          - open: <
+            close: ">"
+        surroundingPairs:
+          - open: <
+            close: ">"
+        indent:
+          not_applicable: POD has no nested block structure, a verbatim paragraph is any text that starts with whitespace
+    fact: POD writes formatting codes as a letter and angle brackets, and defines no comment or nesting syntax.
+    reason: The perlpod documentation describes the syntax in prose, no editor configuration of it is published upstream. Read at https://perldoc.perl.org/perlpod.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: properties-configuration
+    target:
+      kind: language
+      id: properties
+    set:
+      configuration:
+        indent:
+          not_applicable: A properties file is a flat list of key and value lines with no nesting
+    fact: A Java properties file is a flat list of key and value lines.
+    reason: The Properties.load documentation describes the format in prose. Read at https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Properties.html.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: quarto-configuration
+    target:
+      kind: language
+      id: quarto
+    set:
+      configuration:
+        brackets:
+          - - "["
+            - "]"
+          - - (
+            - )
+          - - "{"
+            - "}"
+        autoClosingPairs:
+          - open: "["
+            close: "]"
+          - open: (
+            close: )
+          - open: "{"
+            close: "}"
+        surroundingPairs:
+          - open: "["
+            close: "]"
+          - open: (
+            close: )
+          - open: "{"
+            close: "}"
+    fact: A Quarto document is Pandoc Markdown, which writes links in brackets and parentheses and attributes in braces.
+    reason: The Quarto and Pandoc documentation describe the syntax in prose, no editor configuration of it is published upstream. Read at https://quarto.org/docs/authoring/markdown-basics.html.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: regex-configuration
+    target:
+      kind: language
+      id: regex
+    set:
+      configuration:
+        comments:
+          blockComment:
+            - (?#
+            - )
+        indent:
+          not_applicable: A regular expression has no block structure to indent
+    fact: A regular expression comment is written (?#comment).
+    reason: The PCRE documentation describes the syntax in prose, no editor configuration of it is published upstream. Read at https://www.pcre.org/current/doc/html/pcre2pattern.html.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: rmarkdown-configuration
+    target:
+      kind: language
+      id: rmarkdown
+    set:
+      configuration:
+        brackets:
+          - - "["
+            - "]"
+          - - (
+            - )
+          - - "{"
+            - "}"
+        autoClosingPairs:
+          - open: "["
+            close: "]"
+          - open: (
+            close: )
+          - open: "{"
+            close: "}"
+        surroundingPairs:
+          - open: "["
+            close: "]"
+          - open: (
+            close: )
+          - open: "{"
+            close: "}"
+    fact: An R Markdown document is Pandoc Markdown, which writes links in brackets and parentheses and attributes in braces.
+    reason: The R Markdown documentation describes the syntax in prose, no editor configuration of it is published upstream. Read at https://rmarkdown.rstudio.com/lesson-1.html.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: robot-configuration
+    target:
+      kind: language
+      id: robot
+    set:
+      configuration:
+        brackets:
+          - - ${
+            - "}"
+          - - "@{"
+            - "}"
+          - - "&{"
+            - "}"
+          - - "%{"
+            - "}"
+          - - "["
+            - "]"
+        autoClosingPairs:
+          - open: ${
+            close: "}"
+          - open: "@{"
+            close: "}"
+          - open: "&{"
+            close: "}"
+          - open: "%{"
+            close: "}"
+          - open: "["
+            close: "]"
+        surroundingPairs:
+          - open: ${
+            close: "}"
+          - open: "@{"
+            close: "}"
+          - open: "&{"
+            close: "}"
+          - open: "%{"
+            close: "}"
+          - open: "["
+            close: "]"
+    fact: Robot Framework writes variables as ${name}, @{list}, &{dict} and %{env}, and settings in square brackets.
+    reason: The Robot Framework user guide describes the syntax in prose, no editor configuration of it is published upstream. Read at https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: sourcepawn-configuration
+    target:
+      kind: language
+      id: sourcepawn
+    set:
+      configuration:
+        brackets:
+          - - "{"
+            - "}"
+          - - (
+            - )
+          - - "["
+            - "]"
+        autoClosingPairs:
+          - open: "{"
+            close: "}"
+          - open: (
+            close: )
+          - open: "["
+            close: "]"
+        surroundingPairs:
+          - open: "{"
+            close: "}"
+          - open: (
+            close: )
+          - open: "["
+            close: "]"
+    fact: SourcePawn groups blocks in braces, expressions in parentheses and indexes in square brackets, as Pawn does.
+    reason: The Pawn language guide describes the syntax in prose, no editor configuration of it is published upstream. Read at https://www.compuphase.com/pawn/Pawn_Language_Guide.pdf.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: systemverilog-configuration
+    target:
+      kind: language
+      id: systemverilog
+    set:
+      configuration:
+        brackets:
+          - - (
+            - )
+          - - "["
+            - "]"
+          - - "{"
+            - "}"
+        autoClosingPairs:
+          - open: (
+            close: )
+          - open: "["
+            close: "]"
+          - open: "{"
+            close: "}"
+        surroundingPairs:
+          - open: (
+            close: )
+          - open: "["
+            close: "]"
+          - open: "{"
+            close: "}"
+    fact: SystemVerilog groups expressions in parentheses, indexes in square brackets and concatenations in braces.
+    reason: IEEE 1800 describes the syntax in prose, no editor configuration of it is published upstream. Read at https://standards.ieee.org/ieee/1800/7743/.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+  - id: teal-configuration
+    target:
+      kind: language
+      id: teal
+    set:
+      configuration:
+        indent:
+          unit: "   "
+          tabSize: 3
+    fact: The Teal compiler and its tutorial indent by three spaces.
+    reason: No upstream states an indent unit as data for Teal. Read at https://github.com/teal-language/tl/blob/main/docs/tutorial.md.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/teal-language/tl/blob/main/docs/tutorial.md
+    remove_when:
+      generated_has: configuration
+  - id: webc-configuration
+    target:
+      kind: language
+      id: webc
+    set:
+      configuration:
+        brackets:
+          - - <
+            - ">"
+          - - (
+            - )
+          - - "["
+            - "]"
+          - - "{"
+            - "}"
+        autoClosingPairs:
+          - open: <
+            close: ">"
+          - open: (
+            close: )
+          - open: "["
+            close: "]"
+          - open: "{"
+            close: "}"
+        surroundingPairs:
+          - open: <
+            close: ">"
+          - open: (
+            close: )
+          - open: "["
+            close: "]"
+          - open: "{"
+            close: "}"
+    fact: A WebC component is HTML, which pairs angle brackets, parentheses, square brackets and braces.
+    reason: The WebC documentation describes it as HTML with components, no editor configuration is published upstream. Read at https://www.11ty.dev/docs/languages/webc/.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration

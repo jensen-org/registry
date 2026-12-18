@@ -46,7 +46,7 @@ test("the tools bundle carries the merged architecture catalog its schema descri
 
 test("the grammars bundle holds the files its schema describes", () => {
   const check = validator();
-  const { installable, buildable } = bundleOf("grammars").data;
-  assert.deepEqual(check("grammars", "installableFile")(installable, "installable"), []);
-  assert.deepEqual(check("grammars", "buildableFile")(buildable, "buildable"), []);
+  const data = bundleOf("grammars").data;
+  assert.deepEqual(Object.keys(data), ["installable"], "the pins are a CI input and never ship");
+  assert.deepEqual(check("grammars", "installableFile")(data.installable, "installable"), []);
 });

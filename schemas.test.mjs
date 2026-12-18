@@ -20,9 +20,9 @@ test("each top level resource has one schema of its own that names itself", () =
 test("the grammars schema accepts the published files and refuses a broken entry", () => {
   const check = validator();
   assert.deepEqual(check("grammars", "installableFile")(readYaml("grammars/grammars.yaml"), "grammars.yaml"), []);
-  assert.deepEqual(check("grammars", "buildableFile")(readYaml("grammars/buildable.yaml"), "buildable.yaml"), []);
+  assert.deepEqual(check("grammars", "pinsFile")(readYaml("grammars/pins.yaml"), "buildable.yaml"), []);
   const broken = { schema_version: 1, grammars: [{ id: "x", version: "branch", source: { repo: "https://bitbucket.org/a/b", revision: "main" }, queries: [] }] };
-  assert.ok(check("grammars", "buildableFile")(broken, "broken").length >= 3);
+  assert.ok(check("grammars", "pinsFile")(broken, "broken").length >= 3);
 });
 
 test("the architecture schema accepts the published files and each rule refuses a broken one", () => {
@@ -43,7 +43,7 @@ test("the tools schema reaches every kind and refuses a broken server file", () 
 
 test("an entry marked not runnable must say why, and a reason without the mark is refused", () => {
   const linters = schemaCheck("tools/schema/linters.json");
-  const file = (entry) => ({ schema_version: 3, upstream: {}, linters: [{ id: "x", ...entry }] });
+  const file = (entry) => ({ schema_version: 4, upstream: {}, linters: [{ id: "x", ...entry }] });
   assert.deepEqual(linters(file({ runnable: false, unavailable: [{ cause: "missing_field", detail: "parser" }] }), "ok"), []);
   assert.ok(linters(file({ runnable: false }), "no reason").length > 0);
   assert.ok(linters(file({ unavailable: [{ cause: "missing_field", detail: "parser" }] }), "no mark").length > 0);
