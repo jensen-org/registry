@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
-import pMap from "p-map";
 import { join } from "node:path";
-import { ROOT, SCHEMA_VERSION, dump, dumpLines, entryFiles, factorShared, readYaml, sha256 } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, dump, dumpLines, entryFiles, factorShared, pMap, readYaml, sha256 } from "../lib.mjs";
 import { grammarLock } from "../grammars/lock.mjs";
 import { applyExceptions, loadExceptions } from "./exceptions.mjs";
 import { loadCodeLoading, markTables } from "./codeloading.mjs";
@@ -32,7 +31,6 @@ import { withInstallClass } from "./sources/installclass.mjs";
 import { buildNpmPackages } from "./sources/npmpins.mjs";
 import { buildReleasePackages } from "./sources/releases.mjs";
 
-export const LOCKS = ["settings_sources", "digests"].map((name) => `tools/${name}.yaml`);
 export const DERIVED = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "toolchains", "schemas", "provenance"].map((name) => `tools/${name}.yaml`);
 
 const NO_PAIR = { not_applicable: "its tree-sitter grammar declares no paired bracket tokens" };
@@ -148,7 +146,7 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
     const requires = requiresOf(pkg, programs);
     return requires ? { ...pkg, requires } : pkg;
   });
-  const archives = Object.fromEntries(await Promise.all(["lspconfig", "conform", "lint", "dap", "nonels"].map(async (name) => [name, await repoFiles(sources[name].repo, sources[name].sha)])));
+  const archives = Object.fromEntries(await pMap(["lspconfig", "conform", "lint", "dap", "nonels"], async (name) => [name, await repoFiles(sources[name].repo, sources[name].sha)]));
 
   const everything = await readHelixSource(sources.helix);
   const lock = await grammarLock();

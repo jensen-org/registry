@@ -1,6 +1,6 @@
 //! Brings the pinned grammars up to date: the newest settled release of each that attaches a loadable wasm, and every catalog grammar not pinned yet.
 
-import pMap from "p-map";
+import { pMap } from "../lib.mjs";
 import { githubCommitLatest } from "../latest.mjs";
 import { defaultRepositories, repositoriesOf } from "./discover.mjs";
 import { repoAddress } from "./hosts.mjs";

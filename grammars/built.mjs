@@ -2,9 +2,8 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import pMap from "p-map";
 import { defaultIo as integrityIo, publishedDigest } from "../integrity.mjs";
-import { ROOT, SCHEMA_VERSION, dump, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, dump, pMap, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
 import { releaseDigests } from "../tools/sources/fetch.mjs";
 import { WASM_DIR, buildGrammar, cliVersion, wasmName } from "./build.mjs";
 

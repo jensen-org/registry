@@ -1,8 +1,7 @@
 //! Fetches the pages that exceptions cite and checks that each quoted sentence is on its page.
 
-import pMap from "p-map";
 import { convert } from "html-to-text";
-import { fetchWithRetry } from "../../lib.mjs";
+import { fetchWithRetry, pMap } from "../../lib.mjs";
 
 const squash = (text) => text.replace(/\s+/g, " ").trim();
 

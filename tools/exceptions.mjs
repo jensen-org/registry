@@ -1,4 +1,4 @@
-import { readYaml, schemaCheck, fetchWithRetry } from "../lib.mjs";
+import { fetchWithRetry, pMap, readYaml, schemaCheck } from "../lib.mjs";
 
 export const EXCEPTIONS_FILE = "tools/exceptions.yaml";
 export const PROVENANCE_KIND = { language: "filetype" };
@@ -125,11 +125,13 @@ function outputProblems({ id, target, set, exclude }, { tables, provenance }, la
 export async function exceptionUrlProblems(file) {
   const problems = [];
   const urls = [...new Set(file.entries.map((entry) => entry.upstream_to_ask))];
-  await Promise.all(
-    urls.map(async (url) => {
+  await pMap(
+    urls,
+    async (url) => {
       const response = await fetchWithRetry(url, { method: "HEAD", headers: { "user-agent": "registry" } });
       if (!response.ok) for (const entry of file.entries.filter((candidate) => candidate.upstream_to_ask === url)) problems.push(`${EXCEPTIONS_FILE}: ${entry.id} asks ${url}, which answers ${response.status}`);
-    }),
+    },
+    { concurrency: 16 },
   );
   return problems;
 }

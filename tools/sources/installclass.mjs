@@ -1,8 +1,7 @@
 //! Classifies each manager package by how it can be installed without its manager and records the digest of the one artifact class A needs.
 
-import pMap from "p-map";
 import { unzipSync } from "fflate";
-import { getBytes, getJson } from "../../lib.mjs";
+import { getBytes, getJson, pMap } from "../../lib.mjs";
 
 export const CLASS_C = new Set(["golang", "cargo", "opam"]);
 export const CLASS_B = new Set(["gem", "composer", "luarocks"]);

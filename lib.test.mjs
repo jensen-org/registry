@@ -42,9 +42,9 @@ test("a client error is reported at once without a retry", async () => {
   assert.equal(calls.length, 1);
 });
 
-test("a network failure that never recovers is thrown after the last attempt", async () => {
+test("a network failure that never recovers is thrown after the last attempt naming its url", async () => {
   const calls = script([new TypeError("fetch failed")]);
-  await assert.rejects(() => getBytes("https://example.test/d", { ...noWait, attempts: 2 }), TypeError);
+  await assert.rejects(() => getBytes("https://example.test/d", { ...noWait, attempts: 2 }), /https:\/\/example\.test\/d failed/);
   assert.equal(calls.length, 2);
 });
 

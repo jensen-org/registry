@@ -1,6 +1,6 @@
 //! Gives every grammar that no Helix language uses a language record, joined to the Linguist or VS Code language that names it, and reports each grammar it cannot place with the reason.
 
-import pMap from "p-map";
+import { pMap } from "../../lib.mjs";
 import { parse } from "yaml";
 import { byText } from "./common.mjs";
 

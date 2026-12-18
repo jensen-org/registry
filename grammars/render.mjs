@@ -1,10 +1,9 @@
 //! Renders each hosted query of a grammar from its pointer and packs the installable ones into the deterministic queries bundle.
 
-import pMap from "p-map";
 import { zipSync } from "fflate";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, readYaml, sha256 } from "../lib.mjs";
+import { ROOT, pMap, readYaml, sha256 } from "../lib.mjs";
 import { REGISTRY_REPO } from "./built.mjs";
 import { releaseDigests } from "../tools/sources/fetch.mjs";
 import { joinChain } from "../tools/sources/editorqueries.mjs";

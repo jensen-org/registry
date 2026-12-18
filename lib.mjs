@@ -4,17 +4,13 @@ import { dirname, join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
+import pMapEach from "p-map";
 import pRetry from "p-retry";
 import { Document, parse, stringify } from "yaml";
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
 export const SCHEMA_VERSION = 5;
 export const RAW_BASE = "https://raw.githubusercontent.com/jensen-org/registry";
-export const registryRef = () => {
-  const ref = process.env.REGISTRY_REF;
-  if (!ref) throw new Error("REGISTRY_REF is not set, so the branch the published urls point at is unknown");
-  return ref;
-};
 export const SCHEMA_BASE = "https://github.com/jensen-org/registry";
 
 export const schemaProblem = (label, error) => `${label}: ${error.instancePath === "" ? "/" : error.instancePath} ${error.message}`;
@@ -189,48 +185,77 @@ class TransientAnswer extends Error {
   }
 }
 
-export async function fetchWithRetry(url, options, { attempts = FETCH_ATTEMPTS, minTimeout = 1000 } = {}) {
+class NetworkFailure extends Error {
+  constructor(url, cause) {
+    super(`${url} failed before an answer was read: ${cause.cause?.code ?? cause.cause?.message ?? cause.message}`, { cause });
+  }
+}
+
+const attemptOnce = async (url, options, read) => {
+  let response;
   try {
-    return await pRetry(
-      async () => {
-        const response = await fetch(url, options);
-        if (response.ok || !transientStatus(response)) return response;
-        throw new TransientAnswer(response);
-      },
-      {
-        retries: attempts - 1,
-        minTimeout,
-        factor: 2,
-        shouldRetry: ({ error }) => !(error instanceof TransientAnswer) || error.waitSeconds <= LONGEST_WAIT_SECONDS,
-        onFailedAttempt: async ({ error, retryDelay }) => {
-          if (error instanceof TransientAnswer && error.waitSeconds <= LONGEST_WAIT_SECONDS) await sleep(Math.max(0, error.waitSeconds * 1000 - retryDelay));
-        },
-      },
-    );
+    response = await fetch(url, options);
   } catch (error) {
-    if (error instanceof TransientAnswer) return error.response;
+    throw new NetworkFailure(url, error);
+  }
+  if (!response.ok && transientStatus(response)) throw new TransientAnswer(response);
+  if (!read) return response;
+  if (!response.ok) throw await answeredError(url, response);
+  try {
+    return await read(response);
+  } catch (error) {
+    throw new NetworkFailure(url, error);
+  }
+};
+
+const transientOnly = (error) => error instanceof NetworkFailure || (error instanceof TransientAnswer && error.waitSeconds <= LONGEST_WAIT_SECONDS);
+
+async function requestWithRetry(url, options, read, { attempts = FETCH_ATTEMPTS, minTimeout = 1000 } = {}) {
+  try {
+    return await pRetry(() => attemptOnce(url, options, read), {
+      retries: attempts - 1,
+      minTimeout,
+      factor: 2,
+      shouldRetry: ({ error }) => transientOnly(error),
+      onFailedAttempt: async ({ error, retryDelay }) => {
+        if (error instanceof TransientAnswer && error.waitSeconds <= LONGEST_WAIT_SECONDS) await sleep(Math.max(0, error.waitSeconds * 1000 - retryDelay));
+      },
+    });
+  } catch (error) {
+    if (error instanceof TransientAnswer) {
+      if (read) throw await answeredError(url, error.response);
+      return error.response;
+    }
     throw error;
   }
 }
 
-export async function getJson(url, headers = {}, retry) {
-  const response = await fetchWithRetry(url, { headers: { "user-agent": "registry", ...headers } }, retry);
-  if (!response.ok) throw await answeredError(url, response);
-  return response.json();
-}
+export const fetchWithRetry = (url, options, retry) => requestWithRetry(url, options, null, retry);
 
-export async function getBytes(url, retry) {
-  const response = await fetchWithRetry(url, { headers: { "user-agent": "registry" } }, retry);
-  if (!response.ok) throw await answeredError(url, response);
-  return Buffer.from(await response.arrayBuffer());
-}
+export const getJson = (url, headers = {}, retry) => requestWithRetry(url, { headers: { "user-agent": "registry", ...headers } }, (response) => response.json(), retry);
 
-export async function hashUrl(url, retry) {
-  const response = await fetchWithRetry(url, { headers: { "user-agent": "jensen-registry" } }, retry);
-  if (!response.ok) throw await answeredError(url, response);
-  const hash = createHash("sha256");
-  for await (const chunk of response.body) hash.update(chunk);
-  return hash.digest("hex");
+export const getBytes = (url, retry) => requestWithRetry(url, { headers: { "user-agent": "registry" } }, async (response) => Buffer.from(await response.arrayBuffer()), retry);
+
+export const hashUrl = (url, retry) =>
+  requestWithRetry(
+    url,
+    { headers: { "user-agent": "jensen-registry" } },
+    async (response) => {
+      const hash = createHash("sha256");
+      for await (const chunk of response.body) hash.update(chunk);
+      return hash.digest("hex");
+    },
+    retry,
+  );
+
+export async function pMap(items, mapper, options) {
+  try {
+    return await pMapEach(items, mapper, { ...options, stopOnError: false });
+  } catch (error) {
+    if (!(error instanceof AggregateError)) throw error;
+    const failures = error.errors.map((failure) => failure.message);
+    throw new Error(`${failures.length} of the parallel steps failed:\n${failures.join("\n")}`, { cause: error });
+  }
 }
 
 export async function github(path) {

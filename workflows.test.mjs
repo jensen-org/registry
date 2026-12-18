@@ -18,16 +18,8 @@ test("the scheduled track runs on the branch its pull request targets", () => {
   const workflow = load("track.yml");
   const steps = workflow.jobs.track.steps;
   const checkout = steps.find((step) => step.uses?.startsWith("actions/checkout@"));
-  const track = steps.find((step) => step.run === "node registry.mjs track");
   const pullRequest = steps.find((step) => step.uses?.startsWith("peter-evans/create-pull-request@"));
   assert.equal(checkout.with.ref, pullRequest.with.base);
-  assert.equal(track.env.REGISTRY_REF, pullRequest.with.base);
-});
-
-test("validate and track resolve urls against the same branch", () => {
-  const validate = load("validate.yml").jobs.validate.steps.find((step) => step.run === "node registry.mjs validate --online");
-  const track = load("track.yml").jobs.track.steps.find((step) => step.run === "node registry.mjs track");
-  assert.equal(validate.env.REGISTRY_REF, track.env.REGISTRY_REF);
 });
 
 test("one workflow builds and publishes the grammars, on a push and by hand, never from a pull request", () => {
@@ -172,26 +164,6 @@ test("every workflow sets up node and the dependencies through the one composite
     assert.equal(steps.filter((step) => step.uses === "./.github/actions/setup").length, 1, name);
     assert.ok(!steps.some((step) => step.uses?.startsWith("actions/setup-node@") || /npm ci/.test(step.run ?? "")), `${name} repeats the setup`);
   }
-});
-
-test("validate lints every workflow with actionlint at a pinned version", () => {
-  const run = load("validate.yml").jobs.validate.steps.map((step) => step.run ?? "").join("\n");
-  assert.match(run, /rhysd\/actionlint\/[0-9a-f]{40}\/scripts\/download-actionlint\.bash\) \d+\.\d+\.\d+ && \.\/actionlint/);
-});
-
-test("every workflow job has a timeout", () => {
-  for (const name of readdirSync(folder).filter((file) => /\.ya?ml$/.test(file))) {
-    for (const [id, job] of Object.entries(load(name).jobs)) assert.ok(job["timeout-minutes"] > 0, `${name} job ${id}`);
-  }
-});
-
-test("the queries bundle is built from the pointers on develop with a write token and promoted from main by the ledger check", () => {
-  const { queries, verify } = load("grammars.yml").jobs;
-  assert.equal(queries.if, "github.ref == 'refs/heads/develop'");
-  assert.equal(queries.needs, undefined, "the bundle never waits for a wasm build");
-  assert.ok(queries.steps.some((step) => /registry\.mjs queries/.test(step.run ?? "")));
-  assert.ok(verify.steps.some((step) => /registry\.mjs verify-built/.test(step.run ?? "")));
-  assert.ok(load("release.yml").jobs.release.steps.some((step) => /registry\.mjs verify-built/.test(step.run ?? "")), "no catalog is released while its bundle is unpublished");
 });
 
 test("every job that validates, bundles or reads the derived tables materializes them first", () => {

@@ -1,7 +1,6 @@
 //! Tracks every grammar of the catalog: the pinned upstream wasm of those a release carries, the source pin of the others, and the queries of both.
 
 import { existsSync, readFileSync, rmSync } from "node:fs";
-import pMap from "p-map";
 import { join } from "node:path";
 import { PINS_FILE, trackPins } from "./pins.mjs";
 import { BUILT_FILE, builtEntry, loadLedger, recordFor } from "./built.mjs";
@@ -12,7 +11,7 @@ import { bundleUrl, hostedQueries, queriesZip, sourceOf } from "./render.mjs";
 import { compilerFor } from "./compiles.mjs";
 import { scopesOf, vendorEntries, withUnavailable } from "./vendor.mjs";
 import { repoFiles } from "../tools/sources/fetch.mjs";
-import { ROOT, SCHEMA_VERSION, dump, dumpLines, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, dump, dumpLines, pMap, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
 
 export const GRAMMARS_FILE = "grammars/grammars.yaml";
 

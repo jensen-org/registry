@@ -26,10 +26,7 @@ jobs:
       - run: git diff --exit-code .github
       - run: bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/393031adb9afb225ee52ae2ccd7a5af5525e03e8/scripts/download-actionlint.bash) 1.7.11 && ./actionlint -color
       - run: node registry.mjs validate
-        env:
-          REGISTRY_REF: develop
       - if: github.event_name == 'push'
         run: node registry.mjs validate --online
         env:
-          REGISTRY_REF: develop
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

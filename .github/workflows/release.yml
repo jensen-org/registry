@@ -29,7 +29,6 @@ jobs:
       - run: npm test
       - run: node registry.mjs validate --online
         env:
-          REGISTRY_REF: main
           GITHUB_TOKEN: ${{ github.token }}
       - name: Check that the grammars and the queries bundle the catalog points at are published
         run: node registry.mjs verify-built

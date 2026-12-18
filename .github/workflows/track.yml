@@ -25,10 +25,7 @@ jobs:
       - run: node registry.mjs track
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REGISTRY_REF: develop
       - run: node registry.mjs validate
-        env:
-          REGISTRY_REF: develop
       - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
           token: ${{ secrets.REGISTRY_BUMP_TOKEN }}

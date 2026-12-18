@@ -35,8 +35,6 @@ export const rawUrl = (url, revision, file) => {
   return RAW[host](path, revision, file);
 };
 
-export const rawPrefix = (url, revision) => rawUrl(url, revision, "");
-
 export const archiveUrl = (url, revision) => {
   const { host, path } = repoAddress(url);
   return ARCHIVE[host](path, revision);

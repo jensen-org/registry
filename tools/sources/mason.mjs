@@ -1,4 +1,4 @@
-import pMap from "p-map";
+import { pMap } from "../../lib.mjs";
 import semver from "semver";
 import { resolveDeep } from "./mason-template.mjs";
 

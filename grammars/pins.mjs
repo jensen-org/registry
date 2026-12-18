@@ -1,7 +1,6 @@
 //! Lists the grammars of the catalog that no upstream release carries a wasm for, each pinned to a commit the registry builds from.
 
-import pMap from "p-map";
-import { github } from "../lib.mjs";
+import { github, pMap } from "../lib.mjs";
 import { FULL_COMMIT, repoAddress } from "./hosts.mjs";
 import { collectQueries, defaultIo as queryIo } from "./queries.mjs";
 

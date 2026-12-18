@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { sidecarDigestOf, untar } from "./fetch.mjs";
-import { LONGEST_WAIT_SECONDS, fetchWithRetry, getJson, github, retryAfterSeconds } from "../../lib.mjs";
+import { LONGEST_WAIT_SECONDS, fetchWithRetry, getJson, github, pMap, retryAfterSeconds } from "../../lib.mjs";
 
 const headers = (values) => ({ get: (name) => values[name] ?? null });
 
@@ -68,4 +68,11 @@ test("untar drops the archive's top folder and keeps only the files asked for", 
   const files = await untar(await buffer(archive), (name) => name.endsWith(".scm"));
   assert.deepEqual([...files.keys()], ["queries/a.scm"]);
   assert.equal(files.get("queries/a.scm").toString(), "(a) @b");
+});
+
+test("parallel steps all run and every failure is reported together", async () => {
+  await assert.rejects(
+    () => pMap([1, 2, 3], async (n) => { if (n !== 2) throw new Error(`step ${n} failed`); }),
+    /2 of the parallel steps failed:\nstep 1 failed\nstep 3 failed/,
+  );
 });
