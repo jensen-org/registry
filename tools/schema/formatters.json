@@ -46,28 +46,35 @@
           "type": "string"
         },
         "args": {
-          "$ref": "common.json#/$defs/strings"
+          "$ref": "common.json#/$defs/strings",
+          "description": "Arguments after the program. {file} and {stdin} placeholders follow conform.nvim: the formatter reads the file path or standard input."
         },
         "range_args": {
-          "$ref": "common.json#/$defs/strings"
+          "$ref": "common.json#/$defs/strings",
+          "description": "Arguments used instead of args when only a selection is formatted."
         },
         "stdin": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "True when the program reads the text on standard input and writes the result on standard output, false when it edits the file in place."
         },
         "cwd_markers": {
-          "$ref": "common.json#/$defs/strings"
+          "$ref": "common.json#/$defs/strings",
+          "description": "File or folder names that mark the working directory of the run: the nearest ancestor of the file that holds one of them. Absent means the project root."
         },
         "require_cwd": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "True when the formatter must not run unless an ancestor holding one of cwd_markers exists. Absent or false means it runs from the project root."
         },
         "exit_codes": {
           "type": "array",
           "items": {
             "type": "integer"
-          }
+          },
+          "description": "Exit codes that mean the run succeeded. Absent means only 0 does. Any other code is a failed run and its output is dropped."
         },
         "env": {
-          "type": "object"
+          "type": "object",
+          "description": "Environment variables set for the program, added to the environment Jensen starts it with."
         },
         "config": {
           "$ref": "common.json#/$defs/config"

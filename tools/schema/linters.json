@@ -49,26 +49,32 @@
           "type": "string"
         },
         "args": {
-          "$ref": "common.json#/$defs/strings"
+          "$ref": "common.json#/$defs/strings",
+          "description": "Arguments after the program, as nvim-lint passes them."
         },
         "stdin": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "True when the program reads the text on standard input, false when it reads the file path."
         },
         "append_file": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "True when the file path is appended as the last argument."
         },
         "stream": {
           "enum": [
             "stdout",
             "stderr",
             "both"
-          ]
+          ],
+          "description": "Which output holds the findings: stdout, stderr or both. Absent means stdout."
         },
         "ignore_exitcode": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "True when a non zero exit code only means findings exist and the output is still read. False or absent means a non zero exit is a failed run."
         },
         "env": {
-          "type": "object"
+          "type": "object",
+          "description": "Environment variables set for the program, added to the environment Jensen starts it with."
         },
         "parser": {
           "$ref": "#/$defs/parser"
