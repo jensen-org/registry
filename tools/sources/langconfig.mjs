@@ -64,6 +64,8 @@ export function bracketsOfQuery(text) {
   return pairsOfTokens(tokens);
 }
 
+export const hasCommentNode = (nodeTypes) => nodeTypes.some((node) => /comment/i.test(node.type));
+
 export const bracketsOfNodeTypes = (nodeTypes) => pairsOfTokens(new Set(nodeTypes.filter((node) => node.named === false).map((node) => node.type)));
 
 function pairsOfTokens(tokens) {
@@ -108,6 +110,10 @@ export function mergeConfiguration(claims) {
         provenance.comments = comments.source;
       }
       conflicts.push(...comments.conflicts);
+      if (!Object.keys(comments.merged).length && claims.grammar?.comments) {
+        chosen.comments = claims.grammar.comments;
+        provenance.comments = "grammar";
+      }
       continue;
     }
     const offered = PRECEDENCE[field].filter((source) => claims[source]?.[field] !== undefined).map((source) => ({ source, value: claims[source][field] }));

@@ -60,3 +60,13 @@ test("output without the provenance tag or with another value fails", () => {
 test("an entry that holds both a set and an exclusion fails the schema", () => {
   assert.ok(exceptionProblems({ schema_version: 4, max_entries: 1, entries: [entry({ exclude: { cause: "no-package" } })] }, { tables: {}, provenance: {} }).length > 0);
 });
+
+test("a quoted fact replaces a configuration field the grammar only declared not applicable", () => {
+  const input = { ...tables(), language: [{ id: "l", configuration: { comments: { not_applicable: "no node" }, brackets: [["(", ")"]] } }] };
+  const facts = entry({ target: { kind: "language", id: "l" }, set: { configuration: { comments: { lineComment: "#" } } }, remove_when: { generated_has: "configuration" } });
+  const out = applyExceptions(input, file(facts), ["language"]);
+  assert.deepEqual(out.problems, []);
+  assert.deepEqual(out.tables.language[0].configuration.comments, { lineComment: "#" });
+  const stated = entry({ target: { kind: "language", id: "l" }, set: { configuration: { brackets: [["[", "]"]] } }, remove_when: { generated_has: "configuration" } });
+  assert.equal(applyExceptions(input, file(stated), ["language"]).problems.length, 1);
+});

@@ -62,7 +62,7 @@ export function applyExceptions(tables, exceptions, kinds) {
         if (field === "configuration" && table === "language") {
           entry.configuration = { ...entry.configuration };
           for (const [part, fact] of Object.entries(value)) {
-            if (entry.configuration[part] !== undefined) problems.push(`${label} sets configuration.${part} of ${entry.id}, which upstream now carries, remove the field or the entry`);
+            if (entry.configuration[part] !== undefined && !entry.configuration[part].not_applicable) problems.push(`${label} sets configuration.${part} of ${entry.id}, which upstream now carries, remove the field or the entry`);
             else entry.configuration[part] = structuredClone(fact);
             note(table, entry.id, `configuration.${part}`, id);
           }

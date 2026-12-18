@@ -602,9 +602,9 @@ entries:
     mint:
       configuration.comments: helix
       configuration.indent: helix
-      configuration.brackets: unavailable
-      configuration.autoClosingPairs: unavailable
-      configuration.surroundingPairs: unavailable
+      configuration.brackets: exception:mint-configuration
+      configuration.autoClosingPairs: exception:mint-configuration
+      configuration.surroundingPairs: exception:mint-configuration
     mojo:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -839,11 +839,11 @@ entries:
       configuration.indent: helix
       configuration.indentationRules: vscode
     rshtml:
+      configuration.comments: exception:rshtml-configuration
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.comments: exception:rshtml-configuration
     bash:
       configuration.comments: vscode
       configuration.brackets: vscode
@@ -928,10 +928,10 @@ entries:
       configuration.indent: helix
     beancount:
       configuration.comments: helix
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.brackets: unavailable
-      configuration.autoClosingPairs: unavailable
-      configuration.surroundingPairs: unavailable
     ocaml:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -1117,10 +1117,10 @@ entries:
       configuration.surroundingPairs: highlights
       configuration.indent: helix
     mail:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     markdown:
       configuration.comments: vscode
       configuration.brackets: vscode
@@ -1193,10 +1193,10 @@ entries:
       configuration.surroundingPairs: vscode
       configuration.indent: helix
     regex:
+      configuration.comments: exception:regex-configuration
       configuration.brackets: highlights
       configuration.autoClosingPairs: highlights
       configuration.surroundingPairs: highlights
-      configuration.comments: exception:regex-configuration
     git-config:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -1280,10 +1280,10 @@ entries:
       configuration.indent: helix
     quarto:
       configuration.comments: helix
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.brackets: exception:quarto-configuration
-      configuration.autoClosingPairs: exception:quarto-configuration
-      configuration.surroundingPairs: exception:quarto-configuration
     ron:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -1292,10 +1292,10 @@ entries:
       configuration.indent: helix
     robot:
       configuration.comments: helix
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.brackets: exception:robot-configuration
-      configuration.autoClosingPairs: exception:robot-configuration
-      configuration.surroundingPairs: exception:robot-configuration
     r:
       configuration.comments: vscode
       configuration.brackets: vscode
@@ -1304,10 +1304,10 @@ entries:
       configuration.indent: helix
     rmarkdown:
       configuration.comments: helix
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.brackets: unavailable
-      configuration.autoClosingPairs: unavailable
-      configuration.surroundingPairs: unavailable
     swift:
       configuration.comments: vscode
       configuration.brackets: vscode
@@ -1317,16 +1317,16 @@ entries:
       configuration.onEnterRules: vscode
     erb:
       configuration.comments: helix
-      configuration.indent: helix
       configuration.brackets: exception:erb-configuration
       configuration.autoClosingPairs: exception:erb-configuration
       configuration.surroundingPairs: exception:erb-configuration
+      configuration.indent: helix
     ejs:
       configuration.comments: helix
-      configuration.indent: helix
       configuration.brackets: exception:ejs-configuration
       configuration.autoClosingPairs: exception:ejs-configuration
       configuration.surroundingPairs: exception:ejs-configuration
+      configuration.indent: helix
     eex:
       configuration.comments: helix
       configuration.brackets: grammar
@@ -1436,17 +1436,17 @@ entries:
       configuration.surroundingPairs: nvim
       configuration.indent: helix
     edoc:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.comments: unavailable
     jsdoc:
+      configuration.comments: exception:jsdoc-configuration
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
       configuration.indent: helix
-      configuration.comments: exception:jsdoc-configuration
     openscad:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -1527,11 +1527,11 @@ entries:
       configuration.surroundingPairs: grammar
       configuration.indent: helix
     xit:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.comments: unavailable
     esdl:
       configuration.comments: helix
       configuration.brackets: grammar
@@ -1695,12 +1695,12 @@ entries:
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
+      configuration.comments: exception:pem-configuration
     passwd:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     hosts:
       configuration.comments: helix
       configuration.brackets: grammar
@@ -1762,7 +1762,7 @@ entries:
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.comments: unavailable
+      configuration.comments: exception:hdl-configuration
     vhdl:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -1783,9 +1783,9 @@ entries:
     cabal:
       configuration.comments: helix
       configuration.indent: helix
-      configuration.brackets: unavailable
-      configuration.autoClosingPairs: unavailable
-      configuration.surroundingPairs: unavailable
+      configuration.brackets: exception:cabal-configuration
+      configuration.autoClosingPairs: exception:cabal-configuration
+      configuration.surroundingPairs: exception:cabal-configuration
     hurl:
       configuration.comments: helix
       configuration.brackets: nvim
@@ -1841,10 +1841,10 @@ entries:
       configuration.indent: helix
     webc:
       configuration.comments: helix
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.brackets: unavailable
-      configuration.autoClosingPairs: unavailable
-      configuration.surroundingPairs: unavailable
     typst:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -1876,15 +1876,15 @@ entries:
       configuration.surroundingPairs: nvim
       configuration.indent: helix
     jjrevset:
+      configuration.comments: grammar
       configuration.brackets: highlights
       configuration.autoClosingPairs: highlights
       configuration.surroundingPairs: highlights
-      configuration.comments: unavailable
     jjtemplate:
+      configuration.comments: grammar
       configuration.brackets: highlights
       configuration.autoClosingPairs: highlights
       configuration.surroundingPairs: highlights
-      configuration.comments: unavailable
     miseconfig:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -1910,20 +1910,20 @@ entries:
       configuration.surroundingPairs: highlights
       configuration.indent: helix
     todotxt:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     strace:
       configuration.brackets: nvim
       configuration.autoClosingPairs: nvim
       configuration.surroundingPairs: nvim
       configuration.comments: unavailable
     gemini:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     agda:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -1948,10 +1948,10 @@ entries:
       configuration.autoClosingPairs: highlights
       configuration.surroundingPairs: highlights
     log:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     hoon:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -2217,10 +2217,10 @@ entries:
       configuration.surroundingPairs: highlights
       configuration.indent: helix
     csv:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
-      configuration.comments: unavailable
     yara:
       configuration.comments: helix
       configuration.brackets: grammar
@@ -2235,10 +2235,10 @@ entries:
       configuration.indent: helix
     sourcepawn:
       configuration.comments: helix
+      configuration.brackets: grammar
+      configuration.autoClosingPairs: grammar
+      configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.brackets: unavailable
-      configuration.autoClosingPairs: unavailable
-      configuration.surroundingPairs: unavailable
     vim:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -2418,11 +2418,11 @@ entries:
       configuration.autoClosingPairs: highlights
       configuration.surroundingPairs: highlights
     sgf:
+      configuration.comments: grammar
       configuration.brackets: highlights
       configuration.autoClosingPairs: highlights
       configuration.surroundingPairs: highlights
       configuration.indent: helix
-      configuration.comments: unavailable
     ripple:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -2448,11 +2448,11 @@ entries:
       configuration.autoClosingPairs: unavailable
       configuration.surroundingPairs: unavailable
     klog:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: helix
       configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.comments: unavailable
     styx:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -2525,11 +2525,11 @@ entries:
       configuration.surroundingPairs: highlights
       configuration.indent: helix
     xwiki:
+      configuration.comments: grammar
       configuration.brackets: grammar
       configuration.autoClosingPairs: grammar
       configuration.surroundingPairs: grammar
       configuration.indent: helix
-      configuration.comments: unavailable
     varlink:
       configuration.comments: helix
       configuration.brackets: highlights
@@ -2550,7 +2550,7 @@ entries:
       configuration.indent: helix
       configuration.folding: vscode
     pod:
+      configuration.comments: exception:pod-configuration
       configuration.brackets: exception:pod-configuration
       configuration.autoClosingPairs: exception:pod-configuration
       configuration.surroundingPairs: exception:pod-configuration
-      configuration.comments: unavailable

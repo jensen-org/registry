@@ -1,5 +1,5 @@
 schema_version: 4
-max_entries: 51
+max_entries: 53
 entries:
   - id: python-environment
     target:
@@ -746,38 +746,6 @@ entries:
         quote: Line comments start with // and end at the end of the line
       - url: https://wren.io/syntax.html
         quote: Block comments start with /* and end with */.
-  - id: robot-configuration
-    target:
-      kind: language
-      id: robot
-    set:
-      configuration:
-        brackets:
-          - - ${
-            - "}"
-          - - "["
-            - "]"
-        autoClosingPairs:
-          - open: ${
-            close: "}"
-          - open: "["
-            close: "]"
-        surroundingPairs:
-          - open: ${
-            close: "}"
-          - open: "["
-            close: "]"
-    fact: Robot Framework writes variables as ${name} and settings in square brackets.
-    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
-    consumer: frontend/src/modules/editor/lib/setup.ts
-    upstream_to_ask: https://github.com/helix-editor/helix/issues
-    remove_when:
-      generated_has: configuration
-    evidence:
-      - url: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html
-        quote: ${MESSAGE} Hello, world!
-      - url: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html
-        quote: "[Documentation] Example test."
   - id: jsdoc-configuration
     target:
       kind: language
@@ -803,6 +771,10 @@ entries:
       id: pod
     set:
       configuration:
+        comments:
+          blockComment:
+            - =begin comment
+            - =end comment
         brackets:
           - - <
             - ">"
@@ -812,7 +784,7 @@ entries:
         surroundingPairs:
           - open: <
             close: ">"
-    fact: POD writes formatting codes as a letter and angle brackets.
+    fact: POD writes formatting codes as a letter and angle brackets, and a note as a block between =begin comment and =end comment.
     reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
     consumer: frontend/src/modules/editor/lib/setup.ts
     upstream_to_ask: https://github.com/helix-editor/helix/issues
@@ -821,36 +793,143 @@ entries:
     evidence:
       - url: https://perldoc.perl.org/perlpod
         quote: I<text> -- italic text
-  - id: quarto-configuration
+      - url: https://perldoc.perl.org/perlpod
+        quote: "A format name of \"comment\" is common for just making notes (presumably to yourself)"
+  - id: cabal-configuration
     target:
       kind: language
-      id: quarto
+      id: cabal
     set:
       configuration:
         brackets:
-          - - "["
-            - "]"
           - - (
             - )
+          - - "{"
+            - "}"
+          - - "["
+            - "]"
         autoClosingPairs:
-          - open: "["
-            close: "]"
           - open: (
             close: )
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+          - open: "'"
+            close: "'"
+          - open: "\""
+            close: "\""
+          - open: "`"
+            close: "`"
         surroundingPairs:
-          - open: "["
-            close: "]"
           - open: (
             close: )
-    fact: A Quarto link is written [text](url).
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+          - open: "'"
+            close: "'"
+          - open: "\""
+            close: "\""
+          - open: "`"
+            close: "`"
+    fact: Helix pairs ( ) { } [ ] and the quote characters in a language that sets no pairs.
+    reason: Helix sets no auto-pairs for this language and has no grammar to derive brackets from, so its documented default pairs apply. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/book/src/editor.md
+        quote: "The default pairs are <code>(){}[]''\"\"``</code>"
+  - id: mint-configuration
+    target:
+      kind: language
+      id: mint
+    set:
+      configuration:
+        brackets:
+          - - (
+            - )
+          - - "{"
+            - "}"
+          - - "["
+            - "]"
+        autoClosingPairs:
+          - open: (
+            close: )
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+          - open: "'"
+            close: "'"
+          - open: "\""
+            close: "\""
+          - open: "`"
+            close: "`"
+        surroundingPairs:
+          - open: (
+            close: )
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+          - open: "'"
+            close: "'"
+          - open: "\""
+            close: "\""
+          - open: "`"
+            close: "`"
+    fact: Helix pairs ( ) { } [ ] and the quote characters in a language that sets no pairs.
+    reason: Helix sets no auto-pairs for this language and has no grammar to derive brackets from, so its documented default pairs apply. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/book/src/editor.md
+        quote: "The default pairs are <code>(){}[]''\"\"``</code>"
+  - id: hdl-configuration
+    target:
+      kind: language
+      id: hdl
+    set:
+      configuration:
+        comments:
+          lineComment: //
+          blockComment:
+            - /*
+            - "*/"
+    fact: An HDL line comment starts with // and a block comment is written between /* and */.
     reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
     consumer: frontend/src/modules/editor/lib/setup.ts
     upstream_to_ask: https://github.com/helix-editor/helix/issues
     remove_when:
       generated_has: configuration
     evidence:
-      - url: https://quarto.org/docs/authoring/markdown-basics.html
-        quote: "[Quarto](https://quarto.org)"
+      - url: https://learnxinyminutes.com/hdl/
+        quote: Single line comments start with two forward slashes.
+      - url: https://learnxinyminutes.com/hdl/
+        quote: "Multiline comments can be written using '/*' and 'star/'."
+  - id: pem-configuration
+    target:
+      kind: language
+      id: pem
+    set:
+      configuration:
+        comments:
+          not_applicable: PEM defines no comment syntax, data outside the encapsulation boundaries is ignored
+    fact: PEM defines no comment syntax, and data before the encapsulation boundaries is permitted and ignored.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://www.rfc-editor.org/rfc/rfc7468.txt
+        quote: Data before the encapsulation boundaries are permitted, and parsers MUST NOT malfunction when processing such data.
   - id: node-toolchain
     target:
       kind: toolchain
