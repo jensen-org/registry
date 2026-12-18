@@ -1441,6 +1441,95 @@ packages:
     qualifiers:
       integrity: sha512-RelCBDzTXu4DBU8c35P4iMrDO80SUjW0OgjDA7CT1z3UcCU5IclWTZ2XnMelI4frQL//xg2K2BQxAhcOKxdPQA==
       url: https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.9.tgz
+    platform_packages:
+      - name: "@biomejs/cli-android-arm64"
+        version: 2.6.9
+        os:
+          - android
+        cpu:
+          - arm64
+        integrity: sha512-/3Aj5aiG+Iz8yDBJJb/GFDsptr9ONk3n1wZUIERuU+pVXMIslBaOnrTYJI5QVVXZ9jE494myQHiIvFrjQCBYeQ==
+        url: https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.9.tgz
+      - name: "@biomejs/cli-android-x64"
+        version: 2.6.9
+        os:
+          - android
+        cpu:
+          - x64
+        integrity: sha512-erjbUpD9KJhzTsGHY9oStJ1bSiUJ1ikUXgdr0iOFoIAMiKqW+GdVdEqAlEyqiZA6CBiFqf2fV+g0AVl3hYOuYg==
+        url: https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.9.tgz
+      - name: "@biomejs/cli-darwin-arm64"
+        version: 2.6.9
+        os:
+          - darwin
+        cpu:
+          - arm64
+        integrity: sha512-fO67s0SF+lKGhNPQ7jUXiz0yXGl/1Qm3XTIn/4Hd2Z2z3ewQMrotWIMVdIPxZAgLJdQtRLBOzgsTRzTl981yWA==
+        url: https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.9.tgz
+      - name: "@biomejs/cli-darwin-x64"
+        version: 2.6.9
+        os:
+          - darwin
+        cpu:
+          - x64
+        integrity: sha512-RdjT3Z6dLlii0x6EroncTp9jg38FMx2R1aeaaU4BbZ4//3TJ2mA2R39KMIrZYxHdHXcfv9X2V5hwKkXhg08w/g==
+        url: https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.9.tgz
+      - name: "@biomejs/cli-linux-arm64"
+        version: 2.6.9
+        os:
+          - linux
+        cpu:
+          - arm64
+        libc:
+          - glibc
+        integrity: sha512-x73OpQSuQLuvNfzXWEjf0mK95NxlJQX4eG/jmuSrGWOz+/jcLUE4N/21yBu3n0X+wa8bJ3NsWNvmNacLnyc2CQ==
+        url: https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.9.tgz
+      - name: "@biomejs/cli-linux-arm64-musl"
+        version: 2.6.9
+        os:
+          - linux
+        cpu:
+          - arm64
+        libc:
+          - musl
+        integrity: sha512-qoG0R5MhJ8VFozVFZQC42V3qCI1TInDhL/YcPPg0oTzfv3vuh0ZDXj+2nNahq8gboHUMv7MWpGjRDLhpQatJ+A==
+        url: https://registry.npmjs.org/@biomejs/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.6.9.tgz
+      - name: "@biomejs/cli-linux-x64"
+        version: 2.6.9
+        os:
+          - linux
+        cpu:
+          - x64
+        libc:
+          - glibc
+        integrity: sha512-uVrqS0HDjRzFlx88ZpfmlZvJ+xIwTU+110vunzrYvZQ5OqXl/1ugMTNvAs61hejH7jh7iequKJwagRVarrYcSQ==
+        url: https://registry.npmjs.org/@biomejs/cli-linux-x64/-/cli-linux-x64-2.6.9.tgz
+      - name: "@biomejs/cli-linux-x64-musl"
+        version: 2.6.9
+        os:
+          - linux
+        cpu:
+          - x64
+        libc:
+          - musl
+        integrity: sha512-o73Sk1hCbGOFOrDlxtpHGIubnLwMXscT32+ujMwUyq9o0f4onxO7OznzkFgcZGbwKy1R3ohroOkqZDXqj1u29g==
+        url: https://registry.npmjs.org/@biomejs/cli-linux-x64-musl/-/cli-linux-x64-musl-2.6.9.tgz
+      - name: "@biomejs/cli-win32-arm64"
+        version: 2.6.9
+        os:
+          - win32
+        cpu:
+          - arm64
+        integrity: sha512-4yvNG4nQGJsJA/PTVAt8IBFXvY6hXk4UdjtPlTf4QTMIjH7ysOwBew78bKThkRv1eyRwH2mGLIk4lAZp8tfAdw==
+        url: https://registry.npmjs.org/@biomejs/cli-win32-arm64/-/cli-win32-arm64-2.6.9.tgz
+      - name: "@biomejs/cli-win32-x64"
+        version: 2.6.9
+        os:
+          - win32
+        cpu:
+          - x64
+        integrity: sha512-mwarNc4GEg5JknsRaJDyJDFr4kICD7snsGM8yYFOoIHimSU1ekWNbcZ44QDa6/30fUZC9077wbBpXE8fp03aug==
+        url: https://registry.npmjs.org/@biomejs/cli-win32-x64/-/cli-win32-x64-2.6.9.tgz
     requires:
       - runtime: node
         programs:
@@ -4320,6 +4409,79 @@ packages:
     qualifiers:
       integrity: sha512-mC31hdb7SoZn6GZ55oeB6gs54Hdv1BfOlmHbgWwvmySDq3ahPbvpiFwJgBmL1Kx0m/UBvdZSk41wEdgc5tRKvQ==
       url: https://registry.npmjs.org/devsense-php-ls/-/devsense-php-ls-1.0.19567.tgz
+    platform_packages:
+      - name: devsense-php-ls-darwin-arm64
+        version: 1.0.19651
+        os:
+          - darwin
+        cpu:
+          - arm64
+        integrity: sha512-5LwydrSXywznXLGGqw6orQewyqzenc7dMNYg2KIozF/nOVk9xOREGXU1anc2abYB2upGihJ6TKWgEKnGENTDtQ==
+        url: https://registry.npmjs.org/devsense-php-ls-darwin-arm64/-/devsense-php-ls-darwin-arm64-1.0.19651.tgz
+      - name: devsense-php-ls-darwin-x64
+        version: 1.0.19651
+        os:
+          - darwin
+        cpu:
+          - x64
+        integrity: sha512-EqxeUOoCciQn596eA/2hLvBBGfejqqqzfhCbHeFm8J3iLBIx1VZgOfDhb3fD5tQGGtGJVK66Y0oT3NENQFimTg==
+        url: https://registry.npmjs.org/devsense-php-ls-darwin-x64/-/devsense-php-ls-darwin-x64-1.0.19651.tgz
+      - name: devsense-php-ls-linux-arm64
+        version: 1.0.19651
+        os:
+          - linux
+        cpu:
+          - arm64
+        libc:
+          - glibc
+        integrity: sha512-m/G5QlgJPyR1eMBC8JdqbRUYJXfc2PU8GqaTPKGndPIkxywAPss6PYojre2x0bkzYh+cjqeflTmNl/XeDmZPcg==
+        url: https://registry.npmjs.org/devsense-php-ls-linux-arm64/-/devsense-php-ls-linux-arm64-1.0.19651.tgz
+      - name: devsense-php-ls-linux-musl-arm64
+        version: 1.0.19651
+        os:
+          - linux
+        cpu:
+          - arm64
+        libc:
+          - musl
+        integrity: sha512-I3yA2Hq3ihVHZE6/qcVzDuO54ZVAm3w51cD/EcO2wVcCd5D1uIgYQZ+Vo63nubpsa7DqqpzKbbl5XxSfv85DkA==
+        url: https://registry.npmjs.org/devsense-php-ls-linux-musl-arm64/-/devsense-php-ls-linux-musl-arm64-1.0.19651.tgz
+      - name: devsense-php-ls-linux-musl-x64
+        version: 1.0.19651
+        os:
+          - linux
+        cpu:
+          - x64
+        libc:
+          - musl
+        integrity: sha512-jhV9x+OjzNFcw6g46kuK4qQU41TbEL2TUsEuYUursFu0iDKsHE1WAIS3bGusXovAdCHXW6Bg1P/i+7aatHLGBg==
+        url: https://registry.npmjs.org/devsense-php-ls-linux-musl-x64/-/devsense-php-ls-linux-musl-x64-1.0.19651.tgz
+      - name: devsense-php-ls-linux-x64
+        version: 1.0.19651
+        os:
+          - linux
+        cpu:
+          - x64
+        libc:
+          - glibc
+        integrity: sha512-0zqeiMUqWxwMiNv59JobMpd/IILDBdXFGFBZ2No9TpRwk2dgfmSjzMnAJGVWCq/Nwp/ATn5ZawbBcIWokVtB2A==
+        url: https://registry.npmjs.org/devsense-php-ls-linux-x64/-/devsense-php-ls-linux-x64-1.0.19651.tgz
+      - name: devsense-php-ls-win32-arm64
+        version: 1.0.19651
+        os:
+          - win32
+        cpu:
+          - arm64
+        integrity: sha512-w4e8T2ZApbJlGIKiVRdqUzB+J1OgkdGPLlM1W2XAQz7rvVCOa085oglbrGJAV2b+lBF32dQYrZe41VOu79ZIZA==
+        url: https://registry.npmjs.org/devsense-php-ls-win32-arm64/-/devsense-php-ls-win32-arm64-1.0.19651.tgz
+      - name: devsense-php-ls-win32-x64
+        version: 1.0.19651
+        os:
+          - win32
+        cpu:
+          - x64
+        integrity: sha512-mi24ILuboEnIC6f67IOAOQ72B+InN+owLASrsI6l2MxioZMKdJgy3SGexoUoVNT+zgCdOfNuuNI+8JWGhwjMlg==
+        url: https://registry.npmjs.org/devsense-php-ls-win32-x64/-/devsense-php-ls-win32-x64-1.0.19651.tgz
     requires:
       - runtime: node
         programs:
@@ -13427,6 +13589,175 @@ packages:
     qualifiers:
       integrity: sha512-eNzjFjm1TU02/+ohAJjOB7aekRQgTXhOWxMGscEm8VJMokNnnix+PCZn7kqIuGIqxAoBnHxatqlN3Chz3N6PKA==
       url: https://registry.npmjs.org/oxlint/-/oxlint-1.95.0.tgz
+    platform_packages:
+      - name: "@oxlint/binding-android-arm-eabi"
+        version: 1.95.0
+        os:
+          - android
+        cpu:
+          - arm
+        integrity: sha512-hJna6w3COWJjfMPxomjZL82klTdrITm56PEpCsfO/xMkzQw/fNtJWauQ/YEwQqVttj0L5vDIa8rCcuhfAE3L4w==
+        url: https://registry.npmjs.org/@oxlint/binding-android-arm-eabi/-/binding-android-arm-eabi-1.95.0.tgz
+      - name: "@oxlint/binding-android-arm64"
+        version: 1.95.0
+        os:
+          - android
+        cpu:
+          - arm64
+        integrity: sha512-uAIGZQ9uJVUeogeWOSboI3F7twOuM4mNuZcHXD9+LdYLcWp7J6kbtRUXJ6GVqcs5E0Cjb4emmSBK9FNrkGuhqQ==
+        url: https://registry.npmjs.org/@oxlint/binding-android-arm64/-/binding-android-arm64-1.95.0.tgz
+      - name: "@oxlint/binding-darwin-arm64"
+        version: 1.95.0
+        os:
+          - darwin
+        cpu:
+          - arm64
+        integrity: sha512-Ogh1vfHO5vshKRop/He46r+WqC5BTqonYwhB4fp9e2gvOFvg1Xi6XsHTuM/lBSH85ZcaG+DS99EMAy9GcwDong==
+        url: https://registry.npmjs.org/@oxlint/binding-darwin-arm64/-/binding-darwin-arm64-1.95.0.tgz
+      - name: "@oxlint/binding-darwin-x64"
+        version: 1.95.0
+        os:
+          - darwin
+        cpu:
+          - x64
+        integrity: sha512-kTrE1xfpQUBMMS50Ws6KY92N8OsJ8LE6JqxKqkHEY3KdsmguQ6kKVGSjzyt1HLwsSi0fQCvNRog8YRBBovD1AA==
+        url: https://registry.npmjs.org/@oxlint/binding-darwin-x64/-/binding-darwin-x64-1.95.0.tgz
+      - name: "@oxlint/binding-freebsd-x64"
+        version: 1.95.0
+        os:
+          - freebsd
+        cpu:
+          - x64
+        integrity: sha512-ho7E1VCInK0VnpneRaI1BEpe1ceJE8VjxP2O9THWdReV6bth1Q4+80kYVGGK47mHRyZ2NGztQZ2dWRo6j1lavA==
+        url: https://registry.npmjs.org/@oxlint/binding-freebsd-x64/-/binding-freebsd-x64-1.95.0.tgz
+      - name: "@oxlint/binding-linux-arm-gnueabihf"
+        version: 1.95.0
+        os:
+          - linux
+        cpu:
+          - arm
+        integrity: sha512-94afnouMHcnHr/OtRh07gG5LehC9M0GjiSoik3xxTtrmq6cWxXOTAhYlBtxa67u/GlycbnHlDoGJfYlTshcr/w==
+        url: https://registry.npmjs.org/@oxlint/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.95.0.tgz
+      - name: "@oxlint/binding-linux-arm-musleabihf"
+        version: 1.95.0
+        os:
+          - linux
+        cpu:
+          - arm
+        integrity: sha512-LEeclqV1/fafxPgJWN21Bri6HBBBZpEFluq/ZH7Avvu9HjJh/XOn6WwogJqX9X7pG2aITZ2nRH39+sUKEQt2WA==
+        url: https://registry.npmjs.org/@oxlint/binding-linux-arm-musleabihf/-/binding-linux-arm-musleabihf-1.95.0.tgz
+      - name: "@oxlint/binding-linux-arm64-gnu"
+        version: 1.95.0
+        os:
+          - linux
+        cpu:
+          - arm64
+        libc:
+          - glibc
+        integrity: sha512-EpXpEQKmgtkvc6RyU84LM1e3CrVDWQkgghVzf1hMGgwjBzgKAJ/QntHgnzmu5cNeLBfa7GPCY+gGXxEll8Adcg==
+        url: https://registry.npmjs.org/@oxlint/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.95.0.tgz
+      - name: "@oxlint/binding-linux-arm64-musl"
+        version: 1.95.0
+        os:
+          - linux
+        cpu:
+          - arm64
+        libc:
+          - musl
+        integrity: sha512-+96Md8c2BAgFp8nWHrUrpqba87DoU+HVJYIun6qA+QKFoeNd3xAWq1JYE6da4nVli9GgwRpfncfRePcgmQQaIQ==
+        url: https://registry.npmjs.org/@oxlint/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.95.0.tgz
+      - name: "@oxlint/binding-linux-ppc64-gnu"
+        version: 1.95.0
+        os:
+          - linux
+        cpu:
+          - ppc64
+        libc:
+          - glibc
+        integrity: sha512-6yG99vsXct3Uv536w6Z1s03w2makRKnE0q3eJSmf+W/IwPmO56QLk8XUA6ebu/R5peCbJ67HmcWqACH+kg/6Bg==
+        url: https://registry.npmjs.org/@oxlint/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.95.0.tgz
+      - name: "@oxlint/binding-linux-riscv64-gnu"
+        version: 1.95.0
+        os:
+          - linux
+        cpu:
+          - riscv64
+        libc:
+          - glibc
+        integrity: sha512-Eir0Z4ldh55AsQUqVDlLF4Pw3lSFXIdAl8ZNgU8tp/gTwT9JVCzWY0o3+ys9pCcpTN0vCqBwwuQfAUxzbIgvcQ==
+        url: https://registry.npmjs.org/@oxlint/binding-linux-riscv64-gnu/-/binding-linux-riscv64-gnu-1.95.0.tgz
+      - name: "@oxlint/binding-linux-riscv64-musl"
+        version: 1.95.0
+        os:
+          - linux
+        cpu:
+          - riscv64
+        libc:
+          - musl
+        integrity: sha512-ceRx+K2WJ7C3tIv+XjZS28oAoZ7DY29ZcWChPdXG5M100phI72FRDYwGRlWZEeDfmkROnarLTMKnnrQAtsC42Q==
+        url: https://registry.npmjs.org/@oxlint/binding-linux-riscv64-musl/-/binding-linux-riscv64-musl-1.95.0.tgz
+      - name: "@oxlint/binding-linux-s390x-gnu"
+        version: 1.95.0
+        os:
+          - linux
+        cpu:
+          - s390x
+        libc:
+          - glibc
+        integrity: sha512-WbD3sM08ZDk2QE6060wK/omihQKbRm+LVzKIg4W5zNTbEhYJChciqX49UZuqW59RGF+wBUxzAup7egUIESTjUA==
+        url: https://registry.npmjs.org/@oxlint/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.95.0.tgz
+      - name: "@oxlint/binding-linux-x64-gnu"
+        version: 1.95.0
+        os:
+          - linux
+        cpu:
+          - x64
+        libc:
+          - glibc
+        integrity: sha512-F4ST2ZkFIiLL9OKyRCyC0KQQpwM5WIv0GTcMiZuYVa6xSRJHR05iVRqst+arOVudEPkhP47EnbuoC9UfVCYDyg==
+        url: https://registry.npmjs.org/@oxlint/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.95.0.tgz
+      - name: "@oxlint/binding-linux-x64-musl"
+        version: 1.95.0
+        os:
+          - linux
+        cpu:
+          - x64
+        libc:
+          - musl
+        integrity: sha512-hEpYDZatpuxLrWlTlkwhHZ1e8QkL02aFS55BPQX1XA9iOd+yUEADGFF1iY6z+xkw6RkpzXFrtnDFe4/JNOLSRA==
+        url: https://registry.npmjs.org/@oxlint/binding-linux-x64-musl/-/binding-linux-x64-musl-1.95.0.tgz
+      - name: "@oxlint/binding-openharmony-arm64"
+        version: 1.95.0
+        os:
+          - openharmony
+        cpu:
+          - arm64
+        integrity: sha512-+JwIH9/uLgQXfxBvOAKzvp616m5i0fBR5ELEBHm5D+++fStBZ+74T7YW4xBpX13zNU2blr52Swoe3GTF1JyqRg==
+        url: https://registry.npmjs.org/@oxlint/binding-openharmony-arm64/-/binding-openharmony-arm64-1.95.0.tgz
+      - name: "@oxlint/binding-win32-arm64-msvc"
+        version: 1.95.0
+        os:
+          - win32
+        cpu:
+          - arm64
+        integrity: sha512-pzJgcp3WkOSchukg5y5pn5mVIQ6P83RDI79YJ9gQZKed1pOgjhrmlc5AMizjuq6/P8VifhxzBsMqYI6LLjO2TA==
+        url: https://registry.npmjs.org/@oxlint/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.95.0.tgz
+      - name: "@oxlint/binding-win32-ia32-msvc"
+        version: 1.95.0
+        os:
+          - win32
+        cpu:
+          - ia32
+        integrity: sha512-54MeQvLRXkJqF1nEFs7wb73SrnurZJQy9fVK4NdEwumNKVwyUUxpGHhvfDMIY2NqJZS7kz0pY9uVty5664Gt1Q==
+        url: https://registry.npmjs.org/@oxlint/binding-win32-ia32-msvc/-/binding-win32-ia32-msvc-1.95.0.tgz
+      - name: "@oxlint/binding-win32-x64-msvc"
+        version: 1.95.0
+        os:
+          - win32
+        cpu:
+          - x64
+        integrity: sha512-I/Fn+Fed1qzb1k2uRjMe2VRtRN1+ZObyU+E76B6v/Ul3Z6JdeAW5zBHSe0n5d8a0ZyU4iorzVy0Rw9LYgo3MSQ==
+        url: https://registry.npmjs.org/@oxlint/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.95.0.tgz
     requires:
       - runtime: node
         programs:
@@ -16242,6 +16573,79 @@ packages:
     qualifiers:
       integrity: sha512-brIEmqfzbjurWme8bzjRIEiscSzp/f8oWIWsOebYCScsBA83fm7S0aoejiMRt9C7WYAerTYTCK/1Yoh8e4YFmA==
       url: https://api.nuget.org/v3-flatcontainer/roslyn-language-server/5.12.0-1.26426.8/roslyn-language-server.5.12.0-1.26426.8.nupkg
+    platform_packages:
+      - name: roslyn-language-server.win-x64
+        version: 5.12.0-1.26426.8
+        os:
+          - win32
+        cpu:
+          - x64
+        integrity: sha512-J9xYa91ZTVj3LSHvApK+4Pg2ufHI6we3OhbyAS36FBnoHC51ugVPc7PD4aPL53rPKVbhQ9bIxpiEKm2ML7PV5A==
+        url: https://api.nuget.org/v3-flatcontainer/roslyn-language-server.win-x64/5.12.0-1.26426.8/roslyn-language-server.win-x64.5.12.0-1.26426.8.nupkg
+      - name: roslyn-language-server.win-arm64
+        version: 5.12.0-1.26426.8
+        os:
+          - win32
+        cpu:
+          - arm64
+        integrity: sha512-RInfzL5nQycqvJSLUOpey36ewmM60kR515tsXHFwmwC+eZjlPWgaumZOzQ2D2+dKXWsniZpAwcj3yTh1PAQc/w==
+        url: https://api.nuget.org/v3-flatcontainer/roslyn-language-server.win-arm64/5.12.0-1.26426.8/roslyn-language-server.win-arm64.5.12.0-1.26426.8.nupkg
+      - name: roslyn-language-server.linux-x64
+        version: 5.12.0-1.26426.8
+        os:
+          - linux
+        cpu:
+          - x64
+        libc:
+          - glibc
+        integrity: sha512-OsLq46o913u+XEkWU6v7X1ajBry+gt/m3XMpD+l7718EC9e4Me9OLKT3JhKLVyeJTL0nip4SvTd9/8v5JElsPA==
+        url: https://api.nuget.org/v3-flatcontainer/roslyn-language-server.linux-x64/5.12.0-1.26426.8/roslyn-language-server.linux-x64.5.12.0-1.26426.8.nupkg
+      - name: roslyn-language-server.linux-arm64
+        version: 5.12.0-1.26426.8
+        os:
+          - linux
+        cpu:
+          - arm64
+        libc:
+          - glibc
+        integrity: sha512-UrNZV+AE6lp/qcNOjdkCH6YgsgOPvGCy+cGFrfDu4Pl8m5Bp0EzIQSRAxN5qpZX+bO6xDt90v0HKbtSJ/J+grQ==
+        url: https://api.nuget.org/v3-flatcontainer/roslyn-language-server.linux-arm64/5.12.0-1.26426.8/roslyn-language-server.linux-arm64.5.12.0-1.26426.8.nupkg
+      - name: roslyn-language-server.linux-musl-x64
+        version: 5.12.0-1.26426.8
+        os:
+          - linux
+        cpu:
+          - x64
+        libc:
+          - musl
+        integrity: sha512-QDOhTXJnAGsMx6aQUBbBnwyfVvfEvkU/ngxJdSQqvQDMC2Hy/CKP7QEbd1s0P5JwXksZYrsJZtd2HbLBYYSQUg==
+        url: https://api.nuget.org/v3-flatcontainer/roslyn-language-server.linux-musl-x64/5.12.0-1.26426.8/roslyn-language-server.linux-musl-x64.5.12.0-1.26426.8.nupkg
+      - name: roslyn-language-server.linux-musl-arm64
+        version: 5.12.0-1.26426.8
+        os:
+          - linux
+        cpu:
+          - arm64
+        libc:
+          - musl
+        integrity: sha512-DHJh2YPc/ghklRTet6kTE9O6RrDmchoh+yR0rDT6Npp+CdRZgo6UNOHORWzFYSxnj1eTehwRArFVjH5aMB3iZQ==
+        url: https://api.nuget.org/v3-flatcontainer/roslyn-language-server.linux-musl-arm64/5.12.0-1.26426.8/roslyn-language-server.linux-musl-arm64.5.12.0-1.26426.8.nupkg
+      - name: roslyn-language-server.osx-x64
+        version: 5.12.0-1.26426.8
+        os:
+          - darwin
+        cpu:
+          - x64
+        integrity: sha512-A0O/Cy4txjYsTxCTovHCBbO6NLbBLFBPhVxvb8AO4VsvqC+3bWkP4xlrINtQQimwapgeBUnkpRGsw3N4XQ1ayg==
+        url: https://api.nuget.org/v3-flatcontainer/roslyn-language-server.osx-x64/5.12.0-1.26426.8/roslyn-language-server.osx-x64.5.12.0-1.26426.8.nupkg
+      - name: roslyn-language-server.osx-arm64
+        version: 5.12.0-1.26426.8
+        os:
+          - darwin
+        cpu:
+          - arm64
+        integrity: sha512-1xllMuGZQyfRHWaeNRs7yjVOq3IlonzJuaHs1V0nublYcCnPjSvMzagUV8wVUbL48Shbxu9lQNsEQdhJNg7yvg==
+        url: https://api.nuget.org/v3-flatcontainer/roslyn-language-server.osx-arm64/5.12.0-1.26426.8/roslyn-language-server.osx-arm64.5.12.0-1.26426.8.nupkg
     requires:
       - runtime: dotnet
         programs:
