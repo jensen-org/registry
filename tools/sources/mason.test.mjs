@@ -145,3 +145,13 @@ test("a recorded digest is kept for a versioned url and re-read for an unversion
   assert.equal(packages.find((entry) => entry.id === "jdtls").artifacts[0].files[0].sha256, "99".repeat(32));
   assert.equal(packages.find((entry) => entry.id === "tool").artifacts[0].files[0].sha256, "12".repeat(32));
 });
+
+test("an artifact whose file answers 404 is dropped and recorded on its package, not hidden", async () => {
+  const gone = Object.assign(new Error("answered 404"), { status: 404 });
+  const tool = { name: "tool", source: { id: "pkg:github/o/tool@1.0.0", asset: [{ target: "darwin_arm64", file: "tool-darwin.tar.gz" }, { target: "linux_x64", file: "tool-linux.tar.gz" }] }, bin: { tool: "tool" } };
+  const { packages } = await buildPackages([tool], {
+    digests: { github: async () => new Map(), sidecar: async () => undefined, download: async (url) => (url.endsWith("tool-darwin.tar.gz") ? Promise.reject(gone) : "12".repeat(32)) },
+  });
+  assert.deepEqual(packages[0].artifacts.map((artifact) => artifact.targets), [["linux_x64"]]);
+  assert.deepEqual(packages[0].unavailable, [{ cause: "asset_missing", detail: "darwin_arm64: https://github.com/o/tool/releases/download/1.0.0/tool-darwin.tar.gz answers 404" }]);
+});

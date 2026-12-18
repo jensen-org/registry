@@ -5,16 +5,16 @@ import { Language, Parser, Query } from "web-tree-sitter";
 import { GENERATED_MARK, generateImports, generateMetrics, generateQueries, generateTags, isGenerated } from "./generate.mjs";
 
 const nodeTypes = [
-  { type: "function_definition", named: true, fields: { name: {}, body: {} } },
-  { type: "class_declaration", named: true, fields: { name: {} } },
-  { type: "struct_item", named: true, fields: { name: {} } },
-  { type: "method_definition", named: true, fields: { name: {} } },
-  { type: "variable_declaration", named: true, fields: { name: {} } },
-  { type: "_hidden_definition", named: true, fields: { name: {} } },
-  { type: "call_expression", named: true, fields: { function: {} } },
-  { type: "import_statement", named: true, fields: { source: {} } },
-  { type: "use_declaration", named: true, fields: { argument: {} } },
-  { type: "preproc_include", named: true, fields: { path: {} } },
+  { type: "function_definition", named: true, fields: { name: { types: [] }, body: { types: [] } } },
+  { type: "class_declaration", named: true, fields: { name: { types: [] } } },
+  { type: "struct_item", named: true, fields: { name: { types: [] } } },
+  { type: "method_definition", named: true, fields: { name: { types: [] } } },
+  { type: "variable_declaration", named: true, fields: { name: { types: [] } } },
+  { type: "_hidden_definition", named: true, fields: { name: { types: [] } } },
+  { type: "call_expression", named: true, fields: { function: { types: [] } } },
+  { type: "import_statement", named: true, fields: { source: { types: [] } } },
+  { type: "use_declaration", named: true, fields: { argument: { types: [] } } },
+  { type: "preproc_include", named: true, fields: { path: { types: [] } } },
   { type: "import", named: true, fields: {} },
 ];
 
@@ -28,8 +28,8 @@ test("a definition node with a name field becomes a tag with the kind its type n
 });
 
 test("no definition nodes means no query at all rather than an empty one", () => {
-  assert.equal(generateTags([{ type: "program", named: true, fields: {} }]), null);
-  assert.equal(generateMetrics([{ type: "program", named: true, fields: {} }]), null);
+  assert.equal(generateTags([{ type: "program", named: true, fields: { types: [] } }]), null);
+  assert.equal(generateMetrics([{ type: "program", named: true, fields: { types: [] } }]), null);
 });
 
 test("an import node captures the field that names what is imported, a C include included", () => {
@@ -42,8 +42,8 @@ test("an import node captures the field that names what is imported, a C include
 
 test("a module declaration without a body is an import, one with a body is not", () => {
   const found = generateImports([
-    { type: "mod_item", named: true, fields: { name: { required: true }, body: { required: false } } },
-    { type: "module_item", named: true, fields: { name: { required: true }, body: { required: true } } },
+    { type: "mod_item", named: true, fields: { name: { required: true, types: [] }, body: { required: false, types: [] } } },
+    { type: "module_item", named: true, fields: { name: { required: true, types: [] }, body: { required: true, types: [] } } },
   ]);
   assert.match(found, /\(mod_item name: \(_\) @import !body\)/);
   assert.doesNotMatch(found, /module_item/);
@@ -65,7 +65,7 @@ test("a grammar that declares no fields is read through the children its nodes h
 
 test("every generated query starts with the mark that tells it from an upstream one", () => {
   const found = generateQueries(nodeTypes);
-  assert.deepEqual(Object.keys(found).sort(), ["imports", "metrics", "tags"]);
+  assert.deepEqual(Object.keys(found).sort(), ["metrics", "tags"]);
   for (const text of Object.values(found)) assert.ok(isGenerated(text) && text.startsWith(GENERATED_MARK));
   assert.ok(!isGenerated("(x) @y"));
 });
@@ -98,4 +98,31 @@ test("the generated python metrics compile and count functions, parameters, bran
 test("the generated python tags and imports compile and find a definition and an import", () => {
   assert.deepEqual(captured(generateTags(pythonTypes), "def f():\n    pass\n"), { "definition.function": 1, name: 1 });
   assert.equal(captured(generateImports(pythonTypes), "import os\nfrom a import b\n").import, 2);
+});
+
+const wasmOf = (grammar, file = `tree-sitter-${grammar}`) => readFileSync(new URL(`../node_modules/tree-sitter-${grammar}/${file}.wasm`, import.meta.url));
+const typesOf = (grammar, dir = "src") => JSON.parse(readFileSync(new URL(`../node_modules/tree-sitter-${grammar}/${dir}/node-types.json`, import.meta.url), "utf8"));
+
+async function importLeaves({ grammar, wasm = wasmOf(grammar), types = typesOf(grammar), source }) {
+  const language = await Language.load(wasm);
+  const local = new Parser();
+  local.setLanguage(language);
+  const query = new Query(language, generateImports(types));
+  const tree = local.parse(source);
+  const found = query.captures(tree.rootNode);
+  const statements = found.filter((capture) => capture.name === "import.statement").map((capture) => [capture.node.startIndex, capture.node.endIndex]);
+  const leaves = found.filter((capture) => capture.name === "import.leaf" && statements.some(([from, to]) => capture.node.startIndex >= from && capture.node.endIndex <= to)).map((capture) => capture.node.text);
+  query.delete();
+  local.delete();
+  return [...new Set(leaves)].sort();
+}
+
+test("the generated imports capture one leaf per imported name on the real grammars", async () => {
+  assert.deepEqual(await importLeaves({ grammar: "rust", source: "use a::b;\nuse c::{d, e::f, g::{h, i as j}};\nuse k::*;\nuse std::io::Result as R;\nextern crate serde;\nmod m;\n" }), ["Result", "b", "d", "f", "h", "i", "m", "serde"]);
+  assert.deepEqual(await importLeaves({ grammar: "javascript", source: "import d, { a, b as c } from 'x';\nimport * as ns from 'y';\n" }), ["a", "b", "d", "ns"]);
+  assert.deepEqual(await importLeaves({ grammar: "typescript", wasm: wasmOf("typescript", "tree-sitter-typescript"), types: typesOf("typescript", "typescript/src"), source: "import type { T } from 'x';\nimport d, { a } from 'y';\n" }), ["T", "a", "d"].sort());
+  assert.deepEqual(await importLeaves({ grammar: "python", source: "import os\nimport a.b.c\nfrom p.q import r, s as t\n" }), ["c", "os", "r", "s"].sort());
+  assert.deepEqual(await importLeaves({ grammar: "go", source: 'package m\nimport (\n  "fmt"\n  x "os/exec"\n)\n' }), ['"fmt"', '"os/exec"']);
+  assert.deepEqual(await importLeaves({ grammar: "java", source: "import java.util.List;\nimport static a.b.C.d;\n" }), ["List", "d"].sort());
+  assert.deepEqual(await importLeaves({ grammar: "c", source: '#include <stdio.h>\n#include "local.h"\n' }), ['"local.h"', "<stdio.h>"].sort());
 });

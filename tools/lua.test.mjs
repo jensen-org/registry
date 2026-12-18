@@ -75,3 +75,8 @@ test("a command with an unreadable element is not guessed", () => {
   const { value } = readModule(`return { cmd = function(d) local c = { 'jdtls', '-data', vim.fn.foo() } return vim.lsp.rpc.start(c, d) end }`);
   assert.equal(value.cmd, undefined);
 });
+
+test("a local function that returns the buffer path becomes the file placeholder", () => {
+  const { value } = readModule(`local function name() return vim.api.nvim_buf_get_name(0) end\nreturn { args = { "check", "--stdin-filename", name, "-" } }`);
+  assert.deepEqual(value.args, ["check", "--stdin-filename", "{file}", "-"]);
+});

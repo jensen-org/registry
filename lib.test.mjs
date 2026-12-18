@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { checksummed, entryFiles, getBytes, getJson } from "./lib.mjs";
 import { requiresOf } from "./tools/generate.mjs";
-import { checkOverrides, filetypeMarkerProblems, languageFileProblems, packageDigestProblems, packageRequirementProblems, rootProblems } from "./tools/validate.mjs";
+import { filetypeMarkerProblems, packageDigestProblems, interpreterProblems, packageRequirementProblems, peerProblems, rootProblems } from "./tools/validate.mjs";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
   globalThis.fetch = realFetch;
 });
 
-const noWait = { sleep: async () => {} };
+const noWait = { minTimeout: 1 };
 
 function script(steps) {
   const calls = [];
@@ -48,15 +48,6 @@ test("a network failure that never recovers is thrown after the last attempt", a
   assert.equal(calls.length, 2);
 });
 
-test("a marker on an unknown filetype or an empty marker is reported", () => {
-  const known = new Set(["ruby", "go"]);
-  const languages = { ruby: { markers: ["Gemfile"] }, cobol: { markers: ["x.cob"] }, go: { markers: ["go.mod", ""] } };
-  assert.deepEqual(languageFileProblems(languages, known), [
-    "tools/overrides/filetypes.yaml: cobol names no filetype in tools/filetypes.yaml",
-    "tools/overrides/filetypes.yaml: go lists an empty marker",
-  ]);
-});
-
 test("a marker in the generated filetypes may not be empty", () => {
   assert.deepEqual(filetypeMarkerProblems([{ id: "go", markers: ["go.mod", " "] }]), ["tools/filetypes.yaml: go lists an empty marker"]);
 });
@@ -68,38 +59,34 @@ test("a server that is not offered without a marker needs a root marker", () => 
   assert.deepEqual(rootProblems(servers), ["tools/servers.yaml: a has when_none not-offered and lists no root marker"]);
 });
 
-test("an override may set the root upstream already sets, but not another field upstream already sets", () => {
-  const generated = { server: [server("a", ["x"], { cmd: ["a"], root: { markers: [".git"] } })] };
-  const overrides = {
-    server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { root: { markers: ["*.hxml", ".git"] }, cmd: ["b"] } }]]),
-  };
-  const problems = [];
-  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["cmd", "root"]) } });
-  assert.deepEqual(problems, ["tools/overrides/server/a.yaml: cmd is already provided by upstream"]);
-});
-
-test("an override that repeats the generated root markers is still reported", () => {
-  const generated = { server: [server("a", ["x"], { root: { markers: [".git"] } })] };
-  const overrides = { server: new Map([["a", { path: "tools/overrides/server/a.yaml", value: { root: { markers: [".git"] } } }]]) };
-  const problems = [];
-  checkOverrides({ generated, overrides, problems, allowed: { server: new Set(["root"]) } });
-  assert.deepEqual(problems, ["tools/overrides/server/a.yaml: root.markers repeats the generated value"]);
-});
-
-test("package requirements are unique lowercase program tokens", () => {
-  const packages = [{ id: "ok", requires: ["node", "npm", "python3"] }, { id: "dup", requires: ["node", "node"] }, { id: "space", requires: ["Node js"] }, { id: "empty", requires: [""] }, { id: "none", requires: [] }];
-  assert.deepEqual(packageRequirementProblems(packages), [
-    "tools/packages.yaml: dup lists requirement node twice",
-    "tools/packages.yaml: space requires Node js, which is not a lowercase program name",
-    "tools/packages.yaml: empty requires , which is not a lowercase program name",
-    "tools/packages.yaml: none lists an empty requires",
+test("a requirement names a runtime and programs of a toolchain, once per phase, and class A carries a sealed artifact", () => {
+  const toolchains = [{ id: "node", programs: ["node", "npm"] }];
+  const packages = [
+    { id: "ok", requires: [{ runtime: "node", programs: ["npm"], phase: "install" }, { runtime: "node", programs: ["node"], phase: "run" }] },
+    { id: "unknown", requires: [{ runtime: "zig", programs: ["zig"], phase: "install" }] },
+    { id: "program", requires: [{ runtime: "node", programs: ["yarn"], phase: "install" }] },
+    { id: "twice", requires: [{ runtime: "node", programs: ["npm"], phase: "install" }, { runtime: "node", programs: ["node"], phase: "install" }] },
+    { id: "bare", class: "A" },
+  ];
+  assert.deepEqual(packageRequirementProblems(packages, toolchains), [
+    "tools/packages.yaml: unknown requires the runtime zig, which tools/toolchains.yaml does not define",
+    "tools/packages.yaml: program requires yarn of node, which the toolchain does not list",
+    "tools/packages.yaml: twice lists the install requirement of node twice",
+    "tools/packages.yaml: bare is class A and carries no integrity and url",
   ]);
 });
 
-test("a package requires the programs its client and its launchers need", () => {
-  const clients = new Map([["npm", "npm"], ["node", "node"], ["pypi", "python3"], ["path", undefined]]);
-  assert.deepEqual(requiresOf({ source: "npm", bin: { a: { client: "node" }, b: { client: "path" } } }, clients), ["node", "npm"]);
-  assert.deepEqual(requiresOf({ source: "pypi", bin: { a: { client: "path" } } }, clients), ["python3"]);
+test("a package requires the runtimes its client and its launchers need, with the node range it publishes", () => {
+  const clients = new Map([["npm", { program: "npm", runtime: "node", runs: "node" }], ["node", { program: "node", runtime: "node" }], ["pypi", { program: "python3", runtime: "python", runs: "python3" }], ["cargo", { program: "cargo", runtime: "rust" }]]);
+  assert.deepEqual(requiresOf({ source: "npm", qualifiers: { node: ">=18" }, bin: { a: { client: "node" }, b: { client: "path" } } }, clients), [
+    { runtime: "node", programs: ["npm"], phase: "install" },
+    { runtime: "node", programs: ["node"], phase: "run", constraint: ">=18" },
+  ]);
+  assert.deepEqual(requiresOf({ source: "pypi", bin: { a: { client: "path" } } }, clients), [
+    { runtime: "python", programs: ["python3"], phase: "install" },
+    { runtime: "python", programs: ["python3"], phase: "run" },
+  ]);
+  assert.deepEqual(requiresOf({ source: "cargo", bin: {} }, clients), [{ runtime: "rust", programs: ["cargo"], phase: "install" }]);
   assert.equal(requiresOf({ source: "github", bin: { a: { client: "path" } } }, clients), undefined);
 });
 
@@ -114,4 +101,24 @@ test("checksums.txt vouches for index.yaml, the contract every registry client r
 test("an artifact file without a sha256 is a problem", () => {
   const packages = [{ id: "jdtls", artifacts: [{ files: [{ name: "a", url: "https://x.test/a", sha256: "ab".repeat(32) }, { name: "b", url: "https://x.test/b" }] }] }];
   assert.deepEqual(packageDigestProblems(packages), ["tools/packages.yaml: jdtls https://x.test/b has no sha256"]);
+});
+
+test("an interpreter must be defined, found and used, and a peer fills only the package folder", () => {
+  const use = { id: "python", receives: { in: "settings", path: ["a"], value: "executable" } };
+  const python = { id: "python", label: "Python", programs: ["python3"], marker: "*/pyvenv.cfg", executable: ["bin/python"] };
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: use })], []).length, 1);
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: use })], [python]).length, 0);
+  assert.equal(interpreterProblems([], [python]).length, 1);
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: use })], [{ id: "python", label: "Python" }]).length, 2);
+  assert.equal(interpreterProblems([server("a", ["x"], { interpreter: use })], [{ ...python, executable: undefined }]).length, 1);
+  const peer = { method: "m", language: "x", command: "c", reply: "p", shape: "tsserver", init_options: { location: "{package_dir}/x", other: "{home}" } };
+  assert.equal(peerProblems([server("a", ["x"], { peers: [peer] })], [{ id: "x", servers: ["a"] }]).length, 1);
+});
+
+test("a repeated value is stored once in shared and expands back to the same entries", async () => {
+  const { expandShared, factorShared } = await import("./lib.mjs");
+  const doc = { servers: [{ id: "a", root: { m: [1] } }, { id: "b", root: { m: [1] } }, { id: "c", root: { m: [2] } }] };
+  const factored = factorShared(doc, "servers", ["root"]);
+  assert.deepEqual(factored.servers, [{ id: "a", root_ref: "root-1" }, { id: "b", root_ref: "root-1" }, { id: "c", root: { m: [2] } }]);
+  assert.deepEqual(expandShared(factored, "servers"), doc);
 });
