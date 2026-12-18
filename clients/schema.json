@@ -47,13 +47,21 @@
         "requires": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["program"],
-          "properties": { "program": { "type": "string", "minLength": 1 }, "probe": { "$ref": "#/$defs/argv" } }
+          "required": ["program", "runtime"],
+          "properties": {
+            "program": { "type": "string", "minLength": 1 },
+            "runtime": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+            "runs": { "type": "string", "minLength": 1 },
+            "probe": { "$ref": "#/$defs/argv" }
+          }
         },
         "hosts": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
         },
+        "dependency_dirs": { "type": "array", "items": { "type": "string", "minLength": 1, "pattern": "^[^/]+$" }, "minItems": 1, "uniqueItems": true },
+        "output_dirs": { "type": "array", "items": { "type": "string", "minLength": 1, "pattern": "^[^/]+$" }, "minItems": 1, "uniqueItems": true },
+        "mirror_env": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" }, "minItems": 1, "uniqueItems": true },
         "bin_root": { "$ref": "#/$defs/platforms" },
         "env": { "type": "object", "additionalProperties": { "type": "string" } },
         "install": { "type": "array", "items": { "$ref": "#/$defs/step" }, "minItems": 1 },
@@ -61,11 +69,11 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "interpreter": { "$ref": "#/$defs/argv" },
+            "runner": { "$ref": "#/$defs/argv" },
             "target": { "type": "string" },
             "link": { "type": "string" }
           },
-          "oneOf": [{ "required": ["interpreter", "target"] }, { "required": ["link"] }]
+          "oneOf": [{ "required": ["runner", "target"] }, { "required": ["link"] }]
         }
       },
       "allOf": [

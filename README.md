@@ -11,13 +11,15 @@ Nothing in this repository is a hand typed version, tag, commit or sha256. An en
 
 ## Layout
 
+Git holds code, exceptions and a lock. Every table a generator writes is gitignored and built by `node registry.mjs materialize`, which fetches only at the shas in the lock. `tools/footprint.mjs` fails the tests when a generated path is tracked or when the tracked data passes `tools/footprint.budget.json`, which only goes down.
+
 There are eleven folders. Each holds its entries, the assets generated from them, and the code that checks them.
 
 | Folder | Entries | Assets | Code |
 |---|---|---|---|
-| `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `overrides/<kind>/<id>.yaml` (policy upstream cannot say) | generated: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
+| `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `settings_sources.yaml` and `digests.yaml` (the lock), `exceptions.yaml` (the one hand data file, every entry justified and checked) | derived by `materialize`, never committed: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, `toolchains.yaml`, `schemas.yaml`, `provenance.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
 | `clients/` | `<id>.yaml`: how to install a package of one type, or launch a binary through one runtime | | `schema.json`, `validate.mjs` |
-| `grammars/` | `sources.yaml`: the grammars `track` resolved from crates.io and the nvim-treesitter commit it read | `grammars.yaml` and `buildable.yaml` (generated), `queries/` | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `upstream.mjs`, `buildable.mjs`, `generate.mjs`, `validate.mjs` |
+| `grammars/` | `sources.yaml`: one line per grammar `track` resolved from upstream releases, with the parser list shas it read | `grammars.yaml` and `pins.yaml` (derived by `materialize`, never committed, each query a pointer to its upstream revision and digest, the files are fetched and packed into `queries.zip` by CI) | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `hosts.mjs`, `upstream.mjs`, `pins.mjs`, `build.mjs`, `built.mjs`, `generate.mjs`, `validate.mjs` |
 | `skills/` | `<id>.yaml`: the repo, path and ref a skill tracks | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `agents/` | `<id>.yaml`: a preset agent, its prompt, its wake rule (`ask` or `diff`) and the skills it relies on | | `schema.json`, `track.mjs`, `validate.mjs` |
 | `runtimes/` | `<id>.yaml`: an agent runtime Jensen can drive, its program, its ACP adapter and how it takes an MCP server | | `schema.json`, `track.mjs`, `validate.mjs` |
@@ -42,7 +44,7 @@ entry against its schema.
 `node registry.mjs bundle` compiles each resource into `dist/<resource>.json.zip`, one member `<resource>.json` shaped
 `{ schema_version, resource, data }`, and writes `dist/checksums.txt` with the sha256 of every bundle. The output is
 deterministic (sorted, fixed zip timestamps), so building twice gives the same bytes and `validate` rebuilds it to
-check ids. The `release` workflow does this on every push to `develop` and publishes the ten files as a dated, immutable release,
+check ids. The `release` workflow does this on every push to `main`, the promotion of a `develop` that already built and validated everything, and publishes the ten files as a dated, immutable release,
 `releases/latest/download/<file>` being the stable address and a tag the way to pin one. Nothing is paged: a client
 downloads `checksums.txt`, and only the bundles whose hash changed.
 
@@ -53,7 +55,7 @@ Entries name what to follow, a repository, a package or a crate, and the tooling
 | What | Resolved by | From |
 |---|---|---|
 | Tools, servers, formatters, linters, debuggers | `track`, nightly | The newest Mason release and the head of each upstream project |
-| Grammars | `track`, nightly | The newest crates.io release that publishes a wasm, and nvim-treesitter's parser list |
+| Grammars | `track`, nightly | The newest settled release that attaches a loadable wasm, and the Helix and nvim-treesitter parser lists |
 | Skills, MCP servers and their lockfiles | `track`, nightly | The head of each `ref`, and npm or PyPI for each package, with the locks rebuilt every run |
 | Plugins | `track`, nightly | The newest release of each repository in `plugins/sources.yaml`, read from its `manifest.json` |
 | npm dependencies and GitHub Actions | the `deps` workflow, nightly | `ncu` and `pinact`, in a job that runs no project code |
@@ -73,12 +75,12 @@ Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`R
 
 ## Tools
 
-Only the overrides, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
+Only `exceptions.yaml`, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
 at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime and no download of any
-tool, and writes generic YAML. Every file has `schema_version: 3`, an `upstream` block naming the pin it
+tool, and writes generic YAML. Every file has `schema_version: 5`, an `upstream` block naming the pin it
 was generated from (`source: hand maintained in registry` for the two hand written catalogs), and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
 order, so `node registry.mjs validate --online` regenerates everything from the pins and requires the
-same bytes.
+same bytes. A value that repeats in `servers.yaml` (`root`) or `formatters.yaml` (`args`) is stored once under `shared` and named by `root_ref` or `args_ref`; the `tools` bundle expands every reference, so consumers read full entries.
 
 | File | Source | Entry |
 |---|---|---|
@@ -88,12 +90,13 @@ same bytes.
 | `formatters.yaml` | conform.nvim | `command`, `args`, `range_args`, `stdin`, `cwd_markers`, `require_cwd`, `exit_codes`, `env`, joined to the package that ships `command` |
 | `linters.yaml` | nvim-lint | `cmd`, `args`, `stdin`, `append_file`, `stream`, `ignore_exitcode`, `env`, and `parser` |
 | `debuggers.yaml` | mason-nvim-dap | the adapter (`bin` names a package binary), its `filetypes` and its `configurations` |
-| `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, its `grammar`, its `highlights` (Helix's `runtime/queries/<id>/highlights.scm`, with inherited queries followed), and the `markers` and `embeds` from the overrides |
+| `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, its `grammar`, its `highlights` (Helix's `runtime/queries/<id>/highlights.scm`, with inherited queries followed), and its `markers` (Helix `roots` that are plain file names). `embeds` is a gap override |
 | `entrypoints.yaml` | hand maintained in registry | a project manifest (`manifest`, `format`, `declarations` of entry points by `selector`, and the `implicit` paths a toolchain assumes) |
-| `noise.yaml` | hand maintained in registry | the folders that never matter to a watcher, per ecosystem: `markers` that name the ecosystem, `dirs` the graph skips and `editor`, the subset the editor hides too |
 | `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
 
-Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `tools/overrides/filetypes.yaml` adds `markers`, `grammar` and `embeds` by language id.
+Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `grammar` is the Helix grammar name when the registry ships a grammar with that id, otherwise the registry grammar built from the same repository as the Helix grammar (`c-sharp` is `c_sharp`). A language with no such grammar has none and the generation report lists it. `embeds` come from `tools/exceptions.yaml`.
+
+`tools/provenance.yaml` is generated and says, for each entry, where a field did not come from the file's primary upstream: `root` from Helix `roots` or nvim-lspconfig `root_markers`, `grammar` found by repository, and `hand` for every field an override supplies.
 Every other source names languages its own way, so `tools/harmonize.mjs` resolves each name to one Helix language: an exact name, then Helix's `language-id` (the LSP id), then Helix's own
 `injection-regex`, then a file type that only one Helix language claims, then the file types the name claims in GitHub Linguist against the file types Helix assigns.
 A name that resolves to nothing or to several languages is left out, and the generation report lists it. A formatter, linter or debugger takes its
@@ -109,22 +112,25 @@ Besides the Mason packages, `tools/upstreams.yaml` can follow a GitHub release (
 
 All four are optional and say nothing a client may not ignore.
 
-- `filetypes[].markers`: a list of exact file names (no globs, no paths, never empty), set in
-  `tools/overrides/filetypes.yaml`. A language counts in a project only when one of them exists at any
+- `packages[].requires`: typed runtime needs `{runtime, programs, phase (install or run), constraint?}`. `runtime` names an entry of `tools/toolchains.yaml`. The runtime and programs come from the package's client files (`requires.runtime`, `requires.program`, `requires.runs`), the constraint from the package's own manifest (npm `engines.node` only today).
+- `packages[].class`: `A` (one artifact over HTTP is the whole tool, carried with `qualifiers.integrity` and `qualifiers.url`), `B` (the manager must resolve dependencies) or `C` (source only), set on every manager package.
+- `toolchains.yaml`: one entry per runtime, `programs` and `probe` generated from the clients, the rest (`version_pattern`, `constraint_syntax`, `docs`, `managers`, `installer`, `known_dirs`) from one `toolchain` entry each in `exceptions.yaml`. `installer` is copy text, never executed.
+- `schemas.yaml`: one pointer per SchemaStore catalog entry with `fileMatch` at the pinned commit (`repo`, `commit`): `id`, `url`, `file_match`, `filetypes` and, for TOML globs, `file_match_regex` in the dialect taplo reads. No schema body is stored. `schema_delivery {path, shape}` on the JSON, YAML and TOML servers and `features.emmet` on languages come from the pinned VS Code source and `exceptions.yaml`.
+- `filetypes[].configuration`: the editing behaviour of a language with VS Code field names (`comments`, `brackets`, `autoClosingPairs`, `surroundingPairs`, `indent`, `wordPattern`, `folding`, `indentationRules`, `onEnterRules`). Each field comes from the first source that states it: VS Code's built in `language-configuration.json` files (MIT, pinned in `upstreams.yaml`), then Helix, then, for brackets and pairs, the tokens the grammar's own highlights query captures as `@punctuation.bracket`, paired by the Unicode Bidi_Paired_Bracket property. `comments` joins the line and block comment from different sources. `provenance.yaml` names the source of each field and `track` prints every disagreement between VS Code and Helix. A field stated by hand sits in `exceptions.yaml`, and `{not_applicable: reason}` says a language has none by nature. `validate` fails when a language with a catalog grammar lacks `comments`, `brackets`, `autoClosingPairs`, `surroundingPairs` or `indent`.
+- `filetypes[].fence_names`: every lowercase name a Markdown fence may use for the language (id, `language_id`, aliases and the Linguist names joined to it). A language's own id always wins over an alias of another language, and a name two languages claim fails the run.
+- `filetypes[].markers`: a list of exact file names (no globs, no paths, never empty), derived from the language
+  entry. A language counts in a project only when one of them exists at any
   depth, so a stray `.rb` file in a repository without a `Gemfile` does not bring Ruby tooling. A
   filetype without `markers` counts whenever it has files. `validate` rejects a marker on a filetype
   `filetypes.yaml` does not list and an empty marker.
-- `servers[].root` and `testrunners[].root`: where the tool's root is, one block with three keys.
+- `servers[].root` and `testrunners[].root`: where the tool's root is, one block with three keys. A server takes Helix `roots` (`topmost`), or when Helix has none the nvim-lspconfig `root_markers` (`nearest`, as `vim.fs.root` finds them), and `workspace_required` there becomes `not-offered`.
   `markers` are file or folder names, any one counts. `pick` is `topmost` (the default, as in Helix) or
   `nearest`, searched from the file up to the project folder. `when_none` says what a client does when no
   marker is found: `project-folder` (the default, the project folder is the root), `single-file` (the
   server runs for that one file with no root, as LSP allows with a null `rootUri`) or `not-offered` (the
   tool is not a candidate for that file). `validate` rejects a `not-offered` server with no marker.
-- `servers[].priority`: an integer, 0 when absent, set by override. A client installs, for each
-  language, the eligible server with the highest priority. `validate` rejects a filetype whose highest
-  priority is shared by two eligible servers (runnable and joined to a package), so the default is
-  never a tie. Canonical servers carry 10, and a server that should only run when nothing better serves
-  the language carries a negative value (`vscode-eslint-language-server` carries -10).
+- `filetypes[].servers`: the servers of a language in Helix's `language-servers` order. A server ranks per language by its position there, first is the default. There is no priority field.
+- `servers[]` carries no `filetypes`: the languages of a server are the `filetypes[]` that list it, so the fact is stored once. `npm run duplication` prints how many array and object values repeat across entries, and `validate` fails when a count rises above `tools/duplication.baseline.json`.
 - `packages[].requires`: the program names that must be found on the host (`npm`, `node`, `python3`,
   `cargo`), generated from `requires.program` of the package's client and of the launchers of its
   `bin` entries. A client that finds one missing shows the tool once as unavailable, with the reason.
@@ -154,16 +160,28 @@ and functions that only return the buffer path. A field set by any other functio
 counted, and `npm run track` prints the count for each kind. A `cmd` function is read when it only
 starts an rpc client with a literal command, or falls back to a literal binary. An entry still missing
 a required field (a server `cmd`, a formatter `command`, a linter `cmd` or `parser`, a debugger
-`adapter`), naming a filetype Helix does not have, or whose command is not a binary of its package (`package_binary`) stays in its file with `runnable: false`, and `npm run track` prints what is missing for each. A host must skip an entry marked `runnable: false`; an override completes it.
+`adapter`), naming a filetype Helix does not have, or whose command is not a binary of its package (`package_binary`) stays in its file with `runnable: false` and an `unavailable` list of typed reasons (`missing_field`, `package_binary`, `unknown_language`), and `npm run track` prints what is missing for each. A host must skip an entry marked `runnable: false` and may show its reasons; an override completes it.
 
-### Overrides
+### Interpreters and peers
 
-`tools/overrides/<kind>/<id>.yaml`, with `kind` one of `server`, `formatter`, `linter` or `debugger`,
-is deep merged over the generated entry. It may hold Jensen policy upstream knows nothing of:
-`config` (the files a tool reads, with `executes` and `code_keys` for files that run code), `priority`,
-`root`, `remedies` and `filetypes` (a correction to the languages a server serves). It may also supply a field that upstream sets with a function and
-`track` could not read. `validate` rejects an override that names no generated entry, repeats a value
-the generated entry already has, sets a field upstream provides, or sets a field outside the schema.
+`servers[].interpreter` says how a server's runtime environment is found, so a client names no language to offer a picker:
+`id` (the choice is shared by every server declaring the same id), `label`, `programs` (names searched on the host),
+`marker` (a glob under the project root, such as `*/pyvenv.cfg` from PEP 405, whose match proves the folder holding it is an
+environment), `active_env` (environment variables whose value is the folder of an active environment, such as `VIRTUAL_ENV`),
+`executable` (a list of candidate paths inside an environment, the first that exists wins), `pin` (the name of a project file
+that names a version, read and shown, never resolved or run) and `receives` (the `settings` or `init_options` key path that
+gets the choice, and `value`, `executable` or `folder`, saying which one). No environment manager is named and no command of
+the project is ever run to find an environment: a client lists what these rules find, always offers to choose a folder or an
+executable by hand, and the user's stored choice wins. Environment folders are only read in a trusted project. `validate`
+rejects an interpreter that cannot be found, one that finds environments without an `executable`, and two servers that
+declare one id differently.
+
+`servers[].peers[].init_options` are the initialization options of the peer's server. `{package_dir}` is the folder the
+declaring server is installed in, and no other placeholder is filled.
+
+### Exceptions
+
+`tools/exceptions.yaml` is the only place for a fact no trusted upstream publishes as data. `tools/schema/exceptions.json` drives it. An entry names a `target` (`server`, `formatter`, `linter`, `debugger`, `package`, `interpreter` or `language`), holds either a typed `set` or an `exclude` with a `cause`, and always carries a `fact`, a `reason`, the Jensen `consumer` file, an `upstream_to_ask` URL and a `remove_when` check. A `set` field is written only where the generated entry has none, a `package` target reaches every formatter and linter of that package, and no merge is deep. `generate` fails, naming the entry, when upstream now carries a field, when the target is gone or when an excluded tool now resolves in full. `max_entries` equals the entry count, so the file can only shrink. `provenance.yaml` tags every written field `exception:<id>`, and `validate --online` also checks that each `upstream_to_ask` answers.
 
 ### Hashes
 
@@ -183,9 +201,9 @@ package in `packages.yaml`, and holds no per package manager code. Jensen instal
   installed through it, after the user agrees to run the script.
 - `kind: launcher`: how a `bin` entry whose `client` is `node`, `python`, `ruby`, `php`, `dotnet`,
   `java-jar`, `pyvenv` or `path` is started. A launcher writes a shim in the package's `bin_root`
-  that runs the `target` through its `interpreter`.
+  that runs the `target` through its `runner`.
 
-A client has `requires` (a `program` and an optional `probe` that must succeed), a `bin_root` per
+A client has `requires` (a `program` and an optional `probe` that must succeed), `dependency_dirs` and `output_dirs` (folders the package manager or build tool fills inside a project, such as `node_modules` or `target`, which a scan skips and a new worktree links or drops), `mirror_env` (the environment variables its package manager reads a mirror address from, such as `NPM_CONFIG_REGISTRY`), a `bin_root` per
 platform (where its binaries land, relative to the package folder), an optional `env` set whenever its
 binaries run, and `install` steps. A step is one of:
 
@@ -212,31 +230,37 @@ Package level strings that Mason makes depend on the platform are resolved for n
 Jensen reads imports through tree-sitter grammars and holds none itself. When a project holds a
 language, Jensen installs that language's grammar from here: it downloads the wasm the entry in
 `grammars/grammars.yaml` names, checks it against the sha256 there, and loads it into a sandboxed wasm
-runtime. Nothing native is loaded. The wasm is always the upstream project's own release asset: this
-registry stores no wasm and builds none.
+runtime. Nothing native is loaded.
 
-`track` keeps `grammars/sources.yaml` current with no hand edit. It moves the pinned nvim-treesitter commit to the newest settled one and moves each grammar to the newest crates.io release that publishes a `.wasm` asset
-(the same tag, so the wasm and the queries come from one release). It also adds a parser nvim-treesitter lists when a filetype of the catalog uses it, its crate is published from the same repository and a wasm is attached.
-Each entry records an `upstream_wasm` block (tag, asset url, sha256 and `provenance`) and `grammars.yaml` points at the asset. `provenance` is `github-digest` when the sha256 is the digest
-GitHub publishes for the asset, which `validate --online` checks again, and `computed` when GitHub publishes
-none and the registry hashed the download. `validate --online` downloads every such wasm, checks its sha256,
-loads it and compiles its queries against it. A wasm that does not load in `web-tree-sitter` is not adopted
-and `track` says so. nvim-treesitter points a few parsers at a fork with no release, such as haskell and
-julia, and `discover.mjs` resolves those through their canonical repository. A release newer than the settled age, or one with no loadable wasm, leaves the grammar on the version it has.
+One catalog drives everything: the parser lists of Helix and nvim-treesitter are joined by repository and
+subfolder (`discover.mjs`), and a repository on github.com, gitlab.com, codeberg.org or git.sr.ht is read
+through its own raw and archive addresses (`hosts.mjs`). Every catalog grammar ends in one of two forms.
 
-A parser that a filetype of the catalog uses and that no release covers is not lost: `grammars/buildable.yaml` lists it as
-an entry of the `grammar-sources` kind, pinned to a commit of its repository (`source.repo`, `source.revision`,
-`source.location` for a subfolder, `source.generate` when its parser must be generated first) with its queries
-as raw urls at that commit and their sha256. It holds no wasm and no sha256 of one, because a build is not
-reproducible: the commit is what is verified. Jensen builds it on the user's machine with the tree-sitter CLI,
-and refuses a `generate` entry because generating a parser runs code from the repository. A parser that is
-also installable is never listed twice, and `validate` rejects a source that is not a pinned github.com commit.
+- Installable: the upstream project attaches a wasm to a settled release whose `tree-sitter.json` lists the
+  grammar. `track` keeps `grammars/sources.yaml` current with no hand edit and picks the newest such release
+  whose wasm loads in `web-tree-sitter`. Each entry records an `upstream_wasm` block (tag, asset url, sha256,
+  `provenance`, `abi`). `provenance` says who vouches for the sha256: `github-digest` (GitHub publishes it),
+  `github-attestation` (a Sigstore attestation verified by `integrity.mjs`), `upstream-checksum` (a checksum
+  file of the release) or `jensen-computed` (nothing upstream published one, so the registry hashed the
+  download and says so in a `computed` block). `validate --online` repeats every check.
+- Source only: `grammars/pins.yaml` pins the repository at a commit (`source.repo`, `source.revision`,
+  `source.location`, `source.generate`) with its queries as raw urls at that commit. It is an input of the CI
+  and never ships in a bundle. The one `grammars` workflow builds these on a push to `develop` (or by hand) with
+  `tree-sitter build --wasm` from the pinned commit in 16 shards, publishes the wasm as a pre-release asset of
+  this registry and records it in `grammars/built.yaml`. A push to `main` builds nothing: it verifies every
+  ledger digest against the assets built on `develop` and marks those releases stable. The entry then moves to `grammars.yaml` with
+  `provenance: jensen-built`, a `built` block (source, CLI version, wasi-sdk version) and the digest GitHub
+  publishes for the registry asset. The tree-sitter ABI of every wasm is recorded and must lie in the range the
+  runtime loads.
+
+No crate registry is read: Cargo documents that the provenance of a package is not verified, and the
+repository tags and `tree-sitter.json` carry the same facts. See `specs/language-layer/registry-integrity.md`.
 
 ### Queries
 
-Jensen's code index reads up to five queries per grammar: `tags` and `locals` (symbols), `imports` (the import
+Jensen reads up to eight queries per grammar: `tags` and `locals` (symbols), `imports` (the import
 graph), `metrics` (complexity) and `injections` (embedded languages). Nothing is written per language. A
-query is the one the grammar's upstream publishes, its crate or its nvim-treesitter queries, or else one
+query is the one the grammar's upstream repository publishes at the pinned commit, or else one
 generated from the grammar's own `src/node-types.json`:
 
 - `tags`: a node with a `name` field and a definition like type, such as `function_definition`.
@@ -245,6 +269,8 @@ generated from the grammar's own `src/node-types.json`:
   node's `parameters` field, `if`, `case`, `catch` and `ternary` like nodes are `@branch`, `for`, `while` and `loop`
   like nodes are `@loop`, a node whose `operator` field holds `&&`, `||`, `and` or `or` is `@boolean`, and
   branches, loops, `try`, `switch`, `match` and `with` are `@nesting`.
+
+`highlights`, `indents` and `folds` are hosted copies of one vendor each, taken from a pinned tree with `; inherits:` parents written first: `highlights` from Helix, else from nvim-treesitter by parser name, `indents` from Helix, `folds` from nvim-treesitter (`tools/upstreams.yaml` pins both). The entry carries a `vendor` block (repo, revision, paths). `track` prints the highlights capture names that no Helix scope documents.
 
 `locals` and `injections` come from upstream only. A generated file starts with the line `; generated from
 node-types.json by registry.mjs` and its entry carries `generated: true`. A grammar whose repository ships no
@@ -297,11 +323,11 @@ the plugin's `manifest.json` (id, name, author, description, version, minimum ap
 Two checks protect a download. The registry's own files are checked against the release `checksums.txt`. The
 download itself is checked against the `sha256` its entry records, together with its provenance. Asking the source
 for its current value, so a difference can be named instead of only refused, is defined by `verify.mjs` and is not
-built into the Jensen client yet. A grammar's `provenance` is `github-digest` (the digest
-GitHub publishes for the asset) or `computed` (GitHub publishes none and the registry hashed the download).
+built into the Jensen client yet. A grammar's `provenance` is one of `github-digest`, `github-attestation`, `upstream-checksum` (an upstream vouches for
+the digest), `jensen-computed` or `jensen-built` (Jensen vouches for it, and the client shows that).
 A package's provenance is derived by `verify.mjs`: `upstream-checksum` when the package manager publishes a
 checksum (npm, PyPI, crates.io, RubyGems, the Go checksum database, NuGet), `github-digest` when every file of
-a GitHub release carries GitHub's digest, otherwise `none`.
+a GitHub release carries GitHub's digest, otherwise `jensen-computed`.
 
 | Download | Recorded | Source now | Result |
 |---|---|---|---|

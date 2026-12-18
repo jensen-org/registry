@@ -3,10 +3,14 @@ kind: package-manager
 source: composer
 requires:
   program: composer
+  runtime: php
+  runs: php
   probe: [composer, --version]
 hosts:
   - repo.packagist.org
   - packagist.org
+dependency_dirs:
+  - vendor
 bin_root:
   unix: vendor/bin
   windows: vendor/bin

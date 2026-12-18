@@ -2,7 +2,8 @@ id: python
 kind: launcher
 requires:
   program: "python3"
+  runtime: python
   probe: [python3, --version]
 launcher:
-  interpreter: [python3]
+  runner: [python3]
   target: "{dir}/{target}"

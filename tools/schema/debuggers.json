@@ -3,23 +3,273 @@
   "$id": "https://github.com/jensen-org/registry/tools/schema/debuggers.json",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "upstream", "debuggers"],
+  "required": [
+    "schema_version",
+    "upstream",
+    "debuggers"
+  ],
   "properties": {
-    "schema_version": { "const": 3 },
-    "upstream": { "type": "object" },
-    "debuggers": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+    "schema_version": {
+      "const": 5
+    },
+    "upstream": {
+      "type": "object"
+    },
+    "debuggers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
   },
   "$defs": {
-    "strings": { "type": "array", "items": { "type": "string" } },
     "entry": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "properties": {
-        "id": { "type": "string" },
-        "package": { "type": "string" },
-        "runnable": { "const": false },
-        "filetypes": { "$ref": "#/$defs/strings" }, "adapter": { "type": "object" }, "configurations": { "type": "array", "items": { "type": "object" } }
+        "id": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "runnable": {
+          "const": false
+        },
+        "filetypes": {
+          "$ref": "common.json#/$defs/strings"
+        },
+        "adapter": {
+          "$ref": "#/$defs/adapter"
+        },
+        "configurations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/configuration"
+          }
+        },
+        "unavailable": {
+          "$ref": "unavailable.json#/$defs/unavailable"
+        },
+        "program_kind": {
+          "enum": [
+            "source",
+            "executable"
+          ]
+        }
+      },
+      "dependentRequired": {
+        "runnable": [
+          "unavailable"
+        ],
+        "unavailable": [
+          "runnable"
+        ]
+      }
+    },
+    "text": {
+      "type": "string",
+      "pattern": "^(?:[^$]|\\$(?!\\{)|\\$\\{(?:workspaceFolder|workspaceFolderBasename|file|fileWorkspaceFolder|relativeFile|relativeFileDirname|fileBasename|fileBasenameNoExtension|fileExtname|fileDirname|fileDirnameBasename|cwd|lineNumber|selectedText|execPath|pathSeparator|workspaceRoot|port)\\})*$"
+    },
+    "textList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "executableRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bin"
+      ],
+      "properties": {
+        "bin": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "value": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      ]
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "initialize_timeout_sec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "disconnect_timeout_sec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "adapter": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "bin"
+          ],
+          "properties": {
+            "type": {
+              "const": "executable"
+            },
+            "id": {
+              "type": "string"
+            },
+            "bin": {
+              "$ref": "#/$defs/text"
+            },
+            "args": {
+              "$ref": "#/$defs/textList"
+            },
+            "options": {
+              "$ref": "#/$defs/options"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "port",
+            "bin"
+          ],
+          "properties": {
+            "type": {
+              "const": "server"
+            },
+            "port": {
+              "oneOf": [
+                {
+                  "const": "${port}"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65535
+                }
+              ]
+            },
+            "stdio": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "args"
+              ],
+              "properties": {
+                "args": {
+                  "$ref": "#/$defs/textList"
+                }
+              }
+            },
+            "id": {
+              "type": "string"
+            },
+            "bin": {
+              "$ref": "#/$defs/text"
+            },
+            "args": {
+              "$ref": "#/$defs/textList"
+            },
+            "options": {
+              "$ref": "#/$defs/options"
+            }
+          }
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "request"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "request": {
+          "enum": [
+            "launch",
+            "attach"
+          ]
+        },
+        "program": {
+          "$ref": "#/$defs/text"
+        },
+        "cwd": {
+          "$ref": "#/$defs/text"
+        },
+        "args": {
+          "$ref": "#/$defs/textList"
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "port": {
+          "type": "integer"
+        },
+        "stopOnEntry": {
+          "type": "boolean"
+        },
+        "stopAtEntry": {
+          "type": "boolean"
+        },
+        "miDebuggerPath": {
+          "$ref": "#/$defs/executableRef"
+        },
+        "firefoxExecutable": {
+          "$ref": "#/$defs/executableRef"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/value"
       }
     }
   }

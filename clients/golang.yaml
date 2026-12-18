@@ -3,10 +3,15 @@ kind: package-manager
 source: golang
 requires:
   program: go
+  runtime: go
   probe: [go, version]
 hosts:
   - proxy.golang.org
   - sum.golang.org
+mirror_env:
+  - GOPROXY
+dependency_dirs:
+  - vendor
 bin_root:
   unix: bin
   windows: bin

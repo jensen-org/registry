@@ -3,9 +3,15 @@ kind: package-manager
 source: npm
 requires:
   program: npm
+  runtime: node
+  runs: node
   probe: [npm, --version]
 hosts:
   - registry.npmjs.org
+mirror_env:
+  - NPM_CONFIG_REGISTRY
+dependency_dirs:
+  - node_modules
 bin_root:
   unix: node_modules/.bin
   windows: node_modules/.bin

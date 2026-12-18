@@ -2,7 +2,8 @@ id: node
 kind: launcher
 requires:
   program: "node"
+  runtime: node
   probe: [node, --version]
 launcher:
-  interpreter: [node]
+  runner: [node]
   target: "{dir}/{target}"

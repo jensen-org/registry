@@ -2,38 +2,102 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/jensen-org/registry/grammars/schema.json",
   "title": "Jensen registry grammars",
-  "description": "grammars/grammars.yaml, whose wasm is an upstream release asset, and grammars/buildable.yaml, whose grammars a client builds from a pinned commit.",
+  "description": "grammars/grammars.yaml, the catalog of built grammars whose wasm is an upstream release asset or was built by the registry CI, and grammars/pins.yaml, the pinned commits the registry CI builds from, which never ship.",
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "maxLength": 80 },
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
     "https": { "type": "string", "pattern": "^https://" },
+    "unavailableQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "cause", "detail"],
+      "properties": {
+        "name": { "enum": ["highlights", "indents", "folds", "imports"] },
+        "cause": { "$ref": "../tools/schema/common.json#/$defs/cause" },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    },
     "query": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "url", "sha256"],
+      "required": ["name", "path", "sha256"],
       "properties": {
-        "name": { "enum": ["tags", "locals", "injections", "metrics", "imports"] },
-        "url": { "$ref": "#/$defs/https" },
-        "path": { "type": "string" },
+        "name": { "enum": ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents"] },
+        "path": { "type": "string", "pattern": "^[^/]+/[^/]+/[a-z]+\\.scm$" },
         "sha256": { "$ref": "#/$defs/sha256" },
-        "generated": { "const": true }
+        "generated": { "const": true },
+        "upstream": { "$ref": "#/$defs/queryFile" },
+        "compose": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/queryInput" } },
+        "vendor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repo", "revision", "paths"],
+          "properties": {
+            "repo": { "type": "string", "pattern": "^([^/]+/[^/]+|https://.+)$" },
+            "revision": { "$ref": "#/$defs/commit" },
+            "paths": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "queryFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "revision", "path"],
+      "properties": { "repo": { "$ref": "#/$defs/https" }, "revision": { "$ref": "#/$defs/commit" }, "path": { "type": "string" } }
+    },
+    "queryInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "revision", "path", "sha256"],
+      "properties": { "repo": { "$ref": "#/$defs/https" }, "revision": { "$ref": "#/$defs/commit" }, "path": { "type": "string" }, "sha256": { "$ref": "#/$defs/sha256" } }
+    },
+    "attested": { "type": "object", "additionalProperties": false, "required": ["commit", "signer"], "properties": { "commit": { "$ref": "#/$defs/commit" }, "signer": { "$ref": "#/$defs/https" } } },
+    "computed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "revision", "date"],
+      "properties": { "algorithm": { "const": "sha256" }, "revision": { "$ref": "#/$defs/commit" }, "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } }
+    },
+    "built": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "revision", "cli", "wasi_sdk", "date"],
+      "properties": {
+        "repo": { "type": "string", "pattern": "^https://" },
+        "revision": { "$ref": "#/$defs/commit" },
+        "location": { "type": "string" },
+        "generate": { "const": true },
+        "cli": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "wasi_sdk": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
       }
     },
     "installable": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "version", "url", "sha256", "provenance", "queries"],
+      "required": ["id", "version", "url", "sha256", "provenance", "abi", "queries"],
+      "allOf": [
+        { "if": { "properties": { "provenance": { "const": "github-attestation" } } }, "then": { "required": ["attested"] } },
+        { "if": { "properties": { "provenance": { "const": "jensen-computed" } } }, "then": { "required": ["computed"] } },
+        { "if": { "properties": { "provenance": { "const": "jensen-built" } } }, "then": { "required": ["built"] } }
+      ],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "version": { "type": "string", "minLength": 1 },
         "url": { "$ref": "#/$defs/https" },
         "sha256": { "$ref": "#/$defs/sha256" },
-        "provenance": { "enum": ["github-digest", "computed"] },
-        "queries": { "type": "array", "items": { "$ref": "#/$defs/query" } }
+        "provenance": { "enum": ["github-digest", "github-attestation", "upstream-checksum", "jensen-computed", "jensen-built"] },
+        "abi": { "type": "integer", "minimum": 1 },
+        "attested": { "$ref": "#/$defs/attested" },
+        "computed": { "$ref": "#/$defs/computed" },
+        "built": { "$ref": "#/$defs/built" },
+        "queries": { "type": "array", "items": { "$ref": "#/$defs/query" } },
+        "unavailable": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/unavailableQuery" } }
       }
     },
-    "buildable": {
+    "pin": {
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "version", "source", "queries"],
@@ -45,31 +109,63 @@
           "additionalProperties": false,
           "required": ["repo", "revision"],
           "properties": {
-            "repo": { "type": "string", "pattern": "^https://github\\.com/[^/]+/[^/]+$" },
+            "repo": { "type": "string", "pattern": "^https://(github\\.com|codeberg\\.org|git\\.sr\\.ht)/[^/]+/[^/]+$|^https://gitlab\\.com/[^/]+(/[^/]+)+$" },
             "revision": { "$ref": "#/$defs/commit" },
             "location": { "type": "string" },
             "generate": { "const": true }
           }
         },
-        "queries": { "type": "array", "items": { "$ref": "#/$defs/query" } }
+        "queries": { "type": "array", "items": { "$ref": "#/$defs/query" } },
+        "unavailable": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/unavailableQuery" } }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision", "url", "sha256", "abi", "cli", "wasi_sdk", "date"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "revision": { "$ref": "#/$defs/commit" },
+        "location": { "type": "string" },
+        "url": { "$ref": "#/$defs/https" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "abi": { "type": "integer", "minimum": 1 },
+        "cli": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "wasi_sdk": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "builtFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "grammars"],
+      "properties": {
+        "schema_version": { "const": 5 },
+        "grammars": { "type": "array", "items": { "$ref": "#/$defs/record" } }
       }
     },
     "installableFile": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["schema_version", "grammars"],
+      "required": ["schema_version", "queries_bundle", "grammars"],
       "properties": {
-        "schema_version": { "const": 1 },
+        "schema_version": { "const": 5 },
+        "queries_bundle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "sha256"],
+          "properties": { "url": { "$ref": "#/$defs/https" }, "sha256": { "$ref": "#/$defs/sha256" } }
+        },
         "grammars": { "type": "array", "items": { "$ref": "#/$defs/installable" } }
       }
     },
-    "buildableFile": {
+    "pinsFile": {
       "type": "object",
       "additionalProperties": false,
       "required": ["schema_version", "grammars"],
       "properties": {
-        "schema_version": { "const": 1 },
-        "grammars": { "type": "array", "items": { "$ref": "#/$defs/buildable" } }
+        "schema_version": { "const": 5 },
+        "grammars": { "type": "array", "items": { "$ref": "#/$defs/pin" } }
       }
     }
   }
