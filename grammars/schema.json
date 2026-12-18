@@ -51,14 +51,28 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["repo", "revision", "path", "sha256"],
-      "properties": { "repo": { "$ref": "#/$defs/https" }, "revision": { "$ref": "#/$defs/commit" }, "path": { "type": "string" }, "sha256": { "$ref": "#/$defs/sha256" } }
+      "properties": {
+        "repo": { "$ref": "#/$defs/https" },
+        "revision": { "$ref": "#/$defs/commit" },
+        "path": { "type": "string" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
     },
-    "attested": { "type": "object", "additionalProperties": false, "required": ["commit", "signer"], "properties": { "commit": { "$ref": "#/$defs/commit" }, "signer": { "$ref": "#/$defs/https" } } },
+    "attested": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "signer"],
+      "properties": { "commit": { "$ref": "#/$defs/commit" }, "signer": { "$ref": "#/$defs/https" } }
+    },
     "computed": {
       "type": "object",
       "additionalProperties": false,
       "required": ["algorithm", "revision", "date"],
-      "properties": { "algorithm": { "const": "sha256" }, "revision": { "$ref": "#/$defs/commit" }, "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } }
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "revision": { "$ref": "#/$defs/commit" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
     },
     "built": {
       "type": "object",
@@ -109,7 +123,10 @@
           "additionalProperties": false,
           "required": ["repo", "revision"],
           "properties": {
-            "repo": { "type": "string", "pattern": "^https://(github\\.com|codeberg\\.org|git\\.sr\\.ht)/[^/]+/[^/]+$|^https://gitlab\\.com/[^/]+(/[^/]+)+$" },
+            "repo": {
+              "type": "string",
+              "pattern": "^https://(github\\.com|codeberg\\.org|git\\.sr\\.ht)/[^/]+/[^/]+$|^https://gitlab\\.com/[^/]+(/[^/]+)+$"
+            },
             "revision": { "$ref": "#/$defs/commit" },
             "location": { "type": "string" },
             "generate": { "const": true }
@@ -139,10 +156,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["schema_version", "grammars"],
-      "properties": {
-        "schema_version": { "const": 5 },
-        "grammars": { "type": "array", "items": { "$ref": "#/$defs/record" } }
-      }
+      "properties": { "schema_version": { "const": 5 }, "grammars": { "type": "array", "items": { "$ref": "#/$defs/record" } } }
     },
     "installableFile": {
       "type": "object",
@@ -163,10 +177,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["schema_version", "grammars"],
-      "properties": {
-        "schema_version": { "const": 5 },
-        "grammars": { "type": "array", "items": { "$ref": "#/$defs/pin" } }
-      }
+      "properties": { "schema_version": { "const": 5 }, "grammars": { "type": "array", "items": { "$ref": "#/$defs/pin" } } }
     }
   }
 }

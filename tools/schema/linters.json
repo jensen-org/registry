@@ -3,69 +3,32 @@
   "$id": "https://github.com/jensen-org/registry/tools/schema/linters.json",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schema_version",
-    "upstream",
-    "linters"
-  ],
+  "required": ["schema_version", "upstream", "linters"],
   "properties": {
-    "schema_version": {
-      "const": 5
-    },
-    "upstream": {
-      "type": "object"
-    },
-    "linters": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/entry"
-      }
-    }
+    "schema_version": { "const": 5 },
+    "upstream": { "type": "object" },
+    "linters": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
   },
   "$defs": {
     "entry": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id"
-      ],
+      "required": ["id"],
       "properties": {
-        "id": {
-          "type": "string"
-        },
-        "package": {
-          "type": "string"
-        },
-        "runnable": {
-          "const": false
-        },
-        "unavailable": {
-          "$ref": "unavailable.json#/$defs/unavailable"
-        },
-        "filetypes": {
-          "$ref": "common.json#/$defs/strings"
-        },
-        "cmd": {
-          "type": "string"
-        },
-        "args": {
-          "$ref": "common.json#/$defs/strings",
-          "description": "Arguments after the program, as nvim-lint passes them."
-        },
+        "id": { "type": "string" },
+        "package": { "type": "string" },
+        "runnable": { "const": false },
+        "unavailable": { "$ref": "unavailable.json#/$defs/unavailable" },
+        "filetypes": { "$ref": "common.json#/$defs/strings" },
+        "cmd": { "type": "string" },
+        "args": { "$ref": "common.json#/$defs/strings", "description": "Arguments after the program, as nvim-lint passes them." },
         "stdin": {
           "type": "boolean",
           "description": "nvim-lint `stdin`: true when the linter reads the content on standard input, false when it does not, and then the file name is added to the arguments."
         },
-        "append_file": {
-          "type": "boolean",
-          "description": "nvim-lint `append_fname`: append the file name to args when stdin is false (default true)."
-        },
+        "append_file": { "type": "boolean", "description": "nvim-lint `append_fname`: append the file name to args when stdin is false (default true)." },
         "stream": {
-          "enum": [
-            "stdout",
-            "stderr",
-            "both"
-          ],
+          "enum": ["stdout", "stderr", "both"],
           "description": "nvim-lint `stream`: which output holds the findings, stdout, stderr or both. Defaults to stdout."
         },
         "ignore_exitcode": {
@@ -76,38 +39,12 @@
           "type": "object",
           "description": "nvim-lint: a custom environment for the process. It replaces the entire environment, it is not additive, except that PATH is kept when not set."
         },
-        "parser": {
-          "$ref": "#/$defs/parser"
-        },
-        "config": {
-          "type": "array"
-        },
-        "priority": {
-          "type": "integer"
-        }
+        "parser": { "$ref": "#/$defs/parser" },
+        "config": { "type": "array" },
+        "priority": { "type": "integer" }
       },
-      "dependentRequired": {
-        "runnable": [
-          "unavailable"
-        ],
-        "unavailable": [
-          "runnable"
-        ]
-      }
+      "dependentRequired": { "runnable": ["unavailable"], "unavailable": ["runnable"] }
     },
-    "parser": {
-      "type": "object",
-      "required": [
-        "kind"
-      ],
-      "properties": {
-        "kind": {
-          "enum": [
-            "regex",
-            "json"
-          ]
-        }
-      }
-    }
+    "parser": { "type": "object", "required": ["kind"], "properties": { "kind": { "enum": ["regex", "json"] } } }
   }
 }

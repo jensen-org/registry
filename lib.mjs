@@ -66,6 +66,31 @@ export function dumpLines(value, listKey) {
   return doc.toString({ lineWidth: 0 });
 }
 
+const inlineJson = (value) => {
+  if (Array.isArray(value)) return value.length ? `[${value.map(inlineJson).join(", ")}]` : "[]";
+  if (value !== null && typeof value === "object") {
+    const entries = Object.entries(value);
+    return entries.length ? `{ ${entries.map(([key, item]) => `${JSON.stringify(key)}: ${inlineJson(item)}`).join(", ")} }` : "{}";
+  }
+  return JSON.stringify(value);
+};
+
+export function compactJson(value, width = 140, indent = "") {
+  const flat = inlineJson(value);
+  if (typeof value !== "object" || value === null || indent.length + flat.length <= width) return flat;
+  const next = `${indent}  `;
+  if (Array.isArray(value) && value.every((item) => typeof item !== "object" || item === null)) {
+    const rows = [];
+    for (const item of value.map((entry) => JSON.stringify(entry))) {
+      if (rows.length && next.length + rows.at(-1).length + item.length + 2 <= width) rows[rows.length - 1] += `, ${item}`;
+      else rows.push(item);
+    }
+    return `[\n${rows.map((row) => next + row).join(",\n")}\n${indent}]`;
+  }
+  if (Array.isArray(value)) return `[\n${value.map((item) => next + compactJson(item, width, next)).join(",\n")}\n${indent}]`;
+  return `{\n${Object.entries(value).map(([key, item]) => `${next}${JSON.stringify(key)}: ${compactJson(item, width, next)}`).join(",\n")}\n${indent}}`;
+}
+
 export const schemaHeader = (resource, def) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/${resource}/schema.json#/$defs/${def}\n`;
 
 export const checksummed = () => ["index.yaml"];

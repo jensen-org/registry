@@ -20,6 +20,22 @@ const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8"
 const lines = (path) => readFileSync(join(ROOT, path), "utf8").split("\n").length - 1;
 const entryCount = (value) => (Array.isArray(value) ? value.length : Object.keys(value).length);
 
+const KIND_OF = [
+  ["tests", /\.test\.mjs$/],
+  ["code", /\.mjs$/],
+  ["schemas", /(^|\/)schema(\/|\.json$)/],
+  ["workflows", /^\.github\//],
+];
+
+export const trackedLinesByKind = () => {
+  const totals = Object.fromEntries([...KIND_OF.map(([kind]) => [kind, 0]), ["data", 0], ["locks", 0]]);
+  for (const path of git("ls-files")) {
+    const kind = path in LOCKS ? "locks" : (KIND_OF.find(([, pattern]) => pattern.test(path))?.[0] ?? (isData(path) ? "data" : undefined));
+    if (kind) totals[kind] += lines(path);
+  }
+  return totals;
+};
+
 export const trackedDataLines = () => git("ls-files").filter((path) => isData(path) && !(path in LOCKS)).reduce((total, path) => total + lines(path), 0);
 
 export function footprintProblems() {
@@ -27,7 +43,12 @@ export function footprintProblems() {
   const problems = GENERATED.filter((path) => tracked.has(path)).map((path) => `${path}: the generator writes it, so git must not track it, run git rm --cached ${path}`);
   const ignored = new Set(git("check-ignore", ...GENERATED).map((path) => path));
   for (const path of GENERATED) if (!ignored.has(path)) problems.push(`${path}: the generator writes it, so .gitignore must list it`);
-  const budget = JSON.parse(readFileSync(join(ROOT, BUDGET_FILE), "utf8")).lines;
+  const { lines: budget, kinds } = JSON.parse(readFileSync(join(ROOT, BUDGET_FILE), "utf8"));
+  const measured = trackedLinesByKind();
+  for (const [kind, limit] of Object.entries(kinds)) {
+    if (measured[kind] > limit) problems.push(`tracked ${kind} is ${measured[kind]} lines, over its budget of ${limit}, remove lines instead of raising the budget`);
+    if (limit - measured[kind] > SLACK) problems.push(`tracked ${kind} is ${measured[kind]} lines and its budget is ${limit}, lower ${BUDGET_FILE}`);
+  }
   const total = trackedDataLines();
   for (const [path, key] of Object.entries(LOCKS)) {
     const entries = entryCount(readYaml(path)[key]);

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, readYaml } from "./lib.mjs";
+import { ROOT, compactJson, readYaml } from "./lib.mjs";
 
 const QUERY_KINDS = ["tags", "locals", "injections", "imports", "metrics"];
 
@@ -77,7 +77,7 @@ export function regressions(result, baseline) {
 }
 
 export function writeBaseline(result) {
-  writeFileSync(join(ROOT, BASELINE_FILE), `${JSON.stringify(floorOf(result), null, 2)}\n`);
+  writeFileSync(join(ROOT, BASELINE_FILE), `${compactJson(floorOf(result))}\n`);
 }
 
 export function baselineProblems(result) {

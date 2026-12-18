@@ -3,146 +3,58 @@
   "$id": "https://github.com/jensen-org/registry/tools/schema/packages.json",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schema_version",
-    "upstream",
-    "packages"
-  ],
+  "required": ["schema_version", "upstream", "packages"],
   "properties": {
-    "schema_version": {
-      "const": 5
-    },
-    "upstream": {
-      "type": "object"
-    },
-    "packages": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/package"
-      }
-    }
+    "schema_version": { "const": 5 },
+    "upstream": { "type": "object" },
+    "packages": { "type": "array", "items": { "$ref": "#/$defs/package" } }
   },
   "$defs": {
     "file": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "name"
-      ],
+      "required": ["name"],
       "properties": {
-        "name": {
-          "type": "string"
-        },
-        "url": {
-          "type": "string",
-          "pattern": "^https://"
-        },
-        "dest": {
-          "type": "string"
-        },
-        "sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
-        }
+        "name": { "type": "string" },
+        "url": { "type": "string", "pattern": "^https://" },
+        "dest": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
       }
     },
     "artifact": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "targets"
-      ],
+      "required": ["targets"],
       "properties": {
-        "targets": {
-          "$ref": "common.json#/$defs/strings"
-        },
-        "files": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/file"
-          }
-        },
-        "file": {
-          "type": "string"
-        },
-        "bin": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
-        },
-        "run": {
-          "type": "string"
-        },
-        "env": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
-        },
-        "staged": {
-          "type": "boolean"
-        },
-        "extra": {
-          "type": "object"
-        }
+        "targets": { "$ref": "common.json#/$defs/strings" },
+        "files": { "type": "array", "items": { "$ref": "#/$defs/file" } },
+        "file": { "type": "string" },
+        "bin": { "type": "object", "additionalProperties": { "type": "string" } },
+        "run": { "type": "string" },
+        "env": { "type": "object", "additionalProperties": { "type": "string" } },
+        "staged": { "type": "boolean" },
+        "extra": { "type": "object" }
       }
     },
     "package": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "source",
-        "coordinate",
-        "version"
-      ],
+      "required": ["id", "source", "coordinate", "version"],
       "properties": {
-        "id": {
-          "type": "string"
-        },
-        "source": {
-          "type": "string"
-        },
-        "coordinate": {
-          "type": "string"
-        },
-        "version": {
-          "type": "string"
-        },
-        "qualifiers": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
-        },
-        "description": {
-          "type": "string"
-        },
-        "homepage": {
-          "type": "string"
-        },
-        "languages": {
-          "$ref": "common.json#/$defs/strings"
-        },
-        "filetypes": {
-          "$ref": "common.json#/$defs/strings"
-        },
-        "categories": {
-          "$ref": "common.json#/$defs/strings"
-        },
-        "lspconfig": {
-          "type": "string"
-        },
-        "extra_packages": {
-          "$ref": "common.json#/$defs/strings"
-        },
-        "supported_platforms": {
-          "$ref": "common.json#/$defs/strings"
-        },
-        "runs_script": {
-          "const": true
-        },
+        "id": { "type": "string" },
+        "source": { "type": "string" },
+        "coordinate": { "type": "string" },
+        "version": { "type": "string" },
+        "qualifiers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "description": { "type": "string" },
+        "homepage": { "type": "string" },
+        "languages": { "$ref": "common.json#/$defs/strings" },
+        "filetypes": { "$ref": "common.json#/$defs/strings" },
+        "categories": { "$ref": "common.json#/$defs/strings" },
+        "lspconfig": { "type": "string" },
+        "extra_packages": { "$ref": "common.json#/$defs/strings" },
+        "supported_platforms": { "$ref": "common.json#/$defs/strings" },
+        "runs_script": { "const": true },
         "requires": {
           "type": "array",
           "minItems": 1,
@@ -158,9 +70,7 @@
             }
           }
         },
-        "class": {
-          "enum": ["A", "B", "C"]
-        },
+        "class": { "enum": ["A", "B", "C"] },
         "platform_packages": {
           "description": "Class A npm packages whose binary ships in one optional dependency per platform. Install the entry whose os, cpu and libc match the host, from url, and check integrity.",
           "type": "array",
@@ -185,40 +95,14 @@
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "client"
-            ],
-            "properties": {
-              "client": {
-                "type": "string"
-              },
-              "target": {
-                "type": "string"
-              }
-            }
+            "required": ["client"],
+            "properties": { "client": { "type": "string" }, "target": { "type": "string" } }
           }
         },
-        "share": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
-        },
-        "opt": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
-        },
-        "artifacts": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/artifact"
-          }
-        },
-        "unavailable": {
-          "$ref": "unavailable.json#/$defs/unavailable"
-        }
+        "share": { "type": "object", "additionalProperties": { "type": "string" } },
+        "opt": { "type": "object", "additionalProperties": { "type": "string" } },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } },
+        "unavailable": { "$ref": "unavailable.json#/$defs/unavailable" }
       }
     }
   }
