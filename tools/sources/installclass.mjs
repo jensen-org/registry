@@ -2,7 +2,6 @@
 
 import pMap from "p-map";
 import { unzipSync } from "fflate";
-import semver from "semver";
 import { getBytes, getJson } from "../../lib.mjs";
 
 export const CLASS_C = new Set(["golang", "cargo", "opam"]);
@@ -12,9 +11,12 @@ const unconditional = (requirement) => !/;.*\bextra\b/.test(requirement);
 const toSri = (algorithm, hex) => `${algorithm}-${Buffer.from(hex, "hex").toString("base64")}`;
 
 const listOf = (value) => (typeof value === "string" ? [value] : value ?? []);
+const sameSet = (left, right) => JSON.stringify([...left].sort()) === JSON.stringify([...right].sort());
+const names = (maintainers) => (maintainers ?? []).map((maintainer) => maintainer.name);
 
-export function platformPackage(name, manifest) {
-  if (!manifest.os && !manifest.cpu) throw new Error(`${name} is an optional dependency with no os or cpu field, so it is not a platform package`);
+export function platformPackage(parent, name, manifest) {
+  if (!manifest.os && !manifest.cpu) throw new Error(`${parent.name}@${parent.version} lists ${name} as optional, which declares no os or cpu`);
+  if (!sameSet(names(manifest.maintainers), names(parent.maintainers)) || !names(parent.maintainers).length) throw new Error(`${name}@${manifest.version} has maintainers ${names(manifest.maintainers)} and ${parent.name} has ${names(parent.maintainers)}`);
   if (!manifest.dist?.integrity?.startsWith("sha512-") || !manifest.dist.tarball) throw new Error(`${name}@${manifest.version} publishes no sha512 integrity or tarball`);
   return { name, version: manifest.version, os: listOf(manifest.os), cpu: listOf(manifest.cpu), ...(manifest.libc ? { libc: listOf(manifest.libc) } : {}), integrity: manifest.dist.integrity, url: manifest.dist.tarball };
 }
@@ -36,16 +38,24 @@ export function pypiClass(release, label) {
   return { class: "A", qualifiers: { integrity: toSri("sha256", wheel.digests.sha256), url: wheel.url } };
 }
 
-const RIDS = [
-  ["win-x64", "win32", "x64"],
-  ["win-arm64", "win32", "arm64"],
-  ["linux-x64", "linux", "x64", "glibc"],
-  ["linux-arm64", "linux", "arm64", "glibc"],
-  ["linux-musl-x64", "linux", "x64", "musl"],
-  ["linux-musl-arm64", "linux", "arm64", "musl"],
-  ["osx-x64", "darwin", "x64"],
-  ["osx-arm64", "darwin", "arm64"],
-];
+const OS_OF = { win: "win32", linux: "linux", osx: "darwin", freebsd: "freebsd" };
+
+export function ridParts(rid) {
+  const [os, ...rest] = rid.split("-");
+  const arch = rest.at(-1);
+  const libc = rest.length > 1 && rest[0] === "musl" ? "musl" : undefined;
+  if (!OS_OF[os] || !arch || rest.length > 2 || (rest.length === 2 && !libc)) throw new Error(`the runtime identifier ${rid} is not <os>[-musl]-<arch> of a known os`);
+  return { os: OS_OF[os], cpu: arch, libc: libc ?? (os === "linux" ? "glibc" : undefined) };
+}
+
+export const declaredRidPackages = (settingsXml) => [...settingsXml.matchAll(/<RuntimeIdentifierPackage\s+RuntimeIdentifier="([^"]+)"\s+Id="([^"]+)"\s*\/>/g)].map(([, rid, id]) => ({ rid, id: id.toLowerCase() }));
+
+const nuspecOf = (files) => {
+  const entry = Object.entries(files).find(([name]) => name.endsWith(".nuspec"));
+  if (!entry) throw new Error("a nupkg holds no nuspec");
+  const text = Buffer.from(entry[1]).toString("utf8");
+  return { authors: /<authors>([^<]*)<\/authors>/.exec(text)?.[1] ?? "", repository: /<repository[^>]*\burl="([^"]+)"/.exec(text)?.[1] ?? "" };
+};
 
 const nupkgUrl = (id, version) => `https://api.nuget.org/v3-flatcontainer/${id}/${version}/${id}.${version}.nupkg`;
 
@@ -65,16 +75,17 @@ export async function nugetClass(coordinate, version) {
   const settings = Object.entries(files).find(([name]) => name.endsWith("DotnetToolSettings.xml"));
   if (!settings) throw new Error(`${coordinate}@${version} holds no DotnetToolSettings.xml, so it is not a dotnet tool`);
   if (!isPointerTool(Buffer.from(settings[1]).toString("utf8"))) return { class: "A", qualifiers: sealed };
+  const declared = declaredRidPackages(Buffer.from(settings[1]).toString("utf8"));
+  if (!declared.length) throw new Error(`${coordinate}@${version} is a pointer tool and declares no RuntimeIdentifierPackage`);
+  const parent = nuspecOf(files);
   const platforms = [];
-  for (const [rid, os, cpu, libc] of RIDS) {
-    const name = `${id}.${rid}`;
-    try {
-      platforms.push({ name, version, os: [os], cpu: [cpu], ...(libc ? { libc: [libc] } : {}), ...(await nugetSealed(name, version)) });
-    } catch (error) {
-      if (error.status !== 404) throw error;
-    }
+  for (const { rid, id: name } of declared) {
+    const parts = ridParts(rid);
+    const found = await nugetSealed(name, version);
+    const child = nuspecOf(unzipSync(await getBytes(found.url)));
+    if (child.authors !== parent.authors || child.repository !== parent.repository) throw new Error(`${name}@${version} has authors "${child.authors}" and repository ${child.repository}, ${coordinate} has "${parent.authors}" and ${parent.repository}`);
+    platforms.push({ name, version, os: [parts.os], cpu: [parts.cpu], ...(parts.libc ? { libc: [parts.libc] } : {}), ...found });
   }
-  if (!platforms.length) throw new Error(`${coordinate}@${version} is a RID specific tool and no RID package of it exists on NuGet`);
   return { class: "A", qualifiers: sealed, platform_packages: platforms };
 }
 
@@ -84,13 +95,10 @@ async function classOf(pkg) {
   if (pkg.source === "npm") {
     const manifest = await getJson(`https://registry.npmjs.org/${pkg.coordinate.replace("/", "%2F")}/${pkg.version}`);
     const platforms = [];
-    for (const [name, version] of Object.entries(manifest.optionalDependencies ?? {}).sort(([a], [b]) => (a < b ? -1 : 1))) {
-      const packument = await getJson(`https://registry.npmjs.org/${name.replace("/", "%2F")}`);
-      const chosen = semver.maxSatisfying(Object.keys(packument.versions), version);
-      if (!chosen) throw new Error(`${pkg.coordinate}@${pkg.version} wants ${name}@${version} and npm publishes no such version`);
-      const optional = packument.versions[chosen];
-      if (!optional.os && !optional.cpu) return { class: "B" };
-      platforms.push(platformPackage(name, optional));
+    for (const [name, spec] of Object.entries(manifest.optionalDependencies ?? {}).sort(([a], [b]) => (a < b ? -1 : 1))) {
+      if (spec !== manifest.version) return { class: "B" };
+      const optional = await getJson(`https://registry.npmjs.org/${name.replace("/", "%2F")}/${spec}`);
+      platforms.push(platformPackage(manifest, name, optional));
     }
     return npmClass(manifest, platforms);
   }
