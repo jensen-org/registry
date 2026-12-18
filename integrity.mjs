@@ -8,6 +8,8 @@ export const JENSEN_PROVENANCE = ["jensen-computed", "jensen-built"];
 export const PROVENANCE = [...UPSTREAM_PROVENANCE, ...JENSEN_PROVENANCE];
 
 export const GITHUB_ISSUER = "https://token.actions.githubusercontent.com";
+export const SHARED_RELEASE_WORKFLOW = /^https:\/\/github\.com\/tree-sitter\/workflows\/\.github\/workflows\/release\.yml@refs\/heads\/main$/;
+const FULCIO = { sourceRepository: "1.3.6.1.4.1.57264.1.12", sourceDigest: "1.3.6.1.4.1.57264.1.13", sourceRef: "1.3.6.1.4.1.57264.1.14" };
 const CHECKSUM_FILE = /(^|[._-])(sha256sums?|checksums?)(\.txt)?$/i;
 const SHA256_HEX = /^[0-9a-f]{64}$/;
 
@@ -39,19 +41,25 @@ export const defaultIo = {
     }
   },
   bytes: getBytes,
-  verify: (bundle) => verify(bundle, { certificateIssuer: GITHUB_ISSUER }),
+  tagCommit,
+  verify: (bundle, { repo, tag, commit }) =>
+    verify(bundle, {
+      certificateIssuer: GITHUB_ISSUER,
+      certificateOIDs: { [FULCIO.sourceRepository]: `https://github.com/${repo}`, [FULCIO.sourceRef]: `refs/tags/${tag}`, [FULCIO.sourceDigest]: commit },
+    }),
 };
 
+export const trustedSigner = (repo, san) => san.startsWith(`https://github.com/${repo}/.github/workflows/`) || SHARED_RELEASE_WORKFLOW.test(san);
+
 export async function attestationOf({ repo, tag, digest, io = defaultIo }) {
+  const commit = await io.tagCommit(repo, tag);
   for (const { bundle } of await io.attestations(repo, digest)) {
-    const signer = await io.verify(bundle);
     const statement = JSON.parse(Buffer.from(bundle.dsseEnvelope.payload, "base64").toString("utf8"));
-    const workflow = statement.predicate?.buildDefinition?.externalParameters?.workflow;
-    const built = statement.subject.some((subject) => subject.digest.sha256 === digest) && workflow?.repository === `https://github.com/${repo}` && workflow.ref === `refs/tags/${tag}`;
-    if (!built) continue;
-    const commit = statement.predicate.buildDefinition.resolvedDependencies?.find((dependency) => dependency.digest?.gitCommit)?.digest.gitCommit;
-    if (!commit) throw new Error(`${repo} ${tag}: the attestation of ${digest} names no source commit`);
-    return { commit, signer: signer.identity.subjectAlternativeName };
+    if (!statement.subject.some((subject) => subject.digest.sha256 === digest)) continue;
+    const signer = await io.verify(bundle, { repo, tag, commit });
+    const san = signer.identity.subjectAlternativeName;
+    if (!trustedSigner(repo, san)) throw new Error(`${repo} ${tag}: the attestation of ${digest} is signed by ${san}, which is neither a workflow of ${repo} nor the shared tree-sitter release workflow`);
+    return { commit, signer: san };
   }
   return null;
 }
