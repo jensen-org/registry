@@ -1,0 +1,1433 @@
+schema_version: 5
+max_entries: 63
+entries:
+  - id: python-environment
+    target:
+      kind: interpreter
+      id: python
+    set:
+      label: Python
+      programs:
+        - python3
+        - python
+      marker: "*/pyvenv.cfg"
+      active_env:
+        - VIRTUAL_ENV
+        - CONDA_PREFIX
+      executable:
+        - bin/python
+        - Scripts/python.exe
+    fact: A Python environment is a folder holding pyvenv.cfg, with its interpreter in bin or Scripts, and a shell may expose it through VIRTUAL_ENV or CONDA_PREFIX.
+    reason: PEP 405 and PEP 394 define the layout in prose. Mason, Helix and nvim-lspconfig publish no environment layout, and python-environment-tools ships it as Rust code only.
+    consumer: backend/crates/host/src/application/interpreters.rs
+    upstream_to_ask: https://github.com/microsoft/python-environment-tools/issues
+    remove_when:
+      generated_has: label
+  - id: jedi-interpreter-key
+    target:
+      kind: server
+      id: jedi
+    set:
+      interpreter:
+        id: python
+        receives:
+          value: executable
+          in: init_options
+          path:
+            - workspace
+            - environmentPath
+    fact: jedi takes the chosen Python interpreter at init_options workspace.environmentPath.
+    reason: The jedi-language-server README documents initializationOptions workspace.environmentPath in prose and ships no settings schema.
+    consumer: backend/crates/host/src/application/interpreters.rs
+    upstream_to_ask: https://github.com/pappasam/jedi-language-server/issues
+    remove_when:
+      generated_has: interpreter
+  - id: pylsp-interpreter-key
+    target:
+      kind: server
+      id: pylsp
+    set:
+      interpreter:
+        id: python
+        receives:
+          value: executable
+          in: settings
+          path:
+            - pylsp
+            - plugins
+            - jedi
+            - environment
+    fact: pylsp takes the chosen Python interpreter at settings pylsp.plugins.jedi.environment.
+    reason: CONFIGURATION.md lists pylsp.plugins.jedi.environment, and the registry holds it in the settings schema, but no field says the key takes the interpreter.
+    consumer: backend/crates/host/src/application/interpreters.rs
+    upstream_to_ask: https://github.com/python-lsp/python-lsp-server/issues
+    remove_when:
+      generated_has: interpreter
+  - id: ty-interpreter-key
+    target:
+      kind: server
+      id: ty
+    set:
+      interpreter:
+        id: python
+        receives:
+          value: executable
+          in: settings
+          path:
+            - ty
+            - configuration
+            - environment
+            - python
+    fact: ty takes the chosen Python interpreter at settings ty.configuration.environment.python.
+    reason: The ty editor settings page lists configuration as an object of configuration options and its configuration reference lists environment.python, but no page says the language server reads the interpreter from it.
+    consumer: backend/crates/host/src/application/interpreters.rs
+    upstream_to_ask: https://github.com/astral-sh/ty/issues
+    remove_when:
+      generated_has: interpreter
+  - id: vuels-tsserver-bridge
+    target:
+      kind: server
+      id: vuels
+    set:
+      peers:
+        - method: tsserver/request
+          language: typescript
+          command: typescript.tsserverRequest
+          reply: tsserver/response
+          shape: tsserver
+          init_options:
+            plugins:
+              - name: "@vue/typescript-plugin"
+                location: "{package_dir}/node_modules/@vue/language-server"
+                languages:
+                  - vue
+                configNamespace: typescript
+    fact: vue-language-server forwards TypeScript questions to a TypeScript server as tsserver/request and takes the answer back as tsserver/response.
+    reason: Held in the Lua on_init of nvim-lspconfig vue_ls.lua, in Zed's Rust extension and in a wiki page. The Vue VS Code manifest declares no typescriptServerPlugins.
+    consumer: backend/crates/host/src/application/peer_bridge.rs
+    upstream_to_ask: https://github.com/vuejs/language-tools/issues
+    remove_when:
+      generated_has: peers
+  - id: vue-embeds
+    target:
+      kind: language
+      id: vue
+    set:
+      embeds:
+        - javascript
+        - tsx
+        - typescript
+    fact: A vue file embeds javascript, tsx, typescript through its lang attribute.
+    reason: Helix runtime/queries/vue/injections.scm at the pinned commit sets only static languages and takes the lang attribute value from @injection.language, so no query holds the value.
+    consumer: backend/crates/graph/src/adapters/tree_sitter_source.rs
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: embeds
+  - id: svelte-embeds
+    target:
+      kind: language
+      id: svelte
+    set:
+      embeds:
+        - css
+        - javascript
+        - tsx
+        - typescript
+    fact: A svelte file embeds css by default in style, javascript by default in script, and tsx or typescript through the lang attribute.
+    reason: Helix runtime/queries/svelte/injections.scm at the pinned commit sets only static languages and takes the lang attribute value from @injection.language, so no query holds the value.
+    consumer: backend/crates/graph/src/adapters/tree_sitter_source.rs
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: embeds
+  - id: prettier-config
+    target:
+      kind: formatter
+      id: prettier
+    set:
+      config:
+        - name: .prettierrc
+          code_keys:
+            - plugins
+        - name: .prettierrc.json
+          code_keys:
+            - plugins
+        - name: .prettierrc.yaml
+          code_keys:
+            - plugins
+        - name: .prettierrc.yml
+          code_keys:
+            - plugins
+        - .prettierrc.js
+        - prettier.config.js
+        - prettier.config.mjs
+    fact: prettier finds its project configuration in .prettierrc, .prettierrc.json, .prettierrc.yaml, .prettierrc.yml, .prettierrc.js, prettier.config.js, prettier.config.mjs.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/prettier/prettier/issues
+    remove_when:
+      generated_has: config
+  - id: eslint-d-config
+    target:
+      kind: linter
+      id: eslint_d
+    set:
+      config:
+        - eslint.config.js
+        - eslint.config.mjs
+        - eslint.config.cjs
+        - name: .eslintrc
+          code_keys:
+            - plugins
+            - extends
+            - parser
+            - overrides
+        - .eslintrc.js
+        - name: .eslintrc.json
+          code_keys:
+            - plugins
+            - extends
+            - parser
+            - overrides
+        - .eslintrc.cjs
+    fact: eslint-d finds its project configuration in eslint.config.js, eslint.config.mjs, eslint.config.cjs, .eslintrc, .eslintrc.js, .eslintrc.json, .eslintrc.cjs.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/mantoni/eslint_d.js/issues
+    remove_when:
+      generated_has: config
+  - id: rubocop-config
+    target:
+      kind: package
+      id: rubocop
+    set:
+      config:
+        - name: .rubocop.yml
+          code_keys:
+            - require
+            - plugins
+            - inherit_gem
+            - inherit_from
+    fact: rubocop finds its project configuration in .rubocop.yml.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/rubocop/rubocop/issues
+    remove_when:
+      generated_has: config
+  - id: shfmt-config
+    target:
+      kind: formatter
+      id: shfmt
+    set:
+      config:
+        - .editorconfig
+    fact: shfmt finds its project configuration in .editorconfig.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/mvdan/sh/issues
+    remove_when:
+      generated_has: config
+  - id: luacheck-config
+    target:
+      kind: linter
+      id: luacheck
+    set:
+      config:
+        - .luacheckrc
+    fact: luacheck finds its project configuration in .luacheckrc.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/lunarmodules/luacheck/issues
+    remove_when:
+      generated_has: config
+  - id: mypy-config
+    target:
+      kind: linter
+      id: mypy
+    set:
+      config:
+        - mypy.ini
+        - .mypy.ini
+        - setup.cfg
+    fact: mypy finds its project configuration in mypy.ini, .mypy.ini, setup.cfg.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/python/mypy/issues
+    remove_when:
+      generated_has: config
+  - id: shellcheck-config
+    target:
+      kind: linter
+      id: shellcheck
+    set:
+      config:
+        - .shellcheckrc
+    fact: shellcheck finds its project configuration in .shellcheckrc.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/koalaman/shellcheck/issues
+    remove_when:
+      generated_has: config
+  - id: twig-cs-fixer-config
+    target:
+      kind: linter
+      id: twig-cs-fixer
+    set:
+      config:
+        - .twig-cs-fixer.php
+        - .twig-cs-fixer.dist.php
+    fact: twig-cs-fixer finds its project configuration in .twig-cs-fixer.php, .twig-cs-fixer.dist.php.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/VincentLanglet/Twig-CS-Fixer/issues
+    remove_when:
+      generated_has: config
+  - id: oxlint-config
+    target:
+      kind: linter
+      id: oxlint
+    set:
+      config:
+        - name: .oxlintrc.json
+          code_keys:
+            - jsPlugins
+            - plugins
+    fact: oxlint finds its project configuration in .oxlintrc.json.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/oxc-project/oxc/issues
+    remove_when:
+      generated_has: config
+  - id: standardjs-config
+    target:
+      kind: linter
+      id: standardjs
+    set:
+      config:
+        - name: package.json
+          code_keys:
+            - standard
+    fact: standardjs finds its project configuration in package.json.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/standard/standard/issues
+    remove_when:
+      generated_has: config
+  - id: ts-standard-config
+    target:
+      kind: linter
+      id: ts-standard
+    set:
+      config:
+        - name: package.json
+          code_keys:
+            - ts-standard
+    fact: ts-standard finds its project configuration in package.json.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/standard/ts-standard/issues
+    remove_when:
+      generated_has: config
+  - id: biome-config
+    target:
+      kind: package
+      id: biome
+    set:
+      config:
+        - biome.json
+        - biome.jsonc
+    fact: biome finds its project configuration in biome.json, biome.jsonc.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/biomejs/biome/issues
+    remove_when:
+      generated_has: config
+  - id: golangcilint-config
+    target:
+      kind: package
+      id: golangci-lint
+    set:
+      config:
+        - .golangci.yml
+        - .golangci.yaml
+        - .golangci.toml
+    fact: golangcilint finds its project configuration in .golangci.yml, .golangci.yaml, .golangci.toml.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/golangci/golangci-lint/issues
+    remove_when:
+      generated_has: config
+  - id: clang-format-config
+    target:
+      kind: formatter
+      id: clang-format
+    set:
+      config:
+        - .clang-format
+    fact: clang-format finds its project configuration in .clang-format.
+    reason: Neither conform, nvim-lint, Mason nor SchemaStore names these files for this tool as data.
+    consumer: backend/crates/host/src/application/resolve_tool.rs
+    upstream_to_ask: https://github.com/llvm/llvm-project/issues
+    remove_when:
+      generated_has: config
+  - id: eslint-d-output
+    target:
+      kind: linter
+      id: eslint_d
+    set:
+      parser:
+        kind: json
+        groups: $
+        items: messages
+        field:
+          path: $group.filePath
+          line: line
+          column: column
+          end_line: endLine
+          end_column: endColumn
+          code: ruleId
+          message: message
+          severity: severity
+        severity:
+          map:
+            "1": 2
+            "2": 1
+          default: 2
+    fact: eslint_d prints findings in a format Jensen reads with a declared parser.
+    reason: nvim-lint holds the parser as a Lua function over vim.json.decode, and ESLint ships no SARIF formatter.
+    consumer: backend/crates/host/src/application/lint_file.rs
+    upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
+    remove_when:
+      generated_has: parser
+  - id: ruff-output
+    target:
+      kind: linter
+      id: ruff
+    set:
+      parser:
+        kind: json
+        items: $
+        field:
+          path: filename
+          line: location.row
+          column: location.column
+          end_line: end_location.row
+          end_column: end_location.column
+          code: code
+          message: message
+    fact: ruff prints findings as JSON in a format Jensen reads with a declared parser.
+    reason: nvim-lint holds the parser and the severity table as a Lua function.
+    consumer: backend/crates/host/src/application/lint_file.rs
+    upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
+    remove_when:
+      generated_has: parser
+  - id: rubocop-output
+    target:
+      kind: linter
+      id: rubocop
+    set:
+      parser:
+        kind: json
+        groups: files
+        items: offenses
+        field:
+          path: $group.path
+          line: location.start_line
+          column: location.start_column
+          end_line: location.last_line
+          end_column: location.last_column
+          code: cop_name
+          message: message
+          severity: severity
+        severity:
+          map:
+            fatal: 1
+            error: 1
+            warning: 2
+            convention: 4
+            refactor: 3
+            info: 3
+          default: 2
+    fact: rubocop prints findings in a format Jensen reads with a declared parser.
+    reason: nvim-lint holds the parser as a Lua function over vim.json.decode.
+    consumer: backend/crates/host/src/application/lint_file.rs
+    upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
+    remove_when:
+      generated_has: parser
+  - id: shellcheck-output
+    target:
+      kind: linter
+      id: shellcheck
+    set:
+      parser:
+        kind: json
+        items: comments
+        field:
+          path: file
+          line: line
+          column: column
+          end_line: endLine
+          end_column: endColumn
+          code: code
+          message: message
+          severity: level
+        severity:
+          map:
+            error: 1
+            warning: 2
+            info: 3
+            style: 4
+          default: 2
+      args:
+        - --format
+        - json1
+        - "-"
+    fact: shellcheck reads the open buffer on stdin and prints json1, which Jensen reads with a declared parser.
+    reason: nvim-lint holds the parser as a Lua function and builds its arguments from a Lua function that picks a file name or stdin, so neither is data. The file name is not used, which loses the SCRIPTDIR source-path resolution nvim-lint documents.
+    consumer: backend/crates/host/src/application/lint_file.rs
+    upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
+    remove_when:
+      generated_has: parser
+  - id: biomejs-output
+    target:
+      kind: linter
+      id: biomejs
+    set:
+      parser:
+        kind: json
+        items: diagnostics
+        field:
+          path: location.path.file||location.path
+          span: location.span
+          code: category
+          message: description||message
+          line: location.start.line
+          column: location.start.column
+          end_line: location.end.line
+          end_column: location.end.column
+          severity: severity
+        severity:
+          map:
+            error: 1
+            warning: 2
+            information: 3
+            hint: 4
+          default: 2
+      args:
+        - lint
+        - --reporter=json
+        - "{file}"
+    fact: biomejs prints findings in a format Jensen reads with a declared parser and the arguments that ask for it.
+    reason: nvim-lint reads the console output with Lua string patterns, so the registry reads the JSON reporter instead.
+    consumer: backend/crates/host/src/application/lint_file.rs
+    upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
+    remove_when:
+      generated_has: parser
+  - id: hadolint-output
+    target:
+      kind: linter
+      id: hadolint
+    set:
+      parser:
+        kind: json
+        items: $
+        field:
+          path: file
+          line: line
+          column: column
+          code: code
+          message: message
+          severity: level
+        severity:
+          map:
+            error: 1
+            warning: 2
+            info: 3
+            style: 4
+          default: 2
+    fact: hadolint prints findings in a format Jensen reads with a declared parser.
+    reason: nvim-lint holds the parser as a Lua function.
+    consumer: backend/crates/host/src/application/lint_file.rs
+    upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
+    remove_when:
+      generated_has: parser
+  - id: golangcilint-output
+    target:
+      kind: linter
+      id: golangcilint
+    set:
+      parser:
+        kind: regex
+        patterns:
+          - "^(?<path>[^:]+):(?<line>\\d+):(?<column>\\d+): (?<message>.*?) \\((?<code>[^)]+)\\)$"
+      args:
+        - run
+        - "{file}"
+    fact: golangcilint prints findings in a format Jensen reads with a declared parser and the arguments that ask for it.
+    reason: nvim-lint builds its arguments from a Lua function that runs go env and golangci-lint version.
+    consumer: backend/crates/host/src/application/lint_file.rs
+    upstream_to_ask: https://github.com/mfussenegger/nvim-lint/issues
+    remove_when:
+      generated_has: parser
+  - id: org-configuration
+    target:
+      kind: language
+      id: org
+    set:
+      configuration:
+        comments:
+          lineComment: "#"
+    fact: "An Org line that starts with # is a comment."
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://orgmode.org/manual/Comment-Lines.html
+        quote: followed by one ‘#’ and a whitespace are treated as comments
+  - id: ejs-configuration
+    target:
+      kind: language
+      id: ejs
+    set:
+      configuration:
+        brackets:
+          - - <%
+            - "%>"
+        autoClosingPairs:
+          - open: <%
+            close: "%>"
+        surroundingPairs:
+          - open: <%
+            close: "%>"
+    fact: An EJS scriptlet is delimited by <% and %>.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://ejs.co/
+        quote: <%= EJS %>
+  - id: erb-configuration
+    target:
+      kind: language
+      id: erb
+    set:
+      configuration:
+        brackets:
+          - - <%
+            - "%>"
+        autoClosingPairs:
+          - open: <%
+            close: "%>"
+        surroundingPairs:
+          - open: <%
+            close: "%>"
+    fact: An ERB tag is delimited by <% and %>.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://docs.ruby-lang.org/en/master/ERB.html
+        quote: each begins with '<%=', ends with '%>'
+  - id: pip-requirements-configuration
+    target:
+      kind: language
+      id: pip-requirements
+    set:
+      configuration:
+        comments:
+          lineComment: "#"
+    fact: "A requirements file line that starts with # is a comment."
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://pip.pypa.io/en/stable/reference/requirements-file-format/
+        quote: "# This is a comment, to show how #-prefixed lines are ignored."
+  - id: regex-configuration
+    target:
+      kind: language
+      id: regex
+    set:
+      configuration:
+        comments:
+          blockComment:
+            - (?#
+            - )
+    fact: A PCRE2 comment is written (?#comment).
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://www.pcre.org/current/doc/html/pcre2pattern.html
+        quote: The sequence (?# marks the start of a comment that continues up to the next closing parenthesis.
+  - id: rshtml-configuration
+    target:
+      kind: language
+      id: rshtml
+    set:
+      configuration:
+        comments:
+          blockComment:
+            - "@*"
+            - "*@"
+    fact: A Razor comment is written @* comment *@.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://learn.microsoft.com/aspnet/core/mvc/views/razor
+        quote: Razor uses @* *@ to delimit comments.
+  - id: wren-configuration
+    target:
+      kind: language
+      id: wren
+    set:
+      configuration:
+        comments:
+          lineComment: //
+          blockComment:
+            - /*
+            - "*/"
+    fact: Wren writes // line comments and /* */ block comments.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://wren.io/syntax.html
+        quote: Line comments start with // and end at the end of the line
+      - url: https://wren.io/syntax.html
+        quote: Block comments start with /* and end with */.
+  - id: jsdoc-configuration
+    target:
+      kind: language
+      id: jsdoc
+    set:
+      configuration:
+        comments:
+          blockComment:
+            - /**
+            - "*/"
+    fact: A JSDoc block lives inside a /** */ comment.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://jsdoc.app/tags-param
+        quote: /** * @param {string} somebody */
+  - id: pod-configuration
+    target:
+      kind: language
+      id: pod
+    set:
+      configuration:
+        comments:
+          blockComment:
+            - =begin comment
+            - =end comment
+        brackets:
+          - - <
+            - ">"
+        autoClosingPairs:
+          - open: <
+            close: ">"
+        surroundingPairs:
+          - open: <
+            close: ">"
+    fact: POD writes formatting codes as a letter and angle brackets, and a note as a block between =begin comment and =end comment.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://perldoc.perl.org/perlpod
+        quote: I<text> -- italic text
+      - url: https://perldoc.perl.org/perlpod
+        quote: "A format name of \"comment\" is common for just making notes (presumably to yourself)"
+  - id: cabal-configuration
+    target:
+      kind: language
+      id: cabal
+    set:
+      configuration:
+        brackets:
+          - - (
+            - )
+          - - "{"
+            - "}"
+          - - "["
+            - "]"
+        autoClosingPairs:
+          - open: (
+            close: )
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+          - open: "'"
+            close: "'"
+          - open: "\""
+            close: "\""
+          - open: "`"
+            close: "`"
+        surroundingPairs:
+          - open: (
+            close: )
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+          - open: "'"
+            close: "'"
+          - open: "\""
+            close: "\""
+          - open: "`"
+            close: "`"
+    fact: Helix pairs ( ) { } [ ] and the quote characters in a language that sets no pairs.
+    reason: Helix sets no auto-pairs for this language and has no grammar to derive brackets from, so its documented default pairs apply. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/book/src/editor.md
+        quote: "The default pairs are <code>(){}[]''\"\"``</code>"
+  - id: mint-configuration
+    target:
+      kind: language
+      id: mint
+    set:
+      configuration:
+        brackets:
+          - - (
+            - )
+          - - "{"
+            - "}"
+          - - "["
+            - "]"
+        autoClosingPairs:
+          - open: (
+            close: )
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+          - open: "'"
+            close: "'"
+          - open: "\""
+            close: "\""
+          - open: "`"
+            close: "`"
+        surroundingPairs:
+          - open: (
+            close: )
+          - open: "{"
+            close: "}"
+          - open: "["
+            close: "]"
+          - open: "'"
+            close: "'"
+          - open: "\""
+            close: "\""
+          - open: "`"
+            close: "`"
+    fact: Helix pairs ( ) { } [ ] and the quote characters in a language that sets no pairs.
+    reason: Helix sets no auto-pairs for this language and has no grammar to derive brackets from, so its documented default pairs apply. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/book/src/editor.md
+        quote: "The default pairs are <code>(){}[]''\"\"``</code>"
+  - id: pem-configuration
+    target:
+      kind: language
+      id: pem
+    set:
+      configuration:
+        comments:
+          not_applicable: PEM defines no comment syntax, data outside the encapsulation boundaries is ignored
+    fact: PEM defines no comment syntax, and data before the encapsulation boundaries is permitted and ignored.
+    reason: No registry or grammar source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: frontend/src/modules/editor/lib/setup.ts
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: configuration
+    evidence:
+      - url: https://www.rfc-editor.org/rfc/rfc7468.txt
+        quote: Data before the encapsulation boundaries are permitted, and parsers MUST NOT malfunction when processing such data.
+  - id: node-toolchain
+    target:
+      kind: toolchain
+      id: node
+    set:
+      version_pattern: v?(\d+\.\d+\.\d+)
+      constraint_syntax: semver
+      docs:
+        macos: https://nodejs.org/en/download
+        linux: https://nodejs.org/en/download
+        windows: https://nodejs.org/en/download
+      managers:
+        macos:
+          - manager: brew
+            package: node
+    fact: The node runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/nodejs/node/issues
+    remove_when:
+      generated_has: docs
+    evidence:
+      - url: https://nodejs.org/en/download
+        quote: DOWNLOAD NODE.JS
+      - url: https://formulae.brew.sh/api/formula/node.json
+        quote: '"full_name":"node"'
+  - id: python-toolchain
+    target:
+      kind: toolchain
+      id: python
+    set:
+      version_pattern: Python (\d+\.\d+\.\d+)
+      constraint_syntax: pep440
+      docs:
+        macos: https://www.python.org/downloads/
+        linux: https://www.python.org/downloads/
+        windows: https://www.python.org/downloads/
+      managers:
+        macos:
+          - manager: brew
+            package: python@3.13
+    fact: The python runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/python/cpython/issues
+    remove_when:
+      generated_has: docs
+    evidence:
+      - url: https://www.python.org/downloads/
+        quote: DOWNLOAD THE LATEST SOURCE RELEASE
+      - url: https://formulae.brew.sh/api/formula/python@3.13.json
+        quote: '"full_name":"python@3.13"'
+  - id: go-toolchain
+    target:
+      kind: toolchain
+      id: go
+    set:
+      version_pattern: go version go(\d+\.\d+(?:\.\d+)?)
+      constraint_syntax: go
+      docs:
+        macos: https://go.dev/doc/install
+        linux: https://go.dev/doc/install
+        windows: https://go.dev/doc/install
+      managers:
+        macos:
+          - manager: brew
+            package: go
+      known_dirs:
+        - /usr/local/go/bin
+    fact: The go runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/golang/go/issues
+    remove_when:
+      generated_has: docs
+    evidence:
+      - url: https://go.dev/doc/install
+        quote: Download and install Go quickly with the steps described here.
+      - url: https://formulae.brew.sh/api/formula/go.json
+        quote: '"full_name":"go"'
+      - url: https://go.dev/doc/install
+        quote: Add /usr/local/go/bin to the PATH environment variable.
+  - id: rust-toolchain
+    target:
+      kind: toolchain
+      id: rust
+    set:
+      version_pattern: cargo (\d+\.\d+\.\d+)
+      constraint_syntax: cargo
+      docs:
+        macos: https://www.rust-lang.org/tools/install
+        linux: https://www.rust-lang.org/tools/install
+        windows: https://www.rust-lang.org/tools/install
+      managers:
+        macos:
+          - manager: brew
+            package: rustup
+      installer:
+        macos:
+          label: Official installer script (rustup)
+          command: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+          url: https://rustup.rs
+        linux:
+          label: Official installer script (rustup)
+          command: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+          url: https://rustup.rs
+      known_dirs:
+        - ~/.cargo/bin
+    fact: The rust runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/rust-lang/rustup/issues
+    remove_when:
+      generated_has: docs
+    evidence:
+      - url: https://www.rust-lang.org/tools/install
+        quote: INSTALL RUST USING RUSTUP
+      - url: https://formulae.brew.sh/api/formula/rustup.json
+        quote: '"full_name":"rustup"'
+      - url: https://rustup.rs
+        quote: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+      - url: https://www.rust-lang.org/tools/install
+        quote: all tools are installed to the ~/.cargo/bin
+  - id: java-toolchain
+    target:
+      kind: toolchain
+      id: java
+    set:
+      version_pattern: (\d+(?:\.\d+){0,2})
+      constraint_syntax: maven
+      docs:
+        macos: https://adoptium.net/
+        linux: https://adoptium.net/
+        windows: https://adoptium.net/
+      managers:
+        macos:
+          - manager: brew
+            package: openjdk
+    fact: The java runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/adoptium/adoptium-support/issues
+    remove_when:
+      generated_has: docs
+    evidence:
+      - url: https://adoptium.net/
+        quote: Download Temurin
+      - url: https://formulae.brew.sh/api/formula/openjdk.json
+        quote: '"full_name":"openjdk"'
+  - id: dotnet-toolchain
+    target:
+      kind: toolchain
+      id: dotnet
+    set:
+      version_pattern: (\d+\.\d+\.\d+)
+      constraint_syntax: nuget
+      docs:
+        macos: https://dotnet.microsoft.com/download
+        linux: https://dotnet.microsoft.com/download
+        windows: https://dotnet.microsoft.com/download
+      managers:
+        macos:
+          - manager: brew
+            package: dotnet
+      installer:
+        macos:
+          label: Official installer script (dotnet-install)
+          command: curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel LTS
+          url: https://learn.microsoft.com/dotnet/core/tools/dotnet-install-script
+        linux:
+          label: Official installer script (dotnet-install)
+          command: curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel LTS
+          url: https://learn.microsoft.com/dotnet/core/tools/dotnet-install-script
+    fact: The dotnet runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/dotnet/core/issues
+    remove_when:
+      generated_has: docs
+    evidence:
+      - url: https://dotnet.microsoft.com/download
+        quote: DOWNLOAD .NET
+      - url: https://formulae.brew.sh/api/formula/dotnet.json
+        quote: '"full_name":"dotnet"'
+      - url: https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script
+        quote: curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin
+  - id: php-toolchain
+    target:
+      kind: toolchain
+      id: php
+    set:
+      version_pattern: PHP (\d+\.\d+\.\d+)
+      constraint_syntax: composer
+      docs:
+        macos: https://www.php.net/manual/en/install.php
+        linux: https://www.php.net/manual/en/install.php
+        windows: https://www.php.net/manual/en/install.php
+      managers:
+        macos:
+          - manager: brew
+            package: php
+    fact: The php runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/php/php-src/issues
+    remove_when:
+      generated_has: docs
+    evidence:
+      - url: https://www.php.net/manual/en/install.php
+        quote: INSTALLATION AND CONFIGURATION
+      - url: https://formulae.brew.sh/api/formula/php.json
+        quote: '"full_name":"php"'
+  - id: ruby-toolchain
+    target:
+      kind: toolchain
+      id: ruby
+    set:
+      version_pattern: ruby (\d+\.\d+\.\d+)
+      constraint_syntax: gem
+      docs:
+        macos: https://www.ruby-lang.org/en/documentation/installation/
+        linux: https://www.ruby-lang.org/en/documentation/installation/
+        windows: https://www.ruby-lang.org/en/documentation/installation/
+      managers:
+        macos:
+          - manager: brew
+            package: ruby
+    fact: The ruby runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://bugs.ruby-lang.org/
+    remove_when:
+      generated_has: docs
+    evidence:
+      - url: https://www.ruby-lang.org/en/documentation/installation/
+        quote: Installing Ruby
+      - url: https://formulae.brew.sh/api/formula/ruby.json
+        quote: '"full_name":"ruby"'
+  - id: lua-toolchain
+    target:
+      kind: toolchain
+      id: lua
+    set:
+      version_pattern: (\d+\.\d+\.\d+)
+      constraint_syntax: luarocks
+      docs:
+        macos: https://www.lua.org/start.html
+        linux: https://www.lua.org/start.html
+        windows: https://www.lua.org/start.html
+      managers:
+        macos:
+          - manager: brew
+            package: lua
+    fact: The lua runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://www.lua.org/bugs.html
+    remove_when:
+      generated_has: docs
+    evidence:
+      - url: https://www.lua.org/start.html
+        quote: installing · learning
+      - url: https://formulae.brew.sh/api/formula/lua.json
+        quote: '"full_name":"lua"'
+  - id: ocaml-toolchain
+    target:
+      kind: toolchain
+      id: ocaml
+    set:
+      version_pattern: (\d+\.\d+\.\d+)
+      constraint_syntax: opam
+      docs:
+        macos: https://ocaml.org/install
+        linux: https://ocaml.org/install
+        windows: https://ocaml.org/install
+      managers:
+        macos:
+          - manager: brew
+            package: opam
+    fact: The ocaml runtime is installed from the quoted page, and Homebrew carries it as the quoted formula. The version pattern and the constraint syntax are Jensen's own parsing choices.
+    reason: No upstream publishes the install page or the package name as data. The quoted pages were read when the entry was written and validate --online reads them again.
+    consumer: backend/crates/host/src/application/runtimes.rs
+    upstream_to_ask: https://github.com/ocaml/ocaml/issues
+    remove_when:
+      generated_has: docs
+    evidence:
+      - url: https://ocaml.org/install
+        quote: INSTALL OCAML
+      - url: https://formulae.brew.sh/api/formula/opam.json
+        quote: '"full_name":"opam"'
+  - id: cppdbg-program-kind
+    target:
+      kind: debugger
+      id: cppdbg
+    set:
+      program_kind: executable
+    fact: A cppdbg launch needs the full path of a built executable.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: program_kind
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode-docs/main/docs/cpp/launch-json-reference.md
+        quote: Specifies the full path to the executable the debugger will launch or attach to.
+  - id: codelldb-program-kind
+    target:
+      kind: debugger
+      id: codelldb
+    set:
+      program_kind: executable
+    fact: A CodeLLDB launch needs the path of a built executable.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: program_kind
+    evidence:
+      - url: https://raw.githubusercontent.com/vadimcn/codelldb/master/MANUAL.md
+        quote: Required unless you use `targetCreateCommands` or `cargo`.
+  - id: js-adapter
+    target:
+      kind: debugger
+      id: js
+    set:
+      adapter:
+        type: server
+        port: ${port}
+        bin: js-debug-adapter
+        args:
+          - ${port}
+    fact: The js-debug-adapter program is a DAP server that takes its port as the first argument.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: adapter
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode-js-debug/main/src/dapDebugServer.ts
+        quote: "Usage: ${path.basename(argv1)} [port|socket path=8123] [host=localhost]"
+  - id: elixir-adapter
+    target:
+      kind: debugger
+      id: elixir
+    set:
+      adapter:
+        type: executable
+        bin: elixir-ls-debugger
+    fact: The ElixirLS debug adapter is a program the editor starts and talks to over its standard streams.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: adapter
+    evidence:
+      - url: https://raw.githubusercontent.com/elixir-lsp/vscode-elixir-ls/master/src/debugAdapter.ts
+        quote: new vscode.DebugAdapterExecutable(
+  - id: chrome-js-debug
+    target:
+      kind: debugger
+      id: chrome
+    set:
+      package: js-debug-adapter
+      adapter:
+        type: server
+        port: ${port}
+        bin: js-debug-adapter
+        args:
+          - ${port}
+      configurations:
+        - name: "Chrome: Debug"
+          type: pwa-chrome
+          request: attach
+          program: ${file}
+          sourceMaps: true
+          protocol: inspector
+          port: 9222
+          webRoot: ${workspaceFolder}
+    fact: The Chrome debug adapter is deprecated and the JavaScript debugger js-debug-adapter debugs Chrome with the type pwa-chrome.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: package
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode-chrome-debug/master/README.md
+        quote: "This extension has been deprecated as Visual Studio Code now has a [bundled JavaScript Debugger]"
+      - url: https://raw.githubusercontent.com/microsoft/vscode-js-debug/main/src/common/contributionUtils.ts
+        quote: "Chrome = 'pwa-chrome',"
+  - id: node2-js-debug
+    target:
+      kind: debugger
+      id: node2
+    set:
+      package: js-debug-adapter
+      adapter:
+        type: server
+        port: ${port}
+        bin: js-debug-adapter
+        args:
+          - ${port}
+      configurations:
+        - name: "Node2: Launch"
+          type: pwa-node
+          request: launch
+          program: ${file}
+          sourceMaps: true
+          protocol: inspector
+          console: integratedTerminal
+        - name: "Node2: Attach to process"
+          type: pwa-node
+          request: attach
+    fact: The Node2 debug adapter delegates to js-debug, which debugs Node.js with the type pwa-node.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: package
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode-node-debug2/main/README.md
+        quote: "this extension now delegates to"
+      - url: https://raw.githubusercontent.com/microsoft/vscode-js-debug/main/src/common/contributionUtils.ts
+        quote: "Node = 'pwa-node',"
+  - id: puppet-adapter
+    target:
+      kind: debugger
+      id: puppet
+    set:
+      adapter:
+        type: server
+        port: ${port}
+        bin: puppet-debugserver
+        args:
+          - --port=${port}
+    fact: The Puppet debug server listens on the TCP port given with --port.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: adapter
+    evidence:
+      - url: https://raw.githubusercontent.com/puppetlabs/puppet-editor-services/main/lib/puppet_debugserver.rb
+        quote: "TCP Port to listen on."
+  - id: javadbg-plugin
+    target:
+      kind: debugger
+      id: javadbg
+    set:
+      runnable: false
+      unavailable:
+        - cause: missing_field
+          detail: "adapter: the Java debug server is an Eclipse plugin that runs inside the Java language server, it has no program of its own"
+    fact: The Java debug server is a plugin of the Eclipse JDT language server and no standalone adapter program.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: unavailable
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/java-debug/main/README.md
+        quote: "wraps the debug server into an Eclipse plugin to work with Eclipse JDT Language Server"
+  - id: javatest-plugin
+    target:
+      kind: debugger
+      id: javatest
+    set:
+      runnable: false
+      unavailable:
+        - cause: missing_field
+          detail: "adapter: the Java test runner works through the Java language server and the Java debugger, it has no program of its own"
+    fact: The Java test runner is an add-on of the Java language server and the Java debugger.
+    reason: No registry source states it. The quoted page was read when the entry was written and validate --online reads it again.
+    consumer: backend/src/tooling/domain/generated/debug_adapter.rs
+    upstream_to_ask: https://github.com/jay-babu/mason-nvim-dap.nvim/issues
+    remove_when:
+      generated_has: unavailable
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode-java-test/main/README.md
+        quote: "works with [Language Support for Java by Red Hat](https://marketplace.visualstudio.com/items?itemName=redhat.java)"
+  - id: json-schema-delivery
+    target:
+      kind: server
+      id: vscode-json-language-server
+    set:
+      schema_delivery:
+        path:
+          - json
+          - schemas
+        shape: file_match_list
+    fact: The JSON language server takes schema associations at the settings key json.schemas, a list of objects with fileMatch and url.
+    reason: The server publishes its settings schema, which names json.schemas as an array, but no field says that a host feeds a catalog into it, so the delivery key and shape are a documented fact.
+    consumer: frontend/src/lsp/schemaDelivery.ts
+    upstream_to_ask: https://github.com/microsoft/vscode/issues
+    remove_when:
+      generated_has: schema_delivery
+    evidence:
+      - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/json-language-features/package.json
+        quote: '"default": { "fileMatch": [ "/myfile" ], "url": "schemaURL" }'
+  - id: yaml-schema-delivery
+    target:
+      kind: server
+      id: yaml-language-server
+    set:
+      schema_delivery:
+        path:
+          - yaml
+          - schemas
+        shape: url_to_globs
+      settings:
+        yaml:
+          schemaStore:
+            enable: false
+    fact: The YAML language server takes schema associations at yaml.schemas, an object from schema URL to a glob or a list of globs, and Jensen supplies the catalog itself so its own store fetch is off.
+    reason: The settings schema lists yaml.schemas and yaml.schemaStore.enable, but nothing says which side supplies the catalog, so the delivery key, its shape and the store switch are a documented fact.
+    consumer: frontend/src/lsp/schemaDelivery.ts
+    upstream_to_ask: https://github.com/redhat-developer/yaml-language-server/issues
+    remove_when:
+      generated_has: schema_delivery
+    evidence:
+      - url: https://github.com/redhat-developer/vscode-yaml/blob/main/package.json
+        quote: "**Key**: The path or URL of the schema to use"
+      - url: https://github.com/redhat-developer/vscode-yaml/blob/main/package.json
+        quote: Automatically pull available YAML schemas from JSON Schema Store
+  - id: taplo-schema-delivery
+    target:
+      kind: server
+      id: taplo
+    set:
+      schema_delivery:
+        path:
+          - evenBetterToml
+          - schema
+          - associations
+        shape: pattern_to_url
+    fact: taplo takes schema associations at evenBetterToml.schema.associations, an object from a regular expression matched against the document URI to a schema URL.
+    reason: taplo ships no settings schema the registry reads, so the key and the regular expression keys are a documented fact, and schemas.yaml carries file_match_regex for TOML entries.
+    consumer: frontend/src/lsp/schemaDelivery.ts
+    upstream_to_ask: https://github.com/tamasfe/taplo/issues
+    remove_when:
+      generated_has: schema_delivery
+    evidence:
+      - url: https://github.com/tamasfe/taplo/blob/master/editors/vscode/package.json
+        quote: The key must be a regular expression, this pattern is used to associate schemas with absolute document URIs.
+  - id: pug-emmet
+    target:
+      kind: language
+      id: pug
+    set:
+      features:
+        emmet: true
+    fact: Pug is the language VS Code names jade, and Emmet expands abbreviations in it.
+    reason: LANGUAGE_MODES lists the VS Code id jade, which no registry language id or alias resolves to, so the feature is stated here.
+    consumer: frontend/src/lsp/emmet.ts
+    upstream_to_ask: https://github.com/microsoft/vscode/issues
+    remove_when:
+      generated_has: features
+    evidence:
+      - url: https://github.com/microsoft/vscode/blob/main/extensions/emmet/src/util.ts
+        quote: "'jade': ['!', '.', '}', ':', '*', '$', ']', '/', '>',"

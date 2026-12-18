@@ -1,4 +1,0 @@
-config:
-  - name: package.json
-    code_keys:
-      - standard
