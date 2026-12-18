@@ -54,11 +54,11 @@
         },
         "stdin": {
           "type": "boolean",
-          "description": "True when the program reads the text on standard input, false when it reads the file path."
+          "description": "nvim-lint `stdin`: true when the linter reads the content on standard input, false when it does not, and then the file name is added to the arguments."
         },
         "append_file": {
           "type": "boolean",
-          "description": "True when the file path is appended as the last argument."
+          "description": "nvim-lint `append_fname`: append the file name to args when stdin is false (default true)."
         },
         "stream": {
           "enum": [
@@ -66,15 +66,15 @@
             "stderr",
             "both"
           ],
-          "description": "Which output holds the findings: stdout, stderr or both. Absent means stdout."
+          "description": "nvim-lint `stream`: which output holds the findings, stdout, stderr or both. Defaults to stdout."
         },
         "ignore_exitcode": {
           "type": "boolean",
-          "description": "True when a non zero exit code only means findings exist and the output is still read. False or absent means a non zero exit is a failed run."
+          "description": "nvim-lint: true when a non zero exit code is normal for the linter. Otherwise nvim-lint warns that the command exited with that code."
         },
         "env": {
           "type": "object",
-          "description": "Environment variables set for the program, added to the environment Jensen starts it with."
+          "description": "nvim-lint: a custom environment for the process. It replaces the entire environment, it is not additive, except that PATH is kept when not set."
         },
         "parser": {
           "$ref": "#/$defs/parser"

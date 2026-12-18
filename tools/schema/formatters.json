@@ -47,34 +47,34 @@
         },
         "args": {
           "$ref": "common.json#/$defs/strings",
-          "description": "Arguments after the program. {file} and {stdin} placeholders follow conform.nvim: the formatter reads the file path or standard input."
+          "description": "Arguments after the program, translated from conform.nvim. {file} stands for the path of the file being formatted."
         },
         "range_args": {
           "$ref": "common.json#/$defs/strings",
-          "description": "Arguments used instead of args when only a selection is formatted."
+          "description": "Arguments used instead of args when only a selection is formatted (conform runner: `if ctx.range and config.range_args`)."
         },
         "stdin": {
           "type": "boolean",
-          "description": "True when the program reads the text on standard input and writes the result on standard output, false when it edits the file in place."
+          "description": "conform `stdin`: send the text on standard input (default true). When false, conform writes the text to a temporary file named by tmpfile_format, runs the program on it and reads the formatted text back from that file."
         },
         "cwd_markers": {
           "$ref": "common.json#/$defs/strings",
-          "description": "File or folder names that mark the working directory of the run: the nearest ancestor of the file that holds one of them. Absent means the project root."
+          "description": "conform `cwd = util.root_file(markers)`, which is `vim.fs.root(dirname of the file, markers)`: the working directory is the nearest ancestor of the file that holds one of these names. Absent means no cwd rule."
         },
         "require_cwd": {
           "type": "boolean",
-          "description": "True when the formatter must not run unless an ancestor holding one of cwd_markers exists. Absent or false means it runs from the project root."
+          "description": "conform: when no working directory is found from cwd_markers, do not run the formatter (default false)."
         },
         "exit_codes": {
           "type": "array",
           "items": {
             "type": "integer"
           },
-          "description": "Exit codes that mean the run succeeded. Absent means only 0 does. Any other code is a failed run and its output is dropped."
+          "description": "conform: exit codes that indicate success (default [0]). Any other code is a failed run and the formatted text is not used."
         },
         "env": {
           "type": "object",
-          "description": "Environment variables set for the program, added to the environment Jensen starts it with."
+          "description": "conform passes it to `vim.system`, which sets these variables for the process and inherits the current environment otherwise."
         },
         "config": {
           "$ref": "common.json#/$defs/config"
