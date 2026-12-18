@@ -23,6 +23,17 @@ filetypes:
     configuration:
       comments:
         lineComment: --
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+      autoClosingPairs: &a1
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+      surroundingPairs: *a1
       indent:
         unit: "   "
         tabSize: 3
@@ -41,6 +52,11 @@ filetypes:
     configuration:
       comments:
         lineComment: //
+      brackets:
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
       autoClosingPairs:
         - open: '"'
           close: '"'
@@ -48,6 +64,11 @@ filetypes:
           close: "}"
         - open: <
           close: ">"
+      surroundingPairs:
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
       indent:
         unit: "  "
         tabSize: 2
@@ -111,14 +132,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a1
+      autoClosingPairs: &a2
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a1
+      surroundingPairs: *a2
       indent:
         unit: "  "
         tabSize: 2
@@ -137,6 +158,21 @@ filetypes:
     configuration:
       comments:
         lineComment: //
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a3
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a3
       indent:
         unit: "    "
         tabSize: 4
@@ -157,6 +193,13 @@ filetypes:
         blockComment:
           - <!--
           - -->
+      brackets:
+        - - "{"
+          - "}"
+      autoClosingPairs: &a4
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a4
       indent:
         unit: "  "
         tabSize: 2
@@ -178,6 +221,21 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a5
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a5
       indent:
         unit: "  "
         tabSize: 2
@@ -330,10 +388,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a2
+      autoClosingPairs: &a6
         - open: (
           close: )
-      surroundingPairs: *a2
+      surroundingPairs: *a6
       indent:
         unit: "  "
         tabSize: 2
@@ -359,14 +417,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a3
+      autoClosingPairs: &a7
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a3
+      surroundingPairs: *a7
       indent:
         unit: "  "
         tabSize: 2
@@ -475,12 +533,12 @@ filetypes:
           - )
         - - "{"
           - "}"
-      autoClosingPairs: &a4
+      autoClosingPairs: &a8
         - open: (
           close: )
         - open: "{"
           close: "}"
-      surroundingPairs: *a4
+      surroundingPairs: *a8
       indent:
         unit: "\t"
         tabSize: 4
@@ -510,14 +568,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a5
+      autoClosingPairs: &a9
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a5
+      surroundingPairs: *a9
       indent:
         unit: " "
         tabSize: 2
@@ -549,14 +607,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a6
+      autoClosingPairs: &a10
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a6
+      surroundingPairs: *a10
     fence_names:
       - bitbake
   - id: blade
@@ -583,10 +641,14 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a7
+      autoClosingPairs: &a11
         - open: (
           close: )
-      surroundingPairs: *a7
+      surroundingPairs: *a11
+      comments:
+        blockComment:
+          - "{{--"
+          - --}}
     fence_names:
       - blade
   - id: blueprint
@@ -614,14 +676,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a8
+      autoClosingPairs: &a12
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a8
+      surroundingPairs: *a12
       indent:
         unit: "    "
         tabSize: 4
@@ -654,6 +716,16 @@ filetypes:
       indent:
         unit: "  "
         tabSize: 2
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+      surroundingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
     fence_names:
       - bovex
   - id: c
@@ -845,14 +917,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a9
+      autoClosingPairs: &a13
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a9
+      surroundingPairs: *a13
       indent:
         unit: "\t"
         tabSize: 4
@@ -873,6 +945,21 @@ filetypes:
       indent:
         unit: "  "
         tabSize: 2
+      brackets:
+        - - (
+          - )
+        - - "{"
+          - "}"
+      autoClosingPairs:
+        - open: (
+          close: )
+        - open: "{"
+          close: "}"
+      surroundingPairs:
+        - open: (
+          close: )
+        - open: "{"
+          close: "}"
     fence_names:
       - cabal
   - id: caddyfile
@@ -897,10 +984,10 @@ filetypes:
       brackets:
         - - "{"
           - "}"
-      autoClosingPairs: &a10
+      autoClosingPairs: &a14
         - open: "{"
           close: "}"
-      surroundingPairs: *a10
+      surroundingPairs: *a14
       indent:
         unit: "    "
         tabSize: 4
@@ -927,14 +1014,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a11
+      autoClosingPairs: &a15
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a11
+      surroundingPairs: *a15
       indent:
         unit: "    "
         tabSize: 4
@@ -958,14 +1045,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a12
+      autoClosingPairs: &a16
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a12
+      surroundingPairs: *a16
       indent:
         unit: "  "
         tabSize: 2
@@ -982,6 +1069,21 @@ filetypes:
     configuration:
       comments:
         lineComment: //
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a17
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a17
       indent:
         unit: "  "
         tabSize: 2
@@ -1001,6 +1103,21 @@ filetypes:
         blockComment:
           - /*
           - "*/"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a18
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a18
       indent:
         unit: "    "
         tabSize: 4
@@ -1028,14 +1145,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a13
+      autoClosingPairs: &a19
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a13
+      surroundingPairs: *a19
       indent:
         unit: "    "
         tabSize: 4
@@ -1061,12 +1178,12 @@ filetypes:
           - )
         - - "{"
           - "}"
-      autoClosingPairs: &a14
+      autoClosingPairs: &a20
         - open: (
           close: )
         - open: "{"
           close: "}"
-      surroundingPairs: *a14
+      surroundingPairs: *a20
       indent:
         unit: "  "
         tabSize: 2
@@ -1156,10 +1273,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a15
+      autoClosingPairs: &a21
         - open: (
           close: )
-      surroundingPairs: *a15
+      surroundingPairs: *a21
       indent:
         unit: "  "
         tabSize: 2
@@ -1191,14 +1308,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a16
+      autoClosingPairs: &a22
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a16
+      surroundingPairs: *a22
       indent:
         unit: "  "
         tabSize: 2
@@ -1273,14 +1390,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a17
+      autoClosingPairs: &a23
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a17
+      surroundingPairs: *a23
       indent:
         unit: "  "
         tabSize: 2
@@ -1303,12 +1420,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a18
+      autoClosingPairs: &a24
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a18
+      surroundingPairs: *a24
       indent:
         unit: "  "
         tabSize: 2
@@ -1447,12 +1564,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a19
+      autoClosingPairs: &a25
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a19
+      surroundingPairs: *a25
       indent:
         unit: "  "
         tabSize: 2
@@ -1482,14 +1599,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a20
+      autoClosingPairs: &a26
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a20
+      surroundingPairs: *a26
       indent:
         unit: "  "
         tabSize: 2
@@ -1575,6 +1692,13 @@ filetypes:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/csv/highlights.scm
         sha256: 01a4f919bdd67f65552ebe206337d55c0d6c92b04f5f39121ea399e7cf9520c0
     grammar: csv
+    configuration:
+      brackets: &a27
+        not_applicable: its tree-sitter grammar declares no paired bracket tokens
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
+      comments:
+        not_applicable: CSV has no comment syntax
     fence_names:
       - csv
   - id: cue
@@ -1599,14 +1723,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a21
+      autoClosingPairs: &a28
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a21
+      surroundingPairs: *a28
       indent:
         unit: "\t"
         tabSize: 4
@@ -1625,6 +1749,13 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - "["
+          - "]"
+      autoClosingPairs: &a29
+        - open: "["
+          close: "]"
+      surroundingPairs: *a29
       indent:
         unit: "    "
         tabSize: 4
@@ -1656,14 +1787,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a22
+      autoClosingPairs: &a30
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a22
+      surroundingPairs: *a30
       indent:
         unit: "    "
         tabSize: 4
@@ -1694,12 +1825,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a23
+      autoClosingPairs: &a31
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a23
+      surroundingPairs: *a31
       indent:
         unit: "    "
         tabSize: 4
@@ -1794,14 +1925,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a24
+      autoClosingPairs: &a32
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a24
+      surroundingPairs: *a32
       indent:
         unit: "  "
         tabSize: 2
@@ -1833,6 +1964,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
     fence_names:
       - debian
   - id: devicetree
@@ -1858,12 +1992,12 @@ filetypes:
           - )
         - - "{"
           - "}"
-      autoClosingPairs: &a25
+      autoClosingPairs: &a33
         - open: (
           close: )
         - open: "{"
           close: "}"
-      surroundingPairs: *a25
+      surroundingPairs: *a33
       indent:
         unit: "\t"
         tabSize: 4
@@ -1892,14 +2026,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a26
+      autoClosingPairs: &a34
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a26
+      surroundingPairs: *a34
       indent:
         unit: "  "
         tabSize: 2
@@ -1930,14 +2064,14 @@ filetypes:
           - "]"
         - - (
           - )
-      autoClosingPairs: &a27
+      autoClosingPairs: &a35
         - open: "{"
           close: "}"
         - open: "["
           close: "]"
         - open: (
           close: )
-      surroundingPairs: *a27
+      surroundingPairs: *a35
       indent:
         unit: "  "
         tabSize: 2
@@ -1965,14 +2099,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a28
+      autoClosingPairs: &a36
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a28
+      surroundingPairs: *a36
       indent:
         unit: "  "
         tabSize: 2
@@ -2004,14 +2138,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a29
+      autoClosingPairs: &a37
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a29
+      surroundingPairs: *a37
       indent:
         unit: "  "
         tabSize: 2
@@ -2176,12 +2310,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a30
+      autoClosingPairs: &a38
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a30
+      surroundingPairs: *a38
       indent:
         unit: "    "
         tabSize: 4
@@ -2198,6 +2332,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "    "
         tabSize: 4
@@ -2216,6 +2353,21 @@ filetypes:
     configuration:
       comments:
         lineComment: /
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a39
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a39
     fence_names:
       - drools
   - id: dtd
@@ -2232,6 +2384,9 @@ filetypes:
         blockComment:
           - <!--
           - -->
+      brackets:
+        - - (
+          - )
       autoClosingPairs:
         - open: (
           close: )
@@ -2243,23 +2398,12 @@ filetypes:
           close: "'"
         - open: <
           close: ">"
-      indent:
-        unit: "  "
-        tabSize: 2
-      brackets:
-        - - (
-          - )
-        - - "["
-          - "]"
       surroundingPairs:
         - open: (
           close: )
-        - open: "["
-          close: "]"
-        - open: '"'
-          close: '"'
-        - open: "'"
-          close: "'"
+      indent:
+        unit: "  "
+        tabSize: 2
     fence_names:
       - dtd
   - id: dune
@@ -2320,10 +2464,10 @@ filetypes:
       brackets:
         - - "["
           - "]"
-      autoClosingPairs: &a31
+      autoClosingPairs: &a40
         - open: "["
           close: "]"
-      surroundingPairs: *a31
+      surroundingPairs: *a40
     fence_names:
       - dunstrc
   - id: earthfile
@@ -2344,10 +2488,10 @@ filetypes:
       brackets:
         - - "["
           - "]"
-      autoClosingPairs: &a32
+      autoClosingPairs: &a41
         - open: "["
           close: "]"
-      surroundingPairs: *a32
+      surroundingPairs: *a41
       indent:
         unit: "  "
         tabSize: 2
@@ -2375,14 +2519,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a33
+      autoClosingPairs: &a42
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a33
+      surroundingPairs: *a42
       indent:
         unit: "    "
         tabSize: 4
@@ -2398,9 +2542,22 @@ filetypes:
         sha256: 4bbe1beeb05caeb63dce2425c9ab35f0b9205169c4753fb16a4f983fc23c2493
     grammar: edoc
     configuration:
+      brackets:
+        - - (
+          - )
+        - - "{"
+          - "}"
+      autoClosingPairs: &a43
+        - open: (
+          close: )
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a43
       indent:
         unit: "    "
         tabSize: 4
+      comments:
+        not_applicable: An EDoc overview file, which is documentation markup, has no comment syntax
     fence_names:
       - edoc
   - id: eex
@@ -2419,6 +2576,9 @@ filetypes:
         blockComment:
           - <!--
           - -->
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "  "
         tabSize: 2
@@ -2442,12 +2602,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a34
+      autoClosingPairs: &a44
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a34
+      surroundingPairs: *a44
     fence_names:
       - e
       - eiffel
@@ -2535,14 +2695,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a35
+      autoClosingPairs: &a45
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a35
+      surroundingPairs: *a45
       indent:
         unit: "  "
         tabSize: 2
@@ -2573,14 +2733,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a36
+      autoClosingPairs: &a46
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a36
+      surroundingPairs: *a46
       indent:
         unit: "    "
         tabSize: 4
@@ -2608,14 +2768,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a37
+      autoClosingPairs: &a47
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a37
+      surroundingPairs: *a47
       indent:
         unit: "  "
         tabSize: 2
@@ -2634,6 +2794,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "%#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "  "
         tabSize: 2
@@ -2668,14 +2831,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a38
+      autoClosingPairs: &a48
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a38
+      surroundingPairs: *a48
       indent:
         unit: "\t"
         tabSize: 4
@@ -2741,14 +2904,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a39
+      autoClosingPairs: &a49
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a39
+      surroundingPairs: *a49
       indent:
         unit: "    "
         tabSize: 4
@@ -2769,6 +2932,21 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a50
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a50
       indent:
         unit: "  "
         tabSize: 2
@@ -2797,14 +2975,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a40
+      autoClosingPairs: &a51
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a40
+      surroundingPairs: *a51
       indent:
         unit: "  "
         tabSize: 2
@@ -2830,14 +3008,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a41
+      autoClosingPairs: &a52
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a41
+      surroundingPairs: *a52
       indent:
         unit: "  "
         tabSize: 2
@@ -2900,14 +3078,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a42
+      autoClosingPairs: &a53
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a42
+      surroundingPairs: *a53
       indent:
         unit: "    "
         tabSize: 4
@@ -2931,14 +3109,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a43
+      autoClosingPairs: &a54
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a43
+      surroundingPairs: *a54
       indent:
         unit: " "
         tabSize: 2
@@ -2960,6 +3138,9 @@ filetypes:
     configuration:
       comments:
         lineComment: \
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "   "
         tabSize: 3
@@ -2993,12 +3174,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a44
+      autoClosingPairs: &a55
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a44
+      surroundingPairs: *a55
       indent:
         unit: "    "
         tabSize: 4
@@ -3021,10 +3202,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a45
+      autoClosingPairs: &a56
         - open: (
           close: )
-      surroundingPairs: *a45
+      surroundingPairs: *a56
       indent:
         unit: "    "
         tabSize: 4
@@ -3105,10 +3286,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a46
+      autoClosingPairs: &a57
         - open: (
           close: )
-      surroundingPairs: *a46
+      surroundingPairs: *a57
       indent:
         unit: "        "
         tabSize: 8
@@ -3129,6 +3310,21 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a58
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a58
       indent:
         unit: "\t"
         tabSize: 4
@@ -3144,6 +3340,12 @@ filetypes:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/gemini/highlights.scm
         sha256: 58f365d3e833690dc497560d01e6691f79fc7246b19ba13d658680e97f04b821
     grammar: gemini
+    configuration:
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
+      comments:
+        not_applicable: Gemtext has no comment syntax
     fence_names:
       - gemini
       - gemtext
@@ -3162,6 +3364,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "  "
         tabSize: 2
@@ -3183,6 +3388,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "  "
         tabSize: 2
@@ -3205,10 +3413,10 @@ filetypes:
       brackets:
         - - "["
           - "]"
-      autoClosingPairs: &a47
+      autoClosingPairs: &a59
         - open: "["
           close: "]"
-      surroundingPairs: *a47
+      surroundingPairs: *a59
     fence_names:
       - git-attributes
   - id: git-cliff-config
@@ -3232,12 +3440,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a48
+      autoClosingPairs: &a60
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a48
+      surroundingPairs: *a60
       indent:
         unit: "  "
         tabSize: 2
@@ -3268,7 +3476,7 @@ filetypes:
           - "]"
         - - (
           - )
-      autoClosingPairs: &a49
+      autoClosingPairs: &a61
         - open: "{"
           close: "}"
         - open: "["
@@ -3293,7 +3501,7 @@ filetypes:
           close: " */"
           notIn:
             - string
-      surroundingPairs: *a49
+      surroundingPairs: *a61
       indent:
         unit: "    "
         tabSize: 4
@@ -3322,10 +3530,10 @@ filetypes:
       brackets:
         - - "["
           - "]"
-      autoClosingPairs: &a50
+      autoClosingPairs: &a62
         - open: "["
           close: "]"
-      surroundingPairs: *a50
+      surroundingPairs: *a62
       indent:
         unit: "\t"
         tabSize: 4
@@ -3353,10 +3561,10 @@ filetypes:
       brackets:
         - - "["
           - "]"
-      autoClosingPairs: &a51
+      autoClosingPairs: &a63
         - open: "["
           close: "]"
-      surroundingPairs: *a51
+      surroundingPairs: *a63
     fence_names:
       - git-ignore
   - id: git-notes
@@ -3371,6 +3579,13 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - (
+          - )
+      autoClosingPairs: &a64
+        - open: (
+          close: )
+      surroundingPairs: *a64
       indent:
         unit: "    "
         tabSize: 4
@@ -3397,7 +3612,7 @@ filetypes:
           - "]"
         - - (
           - )
-      autoClosingPairs: &a52
+      autoClosingPairs: &a65
         - open: "{"
           close: "}"
         - open: "["
@@ -3422,7 +3637,7 @@ filetypes:
           close: " */"
           notIn:
             - string
-      surroundingPairs: *a52
+      surroundingPairs: *a65
       indent:
         unit: "\t"
         tabSize: 2
@@ -3451,12 +3666,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a53
+      autoClosingPairs: &a66
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a53
+      surroundingPairs: *a66
       indent:
         unit: "  "
         tabSize: 2
@@ -3481,12 +3696,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a54
+      autoClosingPairs: &a67
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a54
+      surroundingPairs: *a67
       indent:
         unit: "  "
         tabSize: 2
@@ -3571,14 +3786,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a55
+      autoClosingPairs: &a68
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a55
+      surroundingPairs: *a68
       indent:
         unit: "  "
         tabSize: 2
@@ -3602,6 +3817,9 @@ filetypes:
         blockComment:
           - "{{!"
           - "}}"
+      brackets:
+        - - (
+          - )
       autoClosingPairs:
         - open: '"'
           close: '"'
@@ -3613,6 +3831,9 @@ filetypes:
           close: ">"
         - open: "'"
           close: "'"
+      surroundingPairs:
+        - open: (
+          close: )
     fence_names:
       - glimmer
   - id: glsl
@@ -3647,14 +3868,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a56
+      autoClosingPairs: &a69
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a56
+      surroundingPairs: *a69
       indent:
         unit: "    "
         tabSize: 4
@@ -3681,14 +3902,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a57
+      autoClosingPairs: &a70
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a57
+      surroundingPairs: *a70
       indent:
         unit: "  "
         tabSize: 2
@@ -3831,12 +4052,12 @@ filetypes:
           - )
         - - "{"
           - "}"
-      autoClosingPairs: &a58
+      autoClosingPairs: &a71
         - open: (
           close: )
         - open: "{"
           close: "}"
-      surroundingPairs: *a58
+      surroundingPairs: *a71
       indent:
         unit: "\t"
         tabSize: 4
@@ -3855,6 +4076,17 @@ filetypes:
     configuration:
       comments:
         lineComment: //
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+      autoClosingPairs: &a72
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+      surroundingPairs: *a72
       indent:
         unit: "\t"
         tabSize: 4
@@ -3879,10 +4111,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a59
+      autoClosingPairs: &a73
         - open: (
           close: )
-      surroundingPairs: *a59
+      surroundingPairs: *a73
       indent:
         unit: " "
         tabSize: 2
@@ -3901,6 +4133,13 @@ filetypes:
     configuration:
       comments:
         lineComment: //
+      brackets:
+        - - (
+          - )
+      autoClosingPairs: &a74
+        - open: (
+          close: )
+      surroundingPairs: *a74
       indent:
         unit: "\t"
         tabSize: 4
@@ -3921,6 +4160,13 @@ filetypes:
     configuration:
       comments:
         lineComment: --
+      brackets:
+        - - (
+          - )
+      autoClosingPairs: &a75
+        - open: (
+          close: )
+      surroundingPairs: *a75
       indent:
         unit: "   "
         tabSize: 3
@@ -3951,14 +4197,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a60
+      autoClosingPairs: &a76
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a60
+      surroundingPairs: *a76
       indent:
         unit: "  "
         tabSize: 2
@@ -3987,14 +4233,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a61
+      autoClosingPairs: &a77
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a61
+      surroundingPairs: *a77
       indent:
         unit: "    "
         tabSize: 4
@@ -4146,14 +4392,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a62
+      autoClosingPairs: &a78
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a62
+      surroundingPairs: *a78
       indent:
         unit: "\t"
         tabSize: 8
@@ -4192,14 +4438,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a63
+      autoClosingPairs: &a79
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a63
+      surroundingPairs: *a79
       indent:
         unit: "  "
         tabSize: 2
@@ -4229,6 +4475,9 @@ filetypes:
         blockComment:
           - "{-"
           - -}
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "  "
         tabSize: 2
@@ -4245,6 +4494,21 @@ filetypes:
     configuration:
       comments:
         lineComment: --
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a80
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a80
       indent:
         unit: "  "
         tabSize: 2
@@ -4277,14 +4541,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a64
+      autoClosingPairs: &a81
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a64
+      surroundingPairs: *a81
       indent:
         unit: "    "
         tabSize: 4
@@ -4319,14 +4583,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a65
+      autoClosingPairs: &a82
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a65
+      surroundingPairs: *a82
       indent:
         unit: "  "
         tabSize: 2
@@ -4345,9 +4609,29 @@ filetypes:
         sha256: 3f49cf5246477d562279309ca97e9a2a2a38875756d73b7124a8b678fe7d13fd
     grammar: hdl
     configuration:
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a83
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a83
       indent:
         unit: "    "
         tabSize: 4
+      comments:
+        lineComment: //
+        blockComment:
+          - /*
+          - "*/"
     fence_names:
       - hdl
   - id: heex
@@ -4369,6 +4653,13 @@ filetypes:
         blockComment:
           - <!--
           - -->
+      brackets:
+        - - "{"
+          - "}"
+      autoClosingPairs: &a84
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a84
       indent:
         unit: "  "
         tabSize: 2
@@ -4397,10 +4688,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a66
+      autoClosingPairs: &a85
         - open: (
           close: )
-      surroundingPairs: *a66
+      surroundingPairs: *a85
     fence_names:
       - helm
   - id: hocon
@@ -4423,14 +4714,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a67
+      autoClosingPairs: &a86
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a67
+      surroundingPairs: *a86
       indent:
         unit: "  "
         tabSize: 2
@@ -4454,12 +4745,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a68
+      autoClosingPairs: &a87
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a68
+      surroundingPairs: *a87
       indent:
         unit: "  "
         tabSize: 2
@@ -4476,6 +4767,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
     fence_names:
       - hosts
   - id: html
@@ -4583,30 +4877,20 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a88
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a88
       indent:
         unit: "  "
         tabSize: 2
-      brackets:
-        - - "{{"
-          - "}}"
-        - - "{"
-          - "}"
-        - - "["
-          - "]"
-      autoClosingPairs:
-        - open: "{{"
-          close: "}}"
-        - open: "{"
-          close: "}"
-        - open: "["
-          close: "]"
-      surroundingPairs:
-        - open: "{{"
-          close: "}}"
-        - open: "{"
-          close: "}"
-        - open: "["
-          close: "]"
     fence_names:
       - hurl
   - id: hy
@@ -4677,12 +4961,12 @@ filetypes:
           - )
         - - "{"
           - "}"
-      autoClosingPairs: &a69
+      autoClosingPairs: &a89
         - open: (
           close: )
         - open: "{"
           close: "}"
-      surroundingPairs: *a69
+      surroundingPairs: *a89
       indent:
         unit: "    "
         tabSize: 4
@@ -4701,6 +4985,21 @@ filetypes:
         blockComment:
           - "{-"
           - -}
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a90
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a90
       indent:
         unit: "  "
         tabSize: 2
@@ -4717,6 +5016,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
     fence_names:
       - iex
   - id: ini
@@ -4817,14 +5119,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a70
+      autoClosingPairs: &a91
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a70
+      surroundingPairs: *a91
       indent:
         unit: "  "
         tabSize: 2
@@ -4850,14 +5152,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a71
+      autoClosingPairs: &a92
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a71
+      surroundingPairs: *a92
       indent:
         unit: "  "
         tabSize: 2
@@ -5219,6 +5521,17 @@ filetypes:
         blockComment:
           - "{#"
           - "#}"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+      autoClosingPairs: &a93
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+      surroundingPairs: *a93
       indent:
         unit: "  "
         tabSize: 2
@@ -5251,12 +5564,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a72
+      autoClosingPairs: &a94
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a72
+      surroundingPairs: *a94
       indent:
         unit: "  "
         tabSize: 2
@@ -5273,15 +5586,16 @@ filetypes:
     configuration:
       comments:
         lineComment: "JJ:"
+      brackets:
+        - - (
+          - )
+      autoClosingPairs: &a95
+        - open: (
+          close: )
+      surroundingPairs: *a95
       indent:
         unit: "    "
         tabSize: 4
-      brackets:
-        not_applicable: A Jujutsu commit description is prose with no bracket structure
-      autoClosingPairs:
-        not_applicable: A Jujutsu commit description is prose with no bracket structure
-      surroundingPairs:
-        not_applicable: A Jujutsu commit description is prose with no bracket structure
     fence_names:
       - jjdescription
   - id: jjrevset
@@ -5296,10 +5610,12 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a73
+      autoClosingPairs: &a96
         - open: (
           close: )
-      surroundingPairs: *a73
+      surroundingPairs: *a96
+      comments:
+        not_applicable: A Jujutsu revset expression has no comment syntax
     fence_names:
       - jjrevset
   - id: jjtemplate
@@ -5314,10 +5630,12 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a74
+      autoClosingPairs: &a97
         - open: (
           close: )
-      surroundingPairs: *a74
+      surroundingPairs: *a97
+      comments:
+        not_applicable: A Jujutsu template expression has no comment syntax
     fence_names:
       - jjtemplate
   - id: jq
@@ -5340,14 +5658,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a75
+      autoClosingPairs: &a98
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a75
+      surroundingPairs: *a98
       indent:
         unit: "  "
         tabSize: 2
@@ -5362,6 +5680,17 @@ filetypes:
         sha256: 033e2458b91ff90d7e7282557c22ceabe78ecf95c2a7709fa629af96b59a3ddc
     grammar: jsdoc
     configuration:
+      brackets:
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a99
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a99
       indent:
         unit: "  "
         tabSize: 2
@@ -5369,27 +5698,6 @@ filetypes:
         blockComment:
           - /**
           - "*/"
-      brackets:
-        - - "{"
-          - "}"
-        - - "["
-          - "]"
-        - - (
-          - )
-      autoClosingPairs:
-        - open: "{"
-          close: "}"
-        - open: "["
-          close: "]"
-        - open: (
-          close: )
-      surroundingPairs:
-        - open: "{"
-          close: "}"
-        - open: "["
-          close: "]"
-        - open: (
-          close: )
     fence_names:
       - jsdoc
   - id: json
@@ -5460,7 +5768,7 @@ filetypes:
           - "}"
         - - "["
           - "]"
-      autoClosingPairs: &a76
+      autoClosingPairs: &a100
         - open: "{"
           close: "}"
           notIn:
@@ -5487,7 +5795,7 @@ filetypes:
           notIn:
             - string
             - comment
-      surroundingPairs: *a76
+      surroundingPairs: *a100
       indent:
         unit: "  "
         tabSize: 2
@@ -5528,12 +5836,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a77
+      autoClosingPairs: &a101
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a77
+      surroundingPairs: *a101
       indent:
         unit: "  "
         tabSize: 2
@@ -5558,12 +5866,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a78
+      autoClosingPairs: &a102
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a78
+      surroundingPairs: *a102
       indent:
         unit: "    "
         tabSize: 4
@@ -5598,7 +5906,7 @@ filetypes:
           - "}"
         - - "["
           - "]"
-      autoClosingPairs: &a79
+      autoClosingPairs: &a103
         - open: "{"
           close: "}"
           notIn:
@@ -5625,7 +5933,7 @@ filetypes:
           notIn:
             - string
             - comment
-      surroundingPairs: *a79
+      surroundingPairs: *a103
       indent:
         unit: "  "
         tabSize: 2
@@ -5668,12 +5976,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a80
+      autoClosingPairs: &a104
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a80
+      surroundingPairs: *a104
       indent:
         unit: "  "
         tabSize: 2
@@ -5933,14 +6241,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a81
+      autoClosingPairs: &a105
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a81
+      surroundingPairs: *a105
       indent:
         unit: "    "
         tabSize: 4
@@ -5970,14 +6278,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a82
+      autoClosingPairs: &a106
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a82
+      surroundingPairs: *a106
       indent:
         unit: "  "
         tabSize: 2
@@ -5997,10 +6305,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a83
+      autoClosingPairs: &a107
         - open: (
           close: )
-      surroundingPairs: *a83
+      surroundingPairs: *a107
       comments:
         lineComment: "#"
       indent:
@@ -6025,10 +6333,10 @@ filetypes:
       brackets:
         - - "{"
           - "}"
-      autoClosingPairs: &a84
+      autoClosingPairs: &a108
         - open: "{"
           close: "}"
-      surroundingPairs: *a84
+      surroundingPairs: *a108
       indent:
         unit: "    "
         tabSize: 4
@@ -6043,6 +6351,7 @@ filetypes:
         sha256: e4f697cbfb668023e4c7c982eecd8fb26c10b9c826aadb8085cc1cf82ae5f73d
     grammar: klog
     configuration:
+      brackets: *a27
       autoClosingPairs:
         - open: (
           close: )
@@ -6050,9 +6359,12 @@ filetypes:
           close: '"'
         - open: "'"
           close: "'"
+      surroundingPairs: *a27
       indent:
         unit: "    "
         tabSize: 4
+      comments:
+        not_applicable: A klog file has no comment syntax
     fence_names:
       - klog
   - id: koka
@@ -6075,14 +6387,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a85
+      autoClosingPairs: &a109
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a85
+      surroundingPairs: *a109
       indent:
         unit: "  "
         tabSize: 8
@@ -6115,14 +6427,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a86
+      autoClosingPairs: &a110
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a86
+      surroundingPairs: *a110
       indent:
         unit: "    "
         tabSize: 4
@@ -6151,14 +6463,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a87
+      autoClosingPairs: &a111
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a87
+      surroundingPairs: *a111
       indent:
         unit: "  "
         tabSize: 2
@@ -6423,14 +6735,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a88
+      autoClosingPairs: &a112
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a88
+      surroundingPairs: *a112
       indent:
         unit: "  "
         tabSize: 2
@@ -6447,6 +6759,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
     fence_names:
       - ldif
   - id: lean
@@ -6515,6 +6830,21 @@ filetypes:
     configuration:
       comments:
         lineComment: ;
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a113
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a113
       indent:
         unit: "    "
         tabSize: 4
@@ -6620,14 +6950,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a89
+      autoClosingPairs: &a114
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a89
+      surroundingPairs: *a114
       indent:
         unit: "  "
         tabSize: 2
@@ -6650,12 +6980,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a90
+      autoClosingPairs: &a115
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a90
+      surroundingPairs: *a115
       indent:
         unit: "  "
         tabSize: 2
@@ -6669,6 +6999,24 @@ filetypes:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/log/highlights.scm
         sha256: 3e953ba7534466dd0a3ba0130b866e07bdce7b4f69fd408b71057f94120d0765
     grammar: log
+    configuration:
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a116
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a116
+      comments:
+        not_applicable: A log file has no comment syntax
     fence_names:
       - log
   - id: lpf
@@ -6682,6 +7030,13 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - "["
+          - "]"
+      autoClosingPairs: &a117
+        - open: "["
+          close: "]"
+      surroundingPairs: *a117
     fence_names:
       - lpf
   - id: lua
@@ -6783,14 +7138,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a91
+      autoClosingPairs: &a118
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a91
+      surroundingPairs: *a118
       indent:
         unit: "  "
         tabSize: 2
@@ -6804,6 +7159,12 @@ filetypes:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/mail/highlights.scm
         sha256: 8ec84a2079897fd823eae61ae637cc305412128a4499a95809a1389fc30e4605
     grammar: mail
+    configuration:
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
+      comments:
+        not_applicable: An RFC 5322 message has no comment syntax
     fence_names:
       - mail
   - id: make
@@ -6840,7 +7201,7 @@ filetypes:
           - "]"
         - - (
           - )
-      autoClosingPairs: &a92
+      autoClosingPairs: &a119
         - open: "{"
           close: "}"
         - open: "["
@@ -6857,7 +7218,7 @@ filetypes:
           notIn:
             - string
             - comment
-      surroundingPairs: *a92
+      surroundingPairs: *a119
       indent:
         unit: "\t"
         tabSize: 4
@@ -6881,6 +7242,21 @@ filetypes:
         blockComment:
           - <!--
           - -->
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a120
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a120
     fence_names:
       - markdoc
   - id: markdown
@@ -7000,14 +7376,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a93
+      autoClosingPairs: &a121
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a93
+      surroundingPairs: *a121
       indent:
         unit: "  "
         tabSize: 2
@@ -7037,14 +7413,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a94
+      autoClosingPairs: &a122
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a94
+      surroundingPairs: *a122
       indent:
         unit: "    "
         tabSize: 4
@@ -7072,14 +7448,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a95
+      autoClosingPairs: &a123
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a95
+      surroundingPairs: *a123
       indent:
         unit: "  "
         tabSize: 2
@@ -7143,6 +7519,27 @@ filetypes:
       indent:
         unit: "  "
         tabSize: 2
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
     fence_names:
       - mint
   - id: miseconfig
@@ -7173,12 +7570,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a96
+      autoClosingPairs: &a124
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a96
+      surroundingPairs: *a124
       indent:
         unit: "  "
         tabSize: 2
@@ -7208,14 +7605,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a97
+      autoClosingPairs: &a125
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a97
+      surroundingPairs: *a125
       indent:
         unit: "    "
         tabSize: 4
@@ -7247,14 +7644,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a98
+      autoClosingPairs: &a126
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a98
+      surroundingPairs: *a126
       indent:
         unit: "  "
         tabSize: 2
@@ -7282,14 +7679,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a99
+      autoClosingPairs: &a127
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a99
+      surroundingPairs: *a127
       indent:
         unit: "    "
         tabSize: 4
@@ -7315,6 +7712,11 @@ filetypes:
         blockComment:
           - <!--
           - -->
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
       autoClosingPairs:
         - open: (
           close: )
@@ -7328,23 +7730,14 @@ filetypes:
           close: "'"
         - open: <
           close: ">"
+      surroundingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
       indent:
         unit: "  "
         tabSize: 2
-      brackets:
-        - - <
-          - ">"
-        - - (
-          - )
-      surroundingPairs:
-        - open: <
-          close: ">"
-        - open: (
-          close: )
-        - open: '"'
-          close: '"'
-        - open: "'"
-          close: "'"
     fence_names:
       - msbuild
   - id: nasm
@@ -7369,14 +7762,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a100
+      autoClosingPairs: &a128
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a100
+      surroundingPairs: *a128
       indent:
         unit: "        "
         tabSize: 8
@@ -7398,12 +7791,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a101
+      autoClosingPairs: &a129
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a101
+      surroundingPairs: *a129
       indent:
         unit: "  "
         tabSize: 2
@@ -7427,12 +7820,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a102
+      autoClosingPairs: &a130
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a102
+      surroundingPairs: *a130
       indent:
         unit: "    "
         tabSize: 4
@@ -7465,14 +7858,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a103
+      autoClosingPairs: &a131
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a103
+      surroundingPairs: *a131
       indent:
         unit: "    "
         tabSize: 4
@@ -7594,14 +7987,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a104
+      autoClosingPairs: &a132
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a104
+      surroundingPairs: *a132
       indent:
         unit: "  "
         tabSize: 2
@@ -7634,14 +8027,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a105
+      autoClosingPairs: &a133
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a105
+      surroundingPairs: *a133
       indent:
         unit: "  "
         tabSize: 2
@@ -7665,6 +8058,9 @@ filetypes:
         blockComment:
           - "{#"
           - "#}"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "  "
         tabSize: 2
@@ -7793,14 +8189,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a106
+      autoClosingPairs: &a134
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a106
+      surroundingPairs: *a134
       indent:
         unit: "\t"
         tabSize: 4
@@ -7866,14 +8262,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a107
+      autoClosingPairs: &a135
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a107
+      surroundingPairs: *a135
     fence_names:
       - opencl
   - id: openscad
@@ -7899,14 +8295,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a108
+      autoClosingPairs: &a136
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a108
+      surroundingPairs: *a136
       indent:
         unit: "\t"
         tabSize: 2
@@ -7923,9 +8319,26 @@ filetypes:
         sha256: 4c10c09ab2f8fe15c56ed8129ebb6138d447f0ce7347ff3bcf14ad3fa216fdb2
     grammar: org
     configuration:
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a137
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a137
       indent:
         unit: "  "
         tabSize: 2
+      comments:
+        lineComment: "#"
     fence_names:
       - org
   - id: p
@@ -7948,14 +8361,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a109
+      autoClosingPairs: &a138
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a109
+      surroundingPairs: *a138
       indent:
         unit: "  "
         tabSize: 2
@@ -7988,12 +8401,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a110
+      autoClosingPairs: &a139
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a110
+      surroundingPairs: *a139
       indent:
         unit: "  "
         tabSize: 2
@@ -8009,6 +8422,12 @@ filetypes:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/passwd/highlights.scm
         sha256: 3ecfab1d76b4f4b7d73b4950e3282baa65ac1d26357252ed69a76745bb6ffd24
     grammar: passwd
+    configuration:
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
+      comments:
+        not_applicable: /etc/passwd has no comment syntax
     fence_names:
       - passwd
   - id: pem
@@ -8021,6 +8440,12 @@ filetypes:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/pem/highlights.scm
         sha256: cd190fe04feedf88aaadb5f0d41fb553d9a5eeedb57330fccd7bcf8e678ab258
     grammar: pem
+    configuration:
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
+      comments:
+        not_applicable: A PEM file has no comment syntax
     fence_names:
       - pem
   - id: penrose
@@ -8043,14 +8468,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a111
+      autoClosingPairs: &a140
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a111
+      surroundingPairs: *a140
       indent:
         unit: "  "
         tabSize: 2
@@ -8329,14 +8754,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a112
+      autoClosingPairs: &a141
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a112
+      surroundingPairs: *a141
       indent:
         unit: "    "
         tabSize: 4
@@ -8357,12 +8782,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a113
+      autoClosingPairs: &a142
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a113
+      surroundingPairs: *a142
       comments:
         lineComment: "#"
       indent:
@@ -8392,14 +8817,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a114
+      autoClosingPairs: &a143
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a114
+      surroundingPairs: *a143
       indent:
         unit: "  "
         tabSize: 2
@@ -8421,6 +8846,21 @@ filetypes:
     configuration:
       comments:
         lineComment: //
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a144
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a144
       indent:
         unit: "  "
         tabSize: 2
@@ -8438,6 +8878,13 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - "["
+          - "]"
+      autoClosingPairs: &a145
+        - open: "["
+          close: "]"
+      surroundingPairs: *a145
     fence_names:
       - po
   - id: pod
@@ -8492,14 +8939,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a115
+      autoClosingPairs: &a146
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a115
+      surroundingPairs: *a146
       indent:
         unit: "  "
         tabSize: 2
@@ -8613,14 +9060,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a116
+      autoClosingPairs: &a147
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a116
+      surroundingPairs: *a147
       indent:
         unit: "  "
         tabSize: 2
@@ -8646,6 +9093,9 @@ filetypes:
         blockComment:
           - /*
           - "*/"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
     fence_names:
       - prolog
   - id: properties
@@ -8721,14 +9171,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a117
+      autoClosingPairs: &a148
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a117
+      surroundingPairs: *a148
       indent:
         unit: "  "
         tabSize: 2
@@ -8789,12 +9239,12 @@ filetypes:
           - )
         - - "{"
           - "}"
-      autoClosingPairs: &a118
+      autoClosingPairs: &a149
         - open: (
           close: )
         - open: "{"
           close: "}"
-      surroundingPairs: *a118
+      surroundingPairs: *a149
       indent:
         unit: "    "
         tabSize: 4
@@ -8814,6 +9264,21 @@ filetypes:
         blockComment:
           - /*
           - "*/"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a150
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a150
       indent:
         unit: "    "
         tabSize: 4
@@ -8893,14 +9358,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a119
+      autoClosingPairs: &a151
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a119
+      surroundingPairs: *a151
       indent:
         unit: "  "
         tabSize: 2
@@ -8933,14 +9398,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a120
+      autoClosingPairs: &a152
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a120
+      surroundingPairs: *a152
       indent:
         unit: "  "
         tabSize: 2
@@ -9153,12 +9618,12 @@ filetypes:
           - )
         - - "{"
           - "}"
-      autoClosingPairs: &a121
+      autoClosingPairs: &a153
         - open: (
           close: )
         - open: "{"
           close: "}"
-      surroundingPairs: *a121
+      surroundingPairs: *a153
       indent:
         unit: "    "
         tabSize: 4
@@ -9172,6 +9637,14 @@ filetypes:
       indent:
         unit: "        "
         tabSize: 8
+      comments:
+        not_applicable: A qmv rename list has no comment syntax
+      brackets:
+        not_applicable: A qmv rename list holds file names with no bracket syntax
+      autoClosingPairs:
+        not_applicable: A qmv rename list holds file names with no bracket syntax
+      surroundingPairs:
+        not_applicable: A qmv rename list holds file names with no bracket syntax
     fence_names:
       - qmv
   - id: quarto
@@ -9244,14 +9717,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a122
+      autoClosingPairs: &a154
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a122
+      surroundingPairs: *a154
       indent:
         unit: "  "
         tabSize: 2
@@ -9367,14 +9840,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a123
+      autoClosingPairs: &a155
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a123
+      surroundingPairs: *a155
       indent:
         unit: "  "
         tabSize: 2
@@ -9398,14 +9871,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a124
+      autoClosingPairs: &a156
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a124
+      surroundingPairs: *a156
       comments:
         blockComment:
           - (?#
@@ -9427,6 +9900,13 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - "{"
+          - "}"
+      autoClosingPairs: &a157
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a157
     fence_names:
       - rego
   - id: rescript
@@ -9454,14 +9934,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a125
+      autoClosingPairs: &a158
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a125
+      surroundingPairs: *a158
       indent:
         unit: "  "
         tabSize: 2
@@ -9492,14 +9972,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a126
+      autoClosingPairs: &a159
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a126
+      surroundingPairs: *a159
       indent:
         unit: "    "
         tabSize: 4
@@ -9619,6 +10099,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
     fence_names:
       - robots.txt
   - id: ron
@@ -9646,14 +10129,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a127
+      autoClosingPairs: &a160
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a127
+      surroundingPairs: *a160
       indent:
         unit: "    "
         tabSize: 4
@@ -9675,6 +10158,13 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - (
+          - )
+      autoClosingPairs: &a161
+        - open: (
+          close: )
+      surroundingPairs: *a161
     fence_names:
       - rpmspec
       - specfile
@@ -9694,9 +10184,28 @@ filetypes:
       - Cargo.lock
       - Cargo.toml
     configuration:
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a162
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a162
       indent:
         unit: "  "
         tabSize: 2
+      comments:
+        blockComment:
+          - "@*"
+          - "*@"
     fence_names:
       - rshtml
   - id: rst
@@ -9712,6 +10221,9 @@ filetypes:
     configuration:
       comments:
         lineComment: ..
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
     fence_names:
       - rst
   - id: ruby
@@ -9922,14 +10434,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a128
+      autoClosingPairs: &a163
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a128
+      surroundingPairs: *a163
       indent:
         unit: "    "
         tabSize: 4
@@ -9967,14 +10479,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a129
+      autoClosingPairs: &a164
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a129
+      surroundingPairs: *a164
       indent:
         unit: "  "
         tabSize: 2
@@ -9994,10 +10506,10 @@ filetypes:
       brackets:
         - - "{"
           - "}"
-      autoClosingPairs: &a130
+      autoClosingPairs: &a165
         - open: "{"
           close: "}"
-      surroundingPairs: *a130
+      surroundingPairs: *a165
     fence_names:
       - scfg
   - id: scheme
@@ -10142,15 +10654,17 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a131
+      autoClosingPairs: &a166
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a131
+      surroundingPairs: *a166
       indent:
         unit: "  "
         tabSize: 2
+      comments:
+        not_applicable: SGF has no comment syntax
     fence_names:
       - sgf
   - id: shellcheckrc
@@ -10165,6 +10679,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
     fence_names:
       - shellcheckrc
   - id: slang
@@ -10192,14 +10709,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a132
+      autoClosingPairs: &a167
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a132
+      surroundingPairs: *a167
       indent:
         unit: "  "
         tabSize: 4
@@ -10228,14 +10745,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a133
+      autoClosingPairs: &a168
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a133
+      surroundingPairs: *a168
       indent:
         unit: "    "
         tabSize: 4
@@ -10255,10 +10772,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a134
+      autoClosingPairs: &a169
         - open: (
           close: )
-      surroundingPairs: *a134
+      surroundingPairs: *a169
       indent:
         unit: "  "
         tabSize: 2
@@ -10282,12 +10799,12 @@ filetypes:
           - )
         - - "{"
           - "}"
-      autoClosingPairs: &a135
+      autoClosingPairs: &a170
         - open: (
           close: )
         - open: "{"
           close: "}"
-      surroundingPairs: *a135
+      surroundingPairs: *a170
       indent:
         unit: "    "
         tabSize: 4
@@ -10316,14 +10833,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a136
+      autoClosingPairs: &a171
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a136
+      surroundingPairs: *a171
       indent:
         unit: "    "
         tabSize: 4
@@ -10404,14 +10921,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a137
+      autoClosingPairs: &a172
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a137
+      surroundingPairs: *a172
       indent:
         unit: "  "
         tabSize: 2
@@ -10441,14 +10958,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a138
+      autoClosingPairs: &a173
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a138
+      surroundingPairs: *a173
       indent:
         unit: "    "
         tabSize: 4
@@ -10515,6 +11032,13 @@ filetypes:
         blockComment:
           - /*
           - "*/"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
       autoClosingPairs:
         - open: (
           close: )
@@ -10526,6 +11050,13 @@ filetypes:
           close: '"'
         - open: <
           close: ">"
+      surroundingPairs:
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
       indent:
         unit: "    "
         tabSize: 4
@@ -10547,12 +11078,12 @@ filetypes:
           - )
         - - "{"
           - "}"
-      autoClosingPairs: &a139
+      autoClosingPairs: &a174
         - open: (
           close: )
         - open: "{"
           close: "}"
-      surroundingPairs: *a139
+      surroundingPairs: *a174
       indent:
         unit: "  "
         tabSize: 2
@@ -10643,6 +11174,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
     fence_names:
       - ssh_client_config
   - id: starlark
@@ -10681,14 +11215,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a140
+      autoClosingPairs: &a175
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a140
+      surroundingPairs: *a175
       indent:
         unit: "    "
         tabSize: 4
@@ -10705,6 +11239,20 @@ filetypes:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/strace/highlights.scm
         sha256: a659f978c302c3136adf546fd29a686d42b5fabeeb3829d4fd3c08e40ef1534d
     grammar: strace
+    configuration:
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+      autoClosingPairs: &a176
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+      surroundingPairs: *a176
+      comments:
+        not_applicable: strace output has no comment syntax
     fence_names:
       - strace
   - id: strictdoc
@@ -10719,6 +11267,17 @@ filetypes:
     configuration:
       comments:
         lineComment: ..
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+      autoClosingPairs: &a177
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+      surroundingPairs: *a177
     fence_names:
       - strictdoc
   - id: styx
@@ -10778,14 +11337,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a141
+      autoClosingPairs: &a178
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a141
+      surroundingPairs: *a178
       indent:
         unit: "\t"
         tabSize: 4
@@ -10809,10 +11368,10 @@ filetypes:
       brackets:
         - - "{"
           - "}"
-      autoClosingPairs: &a142
+      autoClosingPairs: &a179
         - open: "{"
           close: "}"
-      surroundingPairs: *a142
+      surroundingPairs: *a179
       indent:
         unit: "  "
         tabSize: 2
@@ -10846,14 +11405,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a143
+      autoClosingPairs: &a180
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a143
+      surroundingPairs: *a180
       indent:
         unit: "    "
         tabSize: 4
@@ -10966,10 +11525,10 @@ filetypes:
       brackets:
         - - "["
           - "]"
-      autoClosingPairs: &a144
+      autoClosingPairs: &a181
         - open: "["
           close: "]"
-      surroundingPairs: *a144
+      surroundingPairs: *a181
     fence_names:
       - slice
       - systemd
@@ -10991,9 +11550,6 @@ filetypes:
         blockComment:
           - /*
           - "*/"
-      indent:
-        unit: "  "
-        tabSize: 2
       brackets:
         - - (
           - )
@@ -11001,20 +11557,17 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs:
+      autoClosingPairs: &a182
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs:
-        - open: (
-          close: )
-        - open: "["
-          close: "]"
-        - open: "{"
-          close: "}"
+      surroundingPairs: *a182
+      indent:
+        unit: "  "
+        tabSize: 2
     fence_names:
       - systemverilog
   - id: t32
@@ -11036,14 +11589,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a145
+      autoClosingPairs: &a183
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a145
+      surroundingPairs: *a183
       indent:
         unit: "  "
         tabSize: 2
@@ -11070,14 +11623,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a146
+      autoClosingPairs: &a184
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a146
+      surroundingPairs: *a184
       indent:
         unit: "  "
         tabSize: 2
@@ -11129,6 +11682,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "  "
         tabSize: 2
@@ -11155,6 +11711,21 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a185
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a185
       indent:
         unit: "    "
         tabSize: 4
@@ -11187,14 +11758,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a147
+      autoClosingPairs: &a186
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a147
+      surroundingPairs: *a186
       indent:
         unit: "   "
         tabSize: 3
@@ -11225,14 +11796,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a148
+      autoClosingPairs: &a187
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a148
+      surroundingPairs: *a187
       indent:
         unit: "  "
         tabSize: 2
@@ -11256,12 +11827,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a149
+      autoClosingPairs: &a188
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a149
+      surroundingPairs: *a188
       indent:
         unit: "    "
         tabSize: 4
@@ -11280,6 +11851,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "  "
         tabSize: 2
@@ -11310,14 +11884,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a150
+      autoClosingPairs: &a189
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a150
+      surroundingPairs: *a189
       indent:
         unit: "  "
         tabSize: 2
@@ -11347,14 +11921,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a151
+      autoClosingPairs: &a190
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a151
+      surroundingPairs: *a190
       indent:
         unit: "  "
         tabSize: 2
@@ -11384,14 +11958,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a152
+      autoClosingPairs: &a191
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a152
+      surroundingPairs: *a191
       indent:
         unit: "    "
         tabSize: 4
@@ -11413,6 +11987,29 @@ filetypes:
         blockComment:
           - (*
           - "*)"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+        - - ⟨
+          - ⟩
+        - - 〈
+          - 〉
+      autoClosingPairs: &a192
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+        - open: ⟨
+          close: ⟩
+        - open: 〈
+          close: 〉
+      surroundingPairs: *a192
       indent:
         unit: " "
         tabSize: 4
@@ -11429,6 +12026,12 @@ filetypes:
       - url: https://raw.githubusercontent.com/helix-editor/helix/1a3fdfda6dfdda4567af6093a6249bb2bb422fc6/runtime/queries/todotxt/highlights.scm
         sha256: b782bf09146218e2dc6950f66ac3dd40d4923b50d172d5458610379347d9053c
     grammar: todotxt
+    configuration:
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
+      comments:
+        not_applicable: todo.txt has no comment syntax
     fence_names:
       - todotxt
   - id: tolk
@@ -11447,12 +12050,12 @@ filetypes:
           - )
         - - "{"
           - "}"
-      autoClosingPairs: &a153
+      autoClosingPairs: &a193
         - open: (
           close: )
         - open: "{"
           close: "}"
-      surroundingPairs: *a153
+      surroundingPairs: *a193
       indent:
         unit: "    "
         tabSize: 4
@@ -11490,12 +12093,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a154
+      autoClosingPairs: &a194
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a154
+      surroundingPairs: *a194
       indent:
         unit: "  "
         tabSize: 2
@@ -11519,14 +12122,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a155
+      autoClosingPairs: &a195
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a155
+      surroundingPairs: *a195
       indent:
         unit: "  "
         tabSize: 2
@@ -11758,14 +12361,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a156
+      autoClosingPairs: &a196
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a156
+      surroundingPairs: *a196
       indent:
         unit: "  "
         tabSize: 2
@@ -11965,14 +12568,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a157
+      autoClosingPairs: &a197
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a157
+      surroundingPairs: *a197
       indent:
         unit: "  "
         tabSize: 2
@@ -12040,10 +12643,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a158
+      autoClosingPairs: &a198
         - open: (
           close: )
-      surroundingPairs: *a158
+      surroundingPairs: *a198
       indent:
         unit: "  "
         tabSize: 2
@@ -12153,14 +12756,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a159
+      autoClosingPairs: &a199
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a159
+      surroundingPairs: *a199
       indent:
         unit: "\t"
         tabSize: 4
@@ -12191,14 +12794,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a160
+      autoClosingPairs: &a200
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a160
+      surroundingPairs: *a200
       indent:
         unit: "  "
         tabSize: 2
@@ -12222,12 +12825,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a161
+      autoClosingPairs: &a201
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a161
+      surroundingPairs: *a201
       indent:
         unit: "  "
         tabSize: 2
@@ -12246,6 +12849,17 @@ filetypes:
         blockComment:
           - "{{#"
           - "#}}"
+      brackets:
+        - - (
+          - )
+        - - "{"
+          - "}"
+      autoClosingPairs: &a202
+        - open: (
+          close: )
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a202
       indent:
         unit: "    "
         tabSize: 4
@@ -12273,12 +12887,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a162
+      autoClosingPairs: &a203
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a162
+      surroundingPairs: *a203
       indent:
         unit: "  "
         tabSize: 2
@@ -12303,12 +12917,12 @@ filetypes:
           - )
         - - "["
           - "]"
-      autoClosingPairs: &a163
+      autoClosingPairs: &a204
         - open: (
           close: )
         - open: "["
           close: "]"
-      surroundingPairs: *a163
+      surroundingPairs: *a204
       indent:
         unit: "  "
         tabSize: 2
@@ -12325,6 +12939,9 @@ filetypes:
     configuration:
       comments:
         lineComment: "#"
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "  "
         tabSize: 2
@@ -12355,14 +12972,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a164
+      autoClosingPairs: &a205
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a164
+      surroundingPairs: *a205
       indent:
         unit: "\t"
         tabSize: 4
@@ -12385,6 +13002,13 @@ filetypes:
         blockComment:
           - <!--
           - -->
+      brackets:
+        - - "["
+          - "]"
+      autoClosingPairs: &a206
+        - open: "["
+          close: "]"
+      surroundingPairs: *a206
       indent:
         unit: "  "
         tabSize: 2
@@ -12413,10 +13037,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a165
+      autoClosingPairs: &a207
         - open: (
           close: )
-      surroundingPairs: *a165
+      surroundingPairs: *a207
     fence_names:
       - wast
   - id: wat
@@ -12438,10 +13062,10 @@ filetypes:
       brackets:
         - - (
           - )
-      autoClosingPairs: &a166
+      autoClosingPairs: &a208
         - open: (
           close: )
-      surroundingPairs: *a166
+      surroundingPairs: *a208
     fence_names:
       - wat
   - id: webc
@@ -12511,14 +13135,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a167
+      autoClosingPairs: &a209
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a167
+      surroundingPairs: *a209
       indent:
         unit: "  "
         tabSize: 2
@@ -12545,14 +13169,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a168
+      autoClosingPairs: &a210
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a168
+      surroundingPairs: *a210
       indent:
         unit: "    "
         tabSize: 4
@@ -12581,14 +13205,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a169
+      autoClosingPairs: &a211
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a169
+      surroundingPairs: *a211
       indent:
         unit: "    "
         tabSize: 4
@@ -12617,10 +13241,10 @@ filetypes:
       brackets:
         - - "["
           - "]"
-      autoClosingPairs: &a170
+      autoClosingPairs: &a212
         - open: "["
           close: "]"
-      surroundingPairs: *a170
+      surroundingPairs: *a212
       indent:
         unit: "  "
         tabSize: 2
@@ -12690,12 +13314,12 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a171
+      autoClosingPairs: &a213
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a171
+      surroundingPairs: *a213
       indent:
         unit: "  "
         tabSize: 2
@@ -12719,17 +13343,22 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a172
+      autoClosingPairs: &a214
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a172
+      surroundingPairs: *a214
       indent:
         unit: "  "
         tabSize: 2
+      comments:
+        lineComment: //
+        blockComment:
+          - /*
+          - "*/"
     fence_names:
       - wren
       - wrenlang
@@ -12742,9 +13371,14 @@ filetypes:
         sha256: 4356683b5b6db5708fa77166c8938f0a7744b284887cb45d4e7a977c0e196e04
     grammar: xit
     configuration:
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "    "
         tabSize: 4
+      comments:
+        not_applicable: "[x]it! has no comment syntax"
     fence_names:
       - xit
   - id: xml
@@ -12915,6 +13549,13 @@ filetypes:
     configuration:
       comments:
         lineComment: ;
+      brackets:
+        - - "["
+          - "]"
+      autoClosingPairs: &a215
+        - open: "["
+          close: "]"
+      surroundingPairs: *a215
     fence_names:
       - xtc
   - id: xwiki
@@ -12926,9 +13567,14 @@ filetypes:
         sha256: cd4e4a73a845f74e3f47ff8bd5fb962f2fb19df5c04d9ccb8902967fd255abd6
     grammar: xwiki
     configuration:
+      brackets: *a27
+      autoClosingPairs: *a27
+      surroundingPairs: *a27
       indent:
         unit: "  "
         tabSize: 2
+      comments:
+        lineComment: "##"
     fence_names:
       - xwiki
   - id: yaml
@@ -13022,6 +13668,21 @@ filetypes:
         blockComment:
           - /*
           - "*/"
+      brackets:
+        - - (
+          - )
+        - - "["
+          - "]"
+        - - "{"
+          - "}"
+      autoClosingPairs: &a216
+        - open: (
+          close: )
+        - open: "["
+          close: "]"
+        - open: "{"
+          close: "}"
+      surroundingPairs: *a216
       indent:
         unit: "  "
         tabSize: 2
@@ -13045,14 +13706,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a173
+      autoClosingPairs: &a217
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a173
+      surroundingPairs: *a217
       indent:
         unit: "  "
         tabSize: 2
@@ -13081,14 +13742,14 @@ filetypes:
           - "]"
         - - "{"
           - "}"
-      autoClosingPairs: &a174
+      autoClosingPairs: &a218
         - open: (
           close: )
         - open: "["
           close: "]"
         - open: "{"
           close: "}"
-      surroundingPairs: *a174
+      surroundingPairs: *a218
       indent:
         unit: "    "
         tabSize: 4

@@ -14,7 +14,7 @@ function placeholdersOf(value) {
 
 const knownPlaceholder = (name) => KNOWN.has(name) || /^qualifier\.[a-z_]+$/.test(name) || /^bin_root:[a-z-]+$/.test(name);
 
-export function validateClients({ problems, packages = [] }) {
+export function validateClients({ problems, packages = [], interpreters = [] }) {
   const check = schemaCheck("clients/schema.json");
   const clients = loadClients();
   const byId = new Map();
@@ -37,6 +37,13 @@ export function validateClients({ problems, packages = [] }) {
       seenHosts.add(host);
     }
     byId.set(client.id, client);
+  }
+  for (const interpreter of interpreters) {
+    for (const client of byId.values()) {
+      if (client.kind === "package-manager" && interpreter.programs.includes(client.requires?.program) && !client.dependency_dirs?.length) {
+        problems.push(`clients/${client.id}.yaml: the interpreter ${interpreter.id} runs ${client.requires.program} environments, so the client must list their dependency_dirs`);
+      }
+    }
   }
   for (const client of byId.values()) {
     if (client.uses && !byId.has(client.uses)) problems.push(`clients/${client.id}.yaml: uses ${client.uses}, which has no client file`);

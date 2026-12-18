@@ -4,16 +4,16 @@ import { configurationProblems, fenceProblems } from "./validate.mjs";
 
 const complete = { comments: { lineComment: "#" }, brackets: [["(", ")"]], autoClosingPairs: [{ open: "(", close: ")" }], surroundingPairs: [{ open: "(", close: ")" }], indent: { unit: "  " } };
 
-test("a language with a catalog grammar must state every required field, not applicable counts as stated", () => {
-  const grammars = new Set(["a", "b"]);
+test("every language must state every required field, not applicable counts as stated and an absent indent is allowed", () => {
+  const { indent, ...withoutIndent } = complete;
   const rows = [
-    { id: "a", grammar: "a", configuration: { ...complete, comments: { not_applicable: "no comments" } } },
-    { id: "b", grammar: "b", configuration: { comments: { lineComment: "#" } } },
-    { id: "c", grammar: "c" },
+    { id: "a", configuration: { ...withoutIndent, comments: { not_applicable: "no comments" } } },
+    { id: "b", configuration: { comments: { lineComment: "#" } } },
+    { id: "c" },
   ];
-  const problems = configurationProblems(rows, grammars);
-  assert.equal(problems.length, 1);
-  assert.match(problems[0], /b has a catalog grammar and lacks brackets, autoClosingPairs, surroundingPairs, indent/);
+  const problems = configurationProblems(rows);
+  assert.equal(problems.length, 2);
+  assert.match(problems[0], /b lacks brackets, autoClosingPairs, surroundingPairs/);
 });
 
 test("a fence name belongs to one language and every language lists its own id", () => {

@@ -95,6 +95,17 @@ grammars:
         path: grammars/queries/arduino/0.24.0/imports.scm
         sha256: 04d8bf97af5c1c2de7d04085e87c4cdd0adf23a57d103c0dea29a7888021b42f
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/arduino/0.24.0/highlights.scm
+        path: grammars/queries/arduino/0.24.0/highlights.scm
+        sha256: 67f1e399a9929dbd2fc24e4d363100d27d59a0e9d7dae9dc3deb6a21e5190f58
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/c/highlights.scm
+            - runtime/queries/cpp/highlights.scm
+            - runtime/queries/arduino/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/arduino/0.24.0/folds.scm
         path: grammars/queries/arduino/0.24.0/folds.scm
@@ -244,6 +255,15 @@ grammars:
         path: grammars/queries/bpftrace/0.6.1/imports.scm
         sha256: 82ec7a3d886279bec6416a60be9579e16f8b48c0cdd563b7ff0391480f1cd608
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/bpftrace/0.6.1/highlights.scm
+        path: grammars/queries/bpftrace/0.6.1/highlights.scm
+        sha256: 9565868e643a20743cf673ba10a469d904a2b259ad77258aa365085a4e9c4299
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/bpftrace/highlights.scm
   - id: bsl
     version: 0.1.6
     url: https://github.com/alkoleft/tree-sitter-bsl/releases/download/v0.1.6/tree-sitter-bsl.wasm
@@ -431,6 +451,15 @@ grammars:
         path: grammars/queries/chatito/0.5.0/metrics.scm
         sha256: 58e6c919c10ff9dd671e4f20dd7aefb8b738422ef1455b3865aee85f9876046e
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/chatito/0.5.0/highlights.scm
+        path: grammars/queries/chatito/0.5.0/highlights.scm
+        sha256: 127e28a4195902907a844d99493acf169dc6c2c2379dcb23c0f680a3fb4cb8f0
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/chatito/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/chatito/0.5.0/folds.scm
         path: grammars/queries/chatito/0.5.0/folds.scm
@@ -564,6 +593,17 @@ grammars:
         path: grammars/queries/cuda/0.21.2/imports.scm
         sha256: d193fa7ff9a62ef8efb05da148b47b57aab1e9a1633866ec12a28f116a719149
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cuda/0.21.2/highlights.scm
+        path: grammars/queries/cuda/0.21.2/highlights.scm
+        sha256: eb12b07214d4525681a168c92a95e34a49038dc6aa4b7cd8e75068d54ee8f888
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/c/highlights.scm
+            - runtime/queries/cpp/highlights.scm
+            - runtime/queries/cuda/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/cuda/0.21.2/folds.scm
         path: grammars/queries/cuda/0.21.2/folds.scm
@@ -597,6 +637,15 @@ grammars:
     provenance: github-digest
     abi: 15
     queries:
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/desktop/1.1.1/highlights.scm
+        path: grammars/queries/desktop/1.1.1/highlights.scm
+        sha256: 5fb062dd8447395f7d7be887ec95e7ffb05209c48fed3bff58a2735f1864991e
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/desktop/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/desktop/1.1.1/folds.scm
         path: grammars/queries/desktop/1.1.1/folds.scm
@@ -711,6 +760,15 @@ grammars:
     provenance: github-digest
     abi: 15
     queries:
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/editorconfig/2.0.0/highlights.scm
+        path: grammars/queries/editorconfig/2.0.0/highlights.scm
+        sha256: 37275691f42daa00fc4f47083ae857f3b733a71395c8cafe6c7a4806392bee37
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/editorconfig/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/editorconfig/2.0.0/folds.scm
         path: grammars/queries/editorconfig/2.0.0/folds.scm
@@ -771,7 +829,16 @@ grammars:
     sha256: d15bbf3cb90901d0372b5599761c7a1ada344a0f11573c173ace7042636a6174
     provenance: github-digest
     abi: 15
-    queries: []
+    queries:
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/embedded_template/0.25.0/highlights.scm
+        path: grammars/queries/embedded_template/0.25.0/highlights.scm
+        sha256: ffe4a8a279d6820148b455f80cafe3c2fd41ed4b09f4013ce858e58a2c40eeb0
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/embedded_template/highlights.scm
   - id: enforce
     version: 0.4.1
     url: https://github.com/simonvic/tree-sitter-enforce/releases/download/v0.4.1/tree-sitter-enforce.wasm
@@ -793,6 +860,15 @@ grammars:
         path: grammars/queries/enforce/0.4.1/metrics.scm
         sha256: 4f972d1f894981bed522fd9d37f842016efeecbb391b39de81122ca92919d5a7
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/enforce/0.4.1/highlights.scm
+        path: grammars/queries/enforce/0.4.1/highlights.scm
+        sha256: 5ecc38e884edd0473df8425bb196af860b1807e3d4a42ecc5e0432e42ba8f495
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/enforce/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/enforce/0.4.1/folds.scm
         path: grammars/queries/enforce/0.4.1/folds.scm
@@ -869,6 +945,15 @@ grammars:
         path: grammars/queries/gap/0.3.1/metrics.scm
         sha256: 518b2fe26ba4b2507ccb7ce1b5ced970a3d23966eec447899405a190eedff091
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gap/0.3.1/highlights.scm
+        path: grammars/queries/gap/0.3.1/highlights.scm
+        sha256: 728e8268d653eea78c2836088ffdcfb3ce9612c248d99272dcce6d59a1ca0f23
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/gap/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gap/0.3.1/folds.scm
         path: grammars/queries/gap/0.3.1/folds.scm
@@ -891,6 +976,15 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/gap-system/tree-sitter-gaptst/69086d7627c03e1f4baf766bcef14c60d9e92331/queries/injections.scm
         sha256: 4b06424c69076d02943bb6c6b0f4ae5f23db237211a20b1923e39aec52b3ce6f
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gaptst/0.4.2/highlights.scm
+        path: grammars/queries/gaptst/0.4.2/highlights.scm
+        sha256: 20b2270ec1e16109e54bf66f8e4eeb62448a38f25d57c81efed10e3c5fc42b24
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/gaptst/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/gaptst/0.4.2/folds.scm
         path: grammars/queries/gaptst/0.4.2/folds.scm
@@ -982,6 +1076,15 @@ grammars:
     provenance: github-digest
     abi: 15
     queries:
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/groq/1.0.0/highlights.scm
+        path: grammars/queries/groq/1.0.0/highlights.scm
+        sha256: b1be5968da47dba7e5187728c71adae8780b4cb71e2cd75697215f8a8cd12a58
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/groq/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/groq/1.0.0/folds.scm
         path: grammars/queries/groq/1.0.0/folds.scm
@@ -1294,6 +1397,15 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/rmuir/tree-sitter-javadoc/e2f56b4d0df08f6ed5df8bae266f9e75b340a9ab/queries/injections.scm
         sha256: 20ad60d2888f712c2c8df7e7a1e4be5b24ec3e7c55d5282bb19bd22740f3f221
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/javadoc/0.3.1/highlights.scm
+        path: grammars/queries/javadoc/0.3.1/highlights.scm
+        sha256: 14c90b8e30b0bc2690e3442a3af5488b719aa2e46a55ec539ff0c109c1c18730
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/javadoc/highlights.scm
   - id: javascript
     version: 0.25.0
     url: https://github.com/tree-sitter/tree-sitter-javascript/releases/download/v0.25.0/tree-sitter-javascript.wasm
@@ -1776,6 +1888,15 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-markdown/41ff24a6c775492c543b09228aeb98d1cd2b3a0f/tree-sitter-markdown-inline/queries/injections.scm
         sha256: 97bf17b9a973db8ee6868f543dd1eabdd81f19b8751a4fcf92db45f74462f4c5
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/markdown_inline/0.5.4/highlights.scm
+        path: grammars/queries/markdown_inline/0.5.4/highlights.scm
+        sha256: 7db9147da61de7491ede9155e554dc033d6a1b86ecd1b21f6849c018be9ac875
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/markdown_inline/highlights.scm
   - id: netlinx
     version: 1.0.4
     url: https://github.com/Norgate-AV/tree-sitter-netlinx/releases/download/v1.0.4/tree-sitter-netlinx.wasm
@@ -1833,6 +1954,16 @@ grammars:
         path: grammars/queries/objc/3.0.2/imports.scm
         sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/objc/3.0.2/highlights.scm
+        path: grammars/queries/objc/3.0.2/highlights.scm
+        sha256: 3a28e9ba552d0e413be00d47ab1cd98e43f90e9dc8a97c5fcc5b95b5f17bfca0
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/c/highlights.scm
+            - runtime/queries/objc/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/objc/3.0.2/folds.scm
         path: grammars/queries/objc/3.0.2/folds.scm
@@ -1936,6 +2067,15 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/314eter/tree-sitter-ocamllex/33722b8be73079946a7c6dd9598e3f57956ed36d/queries/injections.scm
         sha256: 98644c06a8a9bebdcf79826cbc7eeb36cdca666192dd74f2256881af080dbf91
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ocamllex/0.25.0/highlights.scm
+        path: grammars/queries/ocamllex/0.25.0/highlights.scm
+        sha256: 5f8ec87a66730ffefa7e23e8674d1b185a0c6877b58065394fa0a68d2dd3555a
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/ocamllex/highlights.scm
   - id: odin
     version: 1.3.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-odin/releases/download/v1.3.0/tree-sitter-odin.wasm
@@ -2139,6 +2279,15 @@ grammars:
         path: grammars/queries/php_only/0.25.2/imports.scm
         sha256: 318032e130524745e8e71d7269ff44bca9b1c4e2b697b5cf5964b7a19b537586
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/php_only/0.25.2/highlights.scm
+        path: grammars/queries/php_only/0.25.2/highlights.scm
+        sha256: 1c5c28e4dbb1a592884d2ac1e3bbd9d6a2f5717b8a013fec2b6d836cc94ff9d1
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/php_only/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/php_only/0.25.2/folds.scm
         path: grammars/queries/php_only/0.25.2/folds.scm
@@ -2202,6 +2351,15 @@ grammars:
     provenance: github-digest
     abi: 14
     queries:
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/poe_filter/0.4.0/highlights.scm
+        path: grammars/queries/poe_filter/0.4.0/highlights.scm
+        sha256: 7ea63e20507bd6331d0b16650c5cf3544971d4385f131e00b53436182ef4983a
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/poe_filter/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/poe_filter/0.4.0/folds.scm
         path: grammars/queries/poe_filter/0.4.0/folds.scm
@@ -2227,7 +2385,16 @@ grammars:
     sha256: 63b36c64338ddb324b2a34e0aa2d5068e96ea04fe1ab717b626216cc22d8a48d
     provenance: github-digest
     abi: 15
-    queries: []
+    queries:
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/printf/0.5.1/highlights.scm
+        path: grammars/queries/printf/0.5.1/highlights.scm
+        sha256: 5b5922e855ca667c0151f6e93eecdd755de1119d899644dc75ab4b24713591a7
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/printf/highlights.scm
   - id: properties
     version: 0.3.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-properties/releases/download/v0.3.0/tree-sitter-properties.wasm
@@ -2359,7 +2526,16 @@ grammars:
     sha256: 598a3a15069c8d1d591bd60301cd84634b39fc34ff354bec5cc194f60aeb26c3
     provenance: github-digest
     abi: 14
-    queries: []
+    queries:
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/pymanifest/0.6.0/highlights.scm
+        path: grammars/queries/pymanifest/0.6.0/highlights.scm
+        sha256: f924e4716e5fd88a2e9f942079bcef237bb699308e6a6afe75c6d95dd987c217
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/pymanifest/highlights.scm
   - id: python
     version: 0.25.0
     url: https://github.com/tree-sitter/tree-sitter-python/releases/download/v0.25.0/tree-sitter-python.wasm
@@ -2748,6 +2924,15 @@ grammars:
         path: grammars/queries/snl/0.2.1/imports.scm
         sha256: ec94899444644e90deeca6e2d97e27d97a20a473a384cb381e824d36635b7684
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/snl/0.2.1/highlights.scm
+        path: grammars/queries/snl/0.2.1/highlights.scm
+        sha256: b89a86200cd6e48521cdf67f125243323d119491b67781f4d70a658c8433a404
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/snl/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/snl/0.2.1/folds.scm
         path: grammars/queries/snl/0.2.1/folds.scm
@@ -2802,6 +2987,15 @@ grammars:
       - name: injections
         url: https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-ssh-config/b7db80ee4c8a29543904f14fb3ae3eb24f047925/queries/injections.scm
         sha256: 8bbab69c112d501a7666ee6c69970bba79ee3a546a787e8754a2673d22a25791
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ssh_config/0.5.0/highlights.scm
+        path: grammars/queries/ssh_config/0.5.0/highlights.scm
+        sha256: 083dc6835a7d6e04a1d75d102d53527cc326a4cc2dd799e3f478015fd514c833
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/ssh_config/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/ssh_config/0.5.0/folds.scm
         path: grammars/queries/ssh_config/0.5.0/folds.scm
@@ -2837,6 +3031,15 @@ grammars:
         path: grammars/queries/starlark/1.3.0/metrics.scm
         sha256: e7131eaa743595db7c2f6cf96ad1ab4e1ef96363b31a4b58e8c3361d230af7ff
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/starlark/1.3.0/highlights.scm
+        path: grammars/queries/starlark/1.3.0/highlights.scm
+        sha256: d6f8dc281fde53065ca1c73a520e5f6168de4d5bd19af3c2c430c8dfc8a1727f
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/starlark/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/starlark/1.3.0/folds.scm
         path: grammars/queries/starlark/1.3.0/folds.scm
@@ -3026,6 +3229,16 @@ grammars:
     provenance: github-digest
     abi: 15
     queries:
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/terraform/1.2.0/highlights.scm
+        path: grammars/queries/terraform/1.2.0/highlights.scm
+        sha256: c955928f7b5627dffac9e045e18edd69236cb18223c91688a43ba05d8af0b82f
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/hcl/highlights.scm
+            - runtime/queries/terraform/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/terraform/1.2.0/folds.scm
         path: grammars/queries/terraform/1.2.0/folds.scm
@@ -3412,7 +3625,16 @@ grammars:
     sha256: 40d8b924ca72beec8ab74da0b421d7bf2b83465a01242332416aca910970859e
     provenance: github-digest
     abi: 15
-    queries: []
+    queries:
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/vimdoc/4.0.2/highlights.scm
+        path: grammars/queries/vimdoc/4.0.2/highlights.scm
+        sha256: f6b19b1bc47e5a4ba8b143a70c0970a0d535a1b9c3466a6d2a994799ec48a65e
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/vimdoc/highlights.scm
   - id: wikitext
     version: 0.1.3
     url: https://github.com/wikimedia/tree-sitter-wikitext/releases/download/v0.1.3/tree-sitter-wikitext.wasm
@@ -3485,7 +3707,16 @@ grammars:
     sha256: 3b3dde8d1363083c455200f4329f2ae54ed8030389c657613ef891587e0b06bd
     provenance: github-digest
     abi: 15
-    queries: []
+    queries:
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/xcompose/0.4.0/highlights.scm
+        path: grammars/queries/xcompose/0.4.0/highlights.scm
+        sha256: cc46145402bb645037208da91ca3c58bc2675bc7782084d19ba07a55a9c1999a
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/xcompose/highlights.scm
   - id: xml
     version: 0.7.0
     url: https://github.com/tree-sitter-grammars/tree-sitter-xml/releases/download/v0.7.0/tree-sitter-xml.wasm
@@ -3535,6 +3766,15 @@ grammars:
         path: grammars/queries/xresources/1.0.0/imports.scm
         sha256: f987c343e2e9e62b1eb74bf1ad6f6b89771d71448295443c3ab63c2fcf3580a5
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/xresources/1.0.0/highlights.scm
+        path: grammars/queries/xresources/1.0.0/highlights.scm
+        sha256: e56a1028a347ea53ad0b5a1c94270bd814f22c31c3478d175074f96917a42156
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/xresources/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/xresources/1.0.0/folds.scm
         path: grammars/queries/xresources/1.0.0/folds.scm
@@ -3645,6 +3885,15 @@ grammars:
         path: grammars/queries/zsh/0.64.3/metrics.scm
         sha256: 7d5d5169333bde59fda21a6936be172f9b3dc6d7af8cf9036a91465f7b3cf103
         generated: true
+      - name: highlights
+        url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/zsh/0.64.3/highlights.scm
+        path: grammars/queries/zsh/0.64.3/highlights.scm
+        sha256: 6f0251273968dbf341183f2229eacc8e2aa21ba8539e9785b58f49fb8fde3575
+        vendor:
+          repo: nvim-treesitter/nvim-treesitter
+          revision: 194492ac65136f5ad94e1815624cc8c2c59851c1
+          paths:
+            - runtime/queries/zsh/highlights.scm
       - name: folds
         url: https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/queries/zsh/0.64.3/folds.scm
         path: grammars/queries/zsh/0.64.3/folds.scm

@@ -94,7 +94,7 @@ export async function validateGrammars({ check, problems, online }) {
   const expected = new Set([...sources.grammars.map((grammar) => grammar.id), ...ledger.map((record) => record.id)]);
   if (entries.size !== expected.size || [...expected].some((id) => !entries.has(id))) problems.push(`${GRAMMARS_FILE}: lists other grammars than ${SOURCES_FILE} and ${BUILT_FILE}, run npm run track`);
   for (const record of ledger) problems.push(...(await builtProblems({ record, entry: entries.get(record.id), online })));
-  const uncovered = [];
+  const uncovered = { metrics: [], highlights: [] };
   for (const grammar of sources.grammars) {
     const entry = entries.get(grammar.id);
     if (!entry) continue;
@@ -107,9 +107,9 @@ export async function validateGrammars({ check, problems, online }) {
       for (const [name, text] of texts) if (CHECKS[name]) problems.push(...CHECKS[name](text, language, `${entry.id} ${name}`));
       language.delete?.();
     }
-    if (!entry.queries.some((query) => query.name === "metrics")) uncovered.push(grammar.id);
+    for (const kind of Object.keys(uncovered)) if (!entry.queries.some((query) => query.name === kind)) uncovered[kind].push(grammar.id);
   }
-  console.log(`metrics queries: ${sources.grammars.length - uncovered.length} of ${sources.grammars.length} installable grammars covered${uncovered.length ? `, missing ${uncovered.join(", ")}` : ""}`);
+  for (const [kind, ids] of Object.entries(uncovered)) console.log(`${kind} queries: ${sources.grammars.length - ids.length} of ${sources.grammars.length} installable grammars covered${ids.length ? `, missing ${ids.join(", ")}` : ""}`);
   problems.push(...pinsFileProblems({ published: pinned, installedIds: new Set(sources.grammars.map((grammar) => grammar.id)) }));
   problems.push(...orphanQueryProblems([...entries.values(), ...(pinned.grammars ?? [])]));
   if (online) {

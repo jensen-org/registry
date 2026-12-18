@@ -31,10 +31,9 @@ export function filetypeGrammarProblems(filetypes, grammarIds) {
   return problems;
 }
 
-export function configurationProblems(filetypes, installedGrammars) {
-  const gated = filetypes.filter((entry) => installedGrammars.has(entry.grammar));
-  const configurations = new Map(gated.map((entry) => [entry.id, entry.configuration ?? {}]));
-  return missingFields(configurations, [...configurations.keys()], REQUIRED).map((row) => `tools/filetypes.yaml: ${row.id} has a catalog grammar and lacks ${row.fields.join(", ")} in its configuration, state it or add an exception with the fact`);
+export function configurationProblems(filetypes) {
+  const configurations = new Map(filetypes.map((entry) => [entry.id, entry.configuration ?? {}]));
+  return missingFields(configurations, [...configurations.keys()], REQUIRED).map((row) => `tools/filetypes.yaml: ${row.id} lacks ${row.fields.join(", ")} in its configuration, state it or add an exception with the fact`);
 }
 
 export function fenceProblems(filetypes) {
@@ -207,7 +206,7 @@ export function validateOffline({ problems }) {
   const conflictBaseline = JSON.parse(readFileSync(join(ROOT, CONFLICTS_FILE), "utf8"));
   problems.push(...languageRuleProblems(data.filetypes, served, conflictBaseline), ...licenceProblems((path) => readYaml(path).upstream, HELIX_OUTPUTS, HELIX_LICENSE));
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes), ...fenceProblems(data.filetypes));
-  problems.push(...configurationProblems(data.filetypes, new Set(readYaml("grammars/grammars.yaml").grammars.map((entry) => entry.id))));
+  problems.push(...configurationProblems(data.filetypes));
   problems.push(...filetypeMarkerProblems(data.filetypes));
   problems.push(...duplicationProblems(repeatedBlocks(Object.fromEntries(DUPLICATED.map((name) => [name, data[name]]))), readBaseline()));
   problems.push(...rootProblems(data.servers), ...peerProblems(data.servers, data.filetypes), ...interpreterProblems(data.servers, data.interpreters), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages, data.toolchains), ...packageDigestProblems(data.packages));
@@ -225,7 +224,7 @@ export function validateOffline({ problems }) {
     }
     if (!/\(\?P<(file|name)>/.test(entry.pattern)) problems.push(`tools/testrunners.yaml: ${entry.id} has a pattern that names neither a file nor a name group`);
   }
-  validateClients({ problems, packages: data.packages });
+  validateClients({ problems, packages: data.packages, interpreters: data.interpreters });
   const exceptions = loadExceptions();
   const tables = { server: data.servers, formatter: data.formatters, linter: data.linters, debugger: data.debuggers, interpreter: data.interpreters, toolchain: data.toolchains, language: data.filetypes };
   problems.push(...exceptionProblems(exceptions, { tables, provenance: readYaml("tools/provenance.yaml").entries }));

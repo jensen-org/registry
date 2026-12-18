@@ -6,13 +6,13 @@ import { byText } from "./common.mjs";
 const bidi = bidiFactory();
 
 export const FIELDS = ["comments", "brackets", "autoClosingPairs", "surroundingPairs", "indent", "wordPattern", "folding", "indentationRules", "onEnterRules"];
-export const REQUIRED = ["comments", "brackets", "autoClosingPairs", "surroundingPairs", "indent"];
+export const REQUIRED = ["comments", "brackets", "autoClosingPairs", "surroundingPairs"];
 
 export const PRECEDENCE = {
   comments: ["vscode", "helix"],
-  brackets: ["vscode", "highlights"],
-  autoClosingPairs: ["vscode", "helix", "highlights"],
-  surroundingPairs: ["vscode", "highlights"],
+  brackets: ["vscode", "highlights", "nvim", "grammar"],
+  autoClosingPairs: ["vscode", "helix", "highlights", "nvim", "grammar"],
+  surroundingPairs: ["vscode", "highlights", "nvim", "grammar"],
   indent: ["helix"],
   wordPattern: ["vscode"],
   folding: ["vscode"],
@@ -61,6 +61,12 @@ const LITERAL = /"((?:[^"\\]|\\.)*)"/g;
 export function bracketsOfQuery(text) {
   const tokens = new Set();
   for (const [, group] of text.matchAll(BRACKET_CAPTURE)) for (const [, token] of group.matchAll(LITERAL)) tokens.add(JSON.parse(`"${token}"`));
+  return pairsOfTokens(tokens);
+}
+
+export const bracketsOfNodeTypes = (nodeTypes) => pairsOfTokens(new Set(nodeTypes.filter((node) => node.named === false).map((node) => node.type)));
+
+function pairsOfTokens(tokens) {
   const found = [];
   for (const open of [...tokens].sort(byText)) {
     const close = [...open].length === 1 ? bidi.openingToClosingBracket(open) : null;
@@ -127,7 +133,7 @@ const NAME_JOINS = ["name", "language_id", "injection"];
 
 const preferred = (candidates, language) => candidates.find((candidate) => [language.id, language.language_id].includes(candidate.id)) ?? candidates[0];
 
-export function configurationClaims({ languages, vscode, resolve, highlights }) {
+export function configurationClaims({ languages, vscode, resolve, highlights, nvimHighlights }) {
   const candidates = new Map();
   const unmatched = [];
   for (const entry of vscode) {
@@ -149,7 +155,8 @@ export function configurationClaims({ languages, vscode, resolve, highlights }) 
     const chosen = own.length ? preferred(own, language) : undefined;
     ignored.push(...own.filter((entry) => entry !== chosen).map((entry) => `${entry.id} for ${language.id}`));
     const text = highlights(language.id);
-    claims.set(language.id, { vscode: chosen ? fromVscode(chosen.configuration) : {}, helix: fromHelix(language), highlights: text ? bracketsOfQuery(text) : {} });
+    const nvimText = (entry) => nvimHighlights(entry.id) ?? (entry.grammar && entry.grammar !== entry.id ? nvimHighlights(entry.grammar) : undefined);
+    claims.set(language.id, { vscode: chosen ? fromVscode(chosen.configuration) : {}, helix: fromHelix(language), highlights: text ? bracketsOfQuery(text) : {}, nvim: nvimText(language) ? bracketsOfQuery(nvimText(language)) : {} });
   }
   return { claims, unmatched: unmatched.sort(byText), ignored: ignored.sort(byText) };
 }

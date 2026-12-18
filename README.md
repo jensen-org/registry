@@ -267,7 +267,7 @@ generated from the grammar's own `src/node-types.json`:
   like nodes are `@loop`, a node whose `operator` field holds `&&`, `||`, `and` or `or` is `@boolean`, and
   branches, loops, `try`, `switch`, `match` and `with` are `@nesting`.
 
-`highlights`, `indents` and `folds` are hosted copies of one vendor each, taken from a pinned tree with `; inherits:` parents written first: `highlights` and `indents` from Helix, `folds` from nvim-treesitter (`tools/upstreams.yaml` pins both). The entry carries a `vendor` block (repo, revision, paths). `track` prints the highlights capture names that no Helix scope documents.
+`highlights`, `indents` and `folds` are hosted copies of one vendor each, taken from a pinned tree with `; inherits:` parents written first: `highlights` from Helix, else from nvim-treesitter by parser name, `indents` from Helix, `folds` from nvim-treesitter (`tools/upstreams.yaml` pins both). The entry carries a `vendor` block (repo, revision, paths). `track` prints the highlights capture names that no Helix scope documents.
 
 `locals` and `injections` come from upstream only. A generated file starts with the line `; generated from
 node-types.json by registry.mjs` and its entry carries `generated: true`. A grammar whose repository ships no

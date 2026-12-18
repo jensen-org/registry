@@ -6,7 +6,7 @@ import { ROOT, sha256 } from "../lib.mjs";
 import { flattenedQuery } from "../tools/sources/editorqueries.mjs";
 import { queryPath, queryUrl, writeQuery } from "./queries.mjs";
 
-export const VENDOR_OF = { highlights: "helix", indents: "helix", folds: "nvimts" };
+export const VENDOR_OF = { highlights: ["helix", "nvimts"], indents: ["helix"], folds: ["nvimts"] };
 export const VENDOR_NAMES = Object.keys(VENDOR_OF);
 const THEMES_FILE = "book/src/themes.md";
 const SKIPPED = /^(_|local\.)/;
@@ -42,13 +42,19 @@ export function helixLanguageFor(grammarId, filetypes, hasQuery) {
 export function vendorEntries({ grammar, filetypes, trees, pins, scopes, gaps, report }) {
   const entries = [];
   for (const name of VENDOR_NAMES) {
-    const vendor = VENDOR_OF[name];
-    const files = trees[vendor];
-    const language = vendor === "helix" ? helixLanguageFor(grammar.id, filetypes, (id) => files.has(`runtime/queries/${id}/${name}.scm`)) : { id: grammar.id };
-    if (language.ambiguous) gaps.push(`${grammar.id}: ${name} exists for ${language.ambiguous.join(", ")} in ${vendor}, none is named like the grammar`);
-    const found = language.id ? flattenedQuery(files, language.id, name) : undefined;
+    let found;
+    let vendor;
+    for (const candidate of VENDOR_OF[name]) {
+      const files = trees[candidate];
+      const language = candidate === "helix" ? helixLanguageFor(grammar.id, filetypes, (id) => files.has(`runtime/queries/${id}/${name}.scm`)) : { id: grammar.id };
+      if (language.ambiguous) gaps.push(`${grammar.id}: ${name} exists for ${language.ambiguous.join(", ")} in ${candidate}, none is named like the grammar`);
+      found = language.id ? flattenedQuery(files, language.id, name) : undefined;
+      vendor = candidate;
+      if (found) break;
+    }
     const path = join(ROOT, queryPath(grammar, name));
     if (!found) {
+      if (name === "highlights") gaps.push(`${grammar.id}: no highlights query in ${VENDOR_OF[name].join(" or ")}`);
       if (existsSync(path)) rmSync(path);
       continue;
     }

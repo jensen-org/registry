@@ -12,6 +12,22 @@ hosts:
 mirror_env:
   - PIP_INDEX_URL
   - UV_INDEX_URL
+dependency_dirs:
+  - .venv
+  - venv
+  - __pypackages__
+  - site-packages
+  - .eggs
+output_dirs:
+  - .mypy_cache
+  - .pytest_cache
+  - .pytype
+  - .ruff_cache
+  - .tox
+  - .nox
+  - .ipynb_checkpoints
+  - dist
+  - _build
 bin_root:
   unix: venv/bin
   windows: venv/Scripts

@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import pMap from "p-map";
 import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, dump, entryFiles, readYaml, sha256 } from "../lib.mjs";
 import { applyExceptions, loadExceptions } from "./exceptions.mjs";
@@ -13,7 +14,8 @@ import { quarantined } from "./quarantine.mjs";
 import { readHelixSource } from "./sources/helix.mjs";
 import { fenceTable, linguistFenceNames, PROBES } from "./sources/fences.mjs";
 import { flattenedQuery } from "./sources/editorqueries.mjs";
-import { FIELDS, REQUIRED, conflictLines, configurationClaims, configurationOf, coverage, missingFields } from "./sources/langconfig.mjs";
+import { nodeTypesOf } from "../grammars/queries.mjs";
+import { FIELDS, REQUIRED, bracketsOfNodeTypes, conflictLines, configurationClaims, configurationOf, coverage, isStated, missingFields } from "./sources/langconfig.mjs";
 import { readVscodeLanguages } from "./sources/vscode.mjs";
 import { readLinters } from "./sources/lint.mjs";
 import { helixFormatterLanguages, readNonels } from "./sources/nonels.mjs";
@@ -27,6 +29,8 @@ import { buildNpmPackages } from "./sources/npmpins.mjs";
 import { buildReleasePackages } from "./sources/releases.mjs";
 
 export const OUTPUTS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "settings_sources", "toolchains", "provenance"].map((name) => `tools/${name}.yaml`);
+
+const NO_PAIR = { not_applicable: "its tree-sitter grammar declares no paired bracket tokens" };
 
 export const HELIX_LICENSE = "MPL-2.0";
 export const HELIX_OUTPUTS = ["tools/servers.yaml", "tools/filetypes.yaml"];
@@ -245,8 +249,18 @@ export async function generate(upstreams, { repin = false } = {}) {
     aliasesOf.set(ids[0], union([...(aliasesOf.get(ids[0]) ?? []), ...names.filter((term) => term !== ids[0])]));
   }
   const fence = linguistFenceNames(linguistNames(linguistText), resolve, evidence);
+  const nvimFiles = await repoFiles(sources.nvimts.repo, sources.nvimts.sha);
   const vscode = await readVscodeLanguages(sources.vscode);
-  const { claims, unmatched, ignored } = configurationClaims({ languages: helix.languages, vscode, resolve, highlights: (id) => flattenedQuery(helixFiles, id, "highlights")?.text });
+  const { claims, unmatched, ignored } = configurationClaims({ languages: helix.languages, vscode, resolve, highlights: (id) => flattenedQuery(helixFiles, id, "highlights")?.text, nvimHighlights: (id) => flattenedQuery(nvimFiles, id, "highlights")?.text });
+  const pinSources = new Map(readYaml("grammars/pins.yaml").grammars.map((entry) => [entry.id, entry.source]));
+  const bare = helix.languages.filter((language) => !isStated(configurationOf(claims).get(language.id)?.brackets));
+  await pMap(bare, async (language) => {
+    const source = pinSources.get(grammarOf(language.grammar)?.id);
+    const nodeTypes = source ? await nodeTypesOf(source) : null;
+    if (!nodeTypes) return;
+    const found = bracketsOfNodeTypes(nodeTypes);
+    claims.get(language.id).grammar = Object.keys(found).length ? found : { brackets: NO_PAIR, autoClosingPairs: NO_PAIR, surroundingPairs: NO_PAIR };
+  }, { concurrency: 8 });
   const configurations = configurationOf(claims);
   for (const [id, entry] of configurations) for (const [field, source] of Object.entries(entry.provenance)) note("filetype", id, `configuration.${field}`, source);
   const generatedFiletypes = helix.languages
