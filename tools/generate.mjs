@@ -27,7 +27,7 @@ import { linguistLookup, linguistNames, programmingExtensions } from "./sources/
 import { configNames, schemaEntries, schemaStoreLookup } from "./sources/schemastore.mjs";
 import { readEmmetLanguages } from "./sources/emmet.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
-import { buildPackages, isMutable } from "./sources/mason.mjs";
+import { buildPackages } from "./sources/mason.mjs";
 import { withInstallClass } from "./sources/installclass.mjs";
 import { buildNpmPackages } from "./sources/npmpins.mjs";
 import { buildReleasePackages } from "./sources/releases.mjs";
@@ -135,18 +135,8 @@ export function harmonized(entries, packages, resolve, evidence, byCommand, comm
 export async function generate(upstreams, { repin = false, pinned = false } = {}) {
   const { mason, sources } = upstreams;
   const registry = await masonRegistry(mason);
-  const downloaded = new Map();
   const built = await buildPackages(registry, {
-    digests: {
-      github: releaseDigests,
-      hashicorp: hashicorpDigests,
-      sidecar: sidecarDigest,
-      download: async (url) => {
-        const digest = await downloadDigest(url);
-        downloaded.set(url, digest);
-        return digest;
-      },
-    },
+    digests: { github: releaseDigests, hashicorp: hashicorpDigests, sidecar: sidecarDigest, download: downloadDigest },
     known: previousDigests(),
     pinned,
   });
@@ -423,8 +413,7 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
     interpreter_keys_unchecked: unverifiedInterpreterKeys(merged.server),
     unextractable: { formatters: formatters.summary.unextractable, linters: linters.summary.unextractable, debuggers: sorted(debuggers.summary.unextractable) },
   };
-  const known = previousDigests();
-  const lockedDigests = [...new Map(packages.flatMap((pkg) => (pkg.artifacts ?? []).flatMap((artifact) => (artifact.files ?? []).filter((file) => file.url && file.sha256 && (downloaded.has(file.url) || known.has(file.url) || isMutable(file.url))).map((file) => [file.url, file.sha256])))).entries()];
+  const lockedDigests = [...new Map(packages.flatMap((pkg) => (pkg.artifacts ?? []).flatMap((artifact) => (artifact.files ?? []).filter((file) => file.url && file.sha256).map((file) => [file.url, file.sha256])))).entries()];
   const upstream = (pin) => ({ schema_version: SCHEMA_VERSION, upstream: pin });
   const files = new Map([
     ["tools/packages.yaml", dump({ ...upstream({ repo: mason.repo, tag: mason.tag, sha256: mason.sha256 }), packages })],

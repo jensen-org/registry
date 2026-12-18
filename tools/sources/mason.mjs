@@ -150,7 +150,7 @@ async function digestFor(pkg, file, digests) {
   return (await digests.sidecar(file.url)) ?? (await digests.download(file.url));
 }
 
-export const isMutable = (url) => {
+const isMutable = (url) => {
   const { pathname } = new URL(url);
   return !/\d/.test(/\/releases\/download\/([^/]+)\//.exec(pathname)?.[1] ?? pathname);
 };
@@ -159,6 +159,7 @@ const GONE = [404, 410];
 
 export async function buildPackages(registry, { digests, known = new Map(), pinned = false, concurrency = 4 }) {
   const misses = [];
+  const failures = [];
   const miss = (message) => misses.push(message);
   const live = registry.filter((pkg) => !pkg.deprecation).sort((a, b) => byText(a.name, b.name));
   const packages = live.map((pkg) => normalizePackage(pkg, { miss }));
@@ -176,7 +177,10 @@ export async function buildPackages(registry, { digests, known = new Map(), pinn
           try {
             file.sha256 = await digestFor(pkg, file, digests);
           } catch (error) {
-            if (!GONE.includes(error.status)) throw error;
+            if (!GONE.includes(error.status)) {
+              failures.push(`${pkg.id} ${file.url}: ${error.message}`);
+              continue;
+            }
             artifact.gone = true;
             (pkg.unavailable ??= []).push({ cause: "asset_missing", detail: `${artifact.targets.join(", ")}: ${file.url} answers ${error.status}` });
           }
@@ -186,6 +190,7 @@ export async function buildPackages(registry, { digests, known = new Map(), pinn
     },
     { concurrency },
   );
+  if (failures.length) throw new Error(`${failures.length} upstream fetches failed:\n${failures.join("\n")}`);
   return {
     packages,
     summary: {
