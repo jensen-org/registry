@@ -2,7 +2,7 @@ name: release
 
 on:
   push:
-    branches: [develop]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,12 +21,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: develop
+          ref: main
       - uses: ./.github/actions/setup
       - run: npm test
       - run: node registry.mjs validate --online
         env:
-          REGISTRY_REF: develop
+          REGISTRY_REF: main
           GITHUB_TOKEN: ${{ github.token }}
       - run: node registry.mjs bundle
       - name: Publish the bundles and checksums.txt as a release

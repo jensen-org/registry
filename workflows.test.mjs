@@ -88,11 +88,11 @@ test("pull requests from outside the organisation are closed and suggestions go 
   assert.ok(parse(readFileSync(`${issues}suggest-an-entry.yml`, "utf8")).body.length > 0);
 });
 
-test("the release publishes the bundles from develop only, and nothing but the token reaches it", () => {
+test("the release publishes the bundles from the main promotion only, and nothing but the token reaches it", () => {
   const workflow = load("release.yml");
-  assert.deepEqual(workflow.on.push.branches, ["develop"]);
+  assert.deepEqual(workflow.on.push.branches, ["main"]);
   const steps = workflow.jobs.release.steps;
-  assert.equal(steps.find((step) => step.uses?.startsWith("actions/checkout@")).with.ref, "develop");
+  assert.equal(steps.find((step) => step.uses?.startsWith("actions/checkout@")).with.ref, "main");
   const index = (match) => steps.findIndex((step) => step.run === match);
   assert.ok(index("npm test") >= 0 && index("npm test") < index("node registry.mjs bundle"), "the tests gate the bundles");
   assert.ok(index("node registry.mjs validate --online") >= 0 && index("node registry.mjs validate --online") < index("node registry.mjs bundle"), "the online validation gates the bundles");
