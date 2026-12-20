@@ -3,6 +3,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { BUILT_FILE } from "../grammars/built.mjs";
 import { GRAMMARS_FILE } from "../grammars/track.mjs";
 import { PINS_FILE } from "../grammars/pins.mjs";
 import { ROOT, readYaml } from "../lib.mjs";
@@ -13,8 +14,7 @@ export const GENERATED = [...DERIVED, GRAMMARS_FILE, PINS_FILE];
 export const LOCKS = { "tools/digests.yaml": "digests", "tools/settings_sources.yaml": "sources", "grammars/sources.yaml": "grammars" };
 const HEADER_LINES = 8;
 const SLACK = 50;
-const isData = (path) => /^(tools|grammars)\//.test(path) && /\.(yaml|json)$/.test(path) && !/(^|\/)schema(\/|\.json$)/.test(path) && path !== BUDGET_FILE;
-
+const isData = (path) => /^(tools|grammars)\//.test(path) && /\.(yaml|json)$/.test(path) && !/(^|\/)schema(\/|\.json$)/.test(path) && path !== BUDGET_FILE && path !== BUILT_FILE;
 const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
 
 const lines = (path) => readFileSync(join(ROOT, path), "utf8").split("\n").length - 1;
@@ -50,7 +50,7 @@ export function footprintProblems() {
     if (limit - measured[kind] > SLACK) problems.push(`tracked ${kind} is ${measured[kind]} lines and its budget is ${limit}, lower ${BUDGET_FILE}`);
   }
   const total = trackedDataLines();
-  for (const [path, key] of Object.entries(LOCKS)) {
+  for (const [path, key] of Object.entries({ ...LOCKS, [BUILT_FILE]: "grammars" })) {
     const entries = entryCount(readYaml(path)[key]);
     if (lines(path) > entries + HEADER_LINES) problems.push(`${path}: a lock holds one line per entry, it has ${lines(path)} lines for ${entries} entries`);
   }
