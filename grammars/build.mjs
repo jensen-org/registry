@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, normalize, sep } from "node:path";
 import { gunzipSync } from "fflate";
 import { Language, LANGUAGE_VERSION, MIN_COMPATIBLE_VERSION, Parser } from "web-tree-sitter";
+import pLimit from "p-limit";
 import { sha256 } from "../lib.mjs";
 import { untar } from "../tools/sources/fetch.mjs";
 import { archiveUrl } from "./hosts.mjs";
@@ -27,6 +28,17 @@ export function cliVersion(cli = "tree-sitter") {
   return /\d+\.\d+\.\d+/.exec(execFileSync(cli, ["--version"], { encoding: "utf8" }))[0];
 }
 
+const oneLoadAtATime = pLimit(1);
+
+export const abiOf = (bytes) =>
+  oneLoadAtATime(async () => {
+    await Parser.init();
+    const language = await Language.load(bytes);
+    const { abiVersion } = language;
+    language.delete?.();
+    return abiVersion;
+  });
+
 export async function buildGrammar({ entry, cli = "tree-sitter", work = tmpdir() }) {
   const dir = mkdtempSync(join(work, `grammar-${entry.id}-`));
   try {
@@ -36,10 +48,7 @@ export async function buildGrammar({ entry, cli = "tree-sitter", work = tmpdir()
     const out = join(dir, wasmName(entry));
     execFileSync(cli, ["build", "--wasm", "-o", out, folder], { stdio: "inherit" });
     const bytes = readFileSync(out);
-    await Parser.init();
-    const language = await Language.load(bytes);
-    const { abiVersion } = language;
-    language.delete?.();
+    const abiVersion = await abiOf(bytes);
     if (abiVersion < MIN_COMPATIBLE_VERSION || abiVersion > LANGUAGE_VERSION) throw new Error(`${entry.id} builds as tree-sitter abi ${abiVersion}, outside ${MIN_COMPATIBLE_VERSION} to ${LANGUAGE_VERSION}`);
     return { bytes, sha256: sha256(bytes), abi: abiVersion };
   } finally {

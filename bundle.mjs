@@ -5,6 +5,7 @@ import { architectureCheck, architectureFiles } from "./architecture/validate.mj
 import { ROOT, SCHEMA_VERSION, entryFiles, expandShared, readYaml, sha256 } from "./lib.mjs";
 
 export const DIST_DIR = "dist";
+export const INDEX_FILE = "index.yaml";
 export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "toolchains", "tools"];
 const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "schemas", "exceptions"];
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
@@ -47,6 +48,7 @@ export function buildBundles() {
     const zip = zipSync({ [`${resource}.json`]: Buffer.from(text) }, { level: 9, mtime: FIXED_TIME });
     files.set(`${resource}.json.zip`, Buffer.from(zip));
   }
+  files.set(INDEX_FILE, readFileSync(join(ROOT, INDEX_FILE)));
   const lines = [...files].map(([name, bytes]) => `${sha256(bytes)}  ${name}\n`).join("");
   files.set("checksums.txt", Buffer.from(lines));
   return files;

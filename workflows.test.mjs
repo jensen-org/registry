@@ -80,11 +80,11 @@ test("pull requests from outside the organisation are closed and suggestions go 
   assert.ok(parse(readFileSync(`${issues}suggest-an-entry.yml`, "utf8")).body.length > 0);
 });
 
-test("the release publishes the bundles from the main promotion only, and nothing but the token reaches it", () => {
+test("the release publishes the bundles of main as the latest release and of develop as a prerelease, and nothing but the token reaches it", () => {
   const workflow = load("release.yml");
-  assert.deepEqual(workflow.on.push.branches, ["main"]);
+  assert.deepEqual(workflow.on.push.branches, ["main", "develop"]);
   const steps = workflow.jobs.release.steps;
-  assert.equal(steps.find((step) => step.uses?.startsWith("actions/checkout@")).with.ref, "main");
+  assert.equal(steps.find((step) => step.uses?.startsWith("actions/checkout@")).with.ref, "${{ github.ref_name }}");
   const index = (match) => steps.findIndex((step) => step.run === match);
   assert.ok(index("npm test") >= 0 && index("npm test") < index("node registry.mjs bundle"), "the tests gate the bundles");
   assert.ok(index("node registry.mjs validate --online") >= 0 && index("node registry.mjs validate --online") < index("node registry.mjs bundle"), "the online validation gates the bundles");
@@ -155,7 +155,7 @@ test("a failed validation or release never replaces the published catalog", () =
   const steps = load("release.yml").jobs.release.steps;
   const run = steps.find((step) => /gh release create/.test(step.run ?? "")).run;
   assert.match(run, /set -euo pipefail/);
-  assert.ok(run.indexOf("--draft") > 0 && run.indexOf("--draft=false --latest") > run.indexOf("diff expected.txt published.txt"), "the release stays a draft until its digests match");
+  assert.ok(run.indexOf("--draft") > 0 && run.indexOf("--draft=false") > run.indexOf("diff expected.txt published.txt"), "the release stays a draft until its digests match");
 });
 
 test("every workflow sets up node and the dependencies through the one composite action", () => {
