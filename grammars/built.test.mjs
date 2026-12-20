@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { builtEntry, recordFor } from "./built.mjs";
+import { builtEntry, isUnbuildable, pendingOf, recordFor } from "./built.mjs";
 
 const revision = "a".repeat(40);
 const buildable = { id: "zzz", source: { repo: "https://github.com/o/tree-sitter-zzz", revision, location: "sub", generate: true }, queries: [] };
@@ -19,4 +19,11 @@ test("a built entry is installable, tagged jensen-built and names the source and
   assert.equal(entry.provenance, "jensen-built");
   assert.equal(entry.sha256, record.sha256);
   assert.deepEqual(entry.built, { repo: buildable.source.repo, revision, location: "sub", generate: true, cli: "0.27.2", wasi_sdk: "34", date: "2026-12-18" });
+});
+
+test("a grammar recorded as unbuildable is not pending, and a moved pin is pending again", () => {
+  const known = [{ id: "zzz", revision, location: "sub", cause: "cpp_scanner", detail: "x" }];
+  assert.equal(isUnbuildable(known, buildable), true);
+  assert.deepEqual(pendingOf([buildable], [], undefined, known), []);
+  assert.deepEqual(pendingOf([{ ...buildable, source: { ...buildable.source, revision: "c".repeat(40) } }], [], undefined, known).length, 1);
 });

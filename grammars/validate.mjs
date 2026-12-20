@@ -3,7 +3,7 @@ import { isGrammarMismatch, queryError } from "./compiles.mjs";
 import { publishedDigest } from "../integrity.mjs";
 import { SCHEMA_VERSION, getBytes, readYaml, sha256 } from "../lib.mjs";
 import { PINS_FILE, pinsFileProblems } from "./pins.mjs";
-import { BUILT_FILE, REGISTRY_REPO, loadLedger } from "./built.mjs";
+import { BUILT_FILE, REGISTRY_REPO, UNBUILDABLE_FILE, isUnbuildable, loadLedger, loadUnbuildable } from "./built.mjs";
 import { SOURCES_FILE } from "./discover.mjs";
 import { bundleProblems, renderQueries, targetsOf } from "./render.mjs";
 import { withUnavailable } from "./vendor.mjs";
@@ -79,7 +79,7 @@ async function queryTexts(entry, problems, rendered) {
 export async function validateGrammars({ check, problems, online }) {
   const published = readYaml(GRAMMARS_FILE);
   const pinned = readYaml(PINS_FILE);
-  problems.push(...check("grammars", "installableFile")(published, GRAMMARS_FILE), ...check("grammars", "pinsFile")(pinned, PINS_FILE), ...check("grammars", "builtFile")(readYaml(BUILT_FILE), BUILT_FILE));
+  problems.push(...check("grammars", "installableFile")(published, GRAMMARS_FILE), ...check("grammars", "pinsFile")(pinned, PINS_FILE), ...check("grammars", "builtFile")(readYaml(BUILT_FILE), BUILT_FILE), ...check("grammars", "unbuildableFile")(readYaml(UNBUILDABLE_FILE), UNBUILDABLE_FILE));
   await Parser.init();
   const sources = readYaml(SOURCES_FILE);
   if (sources.schema_version !== SCHEMA_VERSION || published.schema_version !== SCHEMA_VERSION) problems.push("grammars: wrong schema_version");
@@ -88,6 +88,9 @@ export async function validateGrammars({ check, problems, online }) {
   const expected = new Set([...sources.grammars.map((grammar) => grammar.id), ...ledger.map((record) => record.id)]);
   if (entries.size !== expected.size || [...expected].some((id) => !entries.has(id))) problems.push(`${GRAMMARS_FILE}: lists other grammars than ${SOURCES_FILE} and ${BUILT_FILE}, run npm run track`);
   for (const record of ledger) problems.push(...(await builtProblems({ record, entry: entries.get(record.id), online })));
+  for (const known of loadUnbuildable()) {
+    if (!(pinned.grammars ?? []).some((pin) => pin.id === known.id && isUnbuildable([known], pin))) problems.push(`${UNBUILDABLE_FILE}: ${known.id} at ${known.revision} is not a pinned grammar, so the entry is stale, remove it or build the new pin`);
+  }
   const targets = targetsOf({ entries, sources, pinned });
   const rendered = online ? await renderQueries({ targets }) : { files: new Map(), problems: [] };
   problems.push(...rendered.problems, ...bundleProblems({ published, files: online ? rendered.files : null }));

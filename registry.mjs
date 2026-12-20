@@ -8,7 +8,7 @@ import { validateRuntimes } from "./runtimes/validate.mjs";
 import { trackAgents } from "./agents/track.mjs";
 import { validateAgents } from "./agents/validate.mjs";
 import { trackGrammars } from "./grammars/track.mjs";
-import { buildPending, loadLedger, pendingOf, recordBuilt, shardsOf, verifyBuilt } from "./grammars/built.mjs";
+import { buildPending, loadLedger, loadUnbuildable, pendingOf, recordBuilt, shardsOf, verifyBuilt } from "./grammars/built.mjs";
 import { grammarLock } from "./grammars/lock.mjs";
 import { validateGrammars } from "./grammars/validate.mjs";
 import { trackIntegrations } from "./integrations/track.mjs";
@@ -99,7 +99,7 @@ const commands = {
   },
   plan: async () => {
     const toolchain = { cli: requiredEnv("TREE_SITTER_VERSION"), wasi_sdk: requiredEnv("WASI_SDK_VERSION") };
-    const pending = pendingOf((await grammarLock()).pinned, loadLedger(), toolchain);
+    const pending = pendingOf((await grammarLock()).pinned, loadLedger(), toolchain, loadUnbuildable());
     const shards = shardsOf(pending, Number(flag));
     console.log(JSON.stringify({ pending: pending.length, shards: shards.map((ids, index) => ({ shard: index, ids: ids.join(",") })) }));
   },
