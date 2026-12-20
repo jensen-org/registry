@@ -3,7 +3,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, posix } from "node:path";
 import { gunzipSync } from "fflate";
-import { ROOT, getBytes, sha256 } from "../lib.mjs";
+import pRetry from "p-retry";
+import { FETCH_ATTEMPTS, ROOT, describeError, getBytes, sha256 } from "../lib.mjs";
 import { untar } from "../tools/sources/fetch.mjs";
 import { GENERATED_NAMES, generateImports, generateQueries, hasImportLeaf, isGenerated } from "./generate.mjs";
 import { get } from "node:https";
@@ -42,14 +43,22 @@ const viaHttps = (url) =>
       const chunks = [];
       response.on("data", (chunk) => chunks.push(chunk));
       response.on("error", reject);
-      response.on("end", () => (response.statusCode === 200 ? resolve(Buffer.concat(chunks)) : reject(new Error(`${url} answered ${response.statusCode}`))));
-    }).on("error", reject);
+      response.on("end", () => (response.statusCode === 200 ? resolve(Buffer.concat(chunks)) : reject(Object.assign(new Error(`${url} answered ${response.statusCode}`), { status: response.statusCode }))));
+    }).on("error", (error) => reject(new Error(`${url} failed before an answer was read: ${describeError(error)}`, { cause: error })));
   });
+
+const transient = ({ error }) => error.status === undefined || error.status === 429 || error.status >= 500;
+const intact = async (get) => {
+  const bytes = await get();
+  gunzipSync(bytes);
+  return bytes;
+};
+const withRetry = (url) => pRetry(() => intact(() => viaHttps(url)), { retries: FETCH_ATTEMPTS - 1, minTimeout: 5000, factor: 2, shouldRetry: transient });
 
 export const archiveBytes = (url) => {
   const { host } = new URL(url);
-  if (host === "codeload.github.com") return getBytes(url);
-  const turn = (queues.get(host) ?? Promise.resolve()).then(() => viaHttps(url));
+  if (host === "codeload.github.com") return pRetry(() => intact(() => getBytes(url)), { retries: FETCH_ATTEMPTS - 1, minTimeout: 2000, factor: 2 });
+  const turn = (queues.get(host) ?? Promise.resolve()).then(() => withRetry(url));
   queues.set(host, turn.then(() => sleep(ARCHIVE_SPACING_MS), () => sleep(ARCHIVE_SPACING_MS)));
   return turn;
 };

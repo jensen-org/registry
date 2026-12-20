@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defaultIo as integrityIo, publishedDigest } from "../integrity.mjs";
-import { ROOT, SCHEMA_VERSION, dump, pMap, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, describeError, dump, pMap, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
 import { releaseDigests } from "../tools/sources/fetch.mjs";
 import { WASM_DIR, buildGrammar, cliVersion, wasmName } from "./build.mjs";
 
@@ -24,7 +24,13 @@ export const recordFor = (ledger, entry, toolchain) =>
       (!toolchain || (record.cli === toolchain.cli && record.wasi_sdk === toolchain.wasi_sdk)),
   );
 
-export const pendingOf = (pins, ledger, toolchain) => pins.filter((entry) => !recordFor(ledger, entry, toolchain));
+export const UNBUILDABLE_FILE = "grammars/unbuildable.yaml";
+export const loadUnbuildable = () => (existsSync(join(ROOT, UNBUILDABLE_FILE)) ? (readYaml(UNBUILDABLE_FILE).grammars ?? []) : []);
+
+export const isUnbuildable = (unbuildable, entry) =>
+  unbuildable.some((known) => known.id === entry.id && known.revision === entry.source.revision && (known.location ?? "") === (entry.source.location ?? ""));
+
+export const pendingOf = (pins, ledger, toolchain, unbuildable = []) => pins.filter((entry) => !recordFor(ledger, entry, toolchain) && !isUnbuildable(unbuildable, entry));
 
 export function shardsOf(pending, count) {
   const shards = Array.from({ length: Math.min(count, pending.length) }, () => []);
@@ -58,8 +64,9 @@ export async function buildPending({ entries, shard, build = buildGrammar, log =
         log(`built ${entry.id} ${entry.source.revision.slice(0, 12)} abi ${built.abi}`);
         return { id: entry.id, revision: entry.source.revision, location: entry.source.location ?? null, file: wasmName(entry), sha256: built.sha256, abi: built.abi };
       } catch (error) {
-        log(`failed ${entry.id}: ${error.message}`);
-        failures.push({ id: entry.id, revision: entry.source.revision, failed: String(error.message).split("\n")[0] });
+        const reason = describeError(error);
+        log(`failed ${entry.id}: ${reason}`);
+        failures.push({ id: entry.id, revision: entry.source.revision, failed: reason.split("\n")[0] });
         return null;
       }
     },

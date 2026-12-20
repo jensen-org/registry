@@ -158,6 +158,29 @@
       "required": ["schema_version", "grammars"],
       "properties": { "schema_version": { "const": 5 }, "grammars": { "type": "array", "items": { "$ref": "#/$defs/record" } } }
     },
+    "unbuildableFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "grammars"],
+      "properties": {
+        "schema_version": { "const": 5 },
+        "grammars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "revision", "cause", "detail"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+              "location": { "type": "string", "minLength": 1 },
+              "cause": { "enum": ["cpp_scanner", "libc_symbol"] },
+              "detail": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
     "installableFile": {
       "type": "object",
       "additionalProperties": false,

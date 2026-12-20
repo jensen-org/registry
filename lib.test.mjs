@@ -122,3 +122,10 @@ test("a repeated value is stored once in shared and expands back to the same ent
   assert.deepEqual(factored.servers, [{ id: "a", root_ref: "root-1" }, { id: "b", root_ref: "root-1" }, { id: "c", root: { m: [2] } }]);
   assert.deepEqual(expandShared(factored, "servers"), doc);
 });
+
+test("describeError never answers with an empty reason", async () => {
+  const { describeError } = await import("./lib.mjs");
+  assert.match(describeError(new AggregateError([Object.assign(new Error(""), { code: "ETIMEDOUT" }), Object.assign(new Error(""), { code: "ENETUNREACH" })])), /ETIMEDOUT.*ENETUNREACH/);
+  assert.equal(describeError(new Error("boom")), "boom");
+  assert.match(describeError(new Error(""), { cause: 1 }), /Error with no message/);
+});

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/grammars/schema.json#/$defs/unbuildableFile
+schema_version: 5
+grammars:
+  - id: djot
+    revision: 759a61896ccb2200a4becec4443e768638a21d58
+    cause: libc_symbol
+    detail: "The scanner calls isalnum, which the tree-sitter wasm runtime does not provide"
+  - id: gitcommit
+    revision: 55a265cf763ec15d6e2d96bb206e3f5e30d82bae
+    cause: libc_symbol
+    detail: "The scanner calls iswcntrl, which the tree-sitter wasm runtime does not provide"
+  - id: ink
+    revision: 632072bab485ab4c705c39cb9aae9eaeac6893ba
+    cause: libc_symbol
+    detail: "The scanner calls exit, which the tree-sitter wasm runtime does not provide"
+  - id: lean
+    revision: d98426109258b266e1e92358c5f11716d2e8f638
+    cause: cpp_scanner
+    detail: "tree-sitter 0.27 compiles only src/scanner.c for a wasm build (loader.rs get_scanner_path joins \"scanner.c\"), and this grammar's scanner is src/scanner.cc"
+  - id: norg
+    revision: d7edfaf89198aab652c7a1f0f818196efedaccfb
+    cause: cpp_scanner
+    detail: "tree-sitter 0.27 compiles only src/scanner.c for a wasm build (loader.rs get_scanner_path joins \"scanner.c\"), and this grammar's scanner is src/scanner.cc"
+  - id: org
+    revision: 698bb1a34331e68f83fc24bdd1b6f97016bb30de
+    cause: cpp_scanner
+    detail: "tree-sitter 0.27 compiles only src/scanner.c for a wasm build (loader.rs get_scanner_path joins \"scanner.c\"), and this grammar's scanner is src/scanner.cc"
+  - id: postscript
+    revision: ea13cc93ba9fd41d3af6aa8f00061df0ad255965
+    location: grammars/postscript
+    cause: libc_symbol
+    detail: "The scanner calls isxdigit and tolower, which the tree-sitter wasm runtime does not provide"

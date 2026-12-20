@@ -171,6 +171,11 @@ export async function answeredError(url, response) {
   return error;
 }
 
+export function describeError(error) {
+  const parts = [error?.message, error?.code, ...(error?.errors ?? []).map(describeError), error?.cause && describeError(error.cause)].filter(Boolean);
+  return [...new Set(parts)].join(": ") || `${error?.constructor?.name ?? typeof error} with no message`;
+}
+
 export const FETCH_ATTEMPTS = 6;
 export const LONGEST_WAIT_SECONDS = 15 * 60;
 
