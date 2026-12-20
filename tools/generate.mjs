@@ -57,8 +57,7 @@ export function requiresOf(pkg, clients) {
     if (client && client !== source) want(client.runtime, "run", client.program);
   }
   const found = [...wanted.values()].map((entry) => ({ ...entry, programs: entry.programs.sort(byText) }));
-  const node = pkg.qualifiers?.node;
-  for (const entry of found) if (entry.runtime === "node" && entry.phase === "run" && node) entry.constraint = node;
+  for (const entry of found) { const need = entry.runtime === "node" ? entry.phase === "run" && pkg.qualifiers?.node : entry.runtime === "ruby" && pkg.qualifiers?.ruby; if (need) entry.constraint = need; }
   return found.length ? found.sort((a, b) => byText(`${a.runtime}:${a.phase}`, `${b.runtime}:${b.phase}`)) : undefined;
 }
 

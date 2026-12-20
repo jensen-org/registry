@@ -4,7 +4,7 @@ import { unzipSync } from "fflate";
 import { getBytes, getJson, pMap } from "../../lib.mjs";
 
 export const CLASS_C = new Set(["golang", "cargo", "opam"]);
-export const CLASS_B = new Set(["gem", "composer", "luarocks"]);
+export const CLASS_B = new Set(["composer", "luarocks"]);
 const INSTALL_SCRIPTS = ["preinstall", "install", "postinstall"];
 const unconditional = (requirement) => !/;.*\bextra\b/.test(requirement);
 const toSri = (algorithm, hex) => `${algorithm}-${Buffer.from(hex, "hex").toString("base64")}`;
@@ -90,6 +90,7 @@ export async function nugetClass(coordinate, version) {
 
 async function classOf(pkg) {
   if (CLASS_C.has(pkg.source)) return { class: "C" };
+  if (pkg.source === "gem") return { class: "B", qualifiers: Object.fromEntries([["ruby", (await getJson(`https://rubygems.org/api/v2/rubygems/${pkg.coordinate}/versions/${pkg.version}.json`)).ruby_version]].filter(([, version]) => version && version !== ">= 0")) };
   if (CLASS_B.has(pkg.source)) return { class: "B" };
   if (pkg.source === "npm") {
     const manifest = await getJson(`https://registry.npmjs.org/${pkg.coordinate.replace("/", "%2F")}/${pkg.version}`);
