@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { unzipSync } from "fflate";
-import { RESOURCES, bundleOf, bundleProblems, buildBundles } from "./bundle.mjs";
+import { INDEX_FILE, RESOURCES, bundleOf, bundleProblems, buildBundles } from "./bundle.mjs";
 import { architectureCheck } from "./architecture/validate.mjs";
 import { sha256, validator } from "./lib.mjs";
 
 test("every top level resource gets one bundle and checksums.txt names each by its sha256", () => {
   const files = buildBundles();
-  assert.deepEqual([...files.keys()].sort(), [...RESOURCES.map((name) => `${name}.json.zip`), "checksums.txt"].sort());
+  assert.deepEqual([...files.keys()].sort(), [...RESOURCES.map((name) => `${name}.json.zip`), INDEX_FILE, "checksums.txt"].sort());
   const lines = files.get("checksums.txt").toString().trim().split("\n");
-  assert.equal(lines.length, RESOURCES.length);
+  assert.equal(lines.length, RESOURCES.length + 1);
   for (const line of lines) {
     const [hash, name] = line.split("  ");
     assert.equal(sha256(files.get(name)), hash, name);

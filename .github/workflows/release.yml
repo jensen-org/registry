@@ -2,7 +2,7 @@ name: release
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/materialize
         with:
@@ -41,11 +41,16 @@ jobs:
         run: |
           set -euo pipefail
           tag="$(date -u +%Y-%m-%d)-$(git rev-parse --short HEAD)"
+          channel=(--latest)
+          if [ "$GITHUB_REF_NAME" != main ]; then
+            tag="develop-$tag"
+            channel=(--prerelease)
+          fi
           gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" --title "$tag" --notes "Registry bundles built from $GITHUB_SHA. checksums.txt lists the sha256 of every bundle."
           gh release view "$tag" --json assets --jq '.assets[] | select(.name != "checksums.txt") | "\(.digest | ltrimstr("sha256:"))  \(.name)"' | sort > published.txt
           grep -v '  checksums.txt$' dist/checksums.txt | sort > expected.txt
           diff expected.txt published.txt
-          gh release edit "$tag" --draft=false --latest
+          gh release edit "$tag" --draft=false "${channel[@]}"
           for _ in 1 2 3 4 5 6; do
             gh release verify "$tag" && exit 0
             sleep 10
