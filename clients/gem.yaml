@@ -8,6 +8,8 @@ requires:
   probe: [gem, --version]
 hosts:
   - rubygems.org
+lock_files:
+  - Gemfile.lock
 bin_root:
   unix: bin
   windows: bin

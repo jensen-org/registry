@@ -12,6 +12,10 @@ mirror_env:
   - NPM_CONFIG_REGISTRY
 dependency_dirs:
   - node_modules
+lock_files:
+  - package-lock.json
+  - yarn.lock
+  - pnpm-lock.yaml
 bin_root:
   unix: node_modules/.bin
   windows: node_modules/.bin

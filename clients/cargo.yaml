@@ -11,6 +11,8 @@ hosts:
   - static.crates.io
 output_dirs:
   - target
+lock_files:
+  - Cargo.lock
 bin_root:
   unix: bin
   windows: bin
