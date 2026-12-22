@@ -1,9 +1,9 @@
 {
   "grammars": 475,
-  "withGrammar": 438,
-  "withServer": 217,
-  "withFormatter": 101,
-  "withLinter": 70,
+  "withGrammar": 408,
+  "withServer": 215,
+  "withFormatter": 100,
+  "withLinter": 69,
   "queries": { "tags": 184, "locals": 119, "injections": 172, "imports": 138, "metrics": 145 },
   "queryIds": {
     "tags": [
