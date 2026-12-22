@@ -55,10 +55,7 @@
             "probe": { "$ref": "#/$defs/argv" }
           }
         },
-        "hosts": {
-          "type": "array",
-          "items": { "type": "string", "minLength": 1 }
-        },
+        "hosts": { "type": "array", "items": { "type": "string", "minLength": 1 } },
         "dependency_dirs": { "type": "array", "items": { "type": "string", "minLength": 1, "pattern": "^[^/]+$" }, "minItems": 1, "uniqueItems": true },
         "output_dirs": { "type": "array", "items": { "type": "string", "minLength": 1, "pattern": "^[^/]+$" }, "minItems": 1, "uniqueItems": true },
         "lock_files": { "type": "array", "items": { "type": "string", "minLength": 1, "pattern": "^[^/]+$" }, "minItems": 1, "uniqueItems": true },

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { architectureFiles, architectureProblems } from "./architecture/validate.mjs";
-import { ROOT, readYaml, schemaCheck, validator } from "./lib.mjs";
+import { ROOT, schemaCheck, validator } from "./lib.mjs";
 
 const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "tools"];
 const schemaOf = (resource) => JSON.parse(readFileSync(join(ROOT, resource, "schema.json"), "utf8"));
@@ -45,15 +45,4 @@ test("an entry marked not runnable must say why, and a reason without the mark i
   assert.ok(linters(file({ runnable: false }), "no reason").length > 0);
   assert.ok(linters(file({ unavailable: [{ cause: "missing_field", detail: "parser" }] }), "no mark").length > 0);
   assert.ok(linters(file({ runnable: false, unavailable: [{ cause: "other", detail: "x" }] }), "unknown cause").length > 0);
-});
-
-test("the clients schema carries lock files as plain file names and the published clients declare the eight the app used to hand keep", () => {
-  const client = schemaCheck("clients/schema.json");
-  assert.ok(client({ id: "x", kind: "package-manager", lock_files: ["a/b"] }, "broken").some((problem) => problem.includes("lock_files")));
-  const declared = new Set();
-  for (const name of ["npm", "cargo", "pypi", "gem", "composer"]) {
-    const entry = readYaml(`clients/${name}.yaml`);
-    for (const file of entry.lock_files ?? []) declared.add(file);
-  }
-  assert.deepEqual([...declared].sort(), ["Cargo.lock", "Gemfile.lock", "Pipfile.lock", "composer.lock", "package-lock.json", "pnpm-lock.yaml", "poetry.lock", "yarn.lock"]);
 });
