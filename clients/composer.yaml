@@ -11,6 +11,8 @@ hosts:
   - packagist.org
 dependency_dirs:
   - vendor
+lock_files:
+  - composer.lock
 bin_root:
   unix: vendor/bin
   windows: vendor/bin
