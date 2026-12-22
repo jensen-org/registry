@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defaultIo as integrityIo, publishedDigest } from "../integrity.mjs";
-import { ROOT, SCHEMA_VERSION, describeError, dump, pMap, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
+import { ROOT, SCHEMA_VERSION, describeError, dumpLines, pMap, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
 import { releaseDigests } from "../tools/sources/fetch.mjs";
 import { WASM_DIR, buildGrammar, cliVersion, wasmName } from "./build.mjs";
 
@@ -114,7 +114,7 @@ export async function recordBuilt({ tag, env, io = integrityIo, today = () => ne
     if (published?.provenance !== "github-digest") throw new Error(`${result.file} of ${REGISTRY_REPO} ${tag} carries no digest GitHub published, so it is not recorded`);
     ledger.push({ id: result.id, revision: result.revision, ...(result.location ? { location: result.location } : {}), url: `https://github.com/${REGISTRY_REPO}/releases/download/${tag}/${result.file}`, sha256: result.sha256, abi: result.abi, cli, wasi_sdk: env.WASI_SDK_VERSION, date: today() });
   }
-  writeText(BUILT_FILE, schemaHeader("grammars", "builtFile") + dump({ schema_version: SCHEMA_VERSION, grammars: ledger.sort((a, b) => (a.id + a.revision < b.id + b.revision ? -1 : 1)) }));
+  writeText(BUILT_FILE, schemaHeader("grammars", "builtFile") + dumpLines({ schema_version: SCHEMA_VERSION, grammars: ledger.sort((a, b) => (a.id + a.revision < b.id + b.revision ? -1 : 1)) }, "grammars"));
   const failed = results.filter((candidate) => candidate.failed);
   log(`${results.length - failed.length} grammars recorded, ${failed.length} failed`);
   return failed;
