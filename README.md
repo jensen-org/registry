@@ -203,7 +203,7 @@ package in `packages.yaml`, and holds no per package manager code. Jensen instal
   `java-jar`, `pyvenv` or `path` is started. A launcher writes a shim in the package's `bin_root`
   that runs the `target` through its `runner`.
 
-A client has `requires` (a `program` and an optional `probe` that must succeed), `dependency_dirs` and `output_dirs` (folders the package manager or build tool fills inside a project, such as `node_modules` or `target`, which a scan skips and a new worktree links or drops), `mirror_env` (the environment variables its package manager reads a mirror address from, such as `NPM_CONFIG_REGISTRY`), a `bin_root` per
+A client has `requires` (a `program` and an optional `probe` that must succeed), `dependency_dirs` and `output_dirs` (folders the package manager or build tool fills inside a project, such as `node_modules` or `target`, which a scan skips and a new worktree links or drops), `lock_files` (file names its package manager writes to pin versions, such as `Cargo.lock` or `package-lock.json`, which a scan skips), `mirror_env` (the environment variables its package manager reads a mirror address from, such as `NPM_CONFIG_REGISTRY`), a `bin_root` per
 platform (where its binaries land, relative to the package folder), an optional `env` set whenever its
 binaries run, and `install` steps. A step is one of:
 

@@ -28,6 +28,9 @@ output_dirs:
   - .ipynb_checkpoints
   - dist
   - _build
+lock_files:
+  - poetry.lock
+  - Pipfile.lock
 bin_root:
   unix: venv/bin
   windows: venv/Scripts
