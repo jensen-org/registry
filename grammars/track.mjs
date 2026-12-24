@@ -9,7 +9,7 @@ import { latestParsersPin, refreshSources, requireCatalog } from "./refresh.mjs"
 import { QUERIES_DIR, collectQueries, composeQueries, hostedFile, queryPath, writeQuery } from "./queries.mjs";
 import { bundleUrl, hostedQueries, queriesZip, sourceOf } from "./render.mjs";
 import { compilerFor, languageOf } from "./compiles.mjs";
-import { configText, readConfig } from "./config.mjs";
+import { derivedText, readConfig } from "./config.mjs";
 import { scopesOf, vendorEntries, withUnavailable } from "./vendor.mjs";
 import { repoFiles } from "../tools/sources/fetch.mjs";
 import { ROOT, SCHEMA_VERSION, dump, dumpLines, pMap, readYaml, schemaHeader, sha256, writeText } from "../lib.mjs";
@@ -32,18 +32,22 @@ async function installableQueries({ sources, gaps }) {
       if (!done.has(id)) throw new Error(`${grammar.id} inherits queries from ${id}, which grammars/sources.yaml does not list`);
       return { id, queries: done.get(id) };
     });
-    const composed = parents.length ? composeQueries({ grammar, queries: mine.filter((query) => !query.generated && !query.local), parents }) : [];
+    const composed = parents.length ? composeQueries({ grammar, queries: mine.filter((query) => !query.generated), parents }) : [];
     done.set(grammar.id, [...mine.filter((query) => !composed.some((entry) => entry.name === query.name)), ...composed]);
   }
   return { done, unavailable: new Map([...collected].map(([id, found]) => [id, found.unavailable])) };
 }
 
-async function withConfig(config, entry) {
-  if (!config.grammars[entry.id]) return entry;
-  const text = configText({ config, id: entry.id, language: await languageOf(entry) });
-  writeQuery(entry, "config", text);
-  const derived = { name: "config", path: queryPath(entry, "config"), sha256: sha256(text), derived: true };
-  return { ...entry, queries: [...entry.queries.filter((query) => query.name !== "config"), derived] };
+async function withDerived(config, entry) {
+  const names = [config.grammars[entry.id] && "config", config.injections[entry.id] && "injections"].filter(Boolean);
+  if (!names.length) return entry;
+  const language = await languageOf(entry);
+  const derived = names.map((name) => {
+    const text = derivedText({ name, config, id: entry.id, language });
+    writeQuery(entry, name, text);
+    return { name, path: queryPath(entry, name), sha256: sha256(text), derived: true };
+  });
+  return { ...entry, queries: [...entry.queries.filter((query) => !names.includes(query.name)), ...derived] };
 }
 
 export async function trackGrammars({ log = console.log, move = true } = {}) {
@@ -81,7 +85,7 @@ export async function trackGrammars({ log = console.log, move = true } = {}) {
   const built = sourceOnly.filter((entry) => recordFor(ledger, entry)).map((entry) => builtEntry(recordFor(ledger, entry), entry));
   const pins = sourceOnly.map(withUnavailable);
   const config = readConfig();
-  const installable = (await pMap([...entries, ...built], (entry) => withConfig(config, withUnavailable(entry)), { concurrency: 4 })).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const installable = (await pMap([...entries, ...built], (entry) => withDerived(config, withUnavailable(entry)), { concurrency: 4 })).sort((a, b) => (a.id < b.id ? -1 : 1));
   const digest = sha256(queriesZip(new Map(installable.flatMap(hostedQueries).map((query) => [query.path, readFileSync(hostedFile(query.path))]))));
   writeText(GRAMMARS_FILE, schemaHeader("grammars", "installableFile") + dump({ schema_version: SCHEMA_VERSION, queries_bundle: { url: bundleUrl(digest), sha256: digest }, grammars: installable }));
   writeText(PINS_FILE, schemaHeader("grammars", "pinsFile") + dump({ schema_version: SCHEMA_VERSION, grammars: pins }));
