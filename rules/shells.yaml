@@ -12,7 +12,7 @@ shells:
     - {name: nohup, switches: [--help, --version]}
     - {name: nice, value_flags: [-n, --adjustment], switches: [--help, --version]}
     - {name: time, value_flags: [-f, -o, --format, --output], switches: [-a, -h, -l, -p, -q, -v, --append, --portability, --quiet, --verbose, --help, --version]}
-    - {name: xargs, value_flags: [-a, -d, -E, -I, -J, -L, -n, -P, -R, -s, -S, --arg-file, --delimiter, --max-args, --max-chars, --max-procs, --process-slot-var], switches: ["-0", -o, -p, -r, -t, -x, --eof, --exit, --interactive, --max-lines, --no-run-if-empty, --null, --open-tty, --replace, --show-limits, --verbose, --help, --version]}
+    - {name: xargs, appends_arguments: true, value_flags: [-a, -d, -E, -I, -J, -L, -n, -P, -R, -s, -S, --arg-file, --delimiter, --max-args, --max-chars, --max-procs, --process-slot-var], switches: ["-0", -o, -p, -r, -t, -x, --eof, --exit, --interactive, --max-lines, --no-run-if-empty, --null, --open-tty, --replace, --show-limits, --verbose, --help, --version]}
     - {name: eval}
     - {name: timeout, value_flags: [-s, -k, --signal, --kill-after], switches: [-f, -p, -v, --foreground, --preserve-status, --verbose, --help, --version], operands: 1}
     - {name: stdbuf, value_flags: [-i, -o, -e, --input, --output, --error], switches: [--help, --version]}
