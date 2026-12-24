@@ -1,6 +1,7 @@
 schema_version: 5
 # Hand maintained: a security policy, no upstream publishes it: review every removal.
 environment:
+  expired_credential_messages: ["token has expired", "token is expired", "expiredtoken", "sso session associated with this profile has expired", "unable to locate credentials", "reauthentication is needed", "reauthentication required", "gcloud auth login", "you do not currently have an active account selected", "invalid_grant", "getting credentials: exec", "error validating token", "the security token included in the request is expired", "unauthorized", "provide credentials", "refresh token", "aws sso login"]
   secret_words: ["KEY", "SECRET", "TOKEN", "PASSWORD", "PASSWD", "PWD", "CREDENTIAL", "PRIVATE", "DSN", "CERT", "SALT", "SIGNING"]
   platform:
     exact: ["PATH", "HOME", "PWD", "USER", "SHELL", "TERM", "LANG", "LC_ALL", "TMPDIR", "TZ", "HOSTNAME", "CI", "POD_NAME", "POD_NAMESPACE", "NODE_ENV"]

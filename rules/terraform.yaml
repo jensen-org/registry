@@ -1,6 +1,9 @@
 schema_version: 5
 # Hand maintained: Terraform, OpenTofu, terraform-ls and tflint docs.
 terraform:
+  safety_attributes: ["deletion_protection", "backup_retention_period", "storage_encrypted", "encrypted", "multi_az", "instance_class", "machine_type", "allocated_storage", "node_count", "size", "sku", "versioning"]
+  secret_presence_attributes: ["kms_key_id", "kms_key_name", "kms_key_arn"]
+  stateful_attributes: ["deletion_protection", "backup_retention_period", "backup_configuration", "snapshot_identifier", "final_snapshot_identifier", "allocated_storage", "storage_encrypted", "kms_key_id", "engine", "engine_version", "disk_size_gb", "retention_in_days", "versioning", "point_in_time_recovery"]
   root_suffixes: [".tf", ".tf.json"]
   parsed_suffixes: [".tf"]
   binaries:

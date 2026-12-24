@@ -68,6 +68,7 @@
         "peers": { "type": "array", "items": { "$ref": "#/$defs/peer" } },
         "interpreter": { "$ref": "#/$defs/interpreter" },
         "root_ref": { "type": "string", "minLength": 1 },
+        "interpreter_ref": { "type": "string", "minLength": 1 },
         "schema_delivery": { "$ref": "#/$defs/schemaDelivery" }
       },
       "dependentRequired": { "runnable": ["unavailable"], "unavailable": ["runnable"] }
@@ -81,6 +82,7 @@
         "marker": { "type": "string", "pattern": "^[^/\\\\][^\\\\]*/[^\\\\]+$", "not": { "pattern": "\\.\\." } },
         "executable": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "pattern": "^[^/\\\\]" } },
         "active_env": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" } },
+        "version_keys": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
         "pin": { "type": "string", "pattern": "^[^/\\\\]+$" },
         "requires_trust": { "const": true }
       }

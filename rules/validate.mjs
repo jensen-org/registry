@@ -7,7 +7,17 @@ import { ROOT, readYaml, schemaProblem } from "../lib.mjs";
 
 export const ruleNames = () => readdirSync(join(ROOT, "rules")).filter((name) => name.endsWith(".yaml")).map((name) => name.slice(0, -5)).sort();
 
-export const rulesOf = () => ({ schema_version: 5, files: Object.fromEntries(ruleNames().map((name) => [name, readYaml(`rules/${name}.yaml`)])) });
+const SHARED_DEFS = new Set(["text", "texts", "argvs"]);
+const expectedNames = () => Object.keys(JSON.parse(readFileSync(join(ROOT, "rules/schema.json"), "utf8")).$defs).filter((name) => !SHARED_DEFS.has(name));
+
+export const missingRules = (present) => expectedNames().filter((name) => !present.includes(name)).map((name) => `rules/${name}.yaml is missing, so it would not be published`);
+
+export function rulesOf() {
+  const names = ruleNames();
+  const missing = missingRules(names);
+  if (missing.length) throw new Error(missing.join("\n"));
+  return { schema_version: 5, files: Object.fromEntries(names.map((name) => [name, readYaml(`rules/${name}.yaml`)])) };
+}
 
 export function patternProblem(label, pattern) {
   const problems = [];
@@ -27,10 +37,11 @@ export function ruleProblems(name, value) {
   if (!check) return [`rules/${name}.yaml: rules/schema.json describes no such file`];
   if (!check(value)) return check.errors.map((error) => schemaProblem(`rules/${name}.yaml`, error));
   const logs = value.logs;
-  const patterns = logs ? [...logs.frames, ...Object.entries(logs).filter(([key]) => key.endsWith("_pattern")).map(([, pattern]) => pattern)] : [];
+  const patterns = logs ? [...logs.frames, ...logs.position_patterns, ...Object.entries(logs).filter(([key]) => key.endsWith("_pattern")).map(([, pattern]) => pattern)] : (value.generated_files?.markers ?? []);
   return patterns.flatMap((pattern) => patternProblem(`rules/${name}.yaml`, pattern));
 }
 
 export function validateRules({ problems }) {
+  problems.push(...missingRules(ruleNames()));
   for (const name of ruleNames()) problems.push(...ruleProblems(name, readYaml(`rules/${name}.yaml`)));
 }

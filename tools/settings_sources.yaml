@@ -5,6 +5,7 @@ upstream:
 sources:
   - { url: https://raw.githubusercontent.com/Beaglefoot/awk-language-server/master/client/package.json, commit: dcf8345f777094786572ca28037ea215aed7f572, sha256: 94a649751dcccd6b547244df2108703870c4c269142021a4b729e9d400bab5e6 }
   - { url: https://raw.githubusercontent.com/DanielGavin/ols/master/misc/ols.schema.json, commit: fb81bf52f65a214286cfdb48da4180abf99ab7fe, sha256: 5683989409890ecf055f4b282492abfa22029445298f7860e337ba82a744b619 }
+  - { url: https://raw.githubusercontent.com/DetachHead/basedpyright/main/packages/vscode-pyright/package.json, commit: 0ccac34b7e06d896dcfd636a9854629e0ce4fc29, sha256: 95ac4dc5076e7ec4113e2c8f1a704612a661374f6f7a0a85fd290baafb92d2ef }
   - { url: https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/editors/code/package.json, commit: a45442ae19fadbd1e64dd2de6ab1d3cdfbecf9df, sha256: d6ac16e88cf6cfa93bc955873cb69f0d303e0a6b4f5b71cedbefa0c471952faa }
   - { url: https://raw.githubusercontent.com/LuaLS/vscode-lua/master/package.json, commit: fb4c726115d5ecbbc76f9230edb1803a38d24bc4, sha256: 4a7af701a425180dc36c2a27ab2ba2704adc7c20bdc483368efa70faa217329c }
   - { url: https://raw.githubusercontent.com/LuaLS/vscode-lua/master/package.nls.json, commit: fb4c726115d5ecbbc76f9230edb1803a38d24bc4, sha256: ecfabc5aa10a8d99a7b7358b1ba0e1e0811de8ef12542c6d12985afbf99acfbe }
@@ -28,6 +29,7 @@ sources:
   - { url: https://raw.githubusercontent.com/ionide/ionide-vscode-fsharp/main/release/package.json, commit: ae044fd7a6b0d0501cad50a554198f0b4ae74f74, sha256: 7bda0c44fe4914910ee9bbd9b06d754d22ea294ab123a6d6751fb9f3f5660425 }
   - { url: https://raw.githubusercontent.com/joe-re/sql-language-server/release/package.json, commit: dbab8d8273f2580cb493c7d27f29ed39edccf99c, sha256: 46d37df8bd8e4922b7d21e6b1d91e293c03a4f0199b816c66dd491015dadb68d }
   - { url: https://raw.githubusercontent.com/julia-vscode/julia-vscode/master/package.json, commit: 7299259ab716740e6a5b44613e4b76cf71521ec9, sha256: bb27bbd60ee93d469104cff61eb33c85e45f7b41be56187ce31bb01b6736ad07 }
+  - { url: https://raw.githubusercontent.com/microsoft/pyright/master/packages/vscode-pyright/package.json, commit: c952004ff3de3caeebb5d9a46666633f94545551, sha256: 7513dc22dc3d9fef229cf45a77db79eb15f4b4fa2714c6df13ac24355791a666 }
   - { url: https://raw.githubusercontent.com/microsoft/vscode-eslint/main/package.json, commit: 5fa2b9680f219190587eb128fdd292e585f3d849, sha256: 7828be25521992eb27b7ee900de726c1f816cc4285d823d6c52e9dd2724ec6f2 }
   - { url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/css-language-features/package.json, commit: c233c9c5f55ab8ac9e6f15f1b22691e2f4475285, sha256: e43f59340adba81f251fb7311d343d4bd2c8e276c7f64f145a79cc05f258bd3e }
   - { url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/css-language-features/package.nls.json, commit: c233c9c5f55ab8ac9e6f15f1b22691e2f4475285, sha256: 3c9526bf7eb8a8a7daf54d98b571c313b7291740c95e23fddaa57872f3a20d67 }

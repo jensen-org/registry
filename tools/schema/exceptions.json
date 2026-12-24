@@ -15,7 +15,7 @@
       "additionalProperties": false,
       "required": ["kind", "id"],
       "properties": {
-        "kind": { "enum": ["server", "formatter", "linter", "debugger", "package", "interpreter", "language", "toolchain"] },
+        "kind": { "enum": ["server", "formatter", "linter", "debugger", "package", "interpreter", "language", "toolchain", "requirement"] },
         "id": { "type": "string", "minLength": 1 }
       }
     },
@@ -77,6 +77,7 @@
       "additionalProperties": false,
       "minProperties": 1,
       "properties": {
+        "servers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
         "embeds": { "$ref": "filetypes.json#/$defs/embeds" },
         "configuration": { "$ref": "filetypes.json#/$defs/configuration" },
         "features": { "$ref": "filetypes.json#/$defs/features" }
@@ -110,6 +111,10 @@
       },
       "oneOf": [{ "required": ["set"] }, { "required": ["exclude"] }],
       "allOf": [
+        {
+          "if": { "type": "object", "required": ["set"], "properties": { "target": { "type": "object", "properties": { "kind": { "const": "requirement" } } } } },
+          "then": { "type": "object", "properties": { "set": { "$ref": "#/$defs/requirementSet" }, "remove_when": { "type": "object", "required": ["generated_has"] } } }
+        },
         {
           "if": {
             "type": "object",
@@ -206,6 +211,12 @@
           }
         }
       ]
+    },
+    "requirementSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requires"],
+      "properties": { "requires": { "$ref": "packages.json#/$defs/package/properties/requires" } }
     },
     "toolchainSet": {
       "type": "object",

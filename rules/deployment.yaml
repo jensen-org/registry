@@ -1,6 +1,8 @@
 schema_version: 5
 # Hand maintained: file name conventions of Docker, Compose, Helm, Kustomize, Terraform and CI, documented but not published as data.
 deployment:
+  flag_prefixes: ["FEATURE_", "FF_", "FLAG_"]
+  flag_suffixes: ["_ENABLED", "_ENABLE", "_FLAG"]
   service_roots: ["services", "apps", "packages", "crates", "cmd"]
   value_holder_keys: ["env", "envs", "environment", "extraenv", "extra_env", "config", "configmap", "secret", "secrets"]
   connect_words: ["auth", "login", "credential", "kubeconfig", "cluster", "workload_identity"]

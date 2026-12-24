@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, dump, dumpLines, entryFiles, factorShared, pMap, readYaml, sha256 } from "../lib.mjs";
 import { grammarLock } from "../grammars/lock.mjs";
-import { applyExceptions, loadExceptions } from "./exceptions.mjs";
+import { applyExceptions, listServers, loadExceptions } from "./exceptions.mjs";
 import { loadCodeLoading, markTables } from "./codeloading.mjs";
 import { unverifiedInterpreterKeys } from "./interpreters.mjs";
 import { grammarResolver, harmonizer, reachable, resolveAll } from "./harmonize.mjs";
@@ -151,10 +151,13 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
   const released = [...(await buildReleasePackages(upstreams.releases)), ...(await buildNpmPackages(upstreams.npm))];
   for (const pkg of released) if (built.packages.some((entry) => entry.id === pkg.id)) throw new Error(`tools/upstreams.yaml: ${pkg.id} repeats a package of the Mason registry`);
   const ordered = [...built.packages, ...released].sort((a, b) => byText(a.id, b.id));
-  const packages = (await withInstallClass(ordered)).map((pkg) => {
+  const exceptions = loadExceptions();
+  const needs = applyExceptions({ requirement: (await withInstallClass(ordered)).map((pkg) => {
     const requires = requiresOf(pkg, programs);
     return requires ? { ...pkg, requires } : pkg;
-  });
+  }) }, exceptions, ["requirement"]);
+  if (needs.problems.length) throw new Error(needs.problems.join("\n"));
+  const packages = needs.tables.requirement;
   const archives = Object.fromEntries(await pMap(["lspconfig", "conform", "lint", "dap", "nonels"], async (name) => [name, await repoFiles(sources[name].repo, sources[name].sha)]));
 
   const everything = await readHelixSource(sources.helix);
@@ -183,6 +186,7 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
   const movedKeys = new Set(grammarJoin.moves.map(({ key, from }) => `${from}\0${key}`));
   const withoutTaken = (language) => ({ ...language, file_types: (language.file_types ?? []).filter((key) => !movedKeys.has(`${language.id}\0${key}`)), globs: (language.globs ?? []).filter((key) => !movedKeys.has(`${language.id}\0${key}`)) });
   const helix = { ...everything, languages: [...fromHelix, ...grammarJoin.joined.map(({ joined, ...language }) => language)].map(withoutTaken) };
+  listServers(helix.languages, exceptions);
   const resolve = harmonizer(helix.languages);
   const resolveLanguage = harmonizer(helix.languages);
   const linguist = linguistLookup(linguistText);
@@ -216,14 +220,13 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
   });
   const generated = { server: servers, formatter: withConfig(formatterSet.kept), linter: withConfig(linterSet.kept), debugger: debuggerSet.kept };
 
-  const exceptions = loadExceptions();
   const first = applyExceptions({ ...generated, interpreter: [], toolchain: toolchainBases(entryFiles("clients").map((path) => readYaml(path))) }, exceptions, ["server", "formatter", "linter", "debugger", "package", "interpreter", "toolchain"]);
-  const provenance = { server: {}, formatter: {}, linter: {}, debugger: {}, interpreter: {}, toolchain: {}, filetype: {} };
+  const provenance = { server: {}, formatter: {}, linter: {}, debugger: {}, interpreter: {}, toolchain: {}, filetype: {}, package: {} };
   const note = (kind, id, field, source) => {
     provenance[kind][id] = { ...provenance[kind][id], [field]: source };
   };
   for (const kind of ["formatter", "linter"]) for (const entry of generated[kind]) if (entry.config) note(kind, entry.id, "config", "schemastore");
-  for (const { table, id, field, source } of first.notes) note(table, id, field, source);
+  for (const { table, id, field, source } of [...needs.notes, ...first.notes]) note(table, id, field, source);
   const { interpreter: interpreters, toolchain: toolchains, ...applied } = first.tables;
   const programming = programmingExtensions(linguistText);
   const marked = markTables({ formatter: applied.formatter, linter: applied.linter, debugger: applied.debugger, server: applied.server }, { rules: loadCodeLoading(), programming });
@@ -425,7 +428,7 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
   const upstream = (pin) => ({ schema_version: SCHEMA_VERSION, upstream: pin });
   const files = new Map([
     ["tools/packages.yaml", dump({ ...upstream({ repo: mason.repo, tag: mason.tag, sha256: mason.sha256 }), packages })],
-    ["tools/servers.yaml", dump(factorShared({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), interpreters: interpreters.map((entry) => (entry.marker ? { ...entry, requires_trust: true } : entry)).sort((a, b) => byText(a.id, b.id)), servers: merged.server.map((entry) => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "filetypes"))) }, "servers", ["root"]))],
+    ["tools/servers.yaml", dump(factorShared({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), interpreters: interpreters.map((entry) => (entry.marker ? { ...entry, requires_trust: true } : entry)).sort((a, b) => byText(a.id, b.id)), servers: merged.server.map((entry) => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "filetypes"))) }, "servers", ["root", "interpreter"]))],
     ["tools/formatters.yaml", dump(factorShared({ ...upstream(sources.conform), formatters: merged.formatter }, "formatters", ["args"]))],
     ["tools/linters.yaml", dump({ ...upstream(sources.lint), linters: merged.linter })],
     ["tools/debuggers.yaml", dump({ ...upstream(sources.dap), debuggers: merged.debugger })],

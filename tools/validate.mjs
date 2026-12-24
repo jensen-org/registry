@@ -229,7 +229,7 @@ export function validateOffline({ problems }) {
   problems.push(...codeLoadingProblems(data, loadCodeLoading()), ...interpreterTrustProblems(data.interpreters));
   validateClients({ problems, packages: data.packages, interpreters: data.interpreters });
   const exceptions = loadExceptions();
-  const tables = { server: data.servers, formatter: data.formatters, linter: data.linters, debugger: data.debuggers, interpreter: data.interpreters, toolchain: data.toolchains, language: data.filetypes };
+  const tables = { server: data.servers, formatter: data.formatters, linter: data.linters, debugger: data.debuggers, interpreter: data.interpreters, toolchain: data.toolchains, language: data.filetypes, requirement: data.packages };
   problems.push(...exceptionProblems(exceptions, { tables, provenance: readYaml("tools/provenance.yaml").entries }));
   return { data, exceptions, codeLoading: loadCodeLoading() };
 }

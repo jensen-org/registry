@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applyExceptions, exceptionProblems } from "./exceptions.mjs";
+import { listServers, applyExceptions, exceptionProblems } from "./exceptions.mjs";
 
 const entry = (over) => ({ id: "x-config", target: { kind: "linter", id: "x" }, set: { config: ["x.toml"] }, fact: "f", reason: "r", consumer: "a/b.rs", upstream_to_ask: "https://example.test", remove_when: { generated_has: "config" }, ...over });
 const file = (...entries) => ({ entries });
@@ -69,4 +69,16 @@ test("a quoted fact replaces a configuration field the grammar only declared not
   assert.deepEqual(out.tables.language[0].configuration.comments, { lineComment: "#" });
   const stated = entry({ target: { kind: "language", id: "l" }, set: { configuration: { brackets: [["[", "]"]] } }, remove_when: { generated_has: "configuration" } });
   assert.equal(applyExceptions(input, file(stated), ["language"]).problems.length, 1);
+});
+
+test("a language can list more Helix servers and a package can need one more runtime, and both fail once upstream states it", () => {
+  const servers = entry({ target: { kind: "language", id: "py" }, set: { servers: ["b"] } });
+  const languages = [{ id: "py", servers: [{ id: "a" }] }];
+  listServers(languages, file(servers));
+  assert.deepEqual(languages[0].servers, [{ id: "a" }, { id: "b" }]);
+  assert.throws(() => listServers(languages, file(servers)), /upstream now lists/);
+  const needs = file(entry({ target: { kind: "requirement", id: "p" }, set: { requires: [{ runtime: "go", programs: ["go"], phase: "run" }] } }));
+  const added = applyExceptions({ requirement: [{ id: "p", requires: [{ runtime: "go", programs: ["go"], phase: "install" }] }] }, needs, ["requirement"]);
+  assert.deepEqual(added.tables.requirement[0].requires.map((need) => need.phase), ["install", "run"]);
+  assert.equal(applyExceptions(added.tables, needs, ["requirement"]).problems.length, 1);
 });

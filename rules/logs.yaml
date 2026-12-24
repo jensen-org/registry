@@ -1,6 +1,8 @@
 schema_version: 5
 # Hand maintained: the stack trace formats of each runtime (Rust regex) and severity words.
 logs:
+  gutter_prefixes: ["-->", "=", "|", "note:", "help:"]
+  position_patterns: ["-->\\s+\\S*?:(?P<line>\\d+):(?P<column>\\d+)", "^\\s*\\S.*?:(?P<line>\\d+):(?P<column>\\d+)(?::|\\s|$)", "\\((?P<line>\\d+):(?P<column>\\d+)\\)\\s*$", "(?i)line\\s+(?P<line>\\d+)(?:,\\s*column\\s+(?P<column>\\d+))?"]
   frames:
     - 'File "(?P<file>[^"]+)", line (?P<line>\d{1,9})(?:, in (?P<function>\S+))?'
     - 'at (?P<function>[\w$.<>:\-]+) \((?P<file>[^():]+):(?P<line>\d{1,9}):\d+\)'
