@@ -132,20 +132,21 @@
     "forgeCommands": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["program", "request", "release", "repository_flags", "valued_flags", "api", "quick_actions"],
+      "required": ["program", "request", "release", "repository_flags", "api", "quick_actions"],
       "properties": {
         "program": {"type": "string", "minLength": 1, "maxLength": 80},
         "request": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["noun", "open", "edit", "merge", "base_flags", "head_flags"],
+          "required": ["noun", "open", "edit", "merge", "base_flags", "head_flags", "edit_valued_flags", "merge_valued_flags"],
           "properties": {
             "noun": {"type": "string", "minLength": 1, "maxLength": 80},
             "open": {"$ref": "#/$defs/words"},
             "edit": {"$ref": "#/$defs/words"},
             "merge": {"$ref": "#/$defs/words"},
             "base_flags": {"$ref": "#/$defs/words"},
-            "head_flags": {"$ref": "#/$defs/words"}
+            "head_flags": {"$ref": "#/$defs/words"},
+            "edit_valued_flags": {"$ref": "#/$defs/words"}, "merge_valued_flags": {"$ref": "#/$defs/words"}
           }
         },
         "release": {
@@ -155,7 +156,6 @@
           "properties": {"noun": {"type": "string", "minLength": 1, "maxLength": 80}, "change": {"$ref": "#/$defs/words"}}
         },
         "repository_flags": {"$ref": "#/$defs/words"},
-        "valued_flags": {"$ref": "#/$defs/words"},
         "api": {
           "type": "object",
           "additionalProperties": false,

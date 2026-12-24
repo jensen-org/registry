@@ -93,11 +93,12 @@ commands:
     merge: [merge, accept]
     base_flags: [--target-branch, -b]
     head_flags: [--source-branch, -s]
+    edit_valued_flags: [-R, --repo, --hostname, -b, --target-branch, -a, --assignee, --attach, -d, --description, --description-file, -l, --label, --merge-after, -m, --milestone, --re-request-review, --reviewer, --state, -t, --title, -u, --unlabel]
+    merge_valued_flags: [-R, --repo, --hostname, -m, --message, --sha, --squash-message]
   release:
     noun: release
     change: [create, new, upload, delete]
   repository_flags: [--repo, -R]
-  valued_flags: [-R, --repo, --hostname, -b, --target-branch, -s, --source-branch, -t, --title, -d, --description, -m, --message, --sha, -a, --assignee, -l, --label, -u, --unlabel, --milestone, --reviewer, --squash-message, --description-file, --merge-after, --re-request-review, --state, --attach]
   api:
     noun: api
     graphql: graphql

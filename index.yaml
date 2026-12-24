@@ -1424,6 +1424,42 @@ integrations:
         head_flags:
           - --head
           - -H
+        edit_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -B
+          - --base
+          - -b
+          - --body
+          - -F
+          - --body-file
+          - -t
+          - --title
+          - -m
+          - --milestone
+          - --add-assignee
+          - --add-label
+          - --add-project
+          - --add-reviewer
+          - --attach
+          - --remove-assignee
+          - --remove-label
+          - --remove-project
+          - --remove-reviewer
+        merge_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -A
+          - --author-email
+          - -b
+          - --body
+          - -F
+          - --body-file
+          - --match-head-commit
+          - -t
+          - --subject
       release:
         noun: release
         change:
@@ -1436,36 +1472,6 @@ integrations:
       repository_flags:
         - --repo
         - -R
-      valued_flags:
-        - -R
-        - --repo
-        - --hostname
-        - -B
-        - --base
-        - -H
-        - --head
-        - -b
-        - --body
-        - -F
-        - --body-file
-        - -t
-        - --title
-        - --subject
-        - -A
-        - --author-email
-        - --match-head-commit
-        - -a
-        - -m
-        - --milestone
-        - --add-assignee
-        - --add-label
-        - --add-project
-        - --add-reviewer
-        - --attach
-        - --remove-assignee
-        - --remove-label
-        - --remove-project
-        - --remove-reviewer
       api:
         noun: api
         graphql: graphql
@@ -1640,6 +1646,38 @@ integrations:
         head_flags:
           - --source-branch
           - -s
+        edit_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -b
+          - --target-branch
+          - -a
+          - --assignee
+          - --attach
+          - -d
+          - --description
+          - --description-file
+          - -l
+          - --label
+          - --merge-after
+          - -m
+          - --milestone
+          - --re-request-review
+          - --reviewer
+          - --state
+          - -t
+          - --title
+          - -u
+          - --unlabel
+        merge_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -m
+          - --message
+          - --sha
+          - --squash-message
       release:
         noun: release
         change:
@@ -1650,35 +1688,6 @@ integrations:
       repository_flags:
         - --repo
         - -R
-      valued_flags:
-        - -R
-        - --repo
-        - --hostname
-        - -b
-        - --target-branch
-        - -s
-        - --source-branch
-        - -t
-        - --title
-        - -d
-        - --description
-        - -m
-        - --message
-        - --sha
-        - -a
-        - --assignee
-        - -l
-        - --label
-        - -u
-        - --unlabel
-        - --milestone
-        - --reviewer
-        - --squash-message
-        - --description-file
-        - --merge-after
-        - --re-request-review
-        - --state
-        - --attach
       api:
         noun: api
         graphql: graphql
