@@ -55,9 +55,10 @@ function patternOf(root, shape) {
       const quoted = before && after && QUOTES.test(before) && QUOTES.test(after);
       const regex = (text) => escaped(text).replace(DEFAULT, "(?<default>.*?)");
       const wrapped = quoted ? [QUOTED, QUOTED] : [regex(before), regex(after)];
-      const full = (name) => literal(`^${wrapped[0]}${name}${wrapped[1]}$`.replace("(?<default>", "(?P<default>"));
-      predicates.push(`(#match? @config.key ${literal(`^${wrapped[0]}${shape}${wrapped[1]}$`.replace("(?<default>", "(?:"))})`);
-      if (!quoted && (before || after)) predicates.push(`(#set! config.pattern ${full(`(?P<key>${shape})`)})`);
+      const [open, close] = [quoted || !before ? "^" : "", quoted || !after ? "$" : ""];
+      const anchored = (name) => `${open}${wrapped[0]}${name}${wrapped[1]}${close}`;
+      predicates.push(`(#match? @config.key ${literal(anchored(shape).replace("(?<default>", "(?:"))})`);
+      if (!quoted && (before || after)) predicates.push(`(#set! config.pattern ${literal(anchored(`(?P<key>${shape})`).replace("(?<default>", "(?P<default>"))})`);
       return `(${node.type}) @config.key`;
     }
     if (node.text === ANY) return "(_)";
@@ -80,7 +81,8 @@ function patternOf(root, shape) {
     return `(${[whole ? node.type : "_", whole ? "." : "", children.join(" . "), whole && !open ? "." : ""].filter(Boolean).join(" ")})`;
   };
   const body = write(root.node);
-  return `(${body} @config.read\n  ${predicates.join("\n  ")})`;
+  const own = root.node.children.every((child) => child.endIndex > root.start && child.startIndex < root.end);
+  return `(${body}${own ? " @config.read" : ""}\n  ${predicates.join("\n  ")})`;
 }
 
 function parsed(parser, sample, snippet) {
@@ -126,8 +128,11 @@ export function derivedQuery({ sample, language, local = "" }) {
   const text = `${[local.trimEnd(), ...patterns].filter(Boolean).join("\n")}\n`;
   const query = new Query(language, text);
   for (const snippet of sample.reads) {
+    const code = parsed(parser, sample, filled(snippet, "OTHER_NAME", "other"));
+    const early = query.captures(code.tree).find((capture) => capture.name === "config.read" && capture.node.startIndex < code.start && capture.node.text.trimStart().length === capture.node.text.length);
+    if (early) throw new Error(`${literal(snippet)} reports its line from ${literal(early.node.text)}, which starts before the read`);
     const expected = snippet.includes("DEFAULT") ? "OTHER_NAME*" : "OTHER_NAME";
-    const read = keysRead(query, parsed(parser, sample, filled(snippet, "OTHER_NAME", "other")).tree);
+    const read = keysRead(query, code.tree);
     if (read.join() !== expected) throw new Error(`${literal(snippet)} reads [${read}] and not ${expected}`);
     const wrong = misspelled(snippet);
     const [head, tail = ""] = (sample.wrap ?? SLOT).split(SLOT);

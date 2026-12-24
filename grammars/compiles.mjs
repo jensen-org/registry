@@ -18,6 +18,7 @@ const NATIVE_REGEX = /^Invalid regular expression/;
 
 export const isGrammarMismatch = (error) => error !== null && !NATIVE_REGEX.test(error);
 
+// V8 runs out of memory optimising the lexers of some grammar wasms.
 setFlagsFromString("--wasm-tiering-budget=2000000000");
 
 let loading = Promise.resolve();

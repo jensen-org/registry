@@ -1,7 +1,7 @@
 schema_version: 5
 grammars:
   ada: { doc: "https://en.wikibooks.org/wiki/Ada_Programming/Libraries/Ada.Environment_Variables", wrap: "procedure P is X : String := §; begin null; end P;", reads: [ 'Ada.Environment_Variables.Value("KEY")', 'Ada.Environment_Variables.Value("KEY", "DEFAULT")' ] }
-  amber: { doc: "https://raw.githubusercontent.com/amber-lang/amber/master/src/std/env.ab", wrap: "let x = §", reads: [ 'env_var_get("KEY")' ] }
+  amber: { doc: "https://raw.githubusercontent.com/amber-lang/amber/master/src/std/env.ab", wrap: "let x = §", reads: [ 'env_var_load("KEY")' ] }
   applescript: { doc: "https://developer.apple.com/library/archive/documentation/AppleScript/Conceptual/AppleScriptLangGuide/reference/ASLR_cmds.html", wrap: "set x to §\n", reads: [ 'system attribute "KEY"' ] }
   awk: { doc: "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/awk.html", wrap: "BEGIN { x = § }", reads: [ 'ENVIRON["KEY"]' ] }
   ballerina: { doc: "https://central.ballerina.io/ballerina/os/latest", wrap: "function f() { string x = §; }", reads: [ 'os:getEnv("KEY")' ] }
@@ -9,7 +9,6 @@ grammars:
   bash: { doc: "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html", wrap: "echo §", key: "[A-Z_][A-Z0-9_]*", reads: [ '${KEY:-DEFAULT}', '${KEY-DEFAULT}' ] }
   zsh: { like: bash }
   freebasic: { doc: "https://www.freebasic.net/wiki/KeyPgEnviron", wrap: "x = §\n", reads: [ 'Environ("KEY")' ] }
-  batch: { doc: "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set_1", wrap: "echo §\n", reads: [ '%KEY%' ] }
   bicep: { doc: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-functions-parameters-file", wrap: "var x = §\n", reads: [ "readEnvironmentVariable('KEY')", "readEnvironmentVariable('KEY', 'DEFAULT')" ] }
   c: { doc: "https://man7.org/linux/man-pages/man3/getenv.3.html", wrap: "void f() { x = §; }", reads: [ 'getenv("KEY")', 'secure_getenv("KEY")' ] }
   cpp: { doc: "https://en.cppreference.com/w/cpp/utility/program/getenv", wrap: "void f() { x = §; }", reads: [ 'getenv("KEY")', 'std::getenv("KEY")', 'secure_getenv("KEY")' ] }
@@ -46,7 +45,7 @@ grammars:
   haxe: { doc: "https://api.haxe.org/Sys.html", wrap: "class A { static function f() { var x = §; } }", reads: [ 'Sys.getEnv("KEY")' ] }
   hcl: { doc: "https://developer.hashicorp.com/packer/docs/templates/hcl_templates/functions/contextual/env", wrap: "x = §\n", reads: [ 'env("KEY")', 'get_env("KEY")', 'get_env("KEY", "DEFAULT")' ] }
   terraform: { doc: "https://terragrunt.gruntwork.io/docs/reference/hcl/functions/", wrap: "x = §\n", reads: [ 'get_env("KEY")', 'get_env("KEY", "DEFAULT")' ] }
-  hocon: { doc: "https://github.com/lightbend/config/blob/main/HOCON.md", wrap: "a = §\n", reads: [ '${KEY}', '${?KEY}' ] }
+  hocon: { doc: "https://github.com/lightbend/config/blob/main/HOCON.md", wrap: "a = §\n", key: "[A-Z_][A-Z0-9_]*", reads: [ '${KEY}', '${?KEY}' ] }
   idris: { doc: "https://raw.githubusercontent.com/idris-lang/Idris2/main/libs/base/System.idr", wrap: "f = §\n", reads: [ 'getEnv "KEY"' ] }
   janet: { doc: "https://janet-lang.org/api/os.html", reads: [ '(os/getenv "KEY")', '(os/getenv "KEY" "DEFAULT")' ] }
   janet_simple: { like: janet }
@@ -72,9 +71,9 @@ grammars:
   perl: { doc: "https://perldoc.perl.org/perlvar", wrap: "my $x = §;", reads: [ '$ENV{KEY}', '$ENV{"KEY"}', "$ENV{'KEY'}", '$ENV{KEY} || "DEFAULT"', '$ENV{KEY} // "DEFAULT"' ] }
   picat: { doc: "http://picat-lang.org/download/picat_guide_html/picat_guide.html", wrap: "main => X = §.\n", reads: [ 'getenv("KEY")' ] }
   pkl: { doc: "https://pkl-lang.org/main/current/language-reference/index.html", wrap: "x = §\n", reads: [ 'read("env:KEY")', 'read?("env:KEY") ?? "DEFAULT"' ] }
-  powershell: { doc: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables", wrap: "$x = §", reads: [ '$env:KEY', '[Environment]::GetEnvironmentVariable("KEY")' ] }
+  powershell: { doc: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables", wrap: "$x = §", reads: [ '$env:KEY', '[Environment]::GetEnvironmentVariable("KEY")', '[System.Environment]::GetEnvironmentVariable("KEY")', "[Environment]::GetEnvironmentVariable('KEY')", "[System.Environment]::GetEnvironmentVariable('KEY')" ] }
   prisma: { doc: "https://www.prisma.io/docs/orm/reference/prisma-schema-reference", wrap: "datasource db {\n url = §\n}\n", reads: [ 'env("KEY")' ] }
-  prolog: { doc: "https://www.swi-prolog.org/pldoc/man?predicate=getenv/2", wrap: "a :- §.\n", reads: [ "getenv('KEY', ANY)" ] }
+  prolog: { doc: "https://www.swi-prolog.org/pldoc/man?predicate=getenv/2", wrap: "a :- §.\n", reads: [ "getenv('KEY', ANY)", 'getenv("KEY", ANY)' ] }
   r: { doc: "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Sys.getenv.html", wrap: "x <- §", reads: [ 'Sys.getenv("KEY")', 'Sys.getenv("KEY", "DEFAULT")', 'Sys.getenv("KEY", unset = "DEFAULT")' ] }
   racket: { doc: "https://docs.racket-lang.org/reference/envvars.html", reads: [ '(getenv "KEY")' ] }
   rasi: { doc: "https://davatorium.github.io/rofi/current/rofi-theme.5/", wrap: "* { a: §; }", reads: [ '${KEY}', 'env(KEY, DEFAULT)' ] }
@@ -89,7 +88,7 @@ grammars:
   squirrel: { doc: "http://squirrel-lang.org/squirreldoc/stdlib/stdsystemlib.html", wrap: "local x = §;", reads: [ 'getenv("KEY")' ] }
   ssh_config: { doc: "https://man.openbsd.org/ssh_config.5", wrap: "Host a\n  IdentityFile §\n", reads: [ '${KEY}' ] }
   ssh_client_config: { like: ssh_config }
-  starlark: { doc: "https://bazel.build/rules/lib/builtins/repository_ctx", wrap: "x = §", reads: [ 'ctx.getenv("KEY")', 'ctx.getenv("KEY", "DEFAULT")', 'ctx.os.environ.get("KEY")', 'ctx.os.environ.get("KEY", "DEFAULT")', 'ctx.os.environ["KEY"]', 'os.getenv("KEY")' ] }
+  starlark: { doc: "https://bazel.build/rules/lib/builtins/repository_ctx", wrap: "x = §", reads: [ 'ctx.getenv("KEY")', 'ctx.getenv("KEY", "DEFAULT")', 'ctx.os.environ.get("KEY")', 'ctx.os.environ.get("KEY", "DEFAULT")', 'ctx.os.environ["KEY"]', 'os.getenv("KEY")', 'repository_ctx.getenv("KEY")', 'repository_ctx.os.environ.get("KEY")', 'repository_ctx.os.environ["KEY"]', 'module_ctx.getenv("KEY")', 'module_ctx.os.environ.get("KEY")' ] }
   systemtap: { doc: "https://sourceware.org/systemtap/tapsets/API-env-var.html", wrap: "probe begin { x = § }", reads: [ 'env_var("KEY")' ] }
   t32: { doc: "https://repo.lauterbach.com/reference_card_web.pdf", wrap: "&x=§\n", reads: [ 'OS.ENV(KEY)' ] }
   tera: { doc: "https://docs.rs/crate/tera/1.5.0/source/src/builtins/functions.rs", wrap: "{{ § }}", reads: [ 'get_env(name="KEY")', 'get_env(name="KEY", default="DEFAULT")' ] }
@@ -105,7 +104,7 @@ grammars:
   wing: { doc: "https://www.winglang.io/docs/api/standard-library/util/api-reference", wrap: "let x = §;", reads: [ 'util.env("KEY")', 'util.tryEnv("KEY")', 'util.tryEnv("KEY") ?? "DEFAULT"' ] }
   wolfram: { doc: "https://reference.wolfram.com/language/ref/Environment.html", wrap: "x = §", reads: [ 'Environment["KEY"]' ] }
   zig: { doc: "https://raw.githubusercontent.com/ziglang/zig/0.15.1/lib/std/process.zig", wrap: "fn f() void { const x = §; }", reads: [ 'std.posix.getenv("KEY")', 'std.posix.getenv("KEY") orelse "DEFAULT"', 'std.process.getEnvVarOwned(ANY, "KEY")' ] }
-  php_only: { doc: "https://www.php.net/manual/en/function.getenv.php", wrap: "§;", reads: [ 'getenv("KEY")', "getenv('KEY')", "$_ENV['KEY']", "$_SERVER['KEY']", "$_ENV['KEY'] ?? 'DEFAULT'", "getenv('KEY') ?: 'DEFAULT'" ] }
+  php_only: { doc: "https://www.php.net/manual/en/function.getenv.php", wrap: "§;", reads: [ 'getenv("KEY")', "getenv('KEY')", "$_ENV['KEY']", "$_SERVER['KEY']", "$_ENV['KEY'] ?? 'DEFAULT'", "getenv('KEY') ?: 'DEFAULT'", '$_ENV["KEY"]', '$_SERVER["KEY"]', '$_ENV["KEY"] ?? "DEFAULT"' ] }
   puppet: { doc: "https://raw.githubusercontent.com/puppetlabs/puppet/main/lib/puppet/functions/lookup.rb", wrap: "$x = §", reads: [ "lookup('KEY')", "lookup('KEY', ANY, ANY, 'DEFAULT')" ] }
   agda: { doc: "https://hackage.haskell.org/package/base/docs/System-Environment.html", wrap: "f = §\n", reads: [ 'getEnv "KEY"' ] }
   java: { doc: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html", wrap: "class C { String a = §; }", reads: [ 'getenv("KEY")' ] }
@@ -118,7 +117,6 @@ grammars:
   abl: { doc: "https://docs.progress.com/bundle/abl-reference/page/OS-GETENV-function.html", wrap: "x = §.", reads: [ 'OS-GETENV("KEY")' ] }
   gotmpl: { doc: "https://masterminds.github.io/sprig/os.html", wrap: "{{ § }}", reads: [ 'env "KEY"' ] }
   kitty: { doc: "https://sw.kovidgoyal.net/kitty/conf/", wrap: "font_family §\n", reads: [ '${KEY}' ] }
-  dotenv: { doc: "https://github.com/motdotla/dotenv-expand", wrap: "A=§\n", reads: [ '${KEY}' ] }
   requirements: { doc: "https://pip.pypa.io/en/stable/reference/requirements-file-format/", wrap: "-f §\n", reads: [ '${KEY}' ] }
   yuck: { doc: "https://elkowar.github.io/eww/expression_language.html", wrap: "(defvar x §)", reads: [ '{get_env("KEY")}' ] }
   gap: { doc: "https://raw.githubusercontent.com/gap-system/gap/master/lib/system.g", wrap: "x := §;", reads: [ 'GAPInfo.SystemEnvironment.KEY' ] }
@@ -130,7 +128,6 @@ grammars:
   gpr: { doc: "https://docs.adacore.com/gprbuild-docs/html/gprbuild_ug/gnat_project_manager.html", wrap: "project P is\n X := §;\nend P;", reads: [ 'external ("KEY")', 'external ("KEY", "DEFAULT")' ] }
   tql: { doc: "https://docs.tenzir.com/reference/functions/env", wrap: "x = §", reads: [ 'env("KEY")' ] }
   werk: { doc: "https://simonask.github.io/werk/language/expressions.html", wrap: "let x = §\n", reads: [ 'env "KEY"' ] }
-  kconfig: { doc: "https://docs.kernel.org/kbuild/kconfig-macro-language.html", wrap: "config A\n default \"§\"\n", reads: [ '$(KEY)' ] }
   bitbake: { doc: "https://docs.yoctoproject.org/bitbake/bitbake-user-manual/bitbake-user-manual-metadata.html", wrap: "python () {\n x = §\n}\n", reads: [ 'd.getVar("KEY")', 'os.environ.get("KEY")' ] }
   caddy: { doc: "https://caddyserver.com/docs/caddyfile/concepts", wrap: "a.com {\n root * §\n}\n", reads: [ '{$KEY}' ] }
   kotlin: { doc: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html", wrap: "val x = §", reads: [ 'System.getenv("KEY")', 'getenv("KEY")', 'System.getenv("KEY") ?: "DEFAULT"' ] }
@@ -139,27 +136,31 @@ grammars:
   xquery: { doc: "https://www.w3.org/TR/xpath-functions-31/", reads: [ 'fn:environment-variable("KEY")', 'environment-variable("KEY")' ] }
   nasm: { doc: "https://www.nasm.us/xdoc/2.16.03/html/nasmdoc4.html", wrap: "x db §\n", reads: [ '%!KEY' ] }
   doxyfile: { doc: "https://www.doxygen.nl/manual/config.html", wrap: "INPUT = §\n", reads: [ '$(KEY)' ] }
+  alloy: { doc: "https://grafana.com/docs/alloy/latest/reference/stdlib/sys/", wrap: "a \"b\" {\n c = §\n}\n", reads: [ 'sys.env("KEY")', 'env("KEY")' ] }
+  koka: { doc: "https://koka-lang.github.io/koka/doc/std_os_env.html", wrap: "fun f()\n  val x = §\n", reads: [ 'get-env-value("KEY")' ] }
+  forth: { doc: "https://www.complang.tuwien.ac.at/forth/gforth/Docs-html/Passing-Commands-to-the-OS.html", wrap: ": f § ;\n", reads: [ 's" KEY" getenv' ] }
 none:
-  "data or settings format, any interpolation belongs to the program that reads the file": [ beancount, bibtex, cedarschema, chatito, cooklang, cpon, cst, csv, dbml, debian, desktop, diff, disassembly, dunstrc, editorconfig, eds, git_config, gitattributes, gitignore, godot_resource, gomod, gosum, gowork, hjson, hosts, ini, json, json5, kdl, klog, ldif, ledger, log, lpf, mail, objdump, passwd, pem, pgn, po, poe_filter, properties, psv, pymanifest, readline, robots_txt, ron, rtf, sgf, shellcheckrc, strace, test, textproto, todotxt, toml, tsv, turtle, usd, xcompose, xit, xml, xresources, yaml, yang, ziggy, ziggy_schema ]
-  "markup, style or diagram language with no expression that reads the environment": [ asciidoc, css, d2, dot, gemini, gherkin, latex, less, markdown, markdown_inline, mermaid, norg_meta, rst, scss, strictdoc, styled, superhtml, vimdoc, wikitext, xwiki ]
+  "data or settings format, any interpolation belongs to the program that reads the file": [ sflog, styx, udev, xtc, beancount, bibtex, cedarschema, chatito, cooklang, cpon, cst, csv, dbml, debian, desktop, diff, disassembly, dunstrc, editorconfig, eds, git_config, gitattributes, gitignore, godot_resource, gomod, gosum, gowork, hjson, hosts, ini, json, json5, kdl, klog, ldif, ledger, log, lpf, mail, objdump, passwd, pem, pgn, po, poe_filter, properties, psv, pymanifest, readline, robots_txt, ron, rtf, sgf, shellcheckrc, strace, test, textproto, todotxt, toml, tsv, turtle, usd, xcompose, xit, xml, xresources, yaml, yang, ziggy, ziggy_schema ]
+  "markup, style or diagram language with no expression that reads the environment": [ blueprint, slint, fluent, sysml, asciidoc, css, d2, dot, gemini, gherkin, latex, less, markdown, markdown_inline, mermaid, norg_meta, rst, scss, strictdoc, styled, superhtml, vimdoc, wikitext, xwiki ]
   "template language that sees only the values its host program passes in": [ markdoc, angular, glimmer, helm, htmldjango, jinja2, liquid, twig, wxml ]
   "comment or documentation syntax": [ comment, doxygen, edoc, javadoc, jsdoc, luadoc, phpdoc, pod ]
   "pattern or format string syntax": [ go-format-string, lua-format-string, luap, nim_format_string, printf, regex, rust-format-args ]
-  "schema, interface or grammar declarations with no runtime expressions": [ abnf, adl, authzed, avro, capnp, cedar, concerto, dtd, ebnf, esdl, facility, fga, fidl, flatbuffers, fsharp_signature, graphql, ocaml_interface, ohm, pest, proto, qmldir, rbs, smithy, spicedb, sproto, thrift, typespec, ungrammar, varlink, wit ]
-  "shader, hardware, assembly or intermediate language with no environment access": [ asm, devicetree, firrtl, gas, gcode, gdshader, glsl, hdl, hlsl, ld, linkerscript, llvm, llvm-mir, m68k, mlir, netlinx, nqc, opencl, pioasm, ptx, slang, tablegen, uxntal, wast, wat, wesl, wgsl, wgsl_bevy, ]
-  "sandboxed or total language that cannot read the environment by design": [ aiken, cairo, cel, circom, clarity, elm, elsa, func, leo, move, nickel, ralph, solidity, sway, tact, tolk, yul ]
+  "schema, interface or grammar declarations with no runtime expressions": [ fsh, goctl, haskell_persistent, idl, abnf, adl, authzed, avro, capnp, cedar, concerto, dtd, ebnf, esdl, facility, fga, fidl, flatbuffers, fsharp_signature, graphql, ocaml_interface, ohm, pest, proto, qmldir, rbs, smithy, spicedb, sproto, thrift, typespec, ungrammar, varlink, wit ]
+  "shader, hardware, assembly or intermediate language with no environment access": [ spade, smali, asm, devicetree, firrtl, gas, gcode, gdshader, glsl, hdl, hlsl, ld, linkerscript, llvm, llvm-mir, m68k, mlir, netlinx, nqc, opencl, pioasm, ptx, slang, tablegen, uxntal, wast, wat, wesl, wgsl, wgsl_bevy, ]
+  "sandboxed or total language that cannot read the environment by design": [ wdl, stan, yara, openscad, aiken, cairo, cel, circom, clarity, elm, elsa, func, leo, move, nickel, ralph, solidity, sway, tact, tolk, yul ]
   "query language with no environment access": [ cypher, groq, jjrevset, kusto, postgres, promql, prql, ql, query, soql, sosl, souffle, sparql, sql, sql_bigquery, tsql ]
   "proof, model or logic language with no environment access": [ metamath, promela, proverif, quint ]
   "version control buffer or signature block": [ git_rebase, gpg, jjdescription, jjtemplate ]
   "platform language without an environment variable API": [ actionscript, al, apex, brightscript, meson, runescript ]
 embedded:
   "code is read only where the host declares embeds and publishes an injections query, so the embedded language's config query applies": [ svelte ]
-  "the embedded code is opaque text to this grammar, reading it needs an injections query here and embeds in the filetype": [ astro, blade, cylc, earthfile, eex, embedded-perl, embedded_template, haml, haskell-literate, heex, html, iex, lalrpop, menhir, nearley, ninja, ocamllex, pug, re2c, rifleconf, rshtml, slim, surface, sxhkdrc, vento ]
+  "the embedded code is opaque text to this grammar, reading it needs an injections query here and embeds in the filetype": [ gaptst, astro, blade, cylc, earthfile, eex, embedded-perl, embedded_template, haml, haskell-literate, heex, html, iex, lalrpop, menhir, nearley, ninja, ocamllex, pug, re2c, rifleconf, rshtml, slim, surface, sxhkdrc, vento ]
 pending:
-  "an uppercase shell variable cannot be told apart from an environment variable": [ fish ]
+  "searched on the web, no documented way for the language to read the environment was found": [ bass, bsl, drools, enforce, ispc, jai, kos, magik, p, penrose, slisp, tiger, vhs ]
+  "the documented tracing language lists no builtin that reads the environment": [ bpftrace ]
+  "a shell, batch or macro variable cannot be told apart from an environment variable": [ batch, dotenv, kconfig, fish ]
   "the environment is read by a preprocessor embedded in the file, which this grammar leaves unparsed": [ systemrdl ]
   "the grammar publishes no injections query, so Jensen cannot read the code inside it": [ vue ]
   "the published parser does not parse the read into nodes a query can match": [ x86asm, rnoweb, basic, caddyfile, cfml, cobol, http, plantuml, rego, sas ]
-  "the environment comes from a library, host binding or engine outside the language": [ fusion, bp, cue, gren, gstlaunch, hoon, motoko, ponylang, qmljs, rescript, scfg, snl, sourcepawn, systemverilog, task, tlaplus, typoscript, verilog, wren ]
-  "a read cannot be told apart from the language's own variables": [ foam, ghostty, hyprlang, make, nginx ]
-  "not researched, no official documentation was read for a way to read the environment": [ forth, pony, alloy, bass, blueprint, bpftrace, bsl, drools, enforce, fluent, fsh, gaptst, goctl, haskell_persistent, hurl, idl, ispc, jai, koka, kos, magik, openscad, p, penrose, sflog, slint, slisp, smali, spade, stan, styx, sysml, tiger, udev, vhs, wdl, xtc, yara ]
+  "the environment comes from a library, host binding or engine outside the language": [ pony, fusion, bp, cue, gren, gstlaunch, hoon, motoko, ponylang, qmljs, rescript, scfg, snl, sourcepawn, systemverilog, task, tlaplus, typoscript, verilog, wren ]
+  "a read cannot be told apart from the language's own variables": [ hurl, foam, ghostty, hyprlang, make, nginx ]
