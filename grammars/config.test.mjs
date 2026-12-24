@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { test } from "node:test";
 import { Language, Parser, Query } from "web-tree-sitter";
-import { ROOT } from "../lib.mjs";
+import { ROOT, readYaml } from "../lib.mjs";
+import { derivedQuery, keysRead, localFile, readConfig, sampleOf } from "./config.mjs";
 
 const resolve = createRequire(import.meta.url).resolve;
 const WASM = {
@@ -111,4 +112,25 @@ test("each config query reads the keys and defaults of its language", async () =
       assert.deepEqual(reads(query, tree), expected.trim() ? expected.trim().split(",").sort() : [], `${id}: ${code}`);
     }
   }
+});
+
+test("every grammar is classified for configuration reads exactly once", () => {
+  const config = readConfig();
+  const sources = readYaml("grammars/sources.yaml").grammars;
+  const ids = new Set([...sources, ...readYaml("grammars/built.yaml").grammars].map((grammar) => grammar.id));
+  const inherited = sources.filter((grammar) => grammar.inherit_queries?.some((parent) => existsSync(join(ROOT, localFile(parent))))).map((grammar) => grammar.id);
+  const queried = new Set([...Object.keys(config.grammars), ...inherited, ...[...ids].filter((id) => existsSync(join(ROOT, localFile(id))))]);
+  const reasoned = [config.none, config.embedded, config.pending].flatMap((group) => Object.values(group).flat());
+  assert.deepEqual([...queried, ...reasoned].sort(), [...ids].sort());
+});
+
+test("a derived query reads its samples and refuses a sample it cannot prove", async () => {
+  await Parser.init();
+  const language = await Language.load(resolve("tree-sitter-c/tree-sitter-c.wasm"));
+  const sample = sampleOf(readConfig(), "c");
+  const parser = new Parser().setLanguage(language);
+  const query = new Query(language, derivedQuery({ sample, language }));
+  const found = keysRead(query, parser.parse('void f() { getenv("A"); secure_getenv("B"); puts("C"); getenv(name); }').rootNode);
+  assert.deepEqual(found, ["A", "B"]);
+  assert.throws(() => derivedQuery({ sample: { ...sample, reads: ['getenv("KEY"'] }, language }), /does not parse/);
 });

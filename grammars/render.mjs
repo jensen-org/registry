@@ -9,6 +9,8 @@ import { releaseDigests } from "../tools/sources/fetch.mjs";
 import { joinChain } from "../tools/sources/editorqueries.mjs";
 import { generateQueries } from "./generate.mjs";
 import { defaultIo, nodeTypesOf } from "./queries.mjs";
+import { languageOf } from "./compiles.mjs";
+import { configText, readConfig } from "./config.mjs";
 
 export const BUNDLE_NAME = "queries.zip";
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
@@ -48,6 +50,7 @@ export async function renderQueries({ targets, io = defaultIo }) {
     async (job) => {
       const { entry, source, query } = job;
       try {
+        if (query.derived) return keep(job, configText({ config: readConfig(), id: entry.id, language: await languageOf(entry) }));
         if (query.local) return keep(job, readFileSync(join(ROOT, query.local)));
         if (query.vendor) return keep(job, `${joinChain(await Promise.all(query.vendor.paths.map((path) => raw(query.vendor.repo, query.vendor.revision, path))))}\n`);
         if (query.generated) {
