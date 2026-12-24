@@ -31,7 +31,7 @@ export function validateIntegrations({ check, index, problems, same, mcpEntries 
       fail(`index.yaml: integration ${item.id} has no entry file`);
       continue;
     }
-    for (const key of ["name", "description", "category", "advised", "default_on", "default_mcp", "provider", "hosts", "native", "auth"]) {
+    for (const key of ["name", "description", "category", "advised", "default_on", "default_mcp", "provider", "hosts", "native", "auth", "requests", "commands"]) {
       same(`index.yaml integration ${item.id} ${key}`, item[key], source[key]);
     }
     same(

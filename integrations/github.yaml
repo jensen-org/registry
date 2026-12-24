@@ -73,3 +73,53 @@ permissions:
     hint: Approve merge requests and pull requests.
     group: Merge requests
     write: true
+requests:
+  - tool: create_pull_request
+    does: open
+    branch_arg: base
+    head_arg: head
+  - tool: update_pull_request
+    does: retarget
+    branch_arg: base
+  - tool: merge_pull_request
+    does: merge
+  - tool: update_pull_request_branch
+    does: write
+  - tool: push_files
+    does: write
+    branch_arg: branch
+  - tool: create_or_update_file
+    does: write
+    branch_arg: branch
+  - tool: delete_file
+    does: write
+    branch_arg: branch
+commands:
+  program: gh
+  request:
+    noun: pr
+    open: [create, new]
+    edit: [edit]
+    merge: [merge]
+    base_flags: [--base, -B]
+    head_flags: [--head, -H]
+  release:
+    noun: release
+    change: [create, new, edit, upload, delete, delete-asset]
+  repository_flags: [--repo, -R]
+  valued_flags: [-R, --repo, --hostname, -B, --base, -H, --head, -b, --body, -F, --body-file, -t, --title, --subject, -A, --author-email, --match-head-commit, -a]
+  api:
+    noun: api
+    graphql: graphql
+    method_flags: [--method, -X]
+    field_flags: [-f, -F, --field, --raw-field]
+    input_flags: [--input]
+    valued_flags: [-X, --method, -f, --raw-field, -F, --field, --input, -H, --header, -q, --jq, -t, --template, --hostname, -p, --preview, --cache]
+    write_flags: [-X, --method, -f, -F, --field, --raw-field, --hostname, -q, --jq, --silent, -i, --include]
+    talk: [comments, reviews, replies, labels, reactions, assignees, issues, requested_reviewers]
+    branch_content: [contents, git]
+    merge: [merge, merges]
+    release: releases
+    roots:
+      - segment: repos
+        depth: 3

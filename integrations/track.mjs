@@ -46,6 +46,8 @@ function trackIntegration(entry, mcpEntries, icons, written) {
     mcp: servers,
     ...(entry.skills?.length ? { skills: entry.skills } : {}),
     permissions: entry.permissions ?? [],
+    ...(entry.requests?.length ? { requests: entry.requests } : {}),
+    ...(entry.commands ? { commands: entry.commands } : {}),
     icon: {
       source: icon.source,
       path: icon.path,
