@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jensen-org/registry/playbooks/schema.json",
+  "$defs": {
+    "name": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[^\\s]+$"},
+    "permission": {"type": "string", "enum": ["allow", "ask", "never"]},
+    "playbookEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "remote", "branches", "hotfix", "agents", "spec_template"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,39}$"},
+        "name": {"type": "string", "minLength": 1, "maxLength": 80},
+        "description": {"type": "string", "minLength": 1, "maxLength": 400},
+        "remote": {"$ref": "#/$defs/name"},
+        "branches": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["production"],
+          "properties": {"production": {"$ref": "#/$defs/name"}, "staging": {"$ref": "#/$defs/name"}, "development": {"$ref": "#/$defs/name"}}
+        },
+        "hotfix": {"$ref": "#/$defs/name"},
+        "agents": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["open_request", "merge", "tag", "release"],
+          "properties": {
+            "open_request": {"$ref": "#/$defs/permission"},
+            "merge": {"$ref": "#/$defs/permission"},
+            "tag": {"$ref": "#/$defs/permission"},
+            "release": {"$ref": "#/$defs/permission"}
+          }
+        },
+        "spec_template": {"type": "string", "minLength": 1, "maxLength": 4000}
+      }
+    }
+  }
+}

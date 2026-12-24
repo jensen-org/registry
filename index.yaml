@@ -1386,6 +1386,136 @@ integrations:
         hint: Approve merge requests and pull requests.
         group: Merge requests
         write: true
+    requests:
+      - tool: create_pull_request
+        does: open
+        branch_arg: base
+        head_arg: head
+      - tool: update_pull_request
+        does: retarget
+        branch_arg: base
+      - tool: merge_pull_request
+        does: merge
+      - tool: update_pull_request_branch
+        does: write
+      - tool: push_files
+        does: write
+        branch_arg: branch
+      - tool: create_or_update_file
+        does: write
+        branch_arg: branch
+      - tool: delete_file
+        does: write
+        branch_arg: branch
+    commands:
+      program: gh
+      request:
+        noun: pr
+        open:
+          - create
+          - new
+        edit:
+          - edit
+        merge:
+          - merge
+        base_flags:
+          - --base
+          - -B
+        head_flags:
+          - --head
+          - -H
+      release:
+        noun: release
+        create:
+          - create
+          - new
+      repository_flags:
+        - --repo
+        - -R
+      valued_flags:
+        - -R
+        - --repo
+        - --hostname
+        - -B
+        - --base
+        - -H
+        - --head
+        - -b
+        - --body
+        - -F
+        - --body-file
+        - -t
+        - --title
+        - --subject
+        - -A
+        - --author-email
+        - --match-head-commit
+        - -m
+        - -a
+        - -d
+      api:
+        noun: api
+        graphql: graphql
+        method_flags:
+          - --method
+          - -X
+        field_flags:
+          - -f
+          - -F
+          - --field
+          - --raw-field
+        input_flags:
+          - --input
+        valued_flags:
+          - -X
+          - --method
+          - -f
+          - --raw-field
+          - -F
+          - --field
+          - --input
+          - -H
+          - --header
+          - -q
+          - --jq
+          - -t
+          - --template
+          - --hostname
+          - -p
+          - --preview
+          - --cache
+        write_flags:
+          - -X
+          - --method
+          - -f
+          - -F
+          - --field
+          - --raw-field
+          - --hostname
+          - -q
+          - --jq
+          - --silent
+          - -i
+          - --include
+        talk:
+          - comments
+          - reviews
+          - replies
+          - labels
+          - reactions
+          - assignees
+          - issues
+          - requested_reviewers
+        branch_content:
+          - contents
+          - git
+        merge:
+          - merge
+          - merges
+        release: releases
+        roots:
+          - segment: repos
+            depth: 3
     icon:
       source: simple-icons@16.35.0
       path: integrations/icons/github.svg
@@ -1465,6 +1595,116 @@ integrations:
         hint: Approve merge requests and pull requests.
         group: Merge requests
         write: true
+    requests:
+      - tool: save_merge_request
+        does: open
+        branch_arg: target_branch
+        head_arg: source_branch
+        update_arg: merge_request_iid
+      - tool: accept_merge_request
+        does: merge
+      - tool: apply_suggestion
+        does: write
+      - tool: add_commit
+        does: write
+        branch_arg: branch
+    commands:
+      program: glab
+      request:
+        noun: mr
+        open:
+          - create
+          - new
+        edit:
+          - update
+        merge:
+          - merge
+          - accept
+        base_flags:
+          - --target-branch
+          - -b
+        head_flags:
+          - --source-branch
+          - -s
+      release:
+        noun: release
+        create:
+          - create
+          - new
+      repository_flags:
+        - --repo
+        - -R
+      valued_flags:
+        - -R
+        - --repo
+        - --hostname
+        - -b
+        - --target-branch
+        - -s
+        - --source-branch
+        - -t
+        - --title
+        - -d
+        - --description
+        - -m
+        - --message
+        - --sha
+        - -a
+      api:
+        noun: api
+        graphql: graphql
+        method_flags:
+          - --method
+          - -X
+        field_flags:
+          - -f
+          - -F
+          - --field
+          - --raw-field
+          - --form
+        input_flags:
+          - --input
+        valued_flags:
+          - -X
+          - --method
+          - -f
+          - --raw-field
+          - -F
+          - --field
+          - --input
+          - --form
+          - -H
+          - --header
+          - --hostname
+        write_flags:
+          - -X
+          - --method
+          - -f
+          - -F
+          - --field
+          - --raw-field
+          - --hostname
+          - --silent
+          - -i
+          - --include
+        talk:
+          - notes
+          - discussions
+          - award_emoji
+          - labels
+          - issues
+        branch_content:
+          - repository
+        merge:
+          - merge
+          - merges
+        release: releases
+        roots:
+          - segment: projects
+            depth: 2
+      quick_actions:
+        - /merge
+        - /target_branch
     icon:
       source: simple-icons@16.35.0
       path: integrations/icons/gitlab.svg
@@ -1713,7 +1953,7 @@ runtimes:
       system_prompt_flag: --system-prompt
       resume_args:
         - --resume
-        - '{session}'
+        - "{session}"
     transcript:
       format: claude_jsonl
       locations:
@@ -1831,7 +2071,7 @@ runtimes:
         - exec
       resume_args:
         - resume
-        - '{session}'
+        - "{session}"
     transcript:
       format: codex_rollout
       locations:
@@ -2021,7 +2261,7 @@ runtimes:
         - -p
       resume_args:
         - --resume
-        - '{session}'
+        - "{session}"
     transcript:
       format: gemini_chat
       locations:
@@ -2253,7 +2493,7 @@ runtimes:
         document: '{"agent":{"ask":{"description":"Ask before editing files or running commands","mode":"primary","permission":{"edit":"ask","bash":"ask"}}}}'
       resume_args:
         - --session
-        - '{session}'
+        - "{session}"
     transcript:
       format: opencode_sqlite
       locations:
@@ -2393,3 +2633,105 @@ runtimes:
         docs_url: https://qwenlm.github.io/qwen-code-docs/en/users/overview
     mcp:
       via: session
+playbooks:
+  - id: development-and-production
+    name: Development and production
+    description: Task branches merge into development, which is promoted to production by a request.
+    remote: origin
+    branches:
+      production: main
+      development: develop
+    hotfix: hotfix
+    agents:
+      open_request: allow
+      merge: never
+      tag: never
+      release: never
+    spec_template: |
+      # Title
+
+      ## Problem
+
+      ## Outcome
+
+      ## How it works
+
+      ## Acceptance
+  - id: one-branch
+    name: One branch
+    description: Task branches merge into the one branch that also ships.
+    remote: origin
+    branches:
+      production: main
+    hotfix: hotfix
+    agents:
+      open_request: allow
+      merge: never
+      tag: never
+      release: never
+    spec_template: |
+      # Title
+
+      ## Problem
+
+      ## Outcome
+
+      ## How it works
+
+      ## Acceptance
+  - id: three-environments
+    name: Development, staging and production
+    description: Work is promoted from development to staging, then to production.
+    remote: origin
+    branches:
+      production: main
+      staging: staging
+      development: develop
+    hotfix: hotfix
+    agents:
+      open_request: allow
+      merge: never
+      tag: never
+      release: never
+    spec_template: |
+      # Title
+
+      ## Problem
+
+      ## Outcome
+
+      ## How it works
+
+      ## Acceptance
+vocabulary:
+  - id: development
+    words:
+      - dev
+      - develop
+      - development
+      - test
+      - qa
+      - sandbox
+      - preview
+      - local
+  - id: image-job
+    words:
+      - build
+      - image
+      - docker
+      - publish
+      - push
+      - container
+  - id: production
+    words:
+      - prod
+      - production
+      - prd
+      - live
+  - id: staging
+    words:
+      - stg
+      - stage
+      - staging
+      - preprod
+      - uat

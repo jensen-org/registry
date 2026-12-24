@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jensen-org/registry/vocabulary/schema.json",
+  "$defs": {
+    "vocabularyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "words"],
+      "properties": {
+        "id": {"type": "string", "enum": ["production", "staging", "development", "image-job"]},
+        "words": {"type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9]{1,40}$"}}
+      }
+    }
+  }
+}

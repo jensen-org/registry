@@ -1,0 +1,23 @@
+id: development-and-production
+name: Development and production
+description: Task branches merge into development, which is promoted to production by a request.
+remote: origin
+branches:
+  production: main
+  development: develop
+hotfix: hotfix
+agents:
+  open_request: allow
+  merge: never
+  tag: never
+  release: never
+spec_template: |
+  # Title
+
+  ## Problem
+
+  ## Outcome
+
+  ## How it works
+
+  ## Acceptance
