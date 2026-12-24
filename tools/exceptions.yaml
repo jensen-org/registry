@@ -202,6 +202,8 @@ entries:
       embeds:
         - css
         - javascript
+        - pug
+        - scss
         - tsx
         - typescript
     fact: A svelte file embeds css by default in style, javascript by default in script, and tsx or typescript through the lang attribute.

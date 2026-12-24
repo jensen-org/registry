@@ -69,6 +69,13 @@ function pinProblems(grammar, entry) {
   return problems;
 }
 
+export function injectionProblems(text, filetypes, grammar) {
+  const targets = [...new Set([...text.matchAll(/#set!\s+"?(?:injection\.)?language"?\s+"([\w-]+)"/g)].map((match) => match[1]))];
+  return filetypes
+    .filter((filetype) => filetype.grammar === grammar && filetype.embeds)
+    .flatMap((filetype) => targets.filter((target) => !filetype.embeds.includes(target)).map((target) => `${GRAMMARS_FILE}: ${grammar} injects ${target}, which the filetype ${filetype.id} does not embed`));
+}
+
 async function queryTexts(entry, problems, rendered) {
   const texts = new Map();
   for (const query of entry.queries) {
@@ -78,6 +85,7 @@ async function queryTexts(entry, problems, rendered) {
     if (bytes.toString("utf8").trim() === "") problems.push(`${GRAMMARS_FILE}: ${entry.id} ${query.name} is empty`);
     texts.set(query.name, bytes.toString("utf8"));
   }
+  if (texts.has("injections")) problems.push(...injectionProblems(texts.get("injections"), readYaml("tools/filetypes.yaml").filetypes, entry.id));
   return texts;
 }
 
