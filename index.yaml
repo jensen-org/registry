@@ -1426,9 +1426,13 @@ integrations:
           - -H
       release:
         noun: release
-        create:
+        change:
           - create
           - new
+          - edit
+          - upload
+          - delete
+          - delete-asset
       repository_flags:
         - --repo
         - -R
@@ -1450,9 +1454,7 @@ integrations:
         - -A
         - --author-email
         - --match-head-commit
-        - -m
         - -a
-        - -d
       api:
         noun: api
         graphql: graphql
@@ -1628,9 +1630,11 @@ integrations:
           - -s
       release:
         noun: release
-        create:
+        change:
           - create
           - new
+          - upload
+          - delete
       repository_flags:
         - --repo
         - -R
@@ -1705,6 +1709,8 @@ integrations:
       quick_actions:
         - /merge
         - /target_branch
+        - /approve
+        - /rebase
     icon:
       source: simple-icons@16.35.0
       path: integrations/icons/gitlab.svg

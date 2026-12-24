@@ -95,7 +95,7 @@ commands:
     head_flags: [--source-branch, -s]
   release:
     noun: release
-    create: [create, new]
+    change: [create, new, upload, delete]
   repository_flags: [--repo, -R]
   valued_flags: [-R, --repo, --hostname, -b, --target-branch, -s, --source-branch, -t, --title, -d, --description, -m, --message, --sha, -a]
   api:
@@ -113,4 +113,4 @@ commands:
     roots:
       - segment: projects
         depth: 2
-  quick_actions: [/merge, /target_branch]
+  quick_actions: [/merge, /target_branch, /approve, /rebase]

@@ -105,9 +105,9 @@ commands:
     head_flags: [--head, -H]
   release:
     noun: release
-    create: [create, new]
+    change: [create, new, edit, upload, delete, delete-asset]
   repository_flags: [--repo, -R]
-  valued_flags: [-R, --repo, --hostname, -B, --base, -H, --head, -b, --body, -F, --body-file, -t, --title, --subject, -A, --author-email, --match-head-commit, -m, -a, -d]
+  valued_flags: [-R, --repo, --hostname, -B, --base, -H, --head, -b, --body, -F, --body-file, -t, --title, --subject, -A, --author-email, --match-head-commit, -a]
   api:
     noun: api
     graphql: graphql
