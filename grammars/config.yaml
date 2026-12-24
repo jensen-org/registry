@@ -10,21 +10,21 @@ grammars:
   zsh: { like: bash, doc: "https://zsh.sourceforge.io/Doc/Release/Expansion.html" }
   freebasic: { doc: "https://www.freebasic.net/wiki/KeyPgEnviron", wrap: "x = §\n", reads: [ 'Environ("KEY")' ] }
   bicep: { doc: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-functions-parameters-file", wrap: "var x = §\n", reads: [ "readEnvironmentVariable('KEY')", "readEnvironmentVariable('KEY', 'DEFAULT')" ] }
-  c: { doc: "https://man7.org/linux/man-pages/man3/getenv.3.html", wrap: "void f() { x = §; }", reads: [ 'getenv_s(ANY, ANY, ANY, "KEY")', '_wgetenv(L"KEY")', 'getenv("KEY")', 'secure_getenv("KEY")' ] }
-  cpp: { doc: "https://en.cppreference.com/w/cpp/utility/program/getenv", wrap: "void f() { x = §; }", reads: [ '_dupenv_s(ANY, ANY, "KEY")', 'getenv_s(ANY, ANY, ANY, "KEY")', 'getenv("KEY")', 'std::getenv("KEY")', 'secure_getenv("KEY")' ] }
+  c: { refs: [ "https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/getenv-s-wgetenv-s", "https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/getenv-wgetenv" ], doc: "https://man7.org/linux/man-pages/man3/getenv.3.html", wrap: "void f() { x = §; }", reads: [ 'getenv_s(ANY, ANY, ANY, "KEY")', '_wgetenv(L"KEY")', 'getenv("KEY")', 'secure_getenv("KEY")' ] }
+  cpp: { refs: [ "https://man7.org/linux/man-pages/man3/getenv.3.html", "https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/dupenv-s-wdupenv-s", "https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/getenv-s-wgetenv-s" ], doc: "https://en.cppreference.com/w/cpp/utility/program/getenv", wrap: "void f() { x = §; }", reads: [ '_dupenv_s(ANY, ANY, "KEY")', 'getenv_s(ANY, ANY, ANY, "KEY")', 'getenv("KEY")', 'std::getenv("KEY")', 'secure_getenv("KEY")' ] }
   arduino: { like: cpp, doc: "https://en.cppreference.com/w/cpp/utility/program/getenv" }
   cuda: { like: cpp, doc: "https://en.cppreference.com/w/cpp/utility/program/getenv" }
-  objc: { doc: "https://developer.apple.com/tutorials/data/documentation/foundation/processinfo/environment.json", wrap: "void f() { x = §; }", reads: [ 'getenv("KEY")', '[[NSProcessInfo processInfo] environment][@"KEY"]' ] }
+  objc: { refs: [ "https://man7.org/linux/man-pages/man3/getenv.3.html" ], doc: "https://developer.apple.com/tutorials/data/documentation/foundation/processinfo/environment.json", wrap: "void f() { x = §; }", reads: [ 'getenv("KEY")', '[[NSProcessInfo processInfo] environment][@"KEY"]' ] }
   c3: { doc: "https://raw.githubusercontent.com/c3lang/c3c/master/lib/std/os/env.c3", wrap: "fn void f() { x = §; }", reads: [ 'env::tget_var("KEY")' ] }
   chuck: { doc: "https://raw.githubusercontent.com/ccrma/chuck/main/src/core/ulib_std.cpp", wrap: "§ => string x;", reads: [ 'Std.getenv("KEY")' ] }
   clojure: { doc: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html", reads: [ '(get (System/getenv) "KEY")', '(System/getenv "KEY")' ] }
   cmake: { doc: "https://cmake.org/cmake/help/latest/variable/ENV.html", wrap: "set(x §)\n", reads: [ 'DEFINED ENV{KEY}', '$ENV{KEY}' ] }
   commonlisp: { doc: "https://asdf.common-lisp.dev/uiop.html", reads: [ '(uiop:getenv "KEY")' ] }
   crystal: { doc: "https://crystal-lang.org/api/latest/ENV.html", wrap: "x = §", reads: [ 'ENV.has_key?("KEY")', 'ENV["KEY"]', 'ENV["KEY"]?', 'ENV.fetch("KEY")', 'ENV.fetch("KEY", "DEFAULT")', 'ENV["KEY"]? || "DEFAULT"' ] }
-  cython: { doc: "https://docs.python.org/3/library/os.html", wrap: "x = §", reads: [ 'os.environ.pop("KEY")', 'os.environ.setdefault("KEY", "DEFAULT")', 'environ.get("KEY")', 'environ["KEY"]', 'getenv("KEY")', 'os.getenv("KEY")', 'os.getenv("KEY", "DEFAULT")', 'os.environ.get("KEY")', 'os.environ.get("KEY", "DEFAULT")', 'os.environ["KEY"]' ] }
+  cython: { refs: [ "https://docs.python.org/3/library/stdtypes.html" ], doc: "https://docs.python.org/3/library/os.html", wrap: "x = §", reads: [ 'os.environ.pop("KEY")', 'os.environ.setdefault("KEY", "DEFAULT")', 'environ.get("KEY")', 'environ["KEY"]', 'getenv("KEY")', 'os.getenv("KEY")', 'os.getenv("KEY", "DEFAULT")', 'os.environ.get("KEY")', 'os.environ.get("KEY", "DEFAULT")', 'os.environ["KEY"]' ] }
   snakemake: { like: cython, doc: "https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html" }
-  d: { doc: "https://dlang.org/phobos/std_process.html", wrap: "void f() { auto x = §; }", reads: [ 'environment.require("KEY")', 'environment.get("KEY")', 'environment.get("KEY", "DEFAULT")', 'environment["KEY"]', 'getenv("KEY")' ] }
-  dart: { doc: "https://dart.dev/libraries/core/environment-declarations", wrap: "var x = §;", reads: [ 'Platform.environment.containsKey(''KEY'')', 'const int.fromEnvironment(''KEY'')', 'const bool.fromEnvironment(''KEY'')', "Platform.environment['KEY']", "Platform.environment['KEY'] ?? 'DEFAULT'", "const String.fromEnvironment('KEY')", "const String.fromEnvironment('KEY', defaultValue: 'DEFAULT')" ] }
+  d: { refs: [ "https://dlang.org/phobos/core_stdc_stdlib.html" ], doc: "https://dlang.org/phobos/std_process.html", wrap: "void f() { auto x = §; }", reads: [ 'environment.require("KEY")', 'environment.get("KEY")', 'environment.get("KEY", "DEFAULT")', 'environment["KEY"]', 'getenv("KEY")' ] }
+  dart: { refs: [ "https://api.dart.dev/dart-io/Platform/environment.html", "https://api.dart.dev/dart-core/Map/containsKey.html" ], doc: "https://dart.dev/libraries/core/environment-declarations", wrap: "var x = §;", reads: [ 'Platform.environment.containsKey(''KEY'')', 'const int.fromEnvironment(''KEY'')', 'const bool.fromEnvironment(''KEY'')', "Platform.environment['KEY']", "Platform.environment['KEY'] ?? 'DEFAULT'", "const String.fromEnvironment('KEY')", "const String.fromEnvironment('KEY', defaultValue: 'DEFAULT')" ] }
   dhall: { doc: "https://docs.dhall-lang.org/tutorials/Language-Tour.html", reads: [ 'env:KEY', 'env:KEY ? "DEFAULT"' ] }
   dockerfile: { doc: "https://docs.docker.com/reference/dockerfile/", wrap: "FROM a\nENV A=§\n", key: "[A-Z_][A-Z0-9_]*", reads: [ '${KEY:-DEFAULT}' ] }
   eiffel: { doc: "https://www.eiffel.org/files/doc/static/trunk/libraries/base/execution_environment_chart.html", wrap: "class A feature f do x := § end end", reads: [ 'execution.item ("KEY")' ] }
@@ -43,7 +43,7 @@ grammars:
   haskell: { doc: "https://hackage.haskell.org/package/base/docs/System-Environment.html", wrap: "f = §\n", reads: [ 'getEnv "KEY"', 'lookupEnv "KEY"' ] }
   purescript: { doc: "https://raw.githubusercontent.com/purescript-node/purescript-node-process/master/src/Node/Process.purs", wrap: "module A where\nf = §\n", reads: [ 'lookupEnv "KEY"' ] }
   haxe: { doc: "https://api.haxe.org/Sys.html", wrap: "class A { static function f() { var x = §; } }", reads: [ 'Sys.getEnv("KEY")' ] }
-  hcl: { doc: "https://developer.hashicorp.com/packer/docs/templates/hcl_templates/functions/contextual/env", wrap: "x = §\n", reads: [ 'env("KEY")', 'get_env("KEY")', 'get_env("KEY", "DEFAULT")' ] }
+  hcl: { refs: [ "https://terragrunt.gruntwork.io/docs/reference/hcl/functions/" ], doc: "https://developer.hashicorp.com/packer/docs/templates/hcl_templates/functions/contextual/env", wrap: "x = §\n", reads: [ 'env("KEY")', 'get_env("KEY")', 'get_env("KEY", "DEFAULT")' ] }
   terraform: { doc: "https://terragrunt.gruntwork.io/docs/reference/hcl/functions/", wrap: "x = §\n", reads: [ 'get_env("KEY")', 'get_env("KEY", "DEFAULT")' ] }
   hocon: { doc: "https://github.com/lightbend/config/blob/main/HOCON.md", wrap: "a = §\n", key: "[A-Z_][A-Z0-9_]*", reads: [ '${KEY}', '${?KEY}' ] }
   idris: { doc: "https://raw.githubusercontent.com/idris-lang/Idris2/main/libs/base/System.idr", wrap: "f = §\n", reads: [ 'getEnv "KEY"' ] }
@@ -57,7 +57,7 @@ grammars:
   koto: { doc: "https://koto.dev/docs/next/core/os/", wrap: "x = §\n", reads: [ "os.env('KEY')" ] }
   liquidsoap: { doc: "https://raw.githubusercontent.com/savonet/liquidsoap/main/src/libs/utils.liq", wrap: "x = §\n", reads: [ 'environment.get("KEY")', 'environment.get(default="DEFAULT", "KEY")' ] }
   lua: { doc: "https://www.lua.org/manual/5.4/manual.html", wrap: "local x = §", reads: [ 'os.getenv "KEY"', 'os.getenv(''KEY'')', 'os.getenv("KEY")', 'os.getenv("KEY") or "DEFAULT"' ] }
-  luau: { like: lua, doc: "https://lune-org.github.io/docs/api-reference/process", reads: [ 'os.getenv("KEY")', 'process.env.KEY', 'process.env["KEY"]' ] }
+  luau: { refs: [ "https://www.lua.org/manual/5.4/manual.html" ], like: lua, doc: "https://lune-org.github.io/docs/api-reference/process", reads: [ 'os.getenv("KEY")', 'process.env.KEY', 'process.env["KEY"]' ] }
   teal: { like: lua, doc: "https://www.lua.org/manual/5.4/manual.html" }
   matlab: { doc: "https://www.mathworks.com/help/matlab/ref/getenv.html", wrap: "x = §;\n", reads: [ 'getenv("KEY")', "getenv('KEY')" ] }
   mojo: { doc: "https://docs.modular.com/mojo/std/os/env/getenv/", wrap: "fn f():\n    var x = §", reads: [ 'os.getenv("KEY")', 'os.getenv("KEY", "DEFAULT")' ] }
@@ -81,7 +81,7 @@ grammars:
   ripple: { like: javascript, doc: "https://vite.dev/guide/env-and-mode", reads: [ 'process.env.KEY', 'process.env["KEY"]', 'Deno.env.get("KEY")' ], more: [ { wrap: "const §;", open: [ object_pattern ], reads: [ '{KEY} = process.env', '{KEY: ANY} = process.env', '{KEY = DEFAULT} = process.env', '{KEY: ANY = DEFAULT} = process.env' ] } ] }
   robot: { doc: "https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html", wrap: "*** Variables ***\n${X}    §\n", reads: [ '%{KEY}', '%{KEY=DEFAULT}' ] }
   rpmspec: { doc: "https://rpm.org/docs/4.20.x/manual/macros.html", wrap: "Name: §\n", reads: [ '%{getenv:KEY}' ] }
-  scala: { doc: "https://raw.githubusercontent.com/scala/scala/2.13.x/src/library/scala/sys/package.scala", wrap: "val x = §", reads: [ 'System.getenv().get("KEY")', 'sys.env.contains("KEY")', 'sys.env("KEY")', 'sys.env.get("KEY")', 'sys.env.getOrElse("KEY", "DEFAULT")', 'System.getenv("KEY")', 'getenv("KEY")' ] }
+  scala: { refs: [ "https://raw.githubusercontent.com/scala/scala/2.13.x/src/library/scala/collection/Map.scala" ], doc: "https://raw.githubusercontent.com/scala/scala/2.13.x/src/library/scala/sys/package.scala", wrap: "val x = §", reads: [ 'System.getenv().get("KEY")', 'sys.env.contains("KEY")', 'sys.env("KEY")', 'sys.env.get("KEY")', 'sys.env.getOrElse("KEY", "DEFAULT")', 'System.getenv("KEY")', 'getenv("KEY")' ] }
   scheme: { doc: "https://srfi.schemers.org/srfi-98/srfi-98.html", reads: [ '(get-environment-variable "KEY")', '(getenv "KEY")' ] }
   smalltalk: { doc: "https://raw.githubusercontent.com/pharo-project/pharo/Pharo13/src/System-OSEnvironments/OSEnvironment.class.st", wrap: "f x := §", reads: [ "OSEnvironment current at: 'KEY'", "OSEnvironment current at: 'KEY' ifAbsent: [ 'DEFAULT' ]" ] }
   sml: { doc: "https://smlfamily.github.io/Basis/os-process.html", wrap: "val x = §", reads: [ 'OS.Process.getEnv "KEY"' ] }
@@ -105,12 +105,14 @@ grammars:
   wolfram: { doc: "https://reference.wolfram.com/language/ref/Environment.html", wrap: "x = §", reads: [ 'Environment["KEY"]' ] }
   zig: { doc: "https://raw.githubusercontent.com/ziglang/zig/0.15.1/lib/std/process.zig", wrap: "fn f() void { const x = §; }", reads: [ 'std.process.hasEnvVar(ANY, "KEY")', 'std.process.hasEnvVarConstant("KEY")', 'std.posix.getenv("KEY")', 'std.posix.getenv("KEY") orelse "DEFAULT"', 'std.process.getEnvVarOwned(ANY, "KEY")' ] }
   php_only:
+    refs: [ "https://laravel.com/docs/12.x/configuration", "https://laravel.com/docs/12.x/helpers", "https://raw.githubusercontent.com/laravel/framework/12.x/src/Illuminate/Support/Env.php" ]
     doc: "https://www.php.net/manual/en/function.getenv.php"
     wrap: "§;"
     reads: [ 'env(''KEY'')', 'env(''KEY'', DEFAULT)', 'env("KEY")', 'env("KEY", DEFAULT)', 'getenv("KEY", ANY)', 'Env::get(''KEY'')', 'getenv("KEY")', "getenv('KEY')", "$_ENV['KEY']", "$_SERVER['KEY']", '$_ENV["KEY"]', '$_SERVER["KEY"]' ]
     fallbacks: [ '§ ?? "DEFAULT"', '§ || "DEFAULT"', "§ ?: 'DEFAULT'" ]
   php: { like: php_only, doc: "https://www.php.net/manual/en/function.getenv.php", wrap: "<?php §;" }
   python:
+    refs: [ "https://docs.python.org/3/library/stdtypes.html" ]
     doc: "https://docs.python.org/3/library/os.html"
     wrap: "x = §"
     reads: [ 'os.environ.pop("KEY")', 'os.environ.pop("KEY", DEFAULT)', 'os.environ.setdefault("KEY", DEFAULT)', 'os.getenvb(b"KEY")', 'os.getenv("KEY")', 'os.getenv("KEY", DEFAULT)', 'os.environ.get("KEY")', 'os.environ.get("KEY", DEFAULT)', 'environ.get("KEY")', 'environ.get("KEY", DEFAULT)', 'getenv("KEY")', 'getenv("KEY", DEFAULT)', 'os.environ["KEY"]', 'environ["KEY"]' ]
@@ -125,6 +127,7 @@ grammars:
     reads: [ 'Environment.GetEnvironmentVariable("KEY", ANY)', 'Environment.GetEnvironmentVariable("KEY")', 'System.Environment.GetEnvironmentVariable("KEY")' ]
     fallbacks: [ '§ ?? "DEFAULT"' ]
   go:
+    refs: [ "https://raw.githubusercontent.com/spf13/viper/master/README.md", "https://pkg.go.dev/syscall#Getenv", "https://pkg.go.dev/github.com/spf13/viper" ]
     doc: "https://pkg.go.dev/os#Getenv"
     wrap: "package p\nfunc f() { x := § }\n"
     reads: [ 'syscall.Getenv("KEY")', 'os.Getenv("KEY")', 'os.LookupEnv("KEY")' ]
@@ -132,11 +135,13 @@ grammars:
       - { case: env, reads: [ 'viper.Get("KEY")', 'viper.GetString("KEY")', 'viper.GetInt("KEY")', 'viper.GetBool("KEY")', 'viper.GetDuration("KEY")', 'viper.GetFloat64("KEY")' ] }
       - { case: env, declares: true, wrap: "package p\nfunc f() { § }\n", reads: [ 'viper.SetDefault("KEY", ANY)' ] }
   java:
+    refs: [ "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" ]
     doc: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html"
     wrap: "class C { String a = §; }"
     reads: [ 'getenv("KEY")', 'System.getenv().get("KEY")', 'System.getenv().getOrDefault("KEY", DEFAULT)', 'System.getenv().containsKey("KEY")', 'System.getenv("KEY")' ]
     more: [ { wrap: "class C { § int p; }", reads: [ '@Value("${KEY}")', '@Value("${KEY:DEFAULT}")' ] } ]
   javascript:
+    refs: [ "https://bun.sh/docs/runtime/environment-variables", "https://docs.deno.com/api/deno/~/Deno.env", "https://vite.dev/guide/env-and-mode" ]
     doc: "https://nodejs.org/api/process.html#processenv"
     wrap: "x = §;"
     reads: [ 'Bun.env.KEY', 'Bun.env["KEY"]', 'process.env.KEY', 'process.env["KEY"]', 'import.meta.env.KEY', 'import.meta.env["KEY"]', 'Deno.env.get("KEY")' ]
@@ -147,6 +152,7 @@ grammars:
   typescript: { like: javascript, doc: "https://nodejs.org/api/process.html#processenv" }
   tsx: { like: javascript, doc: "https://nodejs.org/api/process.html#processenv" }
   rust:
+    refs: [ "https://docs.rs/clap/latest/clap/_derive/index.html", "https://docs.rs/clap/latest/clap/struct.Arg.html", "https://doc.rust-lang.org/std/macro.env.html", "https://docs.rs/dotenvy/latest/dotenvy/fn.var.html" ]
     doc: "https://doc.rust-lang.org/std/env/fn.var.html"
     wrap: "fn f() { §; }"
     reads: [ 'env!("KEY")', 'option_env!("KEY")', 'dotenvy::var("KEY")', 'std::env::var("KEY")', 'env::var("KEY")', 'std::env::var_os("KEY")', 'env::var_os("KEY")' ]
@@ -178,8 +184,8 @@ grammars:
   werk: { doc: "https://simonask.github.io/werk/language/expressions.html", wrap: "let x = §\n", reads: [ 'env "KEY"' ] }
   bitbake: { doc: "https://docs.yoctoproject.org/bitbake/bitbake-user-manual/bitbake-user-manual-metadata.html", wrap: "python () {\n x = §\n}\n", reads: [ 'd.getVar("KEY")', 'os.environ.get("KEY")' ] }
   caddy: { doc: "https://caddyserver.com/docs/caddyfile/concepts", wrap: "a.com {\n root * §\n}\n", reads: [ '{$KEY}' ] }
-  kotlin: { doc: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html", wrap: "val x = §", reads: [ 'System.getenv()["KEY"]', 'System.getenv().get("KEY")', 'System.getenv().getOrDefault("KEY", "DEFAULT")', 'System.getenv().getValue("KEY")', 'System.getenv("KEY")', 'getenv("KEY")', 'System.getenv("KEY") ?: "DEFAULT"' ] }
-  swift: { doc: "https://developer.apple.com/tutorials/data/documentation/foundation/processinfo/environment.json", wrap: "let x = §", reads: [ 'ProcessInfo.processInfo.environment.keys.contains("KEY")', 'getenv("KEY")', 'ProcessInfo.processInfo.environment["KEY"]', 'ProcessInfo.processInfo.environment["KEY"] ?? "DEFAULT"' ] }
+  kotlin: { refs: [ "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html", "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/get-value.html" ], doc: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html", wrap: "val x = §", reads: [ 'System.getenv()["KEY"]', 'System.getenv().get("KEY")', 'System.getenv().getOrDefault("KEY", "DEFAULT")', 'System.getenv().getValue("KEY")', 'System.getenv("KEY")', 'getenv("KEY")', 'System.getenv("KEY") ?: "DEFAULT"' ] }
+  swift: { refs: [ "https://man7.org/linux/man-pages/man3/getenv.3.html", "https://developer.apple.com/tutorials/data/documentation/swift/dictionary/keys-swift.property.json" ], doc: "https://developer.apple.com/tutorials/data/documentation/foundation/processinfo/environment.json", wrap: "let x = §", reads: [ 'ProcessInfo.processInfo.environment.keys.contains("KEY")', 'getenv("KEY")', 'ProcessInfo.processInfo.environment["KEY"]', 'ProcessInfo.processInfo.environment["KEY"] ?? "DEFAULT"' ] }
   tcl: { doc: "https://www.tcl-lang.org/man/tcl8.6/TclCmd/tclvars.htm", wrap: "set x §", reads: [ '$env(KEY)', '$::env(KEY)' ] }
   xquery: { doc: "https://www.w3.org/TR/xpath-functions-31/", reads: [ 'fn:environment-variable("KEY")', 'environment-variable("KEY")' ] }
   nasm: { doc: "https://www.nasm.us/xdoc/2.16.03/html/nasmdoc4.html", wrap: "x db §\n", reads: [ '%!KEY' ] }
@@ -191,10 +197,12 @@ grammars:
   kos: { doc: "https://raw.githubusercontent.com/kos-lang/kos/master/doc/modules.md", reads: [ 'getenv("KEY")', 'getenv("KEY", "DEFAULT")', 'os.getenv("KEY")' ] }
   magik: { doc: "https://github.com/OpenSmallworld/magik-vscode/blob/master/magik_dev_dirs/dev_utils.magik", wrap: "_method a.b\n x << §\n_endmethod\n", reads: [ 'system.getenv("KEY")' ] }
   solidity:
+    refs: [ "https://getfoundry.sh/reference/cheatcodes/environment/", "https://raw.githubusercontent.com/foundry-rs/forge-std/master/src/Vm.sol" ]
     doc: "https://getfoundry.sh/reference/cheatcodes/env-or/"
     wrap: "contract A { function f() { x = §; } }"
     reads: [ 'vm.envString("KEY")', 'vm.envBool("KEY")', 'vm.envUint("KEY")', 'vm.envInt("KEY")', 'vm.envAddress("KEY")', 'vm.envBytes32("KEY")', 'vm.envBytes("KEY")', 'vm.envExists("KEY")', 'vm.envString("KEY", ANY)', 'vm.envBool("KEY", ANY)', 'vm.envUint("KEY", ANY)', 'vm.envInt("KEY", ANY)', 'vm.envAddress("KEY", ANY)', 'vm.envBytes32("KEY", ANY)', 'vm.envBytes("KEY", ANY)', 'vm.envOr("KEY", DEFAULT)', 'vm.envOr("KEY", ANY, DEFAULT)' ]
   jinja2:
+    refs: [ "https://docs.getdbt.com/reference/dbt-jinja-functions/env_var" ]
     doc: "https://docs.ansible.com/ansible/latest/collections/ansible/builtin/env_lookup.html"
     match: { node: [ expression, statement ], pattern: "\\b(?:env_var|(?:lookup|query)\\(\\s*['\"](?:ansible\\.builtin\\.)?env['\"]\\s*,)\\(?\\s*['\"]{key}['\"](?P<default>\\s*,[^)]*)?\\)" }
     reads: [ "{{ lookup('env', 'KEY') }}", "{{ lookup('ansible.builtin.env', 'KEY') }}", "{{ query('env', 'KEY') }}", "{{ lookup('env', 'KEY', default=DEFAULT) }}", "{{ env_var('KEY') }}", "{{ env_var('KEY', 'DEFAULT') }}" ]
@@ -231,10 +239,12 @@ grammars:
     wrap: "module a; initial x = §; endmodule\n"
     reads: [ 'getenv("KEY")' ]
   snl:
+    refs: [ "https://man7.org/linux/man-pages/man3/getenv.3.html" ]
     doc: "https://docs.epics-controls.org/projects/base/en/latest/envDefs_h.html"
     wrap: "program a\nss s { state t { when() { x = §; } state t } }\n"
     reads: [ 'getenv("KEY")' ]
   bsl:
+    refs: [ "https://raw.githubusercontent.com/EvilBeaver/OneScript/develop/src/OneScript.StandardLibrary/SystemEnvironmentContext.cs" ]
     doc: "https://raw.githubusercontent.com/EvilBeaver/OneScript/develop/tests/environment-variables.os"
     wrap: "A = §;"
     reads: [ 'ПолучитьПеременнуюСреды("KEY")', 'GetEnvironmentVariable("KEY")' ]
@@ -259,6 +269,7 @@ grammars:
     more: [ { key: "[A-Z_][A-Z0-9_]*", match: { node: string_content, pattern: "(?:^|[^$])\\$\\{{key}(?::?-(?P<default>[^}]*))?\\}" }, reads: [ '"${KEY}"', '"${KEY:-DEFAULT}"' ] } ]
   xml: { doc: "https://maven.apache.org/pom.html", wrap: "<a>§</a>", key: "[A-Za-z_][A-Za-z0-9_]*", match: { node: [ CharData, AttValue ], pattern: "\\$\\{env\\.{key}\\}" }, reads: [ '${env.KEY}', 'x/${env.KEY}' ] }
   properties: { doc: "https://docs.spring.io/spring-boot/reference/features/external-config.html", wrap: "a=§\n", key: "[A-Z_][A-Z0-9_]*", match: { node: substitution, pattern: "\\$\\{{key}(?::(?P<default>[^}]*))?\\}" }, reads: [ '${KEY}', '${KEY:DEFAULT}' ] }
+  ini: { doc: "https://www.php.net/manual/en/configuration.file.php", refs: [ "https://man7.org/linux/man-pages/man5/systemd.service.5.html" ], wrap: "a = §\n", key: "[A-Z_][A-Z0-9_]*", match: { node: setting_value, pattern: "(?:^|[^$])\\$\\{{key}(?::?-(?P<default>[^}]*))?\\}" }, reads: [ '${KEY}', '${KEY:-DEFAULT}', 'x ${KEY}/y' ] }
 injections:
   vue: { javascript: "(script_element (raw_text) @injection.content)" }
   pug: { javascript: "(javascript) @injection.content" }
@@ -292,7 +303,7 @@ unread:
   bp: { doc: "https://source.android.com/docs/setup/reference/androidbp", why: "Android.bp has no environment function" }
   bpftrace: { doc: "https://raw.githubusercontent.com/bpftrace/bpftrace/master/docs/stdlib.md", why: "no builtin reads an environment variable" }
   brightscript: { doc: "https://developer.roku.com/docs/references/brightscript/language/global-utility-functions.md", why: "no function reads environment variables" }
-  cairo: { doc: "https://foundry-rs.github.io/starknet-foundry/testing/using-cheatcodes.html", why: "test reads exist in snforge, but the published parser does not parse a string argument" }
+  cairo: { doc: "https://foundry-rs.github.io/starknet-foundry/testing/using-cheatcodes.html", why: "on chain language without a process environment, and the published parser does not parse a string argument" }
   capnp: { doc: "https://capnproto.org/language.html", why: "interface schema" }
   cedar: { doc: "https://docs.cedarpolicy.com/policies/syntax-policy.html", why: "policies see request entities and context only" }
   cedarschema: { doc: "https://docs.cedarpolicy.com/schema/human-readable-schema.html", why: "schema declarations with no expression" }
@@ -385,7 +396,6 @@ unread:
   hyprlang: { doc: "https://wiki.hypr.land/0.55.0/hypr-ecosystem/hyprlang", why: "$NAME names both file variables and environment variables" }
   idl: { doc: "https://raw.githubusercontent.com/cathaysia/tree-sitter-idl/HEAD/grammar.js", why: "OMG and CORBA interface definitions, no expressions that read the environment" }
   iex: { doc: "https://hexdocs.pm/iex/IEx.html", why: "reads are in the Elixir of a shell transcript" }
-  ini: { doc: "https://docs.python.org/3/library/configparser.html", why: "${section:option} refers to keys of the same file, not to the environment" }
   ispc: { doc: "https://ispc.github.io/ispc.html", why: "vector kernels, the host passes values in" }
   jai: { doc: "https://raw.githubusercontent.com/BSVino/JaiPrimer/HEAD/JaiPrimer.md", why: "no official public reference, the community primer and The Way to Jai name no environment read" }
   javadoc: { doc: "https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html", why: "documentation comments" }
@@ -410,7 +420,7 @@ unread:
   llvm: { doc: "https://llvm.org/docs/LangRef.html", why: "intermediate representation, a read is a call into libc with the name in a separate global" }
   llvm-mir: { doc: "https://llvm.org/docs/MIRLangRef.html", why: "machine intermediate representation" }
   log: { doc: "https://raw.githubusercontent.com/Tudyx/tree-sitter-log/main/README.md", why: "log output, nothing in it is evaluated" }
-  lpf: { doc: "https://docs.u-boot.org/en/latest/", why: "FPGA pin constraint data, no format reference found beyond the grammar's own repository" }
+  lpf: { doc: "https://raw.githubusercontent.com/YosysHQ/nextpnr/master/docs/constraints.md", why: "FPGA pin constraint data, no format reference found beyond the grammar's own repository" }
   lua-format-string: { doc: "https://www.lua.org/manual/5.4/manual.html#pdf-string.format", why: "format verbs" }
   luadoc: { doc: "https://luals.github.io/wiki/annotations/", why: "annotation comments" }
   luap: { doc: "https://www.lua.org/manual/5.4/manual.html#6.4.1", why: "pattern syntax" }
@@ -425,7 +435,7 @@ unread:
   meson: { doc: "https://mesonbuild.com/Reference-manual_functions.html", why: "environment() builds values for child processes, no function reads one" }
   metamath: { doc: "https://us.metamath.org/mpeuni/mmset.html", why: "proof language" }
   mlir: { doc: "https://mlir.llvm.org/docs/LangRef/", why: "intermediate representation" }
-  move: { doc: "https://move-language.github.io/move/", why: "on chain language without IO" }
+  move: { doc: "https://move-language.github.io/move/modules-and-scripts.html", why: "on chain language without IO" }
   nearley: { doc: "https://nearley.js.org/docs/grammar", why: "reads are in JavaScript postprocessors" }
   netlinx: { doc: "https://raw.githubusercontent.com/Norgate-AV/tree-sitter-netlinx/HEAD/README.md", why: "controller language with no process environment" }
   nginx: { doc: "https://nginx.org/en/docs/ngx_core_module.html", why: "env passes variables to workers, configuration cannot read them" }
@@ -481,7 +491,7 @@ unread:
   rshtml: { doc: "https://rshtml.github.io/", why: "reads are in embedded Rust" }
   rst: { doc: "https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html", why: "markup" }
   rtf: { doc: "https://latex2rtf.sourceforge.net/rtfspec.html", why: "document markup" }
-  runescript: { doc: "https://raw.githubusercontent.com/2004Scape/tree-sitter-runescript/HEAD/README.md", why: "game server scripts" }
+  runescript: { doc: "https://oldschool.runescape.wiki/w/RuneScript", why: "game server scripts" }
   rust-format-args: { doc: "https://doc.rust-lang.org/std/fmt/", why: "format arguments, the env! macro is Rust code" }
   sas: { doc: "https://support.sas.com/documentation/cdl/en/mcrolref/61885/HTML/default/a000543699.htm", why: "%sysget exists, the published parser drops the call" }
   scfg: { doc: "https://git.sr.ht/~emersion/scfg", why: "configuration format with no interpolation" }

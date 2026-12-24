@@ -107,6 +107,7 @@ test("every grammar has a config query or a reason, and names its documentation"
   const ids = new Set([...sources, ...readYaml("grammars/built.yaml").grammars].map((grammar) => grammar.id));
   assert.deepEqual([...Object.keys(config.grammars), ...Object.keys(config.unread)].sort(), [...ids].sort());
   for (const [id, entry] of [...Object.entries(config.grammars), ...Object.entries(config.unread)]) assert.match(entry.doc ?? "", /^https?:\/\//, `${id} names no documentation`);
+  for (const [id, entry] of Object.entries(config.grammars)) for (const url of entry.refs ?? []) assert.match(url, /^https:\/\//, id);
   for (const [id, entry] of Object.entries(config.unread)) assert.ok(entry.why, `${id} gives no reason`);
 });
 
