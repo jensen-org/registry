@@ -19,6 +19,7 @@ import { trackSkills } from "./skills/track.mjs";
 import { validateSkills } from "./skills/validate.mjs";
 import { trackTools } from "./tools/track.mjs";
 import { validateTools } from "./tools/validate.mjs";
+import { validateRules } from "./rules/validate.mjs";
 import { validateSandbox } from "./sandbox/validate.mjs";
 import { validateArchitecture } from "./architecture/validate.mjs";
 import { trackPlugins } from "./plugins/track.mjs";
@@ -28,6 +29,7 @@ import { footprintProblems } from "./tools/footprint.mjs";
 
 const KINDS = [
   { name: "tools", validate: validateTools },
+  { name: "rules", validate: validateRules },
   { name: "sandbox", validate: validateSandbox },
   { name: "architecture", validate: validateArchitecture },
   { name: "grammars", validate: validateGrammars },

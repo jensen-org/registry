@@ -1,0 +1,7 @@
+schema_version: 5
+# Hand maintained: tool docs, Jensen reads the first file that exists and runs with the first runner, so order matters.
+run_files:
+  - {format: package_scripts, files: [package.json], runners: [npm run, pnpm run, yarn run, bun run]}
+  - {format: make, files: [Makefile, makefile, GNUmakefile], runners: [make]}
+  - {format: taskfile, files: [Taskfile.yml, Taskfile.yaml], runners: [task]}
+  - {format: just, files: [justfile, .justfile, Justfile], runners: [just]}

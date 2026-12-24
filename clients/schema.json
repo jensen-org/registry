@@ -63,6 +63,24 @@
         "bin_root": { "$ref": "#/$defs/platforms" },
         "env": { "type": "object", "additionalProperties": { "type": "string" } },
         "install": { "type": "array", "items": { "$ref": "#/$defs/step" }, "minItems": 1 },
+        "archive_layout": { "enum": ["npm", "wheel", "nupkg"] },
+        "launcher_script": { "type": "string", "minLength": 1 },
+        "locked_install": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lock_file", "steps"],
+          "properties": {
+            "lock_file": { "type": "string", "pattern": "^[\\w.-]+$" },
+            "manifest": { "type": "object", "additionalProperties": false, "required": ["file", "template"], "properties": { "file": { "type": "string", "pattern": "^[\\w.-]+$" }, "template": { "type": "string", "minLength": 1 } } },
+            "steps": { "type": "array", "items": { "$ref": "#/$defs/argv" }, "minItems": 1 }
+          }
+        },
+        "runner": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["program", "args", "name_pattern", "version_pattern"],
+          "properties": { "program": { "type": "string", "minLength": 1 }, "args": { "$ref": "#/$defs/argv" }, "name_pattern": { "type": "string", "minLength": 1 }, "version_pattern": { "type": "string", "minLength": 1 } }
+        },
         "launcher": {
           "type": "object",
           "additionalProperties": false,

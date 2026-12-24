@@ -1,0 +1,19 @@
+schema_version: 5
+# Hand maintained: defaults named in test runner docs.
+test_globs:
+  - "**/test/**"
+  - "**/tests/**"
+  - "**/__tests__/**"
+  - "**/spec/**"
+  - "**/specs/**"
+  - "**/fixtures/**"
+  - "**/fixture/**"
+  - "**/testdata/**"
+  - "**/test_data/**"
+  - "**/mocks/**"
+  - "**/__mocks__/**"
+  - "**/e2e/**"
+  - "**/*.test.*"
+  - "**/*_test.*"
+  - "**/*.spec.*"
+  - "**/test_*.*"

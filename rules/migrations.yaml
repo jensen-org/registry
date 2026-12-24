@@ -1,0 +1,20 @@
+schema_version: 5
+# Hand maintained: framework docs and SQL statements, rule order matters, the first match wins.
+migrations:
+  directories: [migrations/, migration/, migrate/, alembic/versions/, db/migrate/]
+  hazards:
+    - {hazard: drop_table, needle: drop table}
+    - {hazard: drop_table, needle: drop_table}
+    - {hazard: drop_table, needle: drop schema}
+    - {hazard: drop_table, needle: drop database}
+    - {hazard: drop_column, needle: drop column}
+    - {hazard: drop_column, needle: drop_column}
+    - {hazard: drop_column, needle: remove_column}
+    - {hazard: type_change, needle: change_column}
+    - {hazard: type_change, needle: alter column, also: [" type ", "set data type"]}
+    - {hazard: type_change, needle: alter_column, also: ["type_"]}
+    - {hazard: rename, needle: rename column}
+    - {hazard: rename, needle: rename_column}
+    - {hazard: rename, needle: rename_table}
+    - {hazard: rename, needle: rename to}
+    - {hazard: truncate, needle: truncate}

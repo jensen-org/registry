@@ -1,0 +1,47 @@
+schema_version: 5
+# Hand maintained: POSIX and shell documentation, a security boundary: review every removal.
+shells:
+  interpreters: ["bash", "sh", "zsh", "dash", "ksh", "fish", "ash", "csh", "tcsh"]
+  wrappers:
+    - {"name": "rtk", "subcommands": ["proxy"]}
+    - {"name": "sudo", "value_flags": ["-u", "-g", "-h", "-p", "-C", "-r", "-t", "-U", "-D", "-R", "-T"]}
+    - {"name": "doas", "value_flags": ["-u", "-C"]}
+    - {"name": "env", "value_flags": ["-u", "-C", "-S", "-P"]}
+    - {"name": "command"}
+    - {"name": "builtin"}
+    - {"name": "exec"}
+    - {"name": "nohup"}
+    - {"name": "nice", "value_flags": ["-n"]}
+    - {"name": "time"}
+    - {"name": "xargs", "value_flags": ["-n", "-I", "-P", "-d", "-E", "-L", "-s", "-a", "-J"]}
+    - {"name": "eval"}
+    - {"name": "timeout", "value_flags": ["-s", "-k"], "operands": 1}
+    - {"name": "stdbuf", "value_flags": ["-i", "-o", "-e"]}
+    - {"name": "ionice", "value_flags": ["-c", "-n", "-p", "-P", "-u"]}
+    - {"name": "setsid"}
+    - {"name": "watch"}
+  reserved: ["{", "}", "!", "if", "then", "else", "elif", "fi", "do", "done", "while", "until"]
+  script_runners: ["ssh", "docker", "podman", "nerdctl", "kubectl", "oc", "nsenter", "chroot", "su", "limactl", "lima", "flock", "script", "setpriv", "unshare", "runuser", "gosu", "busybox"]
+  evaluators: ["eval"]
+  executing_flags: ["--output", "--exec", "--exec-path", "--upload-pack", "--receive-pack", "--open-files-in-pager", "--ext-diff", "--config", "--config-env", "--git-dir", "--work-tree", "--post-checkout"]
+  git_value_options: ["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--super-prefix", "--config-env", "--attr-source"]
+  system_directories: ["/usr/bin/", "/bin/"]
+  control_tokens: ["&", "|", ";", "\n", "\r", ">", "<", "`", "$(", "${", "(", ")"]
+  script_characters: ";|&`$()<>"
+  profile_files: [".zshrc", ".bashrc", ".bash_profile", ".zprofile", ".profile"]
+  profile_keys: ["JENSEN_USER", "NAME", "USER"]
+  profiles:
+    - {"shells": ["zsh"], "file": ".zshrc", "path_line": "export PATH=\"$HOME/.local/bin:$PATH\"", "directory_env": "ZDOTDIR"}
+    - {"shells": ["fish"], "file": ".config/fish/config.fish", "path_line": "fish_add_path -g \"$HOME/.local/bin\""}
+    - {"shells": ["bash"], "file": ".bashrc", "path_line": "export PATH=\"$HOME/.local/bin:$PATH\"", "macos_file": ".bash_profile"}
+    - {"shells": ["sh", "dash", "ash", "ksh", "mksh", "pdksh"], "file": ".profile", "path_line": "export PATH=\"$HOME/.local/bin:$PATH\""}
+    - {"shells": ["csh"], "file": ".cshrc", "path_line": "set path = ( $HOME/.local/bin $path )"}
+    - {"shells": ["tcsh"], "file": ".tcshrc", "path_line": "set path = ( $HOME/.local/bin $path )"}
+  windows_default: "powershell.exe"
+  login_capture: ["zsh", "bash"]
+  script_hosts: ["node", "bun"]
+  benign_commands: ["grep", "rg", "test", "[", "diff"]
+  builtins:
+    export: ["export"]
+    unset: ["unset"]
+    change_directory: ["cd", "pushd"]

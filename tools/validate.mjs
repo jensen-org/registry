@@ -172,19 +172,6 @@ export function packageRequirementProblems(packages, toolchains) {
   return problems;
 }
 
-export function conventionProblems(conventions) {
-  const invalid = schemaCheck("tools/schema/conventions.json")(conventions, "tools/conventions.yaml");
-  for (const frame of invalid.length ? [] : conventions.logs.frames) {
-    if (/\(\?<?[=!]|\\[1-9]|\\k</.test(frame)) invalid.push(`tools/conventions.yaml: the frame ${frame} uses lookaround or a backreference, which Rust regex refuses`);
-    try {
-      new RegExp(frame.replaceAll("(?P<", "(?<"));
-    } catch (error) {
-      invalid.push(`tools/conventions.yaml: the frame ${frame} is not a regex: ${error.message}`);
-    }
-  }
-  return invalid;
-}
-
 export function validateOffline({ problems }) {
   const upstreams = readYaml("tools/upstreams.yaml");
   if (upstreams.schema_version !== SCHEMA_VERSION) problems.push(`tools/upstreams.yaml: schema_version must be ${SCHEMA_VERSION}`);
@@ -194,7 +181,6 @@ export function validateOffline({ problems }) {
   }
   problems.push(...releasePinProblems(upstreams.releases), ...npmPinProblems(upstreams.npm));
   for (const name of LEGACY) if (existsSync(join(ROOT, name))) problems.push(`${name}: legacy file must not exist`);
-  problems.push(...conventionProblems(readYaml("tools/conventions.yaml")));
 
   const data = {};
   for (const [name, key] of Object.entries(FILES)) {

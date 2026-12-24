@@ -15,7 +15,7 @@ tools/debuggers.yaml
 tools/filetypes.yaml
 tools/toolchains.yaml
 tools/schemas.yaml
-tools/conventions.yaml
+rules/lock-files.yaml
 tools/provenance.yaml
 grammars/grammars.yaml
 grammars/pins.yaml

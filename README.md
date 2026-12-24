@@ -75,7 +75,7 @@ Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`R
 
 ## Tools
 
-Only `exceptions.yaml`, `entrypoints.yaml`, `testrunners.yaml`, `conventions.curated.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
+Only `exceptions.yaml`, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
 at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime and no download of any
 tool, and writes generic YAML. Every file has `schema_version: 5`, an `upstream` block naming the pin it
 was generated from (`source: hand maintained in registry` for the two hand written catalogs), and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
@@ -93,7 +93,6 @@ same bytes. A value that repeats in `servers.yaml` (`root`) or `formatters.yaml`
 | `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, its `grammar`, its `highlights` (Helix's `runtime/queries/<id>/highlights.scm`, with inherited queries followed), and its `markers` (Helix `roots` that are plain file names). `embeds` is a gap override |
 | `entrypoints.yaml` | hand maintained in registry | a project manifest (`manifest`, `format`, `declarations` of entry points by `selector`, and the `implicit` paths a toolchain assumes) |
 | `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
-| `conventions.yaml` | `lock_files` from Linguist `generated.rb` (pinned commit) and the clients' `lock_files`, every other field from `conventions.curated.yaml`, which has no machine readable upstream | what Jensen treats as a lock file, a test, a noisy command, a migration hazard, a log frame or a run file. A new `hazard` or run file `format` needs a new `schema_version` |
 
 Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `grammar` is the Helix grammar name when the registry ships a grammar with that id, otherwise the registry grammar built from the same repository as the Helix grammar (`c-sharp` is `c_sharp`). A language with no such grammar has none and the generation report lists it. `embeds` come from `tools/exceptions.yaml`.
 
@@ -225,6 +224,12 @@ An artifact is one Mason `asset`, `download` or `build` entry, listing the `targ
 (`linux_x64_gnu`, `darwin_arm64`, `win`, `unix` and so on). A host picks the artifact whose target
 matches the machine, installs its `files`, and finds each binary at `artifact.bin[name]`.
 Package level strings that Mason makes depend on the platform are resolved for non Windows machines.
+
+## Rules
+
+`rules/<domain>.yaml` holds what Jensen treats as a test, a lock file, a secret, a read only command or a deployment file. Each is hand maintained because no upstream publishes it as data, except `lock-files.yaml`, which `materialize` derives from Linguist `generated.rb` and the clients' `lock_files`. The `tools` bundle carries them as `rules: { schema_version, files }`. `rules/schema.json` refuses an empty or unknown list, and a new migration `hazard` or run file `format` needs a new `schema_version`, since an older client refuses the whole catalog on one it does not know. A dropped entry in `guard.yaml`, `shells.yaml` or `environment.yaml` weakens a guard, so review every change to them.
+
+Clients also declare `locked_install`, `runner`, `archive_layout` and `launcher_script`.
 
 ## Grammars
 

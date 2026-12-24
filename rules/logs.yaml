@@ -1,0 +1,22 @@
+schema_version: 5
+# Hand maintained: the stack trace formats of each runtime (Rust regex) and severity words.
+logs:
+  frames:
+    - 'File "(?P<file>[^"]+)", line (?P<line>\d{1,9})(?:, in (?P<function>\S+))?'
+    - 'at (?P<function>[\w$.<>:\-]+) \((?P<file>[^():]+):(?P<line>\d{1,9}):\d+\)'
+    - 'at (?P<file>[^\s():]+\.[A-Za-z]+):(?P<line>\d{1,9}):\d+'
+    - '\bat (?P<function>[\w$.<>]+)\((?P<file>[\w$]+\.(?:java|kt|scala|groovy)):(?P<line>\d{1,9})\)'
+    - '(?P<file>[^\s:()]+\.go):(?P<line>\d{1,9})(?:\s\+0x[0-9a-f]+)?'
+    - '(?P<file>[^\s:()]+\.rs):(?P<line>\d{1,9}):\d+'
+    - '(?P<file>[^\s:()]+\.(?:py|js|jsx|ts|tsx|mjs|cjs|rb|php|cs|swift)):(?P<line>\d{1,9})'
+  foreign_paths: [node_modules/, site-packages/, /usr/lib, /usr/local/lib, .cargo/registry, /rustc/, /usr/local/go/, internal/modules, "node:internal", java.base, <frozen]
+  error_markers: ["traceback (most recent", "npm err!"]
+  continuation_markers: ["goroutine ", "stack backtrace:", "caused by:", "note: ", "at "]
+  trailing_line_markers: ["traceback (most recent"]
+  # source: conventional severity words of compiler, test runner and CI output
+  error_pattern: '(?i)(\berror\b|\bfatal\b|\bpanic(?:ked)?\b|\bexception\b|\bfailed\b|\bfailure\b|\bsegfault\b|oomkilled|exit code [1-9]|##\[error\]|\bcannot\b|\bundefined (?:reference|symbol)\b|\bcould not\b|no such file)'
+  warning_pattern: '(?i)(\bwarn(?:ing)?\b|\bdeprecated\b|##\[warning\])'
+  benign_pattern: '(?i)(\b0 errors?\b|no errors?|error_count=0|errors?: 0\b|0 failed|failed: 0\b|\bwithout errors?\b)'
+  continuation_pattern: '^(\s+\S|\d+: )'
+  important_words: [error, warning, "warn:", fail, panic, exception, traceback, assert, denied, cannot, not found, fatal, "✗", "✘", test result, tests passed, summary, "total:"]
+  diagnostic_prefix_pattern: '(?i)^\[?(?:error|warning|fatal)(?:\[[^\]]+\])?\]?\s*:?\s*'

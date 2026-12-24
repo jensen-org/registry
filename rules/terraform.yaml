@@ -1,0 +1,21 @@
+schema_version: 5
+# Hand maintained: Terraform, OpenTofu, terraform-ls and tflint docs.
+terraform:
+  root_suffixes: [".tf", ".tf.json"]
+  parsed_suffixes: [".tf"]
+  binaries:
+    - {"program": "tofu", "minimum": "1.6.0", "default": true}
+    - {"program": "terraform", "minimum": "1.5.0", "default": false}
+  language_server:
+    program: "terraform-ls"
+    needs: "the HashiCorp language server"
+    how: "install terraform-ls from Jensen's tools"
+  linter:
+    program: "tflint"
+    needs: "optional, adds lint findings"
+    how: "install tflint if you want lint findings"
+  access_types: ["iam", "role", "policy", "permission", "binding", "member", "service_account", "principal"]
+  network_types: ["security_group", "firewall", "network", "subnet", "vpc", "route", "acl", "ingress", "egress", "gateway", "dns"]
+  source_suffixes: [".tf", ".tf.json", ".hcl"]
+  local_state_directory: "terraform.tfstate.d"
+  cache_directory: ".terraform"

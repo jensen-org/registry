@@ -1,4 +1,5 @@
 import { entryFiles, readYaml, schemaCheck } from "../lib.mjs";
+import { patternProblem } from "../rules/validate.mjs";
 
 const PLACEHOLDER = /\{([^{}]+)\}/g;
 const KNOWN = new Set(["dir", "name", "version", "coordinate", "namespace", "leaf", "target", "rest", "url", "file", "script", "extra_packages", "bin_root"]);
@@ -37,8 +38,11 @@ export function validateClients({ problems, packages = [], interpreters = [] }) 
       continue;
     }
     if (path !== `clients/${client.id}.yaml`) problems.push(`${path}: id ${client.id} does not match the file name`);
-    for (const name of placeholdersOf([client.install, client.launcher, client.env, client.bin_root])) {
+    for (const name of placeholdersOf([client.install, client.launcher, client.env, client.bin_root, client.locked_install?.steps, client.runner?.args])) {
       if (!knownPlaceholder(name)) problems.push(`${path}: unknown placeholder {${name}}`);
+    }
+    for (const key of ["name_pattern", "version_pattern"]) {
+      if (client.runner) problems.push(...patternProblem(path, client.runner[key]));
     }
     const seenHosts = new Set();
     for (const host of client.hosts ?? []) {

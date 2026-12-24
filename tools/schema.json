@@ -11,7 +11,6 @@
     "debuggers": { "$ref": "https://github.com/jensen-org/registry/tools/schema/debuggers.json" },
     "filetypes": { "$ref": "https://github.com/jensen-org/registry/tools/schema/filetypes.json" },
     "entrypoints": { "$ref": "https://github.com/jensen-org/registry/tools/schema/entrypoints.json" },
-    "testrunners": { "$ref": "https://github.com/jensen-org/registry/tools/schema/testrunners.json" },
-    "conventions": { "$ref": "https://github.com/jensen-org/registry/tools/schema/conventions.json" }
+    "testrunners": { "$ref": "https://github.com/jensen-org/registry/tools/schema/testrunners.json" }
   }
 }
