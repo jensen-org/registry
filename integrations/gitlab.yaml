@@ -93,6 +93,7 @@ commands:
     merge: [merge, accept]
     base_flags: [--target-branch, -b]
     head_flags: [--source-branch, -s]
+    open_valued_flags: [-R, --repo, --hostname, -a, --assignee, --attach, -d, --description, --description-file, -H, --head, -l, --label, --merge-after, -m, --milestone, --reviewer, -s, --source-branch, -b, --target-branch, --template, -t, --title, -i, --related-issue]
     edit_valued_flags: [-R, --repo, --hostname, -b, --target-branch, -a, --assignee, --attach, -d, --description, --description-file, -l, --label, --merge-after, -m, --milestone, --re-request-review, --reviewer, --state, -t, --title, -u, --unlabel]
     merge_valued_flags: [-R, --repo, --hostname, -m, --message, --sha, --squash-message]
   release:

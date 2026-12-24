@@ -1424,6 +1424,33 @@ integrations:
         head_flags:
           - --head
           - -H
+        open_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -a
+          - --assignee
+          - -B
+          - --base
+          - -b
+          - --body
+          - -F
+          - --body-file
+          - -H
+          - --head
+          - -l
+          - --label
+          - -m
+          - --milestone
+          - -p
+          - --project
+          - --recover
+          - -r
+          - --reviewer
+          - -T
+          - --template
+          - -t
+          - --title
         edit_valued_flags:
           - -R
           - --repo
@@ -1646,6 +1673,33 @@ integrations:
         head_flags:
           - --source-branch
           - -s
+        open_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -a
+          - --assignee
+          - --attach
+          - -d
+          - --description
+          - --description-file
+          - -H
+          - --head
+          - -l
+          - --label
+          - --merge-after
+          - -m
+          - --milestone
+          - --reviewer
+          - -s
+          - --source-branch
+          - -b
+          - --target-branch
+          - --template
+          - -t
+          - --title
+          - -i
+          - --related-issue
         edit_valued_flags:
           - -R
           - --repo
