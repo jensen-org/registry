@@ -23,6 +23,7 @@ export const missingRules = (present) => expectedNames().filter((name) => !prese
 export function rulesOf() {
   const names = ruleNames();
   const missing = missingRules(names);
+  missing.push(...missingInterpreters(readRule("shells").shells));
   if (missing.length) throw new Error(missing.join("\n"));
   return { schema_version: 5, files: Object.fromEntries(names.map((name) => [name, readRule(name)])) };
 }
@@ -49,7 +50,12 @@ export function ruleProblems(name, value) {
   return patterns.flatMap((pattern) => patternProblem(`rules/${name}.yaml`, pattern));
 }
 
+export function missingInterpreters(shells) {
+  return shells.profiles.flatMap((profile) => profile.shells).filter((name) => !shells.interpreters.includes(name)).map((name) => `rules/shells.yaml: ${name} has a profile but Linguist lists it as no interpreter, so a guard would not read it`);
+}
+
 export function validateRules({ problems }) {
+  problems.push(...missingInterpreters(readRule("shells").shells));
   problems.push(...missingRules(ruleNames()));
   for (const name of ruleNames()) problems.push(...ruleProblems(name, readRule(name)));
 }

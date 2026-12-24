@@ -23,8 +23,11 @@ const SHELL_LANGUAGES = ["Shell", "fish", "Tcsh"];
 export function linguistRuleLists(text) {
   const languages = parse(text);
   const read = (names, key) => {
-    const found = names.flatMap((name) => languages[name]?.[key] ?? []);
-    if (!found.length) throw new Error(`Linguist lists no ${key} for ${names.join(", ")}, its shape changed`);
+    const found = names.flatMap((name) => {
+      const entries = languages[name]?.[key];
+      if (!entries?.length) throw new Error(`Linguist lists no ${key} for ${name}, its shape changed`);
+      return entries;
+    });
     return [...new Set(found)].sort();
   };
   return {

@@ -1,6 +1,7 @@
 schema_version: 5
 # Hand maintained: Emmet's supported syntaxes and where each toolchain keeps dependency sources.
 editor:
+  script_attribute: {element: "script_element", start_tag: "start_tag", attribute: "attribute", name: "lang"}
   emmet_languages: ["html", "vue", "javascriptreact", "typescriptreact", "css", "scss", "less", "svelte"]
   dependency_markers: ["/node_modules/", "/.cargo/registry/", "/.rustup/", "/rustlib/", "/site-packages/", "/dist-packages/", "/.venv/", "/go/pkg/mod/"]
   declaration_suffixes: [".d.ts"]

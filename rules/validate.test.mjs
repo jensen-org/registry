@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { linguistLockFiles } from "../tools/sources/linguist.mjs";
-import { missingRules, readRule, ruleNames, ruleProblems } from "./validate.mjs";
+import { missingInterpreters, missingRules, readRule, ruleNames, ruleProblems } from "./validate.mjs";
 
 test("lock file names come out of Linguist's patterns and open patterns are reported", () => {
   const method = (name, pattern) => `    def ${name}_lock?\n      !!name.match(/${pattern}/)\n    end\n`;
@@ -26,4 +26,10 @@ test("every rules file passes and what Jensen cannot read is refused", () => {
   assert.ok(broken("generated-files", (copy) => copy.generated_files.markers.push("(?!x)")));
   assert.ok(broken("guard", (copy) => delete copy.guard.tiers));
   assert.ok(broken("environment", (copy) => delete copy.environment.dangerous));
+});
+
+test("every shell with a profile stays a known interpreter", () => {
+  const { shells } = readRule("shells");
+  assert.deepEqual(missingInterpreters(shells), []);
+  assert.equal(missingInterpreters({ ...shells, interpreters: shells.interpreters.filter((name) => name !== "tcsh") }).length, 1);
 });
