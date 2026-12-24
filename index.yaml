@@ -1455,6 +1455,17 @@ integrations:
         - --author-email
         - --match-head-commit
         - -a
+        - -m
+        - --milestone
+        - --add-assignee
+        - --add-label
+        - --add-project
+        - --add-reviewer
+        - --attach
+        - --remove-assignee
+        - --remove-label
+        - --remove-project
+        - --remove-reviewer
       api:
         noun: api
         graphql: graphql
@@ -1518,6 +1529,7 @@ integrations:
         roots:
           - segment: repos
             depth: 3
+      quick_actions: []
     icon:
       source: simple-icons@16.35.0
       path: integrations/icons/github.svg
@@ -1654,6 +1666,19 @@ integrations:
         - --message
         - --sha
         - -a
+        - --assignee
+        - -l
+        - --label
+        - -u
+        - --unlabel
+        - --milestone
+        - --reviewer
+        - --squash-message
+        - --description-file
+        - --merge-after
+        - --re-request-review
+        - --state
+        - --attach
       api:
         noun: api
         graphql: graphql

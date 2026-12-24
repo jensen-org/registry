@@ -132,7 +132,7 @@
     "forgeCommands": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["program", "request", "release", "repository_flags", "valued_flags", "api"],
+      "required": ["program", "request", "release", "repository_flags", "valued_flags", "api", "quick_actions"],
       "properties": {
         "program": {"type": "string", "minLength": 1, "maxLength": 80},
         "request": {
@@ -200,7 +200,7 @@
             }
           }
         },
-        "quick_actions": {"$ref": "#/$defs/words"}
+        "quick_actions": {"type": "array", "maxItems": 64, "items": {"type": "string", "minLength": 1, "maxLength": 64}}
       }
     }
   }

@@ -97,7 +97,7 @@ commands:
     noun: release
     change: [create, new, upload, delete]
   repository_flags: [--repo, -R]
-  valued_flags: [-R, --repo, --hostname, -b, --target-branch, -s, --source-branch, -t, --title, -d, --description, -m, --message, --sha, -a]
+  valued_flags: [-R, --repo, --hostname, -b, --target-branch, -s, --source-branch, -t, --title, -d, --description, -m, --message, --sha, -a, --assignee, -l, --label, -u, --unlabel, --milestone, --reviewer, --squash-message, --description-file, --merge-after, --re-request-review, --state, --attach]
   api:
     noun: api
     graphql: graphql
