@@ -49,7 +49,8 @@ struct S { #[arg(default_value_t = 1, env = "A")] a: u8 } => A*`,
 class C { @Value("\${server.port:80}") int p; } => server.port*
 class C { @Value("\${server.port}") int p; } => server.port
 class C { @Value("literal") String p; } =>
-class C { String a = getenv("A"); } => A`,
+class C { String a = getenv("A"); } => A
+class C { @Value("\${servers[0].name}") String p; } => servers[0].name`,
   javascript: `process.env.A; => A
 import.meta.env.A; => A
 process.env["A"]; => A
@@ -61,6 +62,8 @@ x = Deno.env.get("A") ?? "d"; => A*
 const {A, B = 1, C: d, E: f = 2} = process.env; => A,B*,C,E*
 const {A} = import.meta.env; => A
 process.other.A; =>
+x = y ?? process.env.A ?? "d"; => A*
+x = y && process.env.A || "d"; => A*
 const { foo } = props; =>
 function f({ a }) {} =>`,
   c_sharp: `class C { string a = Environment.GetEnvironmentVariable("A"); } => A
