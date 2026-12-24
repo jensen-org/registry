@@ -5,7 +5,15 @@ import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import { ROOT, readYaml, schemaProblem } from "../lib.mjs";
 
-export const ruleNames = () => readdirSync(join(ROOT, "rules")).filter((name) => name.endsWith(".yaml")).map((name) => name.slice(0, -5)).sort();
+const LINGUIST_LISTS = "linguist-lists";
+
+export const ruleNames = () => readdirSync(join(ROOT, "rules")).filter((name) => name.endsWith(".yaml")).map((name) => name.slice(0, -5)).filter((name) => name !== LINGUIST_LISTS).sort();
+
+export function readRule(name) {
+  const rule = readYaml(`rules/${name}.yaml`);
+  const derived = readYaml(`rules/${LINGUIST_LISTS}.yaml`)[name];
+  return derived ? { ...rule, [name]: { ...rule[name], ...derived } } : rule;
+}
 
 const SHARED_DEFS = new Set(["text", "texts", "argvs"]);
 const expectedNames = () => Object.keys(JSON.parse(readFileSync(join(ROOT, "rules/schema.json"), "utf8")).$defs).filter((name) => !SHARED_DEFS.has(name));
@@ -16,7 +24,7 @@ export function rulesOf() {
   const names = ruleNames();
   const missing = missingRules(names);
   if (missing.length) throw new Error(missing.join("\n"));
-  return { schema_version: 5, files: Object.fromEntries(names.map((name) => [name, readYaml(`rules/${name}.yaml`)])) };
+  return { schema_version: 5, files: Object.fromEntries(names.map((name) => [name, readRule(name)])) };
 }
 
 export function patternProblem(label, pattern) {
@@ -37,11 +45,11 @@ export function ruleProblems(name, value) {
   if (!check) return [`rules/${name}.yaml: rules/schema.json describes no such file`];
   if (!check(value)) return check.errors.map((error) => schemaProblem(`rules/${name}.yaml`, error));
   const logs = value.logs;
-  const patterns = logs ? [...logs.frames, ...logs.position_patterns, ...Object.entries(logs).filter(([key]) => key.endsWith("_pattern")).map(([, pattern]) => pattern)] : (value.generated_files?.markers ?? []);
+  const patterns = logs ? [...logs.frames, ...logs.position_patterns, ...logs.position_noise_patterns, ...Object.entries(logs).filter(([key]) => key.endsWith("_pattern")).map(([, pattern]) => pattern)] : (value.generated_files?.markers ?? []);
   return patterns.flatMap((pattern) => patternProblem(`rules/${name}.yaml`, pattern));
 }
 
 export function validateRules({ problems }) {
   problems.push(...missingRules(ruleNames()));
-  for (const name of ruleNames()) problems.push(...ruleProblems(name, readYaml(`rules/${name}.yaml`)));
+  for (const name of ruleNames()) problems.push(...ruleProblems(name, readRule(name)));
 }

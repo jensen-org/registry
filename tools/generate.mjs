@@ -22,7 +22,7 @@ import { readVscodeLanguages } from "./sources/vscode.mjs";
 import { readLinters } from "./sources/lint.mjs";
 import { helixFormatterLanguages, readNonels } from "./sources/nonels.mjs";
 import { readServerRoot } from "./sources/lspconfig.mjs";
-import { linguistLockFiles, linguistLookup, linguistNames, programmingExtensions } from "./sources/linguist.mjs";
+import { linguistLockFiles, linguistLookup, linguistNames, linguistRuleLists, programmingExtensions } from "./sources/linguist.mjs";
 import { configNames, schemaEntries, schemaStoreLookup } from "./sources/schemastore.mjs";
 import { readEmmetLanguages } from "./sources/emmet.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
@@ -31,7 +31,7 @@ import { withInstallClass } from "./sources/installclass.mjs";
 import { buildNpmPackages } from "./sources/npmpins.mjs";
 import { buildReleasePackages } from "./sources/releases.mjs";
 
-export const DERIVED = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "toolchains", "schemas", "provenance"].map((name) => `tools/${name}.yaml`).concat("rules/lock-files.yaml");
+export const DERIVED = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "toolchains", "schemas", "provenance"].map((name) => `tools/${name}.yaml`).concat("rules/lock-files.yaml", "rules/linguist-lists.yaml");
 
 const NO_PAIR = { not_applicable: "its tree-sitter grammar declares no paired bracket tokens" };
 const NO_COMMENT = { not_applicable: "its tree-sitter grammar declares no comment node" };
@@ -438,6 +438,7 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
     ["tools/schemas.yaml", dump({ schema_version: SCHEMA_VERSION, repo: sources.schemastore.repo, commit: sources.schemastore.sha, schemas: schemaCatalog.entries })],
     ["tools/toolchains.yaml", dump({ schema_version: SCHEMA_VERSION, toolchains })],
     ["rules/lock-files.yaml", dump(lockFiles.value)],
+    ["rules/linguist-lists.yaml", dump({ schema_version: SCHEMA_VERSION, upstream: { repo: sources.linguist.repo, sha: sources.linguist.sha, path: "lib/linguist/languages.yml" }, ...linguistRuleLists(linguistText) })],
     ["tools/provenance.yaml", dump({ schema_version: SCHEMA_VERSION, sources: { mason: { repo: mason.repo, tag: mason.tag }, ...sources }, entries: provenance })],
   ]);
   const summary = {

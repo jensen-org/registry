@@ -3,6 +3,10 @@ schema_version: 5
 deployment:
   flag_prefixes: ["FEATURE_", "FF_", "FLAG_"]
   flag_suffixes: ["_ENABLED", "_ENABLE", "_FLAG"]
+  system_namespaces: ["kube-system", "kube-public", "kube-node-lease", "gke-managed-system", "gmp-system"]
+  secret_holder_keys: ["secret", "secrets"]
+  version_names: ["VERSION"]
+  version_suffixes: ["_VERSION"]
   service_roots: ["services", "apps", "packages", "crates", "cmd"]
   value_holder_keys: ["env", "envs", "environment", "extraenv", "extra_env", "config", "configmap", "secret", "secrets"]
   connect_words: ["auth", "login", "credential", "kubeconfig", "cluster", "workload_identity"]
@@ -24,6 +28,4 @@ deployment:
   pipeline_files: [".gitlab-ci.yml"]
   pipeline_directories: [".github/workflows/"]
   compose_files: ["docker-compose.yml", "docker-compose.yaml", "compose.yml", "compose.yaml", "docker-compose.override.yml", "docker-compose.override.yaml", "docker-compose.dev.yml", "docker-compose.dev.yaml", "compose.override.yml", "compose.override.yaml", "compose.dev.yml", "compose.dev.yaml"]
-  container_files: ["Dockerfile", "Containerfile"]
-  process_files: ["Procfile"]
   chart_files: ["Chart.yaml"]

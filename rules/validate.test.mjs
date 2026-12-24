@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readYaml } from "../lib.mjs";
 import { linguistLockFiles } from "../tools/sources/linguist.mjs";
-import { missingRules, ruleNames, ruleProblems } from "./validate.mjs";
+import { missingRules, readRule, ruleNames, ruleProblems } from "./validate.mjs";
 
 test("lock file names come out of Linguist's patterns and open patterns are reported", () => {
   const method = (name, pattern) => `    def ${name}_lock?\n      !!name.match(/${pattern}/)\n    end\n`;
@@ -14,9 +13,9 @@ test("lock file names come out of Linguist's patterns and open patterns are repo
 
 test("every rules file passes and what Jensen cannot read is refused", () => {
   assert.equal(missingRules(ruleNames().filter((name) => name !== "guard")).length, 1);
-  for (const name of ruleNames()) assert.deepEqual(ruleProblems(name, readYaml(`rules/${name}.yaml`)), [], name);
+  for (const name of ruleNames()) assert.deepEqual(ruleProblems(name, readRule(name)), [], name);
   const broken = (name, change) => {
-    const copy = structuredClone(readYaml(`rules/${name}.yaml`));
+    const copy = structuredClone(readRule(name));
     change(copy);
     return ruleProblems(name, copy).length > 0;
   };

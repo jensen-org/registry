@@ -18,6 +18,21 @@ export function programmingExtensions(text) {
   return new Set(Object.values(parse(text)).filter((language) => language.type === "programming").flatMap((language) => (language.extensions ?? []).map((ext) => ext.replace(/^\./, ""))));
 }
 
+const SHELL_LANGUAGES = ["Shell", "fish", "Tcsh"];
+
+export function linguistRuleLists(text) {
+  const languages = parse(text);
+  const read = (names, key) => {
+    const found = names.flatMap((name) => languages[name]?.[key] ?? []);
+    if (!found.length) throw new Error(`Linguist lists no ${key} for ${names.join(", ")}, its shape changed`);
+    return [...new Set(found)].sort();
+  };
+  return {
+    deployment: { container_files: read(["Dockerfile"], "filenames"), process_files: read(["Procfile"], "filenames") },
+    shells: { interpreters: read(SHELL_LANGUAGES, "interpreters") },
+  };
+}
+
 const literalNames = (pattern) => {
   let forms = [pattern.replace(/^\((?:\?:)?\^\|\\\/\)/, "").replace(/\$$/, "")];
   const expand = (form, regex, choices) => {

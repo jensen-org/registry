@@ -1,6 +1,7 @@
 schema_version: 5
 # Hand maintained: Jensen's choice of the commands with noisy output.
 condensed_commands:
+  - {program: git, subcommands: [[status], [log]]}
   - {program: cargo, subcommands: [[build], [check], [test], [clippy], [nextest], [doc]]}
   - {program: npm, subcommands: &js [[test], [install], [ci], [i], [add], [build], [lint], [run, build], [run, test], [run, lint], [run, typecheck]]}
   - {program: pnpm, subcommands: *js}

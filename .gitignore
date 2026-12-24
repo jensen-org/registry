@@ -16,6 +16,7 @@ tools/filetypes.yaml
 tools/toolchains.yaml
 tools/schemas.yaml
 rules/lock-files.yaml
+rules/linguist-lists.yaml
 tools/provenance.yaml
 grammars/grammars.yaml
 grammars/pins.yaml

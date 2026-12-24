@@ -1,7 +1,6 @@
 schema_version: 5
 # Hand maintained: POSIX and shell documentation, a security boundary: review every removal.
 shells:
-  interpreters: ["bash", "sh", "zsh", "dash", "ksh", "fish", "ash", "csh", "tcsh"]
   wrappers:
     - {"name": "rtk", "subcommands": ["proxy"]}
     - {"name": "sudo", "value_flags": ["-u", "-g", "-h", "-p", "-C", "-r", "-t", "-U", "-D", "-R", "-T"]}

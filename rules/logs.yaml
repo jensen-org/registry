@@ -22,3 +22,6 @@ logs:
   continuation_pattern: '^(\s+\S|\d+: )'
   important_words: [error, warning, "warn:", fail, panic, exception, traceback, assert, denied, cannot, not found, fatal, "✗", "✘", test result, tests passed, summary, "total:"]
   diagnostic_prefix_pattern: '(?i)^\[?(?:error|warning|fatal)(?:\[[^\]]+\])?\]?\s*:?\s*'
+  position_noise_patterns:
+    - '\s*\(\d+:\d+\)\s*$'
+    - '^.*?:\d+:\d+:?\s*'

@@ -5,6 +5,10 @@ guard:
     prod: ["prod", "production", "prd", "live"]
     staging: ["stg", "stage", "staging", "preprod", "uat"]
     dev: ["dev", "develop", "development", "test", "qa", "sandbox", "preview", "local"]
+  branch_roles:
+    production: ["production", "prod", "release", "live"]
+    staging: ["staging", "stage", "preprod", "uat"]
+  tag_reading_flags: ["-l", "--list", "-n", "--contains", "--points-at", "-v", "--verify"]
   programs:
     - {"name": "kubectl", "judge": "kubernetes", "reads": ["get", "describe", "logs", "top", "explain", "api-resources", "api-versions", "version", "cluster-info", "diff", "events", "wait", "completion", "options", "kustomize"], "auth_reads": ["can-i", "whoami"], "rollout_reads": ["status", "history"], "config_reads": ["view", "get-contexts", "current-context", "get-clusters", "get-users", "get"], "value_flags": ["--as", "--as-group", "--as-uid", "--cache-dir", "--certificate-authority", "--client-certificate", "--client-key", "--cluster", "--context", "--kubeconfig", "--log-flush-frequency", "--namespace", "-n", "--password", "--profile", "--profile-output", "--request-timeout", "--server", "-s", "--tls-server-name", "--token", "--user", "--username", "-v", "--v", "--vmodule", "--kuberc"], "context_flags": ["--context"], "kubeconfig_flags": ["--kubeconfig"], "kubeconfig_env": ["KUBECONFIG"]}
     - {"name": "helm", "judge": "helm", "reads": ["template", "lint", "list", "ls", "status", "get", "show", "search", "repo", "version", "env", "history", "dependency", "dep", "package", "pull", "verify", "completion", "help"], "value_flags": ["--kube-context", "--kubeconfig", "--namespace", "-n", "--kube-apiserver", "--kube-as-user", "--kube-as-group", "--kube-ca-file", "--kube-token", "--kube-tls-server-name", "--registry-config", "--repository-cache", "--repository-config", "--burst-limit", "--qps", "--content-cache"], "context_flags": ["--kube-context"], "kubeconfig_flags": ["--kubeconfig"], "kubeconfig_env": ["KUBECONFIG"]}
@@ -31,6 +35,6 @@ guard:
   mutating_verbs: ["delete", "remove", "rm", "destroy", "create", "update", "set", "sync", "apply", "patch", "scale", "rotate", "revoke", "login", "logout", "rollback", "restart", "start", "stop", "deploy", "up", "down", "reconcile", "suspend", "resume", "promote", "terminate", "attach", "detach", "import", "export", "write", "put", "add", "assign", "approve", "refresh", "cancel", "invoke", "run", "exec", "enable", "disable", "reset", "migrate", "upgrade", "install", "uninstall", "bootstrap", "push"]
   data_argument_programs: ["cargo", "python", "python3", "node", "ruby", "perl", "bun", "deno", "go", "jq", "awk", "sed"]
   releases:
-    - {"program": "gh", "words": ["pr", "merge"], "label": "merges a pull request"}
-    - {"program": "glab", "words": ["mr", "merge"], "label": "merges a pull request"}
-    - {"program": "gh", "words": ["release", "create"], "label": "creates a release"}
+    - {"program": "gh", "words": ["pr", "merge"], "label": "merges a pull request", "value_flags": ["-R", "--repo", "--hostname"]}
+    - {"program": "glab", "words": ["mr", "merge"], "label": "merges a pull request", "value_flags": ["-R", "--repo", "--hostname"]}
+    - {"program": "gh", "words": ["release", "create"], "label": "creates a release", "value_flags": ["-R", "--repo", "--hostname"]}
