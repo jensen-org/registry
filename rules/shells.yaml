@@ -20,7 +20,7 @@ shells:
     - {name: setsid, switches: [-c, -f, -w, --ctty, --fork, --wait, --help, --version]}
     - {name: watch, value_flags: [-n, -q, -s, --interval, --equexit, --shotsdir], switches: [-b, -c, -C, -d, -e, -g, -h, -p, -r, -t, -v, -w, -x, --beep, --color, --no-color, --differences, --errexit, --chgexit, --precise, --no-rerun, --no-title, --no-wrap, --no-linewrap, --exec, --help, --version]}
   reserved: ["{", "}", "!", "if", "then", "else", "elif", "fi", "do", "done", "while", "until"]
-  script_runners: ["ssh", "docker", "podman", "nerdctl", "kubectl", "oc", "nsenter", "chroot", "su", "limactl", "lima", "flock", "script", "setpriv", "unshare", "runuser", "gosu", "busybox"]
+  script_runners: ["ssh", "find", "parallel", "docker", "podman", "nerdctl", "kubectl", "oc", "nsenter", "chroot", "su", "limactl", "lima", "flock", "script", "setpriv", "unshare", "runuser", "gosu", "busybox"]
   evaluators: ["eval", watch]
   executing_flags: ["--output", "--exec", "--exec-path", "--upload-pack", "--receive-pack", "--open-files-in-pager", "--ext-diff", "--config", "--config-env", "--git-dir", "--work-tree", "--post-checkout"]
   git_value_options: ["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--super-prefix", "--config-env", "--attr-source"]

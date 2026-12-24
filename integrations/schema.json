@@ -146,7 +146,7 @@
             "merge": {"$ref": "#/$defs/words"},
             "base_flags": {"$ref": "#/$defs/words"},
             "head_flags": {"$ref": "#/$defs/words"},
-            "open_valued_flags": {"$ref": "#/$defs/words"}, "edit_valued_flags": {"$ref": "#/$defs/words"}, "merge_valued_flags": {"$ref": "#/$defs/words"}
+            "open_valued_flags": {"$ref": "#/$defs/words"}, "head_repository_flags": {"$ref": "#/$defs/words"}, "edit_valued_flags": {"$ref": "#/$defs/words"}, "merge_valued_flags": {"$ref": "#/$defs/words"}
           }
         },
         "release": {

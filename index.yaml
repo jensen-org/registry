@@ -1673,6 +1673,9 @@ integrations:
         head_flags:
           - --source-branch
           - -s
+        head_repository_flags:
+          - -H
+          - --head
         open_valued_flags:
           - -R
           - --repo
