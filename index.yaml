@@ -2639,35 +2639,3 @@ runtimes:
         docs_url: https://qwenlm.github.io/qwen-code-docs/en/users/overview
     mcp:
       via: session
-vocabulary:
-  - id: development
-    words:
-      - dev
-      - develop
-      - development
-      - test
-      - qa
-      - sandbox
-      - preview
-      - local
-  - id: image-job
-    words:
-      - build
-      - image
-      - docker
-      - publish
-      - push
-      - container
-  - id: production
-    words:
-      - prod
-      - production
-      - prd
-      - live
-  - id: staging
-    words:
-      - stg
-      - stage
-      - staging
-      - preprod
-      - uat

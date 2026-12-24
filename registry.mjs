@@ -7,7 +7,6 @@ import { trackRuntimes } from "./runtimes/track.mjs";
 import { validateRuntimes } from "./runtimes/validate.mjs";
 import { trackAgents } from "./agents/track.mjs";
 import { validateAgents } from "./agents/validate.mjs";
-import { trackVocabulary } from "./vocabulary/track.mjs";
 import { trackGrammars } from "./grammars/track.mjs";
 import { buildPending, loadLedger, loadUnbuildable, pendingOf, recordBuilt, shardsOf, verifyBuilt } from "./grammars/built.mjs";
 import { grammarLock } from "./grammars/lock.mjs";
@@ -37,7 +36,6 @@ const KINDS = [
   { name: "agents", validate: validateAgents },
   { name: "runtimes", validate: validateRuntimes },
   { name: "integrations", validate: validateIntegrations },
-  { name: "vocabulary", validate: ({ check, index, problems, same }) => same("index.yaml vocabulary", index.vocabulary, trackVocabulary({ check, problems })) },
 ];
 
 async function track() {
@@ -49,7 +47,6 @@ async function track() {
   const integrations = trackIntegrations({ check, problems, mcpEntries });
   const agents = trackAgents({ check, problems });
   const runtimes = trackRuntimes({ check, problems });
-  const vocabulary = trackVocabulary({ check, problems });
   if (problems.length) {
     console.error(problems.join("\n"));
     process.exit(1);
@@ -59,7 +56,7 @@ async function track() {
   console.log(`grammar gaps (${grammars.gaps.length}):\n${grammars.gaps.map((line) => `  ${line}`).join("\n")}`);
   await trackPlugins();
   await trackTools({ move: false });
-  writeText("index.yaml", dump({ schema_version: SCHEMA_VERSION, skills, mcp, integrations, agents, runtimes, vocabulary }));
+  writeText("index.yaml", dump({ schema_version: SCHEMA_VERSION, skills, mcp, integrations, agents, runtimes }));
   writeText("checksums.txt", checksumsText());
   console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers, ${integrations.length} integrations and ${grammars.entries.length} installable and ${grammars.pins.length} pins grammars`);
 }
