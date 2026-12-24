@@ -55,7 +55,7 @@ function patternOf(root, shape) {
       const quoted = before && after && QUOTES.test(before) && QUOTES.test(after);
       const regex = (text) => escaped(text).replace(DEFAULT, "(?<default>.*?)");
       const wrapped = quoted ? [QUOTED, QUOTED] : [regex(before), regex(after)];
-      const [open, close] = [quoted || !before ? "^" : "", quoted || !after ? "$" : ""];
+      const [open, close] = [quoted || !before ? "^" : /^\w/.test(before) ? "\\b" : "", quoted || !after ? "$" : /\w$/.test(after) ? "\\b" : ""];
       const anchored = (name) => `${open}${wrapped[0]}${name}${wrapped[1]}${close}`;
       predicates.push(`(#match? @config.key ${literal(anchored(shape).replace("(?<default>", "(?:"))})`);
       if (!quoted && (before || after)) predicates.push(`(#set! config.pattern ${literal(anchored(`(?P<key>${shape})`).replace("(?<default>", "(?P<default>"))})`);

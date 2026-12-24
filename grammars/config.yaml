@@ -139,6 +139,9 @@ grammars:
   alloy: { doc: "https://grafana.com/docs/alloy/latest/reference/stdlib/sys/", wrap: "a \"b\" {\n c = §\n}\n", reads: [ 'sys.env("KEY")', 'env("KEY")' ] }
   koka: { doc: "https://koka-lang.github.io/koka/doc/std_os_env.html", wrap: "fun f()\n  val x = §\n", reads: [ 'get-env-value("KEY")' ] }
   forth: { doc: "https://www.complang.tuwien.ac.at/forth/gforth/Docs-html/Passing-Commands-to-the-OS.html", wrap: ": f § ;\n", reads: [ 's" KEY" getenv' ] }
+  bass: { doc: "https://github.com/vito/bass/blob/main/pkg/bass/testdata/get-env.bass", reads: [ '*env*:KEY' ] }
+  kos: { doc: "https://github.com/kos-lang/kos/blob/master/doc/modules.md", reads: [ 'getenv("KEY")', 'getenv("KEY", "DEFAULT")', 'os.getenv("KEY")' ] }
+  magik: { doc: "https://github.com/OpenSmallworld/magik-vscode/blob/master/magik_dev_dirs/dev_utils.magik", wrap: "_method a.b\n x << §\n_endmethod\n", reads: [ 'system.getenv("KEY")' ] }
 none:
   "data or settings format, any interpolation belongs to the program that reads the file": [ sflog, styx, udev, xtc, beancount, bibtex, cedarschema, chatito, cooklang, cpon, cst, csv, dbml, debian, desktop, diff, disassembly, dunstrc, editorconfig, eds, git_config, gitattributes, gitignore, godot_resource, gomod, gosum, gowork, hjson, hosts, ini, json, json5, kdl, klog, ldif, ledger, log, lpf, mail, objdump, passwd, pem, pgn, po, poe_filter, properties, psv, pymanifest, readline, robots_txt, ron, rtf, sgf, shellcheckrc, strace, test, textproto, todotxt, toml, tsv, turtle, usd, xcompose, xit, xml, xresources, yaml, yang, ziggy, ziggy_schema ]
   "markup, style or diagram language with no expression that reads the environment": [ blueprint, slint, fluent, sysml, asciidoc, css, d2, dot, gemini, gherkin, latex, less, markdown, markdown_inline, mermaid, norg_meta, rst, scss, strictdoc, styled, superhtml, vimdoc, wikitext, xwiki ]
@@ -146,7 +149,7 @@ none:
   "comment or documentation syntax": [ comment, doxygen, edoc, javadoc, jsdoc, luadoc, phpdoc, pod ]
   "pattern or format string syntax": [ go-format-string, lua-format-string, luap, nim_format_string, printf, regex, rust-format-args ]
   "schema, interface or grammar declarations with no runtime expressions": [ fsh, goctl, haskell_persistent, idl, abnf, adl, authzed, avro, capnp, cedar, concerto, dtd, ebnf, esdl, facility, fga, fidl, flatbuffers, fsharp_signature, graphql, ocaml_interface, ohm, pest, proto, qmldir, rbs, smithy, spicedb, sproto, thrift, typespec, ungrammar, varlink, wit ]
-  "shader, hardware, assembly or intermediate language with no environment access": [ spade, smali, asm, devicetree, firrtl, gas, gcode, gdshader, glsl, hdl, hlsl, ld, linkerscript, llvm, llvm-mir, m68k, mlir, netlinx, nqc, opencl, pioasm, ptx, slang, tablegen, uxntal, wast, wat, wesl, wgsl, wgsl_bevy, ]
+  "shader, hardware, assembly or intermediate language with no environment access": [ spade, asm, devicetree, firrtl, gas, gcode, gdshader, glsl, hdl, hlsl, ld, linkerscript, llvm, llvm-mir, m68k, mlir, netlinx, nqc, opencl, pioasm, ptx, slang, tablegen, uxntal, wast, wat, wesl, wgsl, wgsl_bevy, ]
   "sandboxed or total language that cannot read the environment by design": [ wdl, stan, yara, openscad, aiken, cairo, cel, circom, clarity, elm, elsa, func, leo, move, nickel, ralph, solidity, sway, tact, tolk, yul ]
   "query language with no environment access": [ cypher, groq, jjrevset, kusto, postgres, promql, prql, ql, query, soql, sosl, souffle, sparql, sql, sql_bigquery, tsql ]
   "proof, model or logic language with no environment access": [ metamath, promela, proverif, quint ]
@@ -156,7 +159,8 @@ embedded:
   "code is read only where the host declares embeds and publishes an injections query, so the embedded language's config query applies": [ svelte ]
   "the embedded code is opaque text to this grammar, reading it needs an injections query here and embeds in the filetype": [ gaptst, astro, blade, cylc, earthfile, eex, embedded-perl, embedded_template, haml, haskell-literate, heex, html, iex, lalrpop, menhir, nearley, ninja, ocamllex, pug, re2c, rifleconf, rshtml, slim, surface, sxhkdrc, vento ]
 pending:
-  "searched on the web, no documented way for the language to read the environment was found": [ bass, bsl, drools, enforce, ispc, jai, kos, magik, p, penrose, slisp, tiger, vhs ]
+  "System.getenv is invoked with a register loaded by an earlier instruction, so no key sits at the read": [ smali ]
+  "a web search located no documentation of a way for the language to read the environment": [ bsl, drools, enforce, ispc, jai, p, penrose, slisp, tiger, vhs ]
   "the documented tracing language lists no builtin that reads the environment": [ bpftrace ]
   "a shell, batch or macro variable cannot be told apart from an environment variable": [ batch, dotenv, kconfig, fish ]
   "the environment is read by a preprocessor embedded in the file, which this grammar leaves unparsed": [ systemrdl ]
