@@ -22,6 +22,7 @@ shells:
   reserved: ["{", "}", "!", "if", "then", "else", "elif", "fi", "do", "done", "while", "until"]
   script_runners: ["ssh", "find", "parallel", "docker", "podman", "nerdctl", "kubectl", "oc", "nsenter", "chroot", "su", "limactl", "lima", "flock", "script", "setpriv", "unshare", "runuser", "gosu", "busybox"]
   evaluators: ["eval", watch]
+  shell_openers: {sudo: ["-s", "-i", "--shell", "--login"], doas: ["-s"], su: []}
   executing_flags: ["--output", "--exec", "--exec-path", "--upload-pack", "--receive-pack", "--open-files-in-pager", "--ext-diff", "--config", "--config-env", "--git-dir", "--work-tree", "--post-checkout"]
   git_value_options: ["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--super-prefix", "--config-env", "--attr-source"]
   system_directories: ["/usr/bin/", "/bin/"]

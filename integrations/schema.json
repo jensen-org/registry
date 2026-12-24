@@ -138,7 +138,7 @@
         "request": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["noun", "open", "edit", "merge", "base_flags", "head_flags", "open_valued_flags", "edit_valued_flags", "merge_valued_flags"],
+          "required": ["noun", "open", "edit", "merge", "base_flags", "head_flags", "open_valued_flags", "edit_valued_flags", "merge_valued_flags", "head_repository_flags"],
           "properties": {
             "noun": {"type": "string", "minLength": 1, "maxLength": 80},
             "open": {"$ref": "#/$defs/words"},
@@ -146,7 +146,7 @@
             "merge": {"$ref": "#/$defs/words"},
             "base_flags": {"$ref": "#/$defs/words"},
             "head_flags": {"$ref": "#/$defs/words"},
-            "open_valued_flags": {"$ref": "#/$defs/words"}, "head_repository_flags": {"$ref": "#/$defs/words"}, "edit_valued_flags": {"$ref": "#/$defs/words"}, "merge_valued_flags": {"$ref": "#/$defs/words"}
+            "open_valued_flags": {"$ref": "#/$defs/words"}, "head_repository_flags": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^-"}}, "edit_valued_flags": {"$ref": "#/$defs/words"}, "merge_valued_flags": {"$ref": "#/$defs/words"}
           }
         },
         "release": {

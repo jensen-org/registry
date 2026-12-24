@@ -1424,6 +1424,7 @@ integrations:
         head_flags:
           - --head
           - -H
+        head_repository_flags: []
         open_valued_flags:
           - -R
           - --repo
