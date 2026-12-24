@@ -1,7 +1,7 @@
 //! Renders each hosted query of a grammar from its pointer and packs the installable ones into the deterministic queries bundle.
 
 import { zipSync } from "fflate";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, pMap, readYaml, sha256 } from "../lib.mjs";
 import { REGISTRY_REPO } from "./built.mjs";
@@ -48,6 +48,7 @@ export async function renderQueries({ targets, io = defaultIo }) {
     async (job) => {
       const { entry, source, query } = job;
       try {
+        if (query.local) return keep(job, readFileSync(join(ROOT, query.local)));
         if (query.vendor) return keep(job, `${joinChain(await Promise.all(query.vendor.paths.map((path) => raw(query.vendor.repo, query.vendor.revision, path))))}\n`);
         if (query.generated) {
           const types = await nodeTypes(source);

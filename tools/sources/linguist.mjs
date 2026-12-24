@@ -17,3 +17,27 @@ export function linguistNames(text) {
 export function programmingExtensions(text) {
   return new Set(Object.values(parse(text)).filter((language) => language.type === "programming").flatMap((language) => (language.extensions ?? []).map((ext) => ext.replace(/^\./, ""))));
 }
+
+const literalNames = (pattern) => {
+  let forms = [pattern.replace(/^\((?:\?:)?\^\|\\\/\)/, "").replace(/\$$/, "")];
+  const expand = (form, regex, choices) => {
+    const found = regex.exec(form);
+    return found ? choices(found).flatMap((choice) => expand(form.slice(0, found.index) + choice + form.slice(found.index + found[0].length), regex, choices)) : [form];
+  };
+  forms = forms.flatMap((form) => expand(form, /\((?:\?:)?([\w-]+(?:\|[\w-]+)+)\)/, (found) => found[1].split("|")));
+  forms = forms.flatMap((form) => expand(form, /(\w)\?/, (found) => ["", found[1]]));
+  return forms.every((form) => /^(?:[\w.-]|\\\.)+$/.test(form)) ? forms.map((form) => form.replaceAll("\\.", ".")) : undefined;
+};
+
+export function linguistLockFiles(ruby) {
+  const names = new Set();
+  const open = [];
+  for (const [, body] of ruby.matchAll(/^\s*def \w+_lock\?\n([\s\S]*?)^\s*end$/gm)) {
+    for (const [, pattern] of body.matchAll(/name\.match\(\/((?:\\.|[^/\\\n])+)\/\)/g)) {
+      const found = literalNames(pattern);
+      if (found) for (const name of found) names.add(name);
+      else open.push(pattern);
+    }
+  }
+  return { names: [...names], open };
+}

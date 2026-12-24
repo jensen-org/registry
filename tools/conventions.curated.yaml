@@ -1,0 +1,66 @@
+# Fields with no machine readable upstream. lock_files is absent on purpose: track derives it from Linguist and clients/.
+# test_globs: defaults named in test runner docs, none publishes them as data
+test_globs: ["**/test/**", "**/tests/**", "**/__tests__/**", "**/spec/**", "**/specs/**", "**/fixtures/**", "**/fixture/**", "**/testdata/**", "**/test_data/**", "**/mocks/**", "**/__mocks__/**", "**/e2e/**", "**/*.test.*", "**/*_test.*", "**/*.spec.*", "**/test_*.*"]
+# condensed_commands: Jensen's choice of the commands with noisy output
+condensed_commands:
+  - { program: cargo, subcommands: [[build], [check], [test], [clippy], [nextest], [doc]] }
+  - { program: npm, subcommands: &js [[test], [install], [ci], [i], [add], [build], [lint], [run, build], [run, test], [run, lint], [run, typecheck]] }
+  - { program: pnpm, subcommands: *js }
+  - { program: yarn, subcommands: *js }
+  - { program: bun, subcommands: *js }
+  - { program: go, subcommands: [[test], [build], [vet]] }
+  - { program: docker, subcommands: [[build], [pull]] }
+  - { program: pytest }
+  - { program: make }
+  - { program: tsc }
+  - { program: eslint }
+  - { program: jest }
+  - { program: vitest }
+  - { program: ruff }
+  - { program: rustc }
+  - { program: mypy }
+# migrations: framework docs (Rails, Alembic) and SQL statements, rule order matters, the first match wins
+migrations:
+  directories: [migrations/, migration/, migrate/, alembic/versions/, db/migrate/]
+  hazards:
+    - { hazard: drop_table, needle: drop table }
+    - { hazard: drop_table, needle: drop_table }
+    - { hazard: drop_table, needle: drop schema }
+    - { hazard: drop_table, needle: drop database }
+    - { hazard: drop_column, needle: drop column }
+    - { hazard: drop_column, needle: drop_column }
+    - { hazard: drop_column, needle: remove_column }
+    - { hazard: type_change, needle: change_column }
+    - { hazard: type_change, needle: alter column, also: [" type ", "set data type"] }
+    - { hazard: type_change, needle: alter_column, also: ["type_"] }
+    - { hazard: rename, needle: rename column }
+    - { hazard: rename, needle: rename_column }
+    - { hazard: rename, needle: rename_table }
+    - { hazard: rename, needle: rename to }
+    - { hazard: truncate, needle: truncate }
+# logs: the stack trace formats of each runtime, as Rust regex
+logs:
+  frames:
+    - 'File "(?P<file>[^"]+)", line (?P<line>\d{1,9})(?:, in (?P<function>\S+))?'
+    - 'at (?P<function>[\w$.<>:\-]+) \((?P<file>[^():]+):(?P<line>\d{1,9}):\d+\)'
+    - 'at (?P<file>[^\s():]+\.[A-Za-z]+):(?P<line>\d{1,9}):\d+'
+    - '\bat (?P<function>[\w$.<>]+)\((?P<file>[\w$]+\.(?:java|kt|scala|groovy)):(?P<line>\d{1,9})\)'
+    - '(?P<file>[^\s:()]+\.go):(?P<line>\d{1,9})(?:\s\+0x[0-9a-f]+)?'
+    - '(?P<file>[^\s:()]+\.rs):(?P<line>\d{1,9}):\d+'
+    - '(?P<file>[^\s:()]+\.(?:py|js|jsx|ts|tsx|mjs|cjs|rb|php|cs|swift)):(?P<line>\d{1,9})'
+  foreign_paths: [node_modules/, site-packages/, /usr/lib, /usr/local/lib, .cargo/registry, /rustc/, /usr/local/go/, internal/modules, "node:internal", java.base, <frozen]
+  error_markers: ["traceback (most recent", "npm err!"]
+  continuation_markers: ["goroutine ", "stack backtrace:", "caused by:", "note: ", "at "]
+  trailing_line_markers: ["traceback (most recent"]
+# box_cache_env and shared_build_dirs: each package manager's documented environment variables
+box_cache_env: { NPM_CONFIG_CACHE: npm, UV_CACHE_DIR: uv, PIP_CACHE_DIR: pip, GOCACHE: go-build, GOMODCACHE: go-mod }
+shared_build_dirs:
+  - { env: CARGO_TARGET_DIR, dir: target }
+# data_argument_programs: programs whose arguments are data, not paths to guard, Jensen's choice
+data_argument_programs: [cargo, python, python3, node, ruby, perl, bun, deno, go, jq, awk, sed]
+# run_files: tool docs, Jensen reads the first file that exists and runs with the first runner, so order matters
+run_files:
+  - { format: package_scripts, files: [package.json], runners: [npm run, pnpm run, yarn run, bun run] }
+  - { format: make, files: [Makefile, makefile, GNUmakefile], runners: [make] }
+  - { format: taskfile, files: [Taskfile.yml, Taskfile.yaml], runners: [task] }
+  - { format: just, files: [justfile, .justfile, Justfile], runners: [just] }

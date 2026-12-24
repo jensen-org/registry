@@ -55,7 +55,7 @@ export function compileProblems(text, language, label) {
   return isGrammarMismatch(error) ? [`${label} does not compile: ${error}`] : [];
 }
 
-const CHECKS = { tags: tagsProblems, imports: importsProblems, metrics: metricsProblems, highlights: compileProblems, indents: compileProblems, folds: compileProblems };
+const CHECKS = { tags: tagsProblems, imports: importsProblems, metrics: metricsProblems, highlights: compileProblems, indents: compileProblems, folds: compileProblems, config: compileProblems };
 
 function pinProblems(grammar, entry) {
   const problems = upstreamProblems(grammar);

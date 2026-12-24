@@ -12,7 +12,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { archiveUrl } from "./hosts.mjs";
 
 export const QUERIES_DIR = "dist/queries";
-export const QUERY_NAMES = ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents"];
+export const QUERY_NAMES = ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents", "config"];
 const UPSTREAM_QUERIES = ["tags", "locals", "injections", "imports"];
 
 export const queryPath = (grammar, name) => `${grammar.id}/${grammar.version}/${name}.scm`;
@@ -117,10 +117,18 @@ async function generatedQueries(grammar, source, upstream, io, gaps) {
   return { queries: queryEntries(grammar).filter((query) => missing.includes(query.name)), unavailable };
 }
 
+function localQueries(grammar) {
+  const local = [grammar.id, ...(grammar.inherit_queries ?? [])].map((id) => `grammars/config/${id}.scm`).find((path) => existsSync(join(ROOT, path)));
+  if (!local) return [];
+  const bytes = readFileSync(join(ROOT, local));
+  writeQuery(grammar, "config", bytes);
+  return [{ name: "config", path: queryPath(grammar, "config"), sha256: sha256(bytes), local }];
+}
+
 export async function collectQueries({ grammar, source, io = defaultIo, gaps = [] }) {
   const upstream = await upstreamQueries(grammar, source, io);
   const generated = await generatedQueries(grammar, source, upstream, io, gaps);
-  return { queries: [...upstream, ...generated.queries], unavailable: generated.unavailable };
+  return { queries: [...upstream, ...generated.queries, ...localQueries(grammar)], unavailable: generated.unavailable };
 }
 
 const inputOf = (query) => {

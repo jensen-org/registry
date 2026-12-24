@@ -75,7 +75,7 @@ Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`R
 
 ## Tools
 
-Only `exceptions.yaml`, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
+Only `exceptions.yaml`, `entrypoints.yaml`, `testrunners.yaml`, `conventions.curated.yaml`, `upstreams.yaml` and `conflicts.baseline.json` are written by hand. `upstreams.yaml` says what to follow and `track` moves its pins. `track` reads each upstream
 at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime and no download of any
 tool, and writes generic YAML. Every file has `schema_version: 5`, an `upstream` block naming the pin it
 was generated from (`source: hand maintained in registry` for the two hand written catalogs), and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
@@ -93,6 +93,7 @@ same bytes. A value that repeats in `servers.yaml` (`root`) or `formatters.yaml`
 | `filetypes.yaml` | Helix `languages.toml` (MPL-2.0, pinned commit) | a language: `id`, `language_id` (the id a language server expects in `didOpen`), `file_types`, `globs`, `shebangs`, the `servers` in Helix's order of preference, its `grammar`, its `highlights` (Helix's `runtime/queries/<id>/highlights.scm`, with inherited queries followed), and its `markers` (Helix `roots` that are plain file names). `embeds` is a gap override |
 | `entrypoints.yaml` | hand maintained in registry | a project manifest (`manifest`, `format`, `declarations` of entry points by `selector`, and the `implicit` paths a toolchain assumes) |
 | `testrunners.yaml` | hand maintained in registry | a test runner: its `filetypes`, `root`, the `cmd` that lists tests and the `pattern` that reads a test name from each line |
+| `conventions.yaml` | `lock_files` from Linguist `generated.rb` (pinned commit) and the clients' `lock_files`, every other field from `conventions.curated.yaml`, which has no machine readable upstream | what Jensen treats as a lock file, a test, a noisy command, a migration hazard, a log frame or a run file. A new `hazard` or run file `format` needs a new `schema_version` |
 
 Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `grammar` is the Helix grammar name when the registry ships a grammar with that id, otherwise the registry grammar built from the same repository as the Helix grammar (`c-sharp` is `c_sharp`). A language with no such grammar has none and the generation report lists it. `embeds` come from `tools/exceptions.yaml`.
 
@@ -279,6 +280,8 @@ that matches too much or too little is fixed in `grammars/generate.mjs` for ever
 one. `npm run track` writes the queries of a new grammar, `npm run queries` writes all of them again, and
 `validate --online` regenerates every generated query and requires identical bytes. `node registry.mjs report`
 shows how many grammars use a generated query per kind, and `coverage.baseline.json` fails `validate` when a grammar loses a query.
+
+`grammars/config/<grammar>.scm` is the one hand written query: how a language reads configuration (environment variables, Spring values). A grammar without its own file takes the one of a grammar in its `inherit_queries`, and a grammar with neither publishes no `config` query, which a client reads as not checked. Captures: `@config.key` (the string content, required), `@config.read` (gives the line), `@config.default` (a fallback exists) and `@config.defaulted` (a key given a default elsewhere). `(#set! config.case "env")` uppercases and turns `.` and `-` into `_`, and `(#set! config.pattern "<regex>")` takes the named groups `key` and `default`. `grammars/config.test.mjs` runs each query on real snippets; `CONFIG_WASM_DIR` adds the grammars npm does not ship a wasm for.
 
 ## Runtimes
 

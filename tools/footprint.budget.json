@@ -1,9 +1,9 @@
 {
-  "lines": 1830,
+  "lines": 1893,
   "kinds": {
-    "code": 7956,
-    "tests": 2493,
-    "schemas": 2763,
+    "code": 8017,
+    "tests": 2633,
+    "schemas": 2803,
     "workflows": 481,
     "locks": 1314
   }

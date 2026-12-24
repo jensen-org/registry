@@ -31,7 +31,7 @@ async function installableQueries({ sources, gaps }) {
       if (!done.has(id)) throw new Error(`${grammar.id} inherits queries from ${id}, which grammars/sources.yaml does not list`);
       return { id, queries: done.get(id) };
     });
-    const composed = parents.length ? composeQueries({ grammar, queries: mine.filter((query) => !query.generated), parents }) : [];
+    const composed = parents.length ? composeQueries({ grammar, queries: mine.filter((query) => !query.generated && !query.local), parents }) : [];
     done.set(grammar.id, [...mine.filter((query) => !composed.some((entry) => entry.name === query.name)), ...composed]);
   }
   return { done, unavailable: new Map([...collected].map(([id, found]) => [id, found.unavailable])) };
