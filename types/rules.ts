@@ -211,6 +211,11 @@ staging: Texts
 development: Texts
 }
 tag_reading_flags: Texts
+executing_forms?: {
+program: string
+flags?: Texts
+words?: Texts[]
+}[]
 /**
  * @minItems 1
  */

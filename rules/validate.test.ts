@@ -66,8 +66,8 @@ test("reads that print a credential are secret operations", () => {
   assert.ok(refused("glab").includes("config get token"));
 });
 
-test("the single segment credential directories are private", () => {
+test("the credential directories are private", () => {
   const { private_directories: directories } = privacy(readRule("environment"), "environment").environment;
   for (const directory of [".oci", ".terraform.d", ".password-store"]) assert.ok(directories.includes(directory), directory);
-  assert.ok(directories.every((directory) => !directory.includes("/")), "Jensen matches one path component at a time");
+  for (const directory of [".config/gh", ".config/gcloud"]) assert.ok(directories.includes(directory), directory);
 });
