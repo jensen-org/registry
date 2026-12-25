@@ -70,26 +70,23 @@ const merged = (schema: Schema, existing: Schema) => ({ ...schema, ...existing, 
 const propertiesOf = (level: Schema) => record((level.properties ??= {}), "properties");
 const emptyObject = (): Schema => ({ type: "object", properties: {} });
 
+const own = (held: Record<string, unknown>, key: string) => (Object.hasOwn(held, key) ? held[key] : undefined);
+
 export function nest(properties: Record<string, unknown>) {
   const root = emptyObject();
   for (const [key, schema] of Object.entries(properties)) {
     const parts = key.split(".").filter(Boolean);
     if (!parts.length) continue;
-    let level: Schema | undefined = root;
+    if (parts.includes("__proto__")) throw new Error(`the setting ${key} names __proto__`);
+    let level = root;
     for (const part of parts.slice(0, -1)) {
       const held = propertiesOf(level);
-      // A segment naming an Object.prototype member has never been published, keeping it would change the catalog.
-      if (!Object.hasOwn(held, part) && part in held) {
-        level = undefined;
-        break;
-      }
-      level = record((held[part] ??= emptyObject()), part);
+      level = record(own(held, part) ?? (held[part] = emptyObject()), part);
       propertiesOf(level);
     }
-    if (!level) continue;
     const leaf = parts.at(-1)!;
     const held = propertiesOf(level);
-    const existing = held[leaf];
+    const existing = own(held, leaf);
     held[leaf] = isRecord(existing) && existing.properties ? merged(record(schema, key), existing) : schema;
   }
   return root;
