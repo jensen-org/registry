@@ -12,6 +12,21 @@ export const isIndexable = (value: unknown): value is LuaTable => typeof value =
 
 export const MISSING: unique symbol = Symbol("unextractable");
 
+const PROTOTYPE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+export class ForbiddenKey extends Error {}
+
+const safeKey = (key: unknown) => {
+  const name = String(key);
+  if (PROTOTYPE_KEYS.has(name)) throw new ForbiddenKey(`upstream Lua uses the forbidden table key ${name}`);
+  return name;
+};
+const emptyTable = (): LuaTable => {
+  const table: LuaTable = {};
+  Object.setPrototypeOf(table, null);
+  return table;
+};
+
 const SEVERITY: Record<string, number> = { ERROR: 1, WARN: 2, INFO: 3, HINT: 4 };
 
 export const HELPERS: Helpers = {
@@ -42,10 +57,11 @@ function bufferPath(node: FunctionDeclaration) {
   const call = only.arguments[0];
   if (call?.type !== "CallExpression") return null;
   const name = dotted(call.base);
-  if (name !== null && name in BUFFER_PATH) return BUFFER_PATH[name];
+  if (name !== null && Object.hasOwn(BUFFER_PATH, name)) return BUFFER_PATH[name];
   const argument = call.arguments[0];
-  if (name === "vim.fn.expand" && argument?.type === "StringLiteral") return EXPAND[stringValue(argument)] ?? null;
-  return null;
+  if (name !== "vim.fn.expand" || argument?.type !== "StringLiteral") return null;
+  const form = stringValue(argument);
+  return Object.hasOwn(EXPAND, form) ? EXPAND[form] : null;
 }
 
 export function stringValue(node: StringLiteral): string {
@@ -103,7 +119,7 @@ function evaluator(helpers: Helpers) {
         return scope.has(node.name) ? scope.get(node.name) : miss();
       case "TableConstructorExpression": {
         const positional = node.fields.length > 0 && node.fields.every((field) => field.type === "TableValue");
-        const out: LuaValue[] | LuaTable = positional ? [] : {};
+        const out: LuaValue[] | LuaTable = positional ? [] : emptyTable();
         let index = 0;
         for (const field of node.fields) {
           let key: Evaluated;
@@ -113,11 +129,12 @@ function evaluator(helpers: Helpers) {
             key = next(field.key, path);
             if (key === MISSING) continue;
           }
-          const label = path ? `${path}.${String(key)}` : String(key);
+          const name = safeKey(key);
+          const label = path ? `${path}.${name}` : name;
           const value = run(field.value, scope, label, misses);
           if (value === MISSING) continue;
           if (Array.isArray(out)) out.push(value);
-          else out[String(key)] = value;
+          else out[name] = value;
         }
         return out;
       }
@@ -143,15 +160,16 @@ function evaluator(helpers: Helpers) {
       case "MemberExpression": {
         const name = dotted(node);
         const severity = /^vim\.diagnostic\.severity\.(\w+)$/.exec(name ?? "");
-        if (severity && severity[1]! in SEVERITY) return SEVERITY[severity[1]!];
+        if (severity && Object.hasOwn(SEVERITY, severity[1]!)) return SEVERITY[severity[1]!];
         const base = next(node.base, path);
-        if (isIndexable(base) && node.identifier.name in base) return base[node.identifier.name];
+        const field = safeKey(node.identifier.name);
+        if (isIndexable(base) && Object.hasOwn(base, field)) return base[field];
         return miss();
       }
       case "IndexExpression": {
         const base = next(node.base, path);
         const index = next(node.index, path);
-        if (isIndexable(base) && index !== MISSING && String(index) in base) return base[String(index)];
+        if (isIndexable(base) && index !== MISSING && Object.hasOwn(base, safeKey(index))) return base[String(index)];
         return miss();
       }
       case "CallExpression":
@@ -159,7 +177,7 @@ function evaluator(helpers: Helpers) {
       case "TableCallExpression": {
         const name = dotted(node.base);
         const leaf = node.base.type === "MemberExpression" ? node.base.identifier.name : name;
-        const helper = leaf && leaf in helpers ? helpers[leaf] : undefined;
+        const helper = leaf && Object.hasOwn(helpers, leaf) ? helpers[leaf] : undefined;
         if (!helper) return miss();
         const raw = node.type === "CallExpression" ? node.arguments : [node.type === "StringCallExpression" ? node.argument : node.arguments];
         const args = raw.map((argument) => next(argument, path));
@@ -188,11 +206,12 @@ function assign(scope: Scope, target: Expression, value: LuaValue) {
     keys.unshift(node.type === "MemberExpression" ? node.identifier.name : literalKey(node.index));
     node = node.base;
   }
+  keys.forEach(safeKey);
   if (node.type !== "Identifier" || !scope.has(node.name)) return;
   let holder = scope.get(node.name);
   for (const key of keys.slice(0, -1)) {
     if (!isIndexable(holder)) return;
-    holder = holder[key] ??= {};
+    holder = (Object.hasOwn(holder, key) ? holder[key] : undefined) ?? (holder[key] = emptyTable());
   }
   if (isIndexable(holder)) holder[keys.at(-1)!] = value;
 }

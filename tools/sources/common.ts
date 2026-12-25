@@ -1,5 +1,5 @@
 import { thrown } from "../../lib.ts";
-import { dropShiftedArrays, isIndexable, readModule, type LuaTable } from "../lua.ts";
+import { ForbiddenKey, dropShiftedArrays, isIndexable, readModule, type LuaTable } from "../lua.ts";
 
 export const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -39,6 +39,7 @@ export function readEntries<Entry>(files: Map<string, Buffer>, directory: string
       }
       entries.push(onFile(id, dropShiftedArrays(value, misses), misses));
     } catch (error) {
+      if (error instanceof ForbiddenKey) throw error;
       unreadable.push(`${path}: ${thrown(error).message}`);
     }
   }
