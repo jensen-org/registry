@@ -5,7 +5,7 @@ const swallow = "CatchClause:not(:has(ThrowStatement)):not(:has(CallExpression[c
 export default [
   { ignores: ["node_modules/**", "dist/**"] },
   {
-    files: ["**/*.ts"],
+    files: ["**/*.ts", "**/*.js"],
     languageOptions: { parser: tseslint.parser, ecmaVersion: "latest", sourceType: "module" },
     rules: {
       "no-empty": ["error", { allowEmptyCatch: false }],
