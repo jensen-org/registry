@@ -1,0 +1,24 @@
+schema_version: 5
+# Hand maintained: Jensen's choice of the commands with noisy output.
+command_classes:
+  - {key: github, label: GitHub, programs: [gh], markers: ["github.com"]}
+  - {key: gitlab, label: GitLab, programs: [glab], markers: ["gitlab"]}
+  - {key: web, label: Web, markers: ["curl ", "wget ", "http://", "https://"]}
+condensed_commands:
+  - {program: git, subcommands: [[status], [log]]}
+  - {program: cargo, subcommands: [[build], [check], [test], [clippy], [nextest], [doc]]}
+  - {program: npm, subcommands: &js [[test], [install], [ci], [i], [add], [build], [lint], [run, build], [run, test], [run, lint], [run, typecheck]]}
+  - {program: pnpm, subcommands: *js}
+  - {program: yarn, subcommands: *js}
+  - {program: bun, subcommands: *js}
+  - {program: go, subcommands: [[test], [build], [vet]]}
+  - {program: docker, subcommands: [[build], [pull]]}
+  - {program: pytest}
+  - {program: make}
+  - {program: tsc}
+  - {program: eslint}
+  - {program: jest}
+  - {program: vitest}
+  - {program: ruff}
+  - {program: rustc}
+  - {program: mypy}

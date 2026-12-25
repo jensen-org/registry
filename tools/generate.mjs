@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, dump, dumpLines, entryFiles, factorShared, pMap, readYaml, sha256 } from "../lib.mjs";
 import { grammarLock } from "../grammars/lock.mjs";
-import { applyExceptions, loadExceptions } from "./exceptions.mjs";
+import { applyExceptions, listServers, loadExceptions } from "./exceptions.mjs";
 import { loadCodeLoading, markTables } from "./codeloading.mjs";
 import { unverifiedInterpreterKeys } from "./interpreters.mjs";
 import { grammarResolver, harmonizer, reachable, resolveAll } from "./harmonize.mjs";
@@ -22,7 +22,7 @@ import { readVscodeLanguages } from "./sources/vscode.mjs";
 import { readLinters } from "./sources/lint.mjs";
 import { helixFormatterLanguages, readNonels } from "./sources/nonels.mjs";
 import { readServerRoot } from "./sources/lspconfig.mjs";
-import { linguistLookup, linguistNames, programmingExtensions } from "./sources/linguist.mjs";
+import { linguistLockFiles, linguistLookup, linguistNames, linguistRuleLists, programmingExtensions } from "./sources/linguist.mjs";
 import { configNames, schemaEntries, schemaStoreLookup } from "./sources/schemastore.mjs";
 import { readEmmetLanguages } from "./sources/emmet.mjs";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.mjs";
@@ -31,7 +31,7 @@ import { withInstallClass } from "./sources/installclass.mjs";
 import { buildNpmPackages } from "./sources/npmpins.mjs";
 import { buildReleasePackages } from "./sources/releases.mjs";
 
-export const DERIVED = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "toolchains", "schemas", "provenance"].map((name) => `tools/${name}.yaml`);
+export const DERIVED = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "toolchains", "schemas", "provenance"].map((name) => `tools/${name}.yaml`).concat("rules/lock-files.yaml", "rules/linguist-lists.yaml");
 
 const NO_PAIR = { not_applicable: "its tree-sitter grammar declares no paired bracket tokens" };
 const NO_COMMENT = { not_applicable: "its tree-sitter grammar declares no comment node" };
@@ -76,6 +76,16 @@ export function toolchainBases(clientFiles) {
   return [...byRuntime.values()]
     .map(({ id, programs, probes }) => ({ id, programs: [...programs].sort(byText), probe: probes.sort((a, b) => Number(b.launcher) - Number(a.launcher) || byText(a.id, b.id))[0].probe }))
     .sort((a, b) => byText(a.id, b.id));
+}
+
+const LINGUIST_GENERATED = "lib/linguist/generated.rb";
+
+export function lockFilesOf(ruby, clientFiles, pin) {
+  const linguist = linguistLockFiles(ruby);
+  if (!linguist.names.length) throw new Error(`${LINGUIST_GENERATED} yields no lock file name, its shape changed`);
+  const declared = clientFiles.flatMap((client) => client.lock_files ?? []);
+  const upstream = { repo: pin.repo, sha: pin.sha, path: LINGUIST_GENERATED, also: "clients/*.yaml lock_files" };
+  return { value: { schema_version: SCHEMA_VERSION, upstream, lock_files: [...new Set([...linguist.names, ...declared])].sort(byText) }, open: linguist.open };
 }
 
 const DIGESTS_LOCK = "tools/digests.yaml";
@@ -141,10 +151,13 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
   const released = [...(await buildReleasePackages(upstreams.releases)), ...(await buildNpmPackages(upstreams.npm))];
   for (const pkg of released) if (built.packages.some((entry) => entry.id === pkg.id)) throw new Error(`tools/upstreams.yaml: ${pkg.id} repeats a package of the Mason registry`);
   const ordered = [...built.packages, ...released].sort((a, b) => byText(a.id, b.id));
-  const packages = (await withInstallClass(ordered)).map((pkg) => {
+  const exceptions = loadExceptions();
+  const needs = applyExceptions({ requirement: (await withInstallClass(ordered)).map((pkg) => {
     const requires = requiresOf(pkg, programs);
     return requires ? { ...pkg, requires } : pkg;
-  });
+  }) }, exceptions, ["requirement"]);
+  if (needs.problems.length) throw new Error(needs.problems.join("\n"));
+  const packages = needs.tables.requirement;
   const archives = Object.fromEntries(await pMap(["lspconfig", "conform", "lint", "dap", "nonels"], async (name) => [name, await repoFiles(sources[name].repo, sources[name].sha)]));
 
   const everything = await readHelixSource(sources.helix);
@@ -153,6 +166,7 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
   const grammarOf = grammarResolver(everything.grammars, registryGrammars);
   const vscode = await readVscodeLanguages(sources.vscode);
   const linguistText = await rawText(sources.linguist.repo, sources.linguist.sha, "lib/linguist/languages.yml");
+  const lockFiles = lockFilesOf(await rawText(sources.linguist.repo, sources.linguist.sha, LINGUIST_GENERATED), entryFiles("clients").map((path) => readYaml(path)), sources.linguist);
   const fromHelix = everything.languages.filter(reachable);
   const used = new Set(fromHelix.map((language) => grammarOf(language.grammar)?.id));
   const pinSources = new Map([
@@ -172,6 +186,7 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
   const movedKeys = new Set(grammarJoin.moves.map(({ key, from }) => `${from}\0${key}`));
   const withoutTaken = (language) => ({ ...language, file_types: (language.file_types ?? []).filter((key) => !movedKeys.has(`${language.id}\0${key}`)), globs: (language.globs ?? []).filter((key) => !movedKeys.has(`${language.id}\0${key}`)) });
   const helix = { ...everything, languages: [...fromHelix, ...grammarJoin.joined.map(({ joined, ...language }) => language)].map(withoutTaken) };
+  listServers(helix.languages, exceptions);
   const resolve = harmonizer(helix.languages);
   const resolveLanguage = harmonizer(helix.languages);
   const linguist = linguistLookup(linguistText);
@@ -205,14 +220,13 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
   });
   const generated = { server: servers, formatter: withConfig(formatterSet.kept), linter: withConfig(linterSet.kept), debugger: debuggerSet.kept };
 
-  const exceptions = loadExceptions();
   const first = applyExceptions({ ...generated, interpreter: [], toolchain: toolchainBases(entryFiles("clients").map((path) => readYaml(path))) }, exceptions, ["server", "formatter", "linter", "debugger", "package", "interpreter", "toolchain"]);
-  const provenance = { server: {}, formatter: {}, linter: {}, debugger: {}, interpreter: {}, toolchain: {}, filetype: {} };
+  const provenance = { server: {}, formatter: {}, linter: {}, debugger: {}, interpreter: {}, toolchain: {}, filetype: {}, package: {} };
   const note = (kind, id, field, source) => {
     provenance[kind][id] = { ...provenance[kind][id], [field]: source };
   };
   for (const kind of ["formatter", "linter"]) for (const entry of generated[kind]) if (entry.config) note(kind, entry.id, "config", "schemastore");
-  for (const { table, id, field, source } of first.notes) note(table, id, field, source);
+  for (const { table, id, field, source } of [...needs.notes, ...first.notes]) note(table, id, field, source);
   const { interpreter: interpreters, toolchain: toolchains, ...applied } = first.tables;
   const programming = programmingExtensions(linguistText);
   const marked = markTables({ formatter: applied.formatter, linter: applied.linter, debugger: applied.debugger, server: applied.server }, { rules: loadCodeLoading(), programming });
@@ -414,7 +428,7 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
   const upstream = (pin) => ({ schema_version: SCHEMA_VERSION, upstream: pin });
   const files = new Map([
     ["tools/packages.yaml", dump({ ...upstream({ repo: mason.repo, tag: mason.tag, sha256: mason.sha256 }), packages })],
-    ["tools/servers.yaml", dump(factorShared({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), interpreters: interpreters.map((entry) => (entry.marker ? { ...entry, requires_trust: true } : entry)).sort((a, b) => byText(a.id, b.id)), servers: merged.server.map((entry) => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "filetypes"))) }, "servers", ["root"]))],
+    ["tools/servers.yaml", dump(factorShared({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), interpreters: interpreters.map((entry) => (entry.marker ? { ...entry, requires_trust: true } : entry)).sort((a, b) => byText(a.id, b.id)), servers: merged.server.map((entry) => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "filetypes"))) }, "servers", ["root", "interpreter"]))],
     ["tools/formatters.yaml", dump(factorShared({ ...upstream(sources.conform), formatters: merged.formatter }, "formatters", ["args"]))],
     ["tools/linters.yaml", dump({ ...upstream(sources.lint), linters: merged.linter })],
     ["tools/debuggers.yaml", dump({ ...upstream(sources.dap), debuggers: merged.debugger })],
@@ -423,11 +437,14 @@ export async function generate(upstreams, { repin = false, pinned = false } = {}
     ["tools/filetypes.yaml", dump({ ...upstream({ ...sources.helix, license: HELIX_LICENSE }), filetypes })],
     ["tools/schemas.yaml", dump({ schema_version: SCHEMA_VERSION, repo: sources.schemastore.repo, commit: sources.schemastore.sha, schemas: schemaCatalog.entries })],
     ["tools/toolchains.yaml", dump({ schema_version: SCHEMA_VERSION, toolchains })],
+    ["rules/lock-files.yaml", dump(lockFiles.value)],
+    ["rules/linguist-lists.yaml", dump({ schema_version: SCHEMA_VERSION, upstream: { repo: sources.linguist.repo, sha: sources.linguist.sha, path: "lib/linguist/languages.yml" }, ...linguistRuleLists(linguistText) })],
     ["tools/provenance.yaml", dump({ schema_version: SCHEMA_VERSION, sources: { mason: { repo: mason.repo, tag: mason.tag }, ...sources }, entries: provenance })],
   ]);
   const summary = {
     packages: { ...built.summary, released: released.length },
     languages: filetypes.length,
+    lock_patterns_without_a_literal_name: lockFiles.open,
     servers: { generated: servers.length, without_package: servers.filter((entry) => !entry.package).length, from_lspconfig: lsp.servers.length, lspconfig_unreadable: lsp.unreadable, lspconfig_generic: lsp.generic, lspconfig_without_language: lsp.untied, lspconfig_same_id: lsp.named },
     settings_schemas: { built: settings.schemas.size, skipped: settings.skipped },
     formatters: formatters.summary,

@@ -1,7 +1,7 @@
 import { fetchWithRetry, pMap, readYaml, schemaCheck } from "../lib.mjs";
 
 export const EXCEPTIONS_FILE = "tools/exceptions.yaml";
-export const PROVENANCE_KIND = { language: "filetype" };
+export const PROVENANCE_KIND = { language: "filetype", requirement: "package" };
 export const OUTPUT_GROUP = new Set(["args", "stdin", "stream", "append_file", "ignore_exitcode"]);
 const asItem = (item) => (typeof item === "string" ? { name: item } : item);
 const plainItem = (item) => (Object.keys(item).length === 1 ? item.name : item);
@@ -27,6 +27,19 @@ function hitsOf({ kind, id }, tables) {
   if (kind === "package") return PACKAGE_KINDS.flatMap((table) => tables[table].filter((entry) => entry.package === id).map((entry) => ({ table, entry })));
   return (tables[kind] ?? []).filter((entry) => entry.id === id).map((entry) => ({ table: kind, entry }));
 }
+
+export function listServers(languages, exceptions) {
+  for (const { id, target, set } of exceptions.entries.filter((entry) => entry.target.kind === "language" && entry.set?.servers)) {
+    const language = languages.find((candidate) => candidate.id === target.id);
+    if (!language) throw new Error(`${EXCEPTIONS_FILE}: ${id} targets the language ${target.id}, which upstream no longer generates`);
+    const links = language.servers ?? [];
+    const listed = set.servers.filter((server) => links.some((link) => link.id === server));
+    if (listed.length) throw new Error(`${EXCEPTIONS_FILE}: ${id} lists ${listed.join(", ")} for ${target.id}, which upstream now lists, remove them`);
+    language.servers = [...links, ...set.servers.map((server) => ({ id: server }))];
+  }
+}
+
+const needKey = (need) => `${need.runtime}:${need.phase}`;
 
 export function applyExceptions(tables, exceptions, kinds) {
   const problems = [];
@@ -69,7 +82,15 @@ export function applyExceptions(tables, exceptions, kinds) {
           }
           continue;
         }
-        if (field === "config" && entry.config !== undefined) mergeConfig(entry, value, label, problems);
+        if (field === "servers" && table === "language") {
+          const dropped = value.filter((server) => !entry.servers.includes(server));
+          if (dropped.length) problems.push(`${label} lists ${dropped.join(", ")} for ${entry.id}, which is not generated as a server`);
+        } else if (field === "requires" && table === "requirement") {
+          const held = entry.requires ?? [];
+          const stated = value.filter((need) => held.some((other) => needKey(other) === needKey(need)));
+          if (stated.length) problems.push(`${label} adds ${stated.map(needKey).join(", ")} to ${entry.id}, which upstream now states, remove it`);
+          else entry.requires = [...held, ...structuredClone(value)].sort((a, b) => (needKey(a) < needKey(b) ? -1 : 1));
+        } else if (field === "config" && entry.config !== undefined) mergeConfig(entry, value, label, problems);
         else if (entry[field] !== undefined && !replaces(field)) problems.push(`${label} sets ${field} of ${table} ${entry.id}, which upstream now carries, remove the field or the entry`);
         else entry[field] = structuredClone(value);
         note(table, entry.id, field, id);
@@ -99,7 +120,7 @@ export function exceptionProblems(file, outputs) {
 }
 
 const holds = (found, wanted, field) =>
-  field === "config" ? wanted.every((item) => (found ?? []).some((held) => Object.entries(asItem(item)).every(([key, part]) => same(asItem(held)[key], part)))) : same(found, wanted);
+  field === "servers" || field === "requires" ? wanted.every((item) => (found ?? []).some((held) => same(held, item))) : field === "config" ? wanted.every((item) => (found ?? []).some((held) => Object.entries(asItem(item)).every(([key, part]) => same(asItem(held)[key], part)))) : same(found, wanted);
 
 function outputProblems({ id, target, set, exclude }, { tables, provenance }, label) {
   const hits = hitsOf(target, tables);

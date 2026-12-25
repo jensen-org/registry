@@ -1,5 +1,5 @@
 schema_version: 5
-max_entries: 63
+max_entries: 67
 entries:
   - id: python-environment
     target:
@@ -17,12 +17,83 @@ entries:
       executable:
         - bin/python
         - Scripts/python.exe
+      version_keys:
+        - version
+        - version_info
     fact: A Python environment is a folder holding pyvenv.cfg, with its interpreter in bin or Scripts, and a shell may expose it through VIRTUAL_ENV or CONDA_PREFIX.
     reason: PEP 405 and PEP 394 define the layout in prose. Mason, Helix and nvim-lspconfig publish no environment layout, and python-environment-tools ships it as Rust code only.
     consumer: backend/crates/host/src/application/interpreters.rs
     upstream_to_ask: https://github.com/microsoft/python-environment-tools/issues
     remove_when:
       generated_has: label
+  - id: pyright-interpreter-key
+    target:
+      kind: server
+      id: pyright
+    set:
+      interpreter:
+        id: python
+        receives:
+          value: executable
+          in: settings
+          path:
+            - python
+            - pythonPath
+    fact: pyright takes the chosen Python interpreter at settings python.pythonPath.
+    reason: The language server settings page names python.pythonPath in prose, and no field of the settings schema says the key takes the interpreter.
+    consumer: backend/crates/host/src/application/interpreters.rs
+    upstream_to_ask: https://github.com/microsoft/pyright/issues
+    remove_when:
+      generated_has: interpreter
+  - id: basedpyright-interpreter-key
+    target:
+      kind: server
+      id: basedpyright
+    set:
+      interpreter:
+        id: python
+        receives:
+          value: executable
+          in: settings
+          path:
+            - python
+            - pythonPath
+    fact: basedpyright takes the chosen Python interpreter at settings python.pythonPath.
+    reason: The language server settings page names python.pythonPath in prose, and no field of the settings schema says the key takes the interpreter.
+    consumer: backend/crates/host/src/application/interpreters.rs
+    upstream_to_ask: https://github.com/DetachHead/basedpyright/issues
+    remove_when:
+      generated_has: interpreter
+  - id: python-pyright-servers
+    target:
+      kind: language
+      id: python
+    set:
+      servers:
+        - pyright
+        - basedpyright
+    fact: pyright and basedpyright are Python language servers.
+    reason: Helix languages.toml defines both servers and lists neither for python. nvim-lspconfig gives both the python filetype.
+    consumer: backend/crates/host/src/domain/generated.rs
+    upstream_to_ask: https://github.com/helix-editor/helix/issues
+    remove_when:
+      generated_has: servers
+  - id: gopls-runs-go
+    target:
+      kind: requirement
+      id: gopls
+    set:
+      requires:
+        - runtime: go
+          programs:
+            - go
+          phase: run
+    fact: gopls runs the go command while it serves.
+    reason: Mason states only that go builds gopls, and most go binaries need no go at run time, so no client rule can say it.
+    consumer: backend/crates/host/src/domain/runtime.rs
+    upstream_to_ask: https://github.com/mason-org/mason-registry/issues
+    remove_when:
+      generated_has: requires
   - id: jedi-interpreter-key
     target:
       kind: server

@@ -13,7 +13,7 @@ export const GENERATED = [...DERIVED, GRAMMARS_FILE, PINS_FILE];
 export const LOCKS = { "tools/digests.yaml": "digests", "tools/settings_sources.yaml": "sources", "grammars/sources.yaml": "grammars" }, LEDGERS = { "grammars/built.yaml": "grammars" };
 const HEADER_LINES = 8;
 const SLACK = 50;
-const isData = (path) => /^(tools|grammars)\//.test(path) && /\.(yaml|json)$/.test(path) && !/(^|\/)schema(\/|\.json$)/.test(path) && path !== BUDGET_FILE && !(path in LEDGERS);
+const isData = (path) => /^(tools|grammars|rules)\//.test(path) && /\.(yaml|json)$/.test(path) && !/(^|\/)schema(\/|\.json$)/.test(path) && path !== BUDGET_FILE && !(path in LEDGERS);
 
 const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
 
@@ -54,7 +54,7 @@ export function footprintProblems() {
     const entries = entryCount(readYaml(path)[key]);
     if (lines(path) > entries + HEADER_LINES) problems.push(`${path}: a lock holds one line per entry, it has ${lines(path)} lines for ${entries} entries`);
   }
-  if (total > budget) problems.push(`tracked data under tools/ and grammars/ is ${total} lines, over the budget of ${budget}, remove data instead of raising the budget`);
+  if (total > budget) problems.push(`tracked data under tools/, grammars/ and rules/ is ${total} lines, over the budget of ${budget}, remove data instead of raising the budget`);
   if (budget - total > SLACK) problems.push(`tracked data is ${total} lines and the budget is ${budget}, lower ${BUDGET_FILE} to ${total}`);
   return problems;
 }

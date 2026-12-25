@@ -1,0 +1,31 @@
+schema_version: 5
+# Hand maintained: file name conventions of Docker, Compose, Helm, Kustomize, Terraform and CI, documented but not published as data.
+deployment:
+  flag_prefixes: ["FEATURE_", "FF_", "FLAG_"]
+  flag_suffixes: ["_ENABLED", "_ENABLE", "_FLAG"]
+  system_namespaces: ["kube-system", "kube-public", "kube-node-lease", "gke-managed-system", "gmp-system"]
+  secret_holder_keys: ["secret", "secrets"]
+  version_names: ["VERSION"]
+  version_suffixes: ["_VERSION"]
+  service_roots: ["services", "apps", "packages", "crates", "cmd"]
+  value_holder_keys: ["env", "envs", "environment", "extraenv", "extra_env", "config", "configmap", "secret", "secrets"]
+  connect_words: ["auth", "login", "credential", "kubeconfig", "cluster", "workload_identity"]
+  image_job_words: ["build", "image", "docker", "publish", "push", "container"]
+  undo_words: ["revert", "rollback", "undo"]
+  workspace_manifests:
+    - {"file": "Cargo.toml", "marker": "[workspace]"}
+  config_files:
+    names: ["chart.yaml", ".gitlab-ci.yml", "dockerfile"]
+    prefixes: [".env", "values", "kustomization", "docker-compose"]
+    suffixes: [".tfvars", ".tf"]
+    directories: ["overlays/", ".github/workflows/"]
+  sources:
+    - {"kind": "terraform_vars", "any_of": [{"suffixes": [".tfvars", ".tfvars.json"]}]}
+    - {"kind": "dot_env", "any_of": [{"names": [".env"]}, {"prefixes": [".env."]}, {"suffixes": [".env"]}]}
+    - {"kind": "compose", "any_of": [{"prefixes": ["docker-compose", "compose."]}]}
+    - {"kind": "helm_values", "any_of": [{"prefixes": ["values"], "suffixes": [".yaml", ".yml"]}]}
+    - {"kind": "kustomize_overlay", "any_of": [{"prefixes": ["kustomization"], "directories": ["overlays/"]}]}
+  pipeline_files: [".gitlab-ci.yml"]
+  pipeline_directories: [".github/workflows/"]
+  compose_files: ["docker-compose.yml", "docker-compose.yaml", "compose.yml", "compose.yaml", "docker-compose.override.yml", "docker-compose.override.yaml", "docker-compose.dev.yml", "docker-compose.dev.yaml", "compose.override.yml", "compose.override.yaml", "compose.dev.yml", "compose.dev.yaml"]
+  chart_files: ["Chart.yaml"]

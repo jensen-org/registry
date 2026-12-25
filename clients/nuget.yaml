@@ -13,3 +13,4 @@ bin_root:
   windows: "."
 install:
   - run: [dotnet, tool, install, --tool-path, "{dir}", "{coordinate}", --version, "{version}"]
+archive_layout: nupkg

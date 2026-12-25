@@ -1424,6 +1424,70 @@ integrations:
         head_flags:
           - --head
           - -H
+        head_repository_flags: []
+        open_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -a
+          - --assignee
+          - -B
+          - --base
+          - -b
+          - --body
+          - -F
+          - --body-file
+          - -H
+          - --head
+          - -l
+          - --label
+          - -m
+          - --milestone
+          - -p
+          - --project
+          - --recover
+          - -r
+          - --reviewer
+          - -T
+          - --template
+          - -t
+          - --title
+        edit_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -B
+          - --base
+          - -b
+          - --body
+          - -F
+          - --body-file
+          - -t
+          - --title
+          - -m
+          - --milestone
+          - --add-assignee
+          - --add-label
+          - --add-project
+          - --add-reviewer
+          - --attach
+          - --remove-assignee
+          - --remove-label
+          - --remove-project
+          - --remove-reviewer
+        merge_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -A
+          - --author-email
+          - -b
+          - --body
+          - -F
+          - --body-file
+          - --match-head-commit
+          - -t
+          - --subject
       release:
         noun: release
         change:
@@ -1436,25 +1500,6 @@ integrations:
       repository_flags:
         - --repo
         - -R
-      valued_flags:
-        - -R
-        - --repo
-        - --hostname
-        - -B
-        - --base
-        - -H
-        - --head
-        - -b
-        - --body
-        - -F
-        - --body-file
-        - -t
-        - --title
-        - --subject
-        - -A
-        - --author-email
-        - --match-head-commit
-        - -a
       api:
         noun: api
         graphql: graphql
@@ -1518,6 +1563,7 @@ integrations:
         roots:
           - segment: repos
             depth: 3
+      quick_actions: []
     icon:
       source: simple-icons@16.35.0
       path: integrations/icons/github.svg
@@ -1628,6 +1674,68 @@ integrations:
         head_flags:
           - --source-branch
           - -s
+        head_repository_flags:
+          - -H
+          - --head
+        open_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -a
+          - --assignee
+          - --attach
+          - -d
+          - --description
+          - --description-file
+          - -H
+          - --head
+          - -l
+          - --label
+          - --merge-after
+          - -m
+          - --milestone
+          - --reviewer
+          - -s
+          - --source-branch
+          - -b
+          - --target-branch
+          - --template
+          - -t
+          - --title
+          - -i
+          - --related-issue
+        edit_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -b
+          - --target-branch
+          - -a
+          - --assignee
+          - --attach
+          - -d
+          - --description
+          - --description-file
+          - -l
+          - --label
+          - --merge-after
+          - -m
+          - --milestone
+          - --re-request-review
+          - --reviewer
+          - --state
+          - -t
+          - --title
+          - -u
+          - --unlabel
+        merge_valued_flags:
+          - -R
+          - --repo
+          - --hostname
+          - -m
+          - --message
+          - --sha
+          - --squash-message
       release:
         noun: release
         change:
@@ -1638,22 +1746,6 @@ integrations:
       repository_flags:
         - --repo
         - -R
-      valued_flags:
-        - -R
-        - --repo
-        - --hostname
-        - -b
-        - --target-branch
-        - -s
-        - --source-branch
-        - -t
-        - --title
-        - -d
-        - --description
-        - -m
-        - --message
-        - --sha
-        - -a
       api:
         noun: api
         graphql: graphql

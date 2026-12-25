@@ -1,0 +1,47 @@
+schema_version: 5
+# Hand maintained: POSIX and shell documentation, a security boundary: review every removal.
+shells:
+  wrappers:
+    - {name: rtk, switches: [-v, --verbose, -u, --ultra-compact, --skip-env], subcommands: [proxy, err, test, summary]}
+    - {name: sudo, value_flags: [-u, -g, -h, -p, -C, -r, -t, -U, -D, -R, -T, --user, --group, --host, --prompt, --close-from, --role, --type, --other-user, --chdir, --chroot, --command-timeout], switches: [-A, -b, -B, -E, -e, -H, -i, -K, -k, -l, -N, -n, -P, -S, -s, -V, -v, --askpass, --background, --bell, --edit, --help, --list, --login, --no-update, --non-interactive, --preserve-env, --preserve-groups, --remove-timestamp, --reset-timestamp, --set-home, --shell, --stdin, --validate, --version]}
+    - {name: doas, value_flags: [-u, -C, -a], switches: [-L, -n, -s]}
+    - {name: env, value_flags: [-u, -C, -P, -a, --unset, --chdir, --argv0], switches: ["-", "-0", -i, -v, --ignore-environment, --null, --debug, --block-signal, --default-signal, --ignore-signal, --list-signal-handling, --help, --version]}
+    - {name: command, switches: [-p, -v, -V]}
+    - {name: builtin}
+    - {name: exec, value_flags: [-a], switches: [-c, -l]}
+    - {name: nohup, switches: [--help, --version]}
+    - {name: nice, value_flags: [-n, --adjustment], switches: [--help, --version]}
+    - {name: time, value_flags: [-f, -o, --format, --output], switches: [-a, -h, -l, -p, -q, -v, --append, --portability, --quiet, --verbose, --help, --version]}
+    - {name: xargs, appends_arguments: true, value_flags: [-a, -d, -E, -I, -J, -L, -n, -P, -R, -s, -S, --arg-file, --delimiter, --max-args, --max-chars, --max-procs, --process-slot-var], switches: ["-0", -o, -p, -r, -t, -x, --eof, --exit, --interactive, --max-lines, --no-run-if-empty, --null, --open-tty, --replace, --show-limits, --verbose, --help, --version]}
+    - {name: eval}
+    - {name: timeout, value_flags: [-s, -k, --signal, --kill-after], switches: [-f, -p, -v, --foreground, --preserve-status, --verbose, --help, --version], operands: 1}
+    - {name: stdbuf, value_flags: [-i, -o, -e, --input, --output, --error], switches: [--help, --version]}
+    - {name: ionice, value_flags: [-c, -n, -p, -P, -u, --class, --classdata, --pid, --pgid, --uid], switches: [-t, --ignore, --help, --version]}
+    - {name: setsid, switches: [-c, -f, -w, --ctty, --fork, --wait, --help, --version]}
+    - {name: watch, value_flags: [-n, -q, -s, --interval, --equexit, --shotsdir], switches: [-b, -c, -C, -d, -e, -g, -h, -p, -r, -t, -v, -w, -x, --beep, --color, --no-color, --differences, --errexit, --chgexit, --precise, --no-rerun, --no-title, --no-wrap, --no-linewrap, --exec, --help, --version]}
+  reserved: ["{", "}", "!", "if", "then", "else", "elif", "fi", "do", "done", "while", "until"]
+  script_runners: ["ssh", "find", "parallel", "docker", "podman", "nerdctl", "kubectl", "oc", "nsenter", "chroot", "su", "limactl", "lima", "flock", "script", "setpriv", "unshare", "runuser", "gosu", "busybox"]
+  evaluators: ["eval", watch]
+  shell_openers: {sudo: ["-s", "-i", "--shell", "--login"], doas: ["-s"], su: []}
+  executing_flags: ["--output", "--exec", "--exec-path", "--upload-pack", "--receive-pack", "--open-files-in-pager", "--ext-diff", "--config", "--config-env", "--git-dir", "--work-tree", "--post-checkout"]
+  git_value_options: ["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--super-prefix", "--config-env", "--attr-source"]
+  system_directories: ["/usr/bin/", "/bin/"]
+  control_tokens: ["&", "|", ";", "\n", "\r", ">", "<", "`", "$(", "${", "(", ")"]
+  script_characters: ";|&`$()<>"
+  profile_files: [".zshrc", ".bashrc", ".bash_profile", ".zprofile", ".profile"]
+  profile_keys: ["JENSEN_USER", "NAME", "USER"]
+  profiles:
+    - {"shells": ["zsh"], "file": ".zshrc", "path_line": "export PATH=\"$HOME/.local/bin:$PATH\"", "directory_env": "ZDOTDIR"}
+    - {"shells": ["fish"], "file": ".config/fish/config.fish", "path_line": "fish_add_path -g \"$HOME/.local/bin\""}
+    - {"shells": ["bash"], "file": ".bashrc", "path_line": "export PATH=\"$HOME/.local/bin:$PATH\"", "macos_file": ".bash_profile"}
+    - {"shells": ["sh", "dash", "ash", "ksh", "mksh", "pdksh"], "file": ".profile", "path_line": "export PATH=\"$HOME/.local/bin:$PATH\""}
+    - {"shells": ["csh"], "file": ".cshrc", "path_line": "set path = ( $HOME/.local/bin $path )"}
+    - {"shells": ["tcsh"], "file": ".tcshrc", "path_line": "set path = ( $HOME/.local/bin $path )"}
+  windows_default: "powershell.exe"
+  login_capture: ["zsh", "bash"]
+  script_hosts: ["node", "bun"]
+  benign_commands: ["grep", "rg", "test", "[", "diff"]
+  builtins:
+    export: ["export"]
+    unset: ["unset"]
+    change_directory: ["cd", "pushd"]

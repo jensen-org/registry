@@ -181,7 +181,7 @@ declaring server is installed in, and no other placeholder is filled.
 
 ### Exceptions
 
-`tools/exceptions.yaml` is the only place for a fact no trusted upstream publishes as data. `tools/schema/exceptions.json` drives it. An entry names a `target` (`server`, `formatter`, `linter`, `debugger`, `package`, `interpreter` or `language`), holds either a typed `set` or an `exclude` with a `cause`, and always carries a `fact`, a `reason`, the Jensen `consumer` file, an `upstream_to_ask` URL and a `remove_when` check. A `set` field is written only where the generated entry has none, a `package` target reaches every formatter and linter of that package, and no merge is deep. `generate` fails, naming the entry, when upstream now carries a field, when the target is gone or when an excluded tool now resolves in full. `max_entries` equals the entry count, so the file can only shrink. `provenance.yaml` tags every written field `exception:<id>`, and `validate --online` also checks that each `upstream_to_ask` answers.
+`tools/exceptions.yaml` is the only place for a fact no trusted upstream publishes as data. `tools/schema/exceptions.json` drives it. An entry names a `target` (`server`, `formatter`, `linter`, `debugger`, `package`, `requirement`, `interpreter` or `language`), holds either a typed `set` or an `exclude` with a `cause`, and always carries a `fact`, a `reason`, the Jensen `consumer` file, an `upstream_to_ask` URL and a `remove_when` check. A `set` field is written only where the generated entry has none, a `package` target reaches every formatter and linter of that package, a `requirement` target adds a runtime need to a package, a `language` target may add `servers` that Helix defines but lists for no language, and no merge is deep. `generate` fails, naming the entry, when upstream now carries a field, when the target is gone or when an excluded tool now resolves in full. `max_entries` equals the entry count, so the file can only shrink. `provenance.yaml` tags every written field `exception:<id>`, and `validate --online` also checks that each `upstream_to_ask` answers.
 
 ### Hashes
 
@@ -224,6 +224,12 @@ An artifact is one Mason `asset`, `download` or `build` entry, listing the `targ
 (`linux_x64_gnu`, `darwin_arm64`, `win`, `unix` and so on). A host picks the artifact whose target
 matches the machine, installs its `files`, and finds each binary at `artifact.bin[name]`.
 Package level strings that Mason makes depend on the platform are resolved for non Windows machines.
+
+## Rules
+
+`rules/<domain>.yaml` holds what Jensen treats as a test, a lock file, a secret, a read only command or a deployment file. They are hand maintained, except `lock-files.yaml`, which `materialize` derives from Linguist `generated.rb` and the clients' `lock_files`, and `linguist-lists.yaml`, which it derives from Linguist `languages.yml`: `container_files`, `process_files` and the shell `interpreters`, merged into their domains when bundled. No pinned upstream states the other lists whole. The `tools` bundle carries them as `rules: { schema_version, files }`. `rules/schema.json` refuses an empty or unknown list, and a new migration `hazard` or run file `format` needs a new `schema_version`, since an older client refuses the whole catalog on one it does not know. A dropped entry in `guard.yaml`, `shells.yaml` or `environment.yaml` weakens a guard, so review every change to them.
+
+Clients also declare `locked_install`, `runner`, `archive_layout` and `launcher_script`.
 
 ## Grammars
 
@@ -279,6 +285,8 @@ that matches too much or too little is fixed in `grammars/generate.mjs` for ever
 one. `npm run track` writes the queries of a new grammar, `npm run queries` writes all of them again, and
 `validate --online` regenerates every generated query and requires identical bytes. `node registry.mjs report`
 shows how many grammars use a generated query per kind, and `coverage.baseline.json` fails `validate` when a grammar loses a query.
+
+`config` queries say how a language reads configuration (environment variables, keys). `grammars/config.yaml` lists every grammar once, each with the `doc` page it was checked against. Under `grammars`, sample reads written in the language itself (`KEY` is the key, `DEFAULT` a fallback, `ANY` any argument, `wrap` the code around a read, `doc` the source) are parsed with that grammar's own wasm, turned into a query and proved on it: each sample reads a renamed key and a misspelled reader reads nothing. `like` reuses another entry's samples, `match` reads keys out of a node's text with a regex (`{key}` stands for the key shape) where the parser exposes no finer node. Under `unread`, the other grammars carry `why` they have no query. `injections` gives a host with no upstream injections query (or an unusable one) the language and node of its embedded code; each target must be in that language's `embeds`. An entry can hold `fallbacks` (templates around `§`, each one a read with a default), `more` groups of reads with their own `wrap`, `case: env`, `declares: true` (the sample gives a key a default elsewhere), `defaulted: true`, and `open` (node types whose other children are ignored). There is no hand written query. Captures: `@config.key` (required), `@config.read` (gives the line), `@config.default` (a fallback exists) and `@config.defaulted` (a key given a default elsewhere). `(#set! config.case "env")` uppercases and turns `.` and `-` into `_`, and `(#set! config.pattern "<regex>")` takes the named groups `key` and `default`. `grammars/config.test.mjs` runs derived queries on real snippets; `CONFIG_WASM_DIR` adds the grammars npm does not ship a wasm for.
 
 ## Runtimes
 

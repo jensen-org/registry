@@ -12,7 +12,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { archiveUrl } from "./hosts.mjs";
 
 export const QUERIES_DIR = "dist/queries";
-export const QUERY_NAMES = ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents"];
+export const QUERY_NAMES = ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents", "config"];
 const UPSTREAM_QUERIES = ["tags", "locals", "injections", "imports"];
 
 export const queryPath = (grammar, name) => `${grammar.id}/${grammar.version}/${name}.scm`;

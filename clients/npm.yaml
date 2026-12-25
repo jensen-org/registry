@@ -21,3 +21,19 @@ bin_root:
   windows: node_modules/.bin
 install:
   - run: [npm, install, --prefix, "{dir}", --no-audit, --no-fund, "{coordinate}@{version}", "{extra_packages}"]
+archive_layout: npm
+# source: npm docs, npm ci and package.json
+locked_install:
+  lock_file: package-lock.json
+  manifest:
+    file: package.json
+    template: |
+      {"dependencies":{"{name}":"{version}"},"name":"jensen-mcp","private":true}
+  steps:
+    - [npm, ci, --ignore-scripts, --no-audit, --no-fund]
+# source: npm package name rules; version regex from semver.org
+runner:
+  program: npx
+  args: ["-y", "{name}@{version}"]
+  name_pattern: '(@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*'
+  version_pattern: '(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-((0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(\.(0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(\+[0-9a-zA-Z-]+(\.[0-9a-zA-Z-]+)*)?'

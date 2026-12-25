@@ -37,3 +37,18 @@ bin_root:
 install:
   - run: [python3, -m, venv, "{dir}/venv"]
   - run: ["{bin_root}/python", -m, pip, install, --no-cache-dir, "{coordinate}=={version}", "{extra_packages}"]
+archive_layout: wheel
+# source: PyPA entry points spec; argv is <dir> <module> <attribute>
+launcher_script: "import sys,importlib;d,m,a=sys.argv[1:4];sys.argv[1:4]=[];sys.path.insert(0,d);o=importlib.import_module(m);[o:=getattr(o,x) for x in a.split('.')];sys.exit(o())"
+# source: pip docs, secure installs
+locked_install:
+  lock_file: requirements.txt
+  steps:
+    - [python3, -m, venv, venv]
+    - ["{bin_root}/pip", install, --disable-pip-version-check, "--only-binary=:all:", --require-hashes, --no-deps, -r, requirements.txt]
+# source: PEP 508 names, PEP 440 versions, uv docs for uvx
+runner:
+  program: uvx
+  args: ["{name}=={version}"]
+  name_pattern: '[A-Za-z0-9][A-Za-z0-9._-]*'
+  version_pattern: '[0-9][A-Za-z0-9.+!_-]{0,63}'

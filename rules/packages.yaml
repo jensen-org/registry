@@ -1,0 +1,5 @@
+schema_version: 5
+# Hand maintained: each package manager's documented environment variables, lock_files is derived in rules/lock-files.yaml.
+box_cache_env: {NPM_CONFIG_CACHE: npm, UV_CACHE_DIR: uv, PIP_CACHE_DIR: pip, GOCACHE: go-build, GOMODCACHE: go-mod}
+shared_build_dirs:
+  - {env: CARGO_TARGET_DIR, dir: target}

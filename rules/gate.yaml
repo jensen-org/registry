@@ -1,0 +1,6 @@
+schema_version: 5
+# Hand maintained: Jensen's own convention for the pre push check.
+gate:
+  build_files: ["GNUmakefile", "makefile", "Makefile"]
+  target: "gate"
+  runner: "make"

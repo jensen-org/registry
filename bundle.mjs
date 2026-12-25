@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { zipSync } from "fflate";
 import { architectureCheck, architectureFiles } from "./architecture/validate.mjs";
+import { rulesOf } from "./rules/validate.mjs";
 import { ROOT, SCHEMA_VERSION, entryFiles, expandShared, readYaml, sha256 } from "./lib.mjs";
 
 export const DIST_DIR = "dist";
@@ -34,7 +35,7 @@ const SOURCES = {
   toolchains: () => ({ toolchains: readYaml("tools/toolchains.yaml").toolchains }),
   clients: () => ({ clients: entryFiles("clients").map((path) => readYaml(path)) }),
   grammars: () => ({ installable: readYaml("grammars/grammars.yaml") }),
-  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readTool(kind)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf() }),
+  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readTool(kind)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf(), rules: rulesOf() }),
 };
 
 export function bundleOf(resource) {

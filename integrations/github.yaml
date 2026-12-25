@@ -103,11 +103,14 @@ commands:
     merge: [merge]
     base_flags: [--base, -B]
     head_flags: [--head, -H]
+    head_repository_flags: []
+    open_valued_flags: [-R, --repo, --hostname, -a, --assignee, -B, --base, -b, --body, -F, --body-file, -H, --head, -l, --label, -m, --milestone, -p, --project, --recover, -r, --reviewer, -T, --template, -t, --title]
+    edit_valued_flags: [-R, --repo, --hostname, -B, --base, -b, --body, -F, --body-file, -t, --title, -m, --milestone, --add-assignee, --add-label, --add-project, --add-reviewer, --attach, --remove-assignee, --remove-label, --remove-project, --remove-reviewer]
+    merge_valued_flags: [-R, --repo, --hostname, -A, --author-email, -b, --body, -F, --body-file, --match-head-commit, -t, --subject]
   release:
     noun: release
     change: [create, new, edit, upload, delete, delete-asset]
   repository_flags: [--repo, -R]
-  valued_flags: [-R, --repo, --hostname, -B, --base, -H, --head, -b, --body, -F, --body-file, -t, --title, --subject, -A, --author-email, --match-head-commit, -a]
   api:
     noun: api
     graphql: graphql
@@ -123,3 +126,4 @@ commands:
     roots:
       - segment: repos
         depth: 3
+  quick_actions: []

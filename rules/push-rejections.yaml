@@ -1,0 +1,15 @@
+schema_version: 5
+# Hand maintained: the wording GitHub, GitLab and Gerrit use when they refuse a push, a security boundary for secret_words.
+push_rejections:
+  secret_words: ["secret", "push protection", "gh009"]
+  generic_words: ["hook declined", "push rule", "must match the regular expression", "repository rule violations", "gh013", "denied by", "rejected by"]
+  negation_words: ["forbidden pattern", "must not match", "should not match"]
+  rule_anchors: ["pattern", "regular expression", "regex", "must match"]
+  rule_fillers: ["the regular expression"]
+  classes:
+    - {"class": "signed_commits", "words": ["signed commit", "not signed", "verified signature", "unsigned", "gpg", "signature", "must be signed"]}
+    - {"class": "commit_message_template", "words": ["commit message", "commit-message", "change-id", "subject line"]}
+    - {"class": "branch_name", "words": ["branch name", "branch naming", "ref name", "invalid branch"]}
+    - {"class": "author_email", "words": ["author's email", "author email", "committer email", "private email", "gh007", "email address"]}
+    - {"class": "file_rule", "words": ["prohibited file", "file size", "file name", "filename", "too large", "large file", "file path", "blocked file", "forbidden file"]}
+    - {"class": "protected_branch", "words": ["gh006", "protected branch", "protected ref", "force push", "force-push", "through a pull request", "required status check"]}
