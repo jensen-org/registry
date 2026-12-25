@@ -34,10 +34,10 @@ guard:
     - {"name": "doctl", "judge": "verbs", "last": ["list", "get", "version"], secret_operations: [[databases, get], [databases, list], [databases, user, get], [databases, user, list], [databases, pool, get], [databases, connection], [registry, docker-config]]}
   inert: ["echo", "printf", "grep", "egrep", "fgrep", "rg", "git", "cat", "less", "more", "man", "which", "type", "ls", "head", "tail", "diff", "wc", "pwd", "mkdir", "touch", "jq"]
   executing_forms:
-    - {"program": "git", "flags": ["-c", "--config-env", "--exec-path", "-x", "--exec", "--upload-pack", "--receive-pack", "-O", "--open-files-in-pager"], "words": [["submodule", "foreach"], ["bisect", "run"], ["difftool"], ["mergetool"], ["filter-branch"], ["config"], ["clone"]]}
-    - {"program": "rg", "flags": ["--pre", "--hostname-bin"]}
-    - {"program": "less", "flags": ["+!"]}
-    - {"program": "man", "flags": ["-P", "--pager", "-H", "--html"]}
+    - {"program": "git", "value_flags": ["-S", "-G", "-m", "-n", "-e", "-b", "-C"], "env": ["GIT_EXTERNAL_DIFF", "GIT_SSH", "GIT_SSH_COMMAND", "GIT_PAGER", "PAGER", "GIT_EDITOR", "GIT_SEQUENCE_EDITOR", "EDITOR", "VISUAL", "GIT_CONFIG_", "GIT_EXEC_PATH", "GIT_ASKPASS"], "flags": ["-c", "--config-env", "--exec-path", "-x", "--exec", "--upload-pack", "--receive-pack", "-O", "--open-files-in-pager"], "words": [["submodule", "foreach"], ["bisect", "run"], ["difftool"], ["mergetool"], ["filter-branch"], ["config"], ["clone"]]}
+    - {"program": "rg", "env": ["RIPGREP_CONFIG_PATH"], "flags": ["--pre", "--hostname-bin"]}
+    - {"program": "less", "env": ["LESSOPEN", "LESSCLOSE"], "flags": ["+!"]}
+    - {"program": "man", "env": ["MANPAGER", "PAGER"], "flags": ["-P", "--pager", "-H", "--html"]}
     - {"program": "kubectl", "flags": ["--enable-exec", "--enable-alpha-plugins", "--enable-helm", "--helm-command"]}
     - {"program": "oc", "flags": ["--enable-exec", "--enable-alpha-plugins", "--enable-helm", "--helm-command"]}
     - {"program": "helm", "flags": ["--post-renderer"]}

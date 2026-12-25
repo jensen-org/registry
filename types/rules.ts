@@ -215,6 +215,8 @@ executing_forms?: {
 program: string
 flags?: Texts
 words?: Texts[]
+value_flags?: Texts
+env?: Texts
 }[]
 /**
  * @minItems 1
