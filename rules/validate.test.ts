@@ -53,3 +53,20 @@ test("every shell with a profile stays a known interpreter", () => {
   assert.deepEqual(missingInterpreters(shells), []);
   assert.equal(missingInterpreters({ ...shells, interpreters: shells.interpreters.filter((name) => name !== "tcsh") }).length, 1);
 });
+
+const secretive = shape({ properties: { guard: { properties: { programs: { elements: { properties: { name: { type: "string" } }, optionalProperties: { secret_operations: { elements: strings } }, ...open } } }, ...open } }, ...open });
+const privacy = shape({ properties: { environment: { properties: { private_directories: strings }, ...open } }, ...open });
+
+test("reads that print a credential are secret operations", () => {
+  const { programs } = secretive(readRule("guard"), "guard").guard;
+  const refused = (name: string) => programs.find((program) => program.name === name)!.secret_operations!.map((operation) => operation.join(" "));
+  for (const operation of ["get values", "status -o", "status --output"]) assert.ok(refused("helm").includes(operation), operation);
+  assert.ok(refused("gh").includes("config get oauth_token"));
+  assert.ok(refused("glab").includes("config get token"));
+});
+
+test("the single segment credential directories are private", () => {
+  const { private_directories: directories } = privacy(readRule("environment"), "environment").environment;
+  for (const directory of [".oci", ".terraform.d", ".password-store"]) assert.ok(directories.includes(directory), directory);
+  assert.ok(directories.every((directory) => !directory.includes("/")), "Jensen matches one path component at a time");
+});
