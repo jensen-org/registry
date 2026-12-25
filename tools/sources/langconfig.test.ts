@@ -52,3 +52,7 @@ test("a grammar comment rule gives its line and block tokens only when every alt
   assert.deepEqual(commentsOfGrammar(grammar({ type: "CHOICE", members: [line, second] })), {});
   assert.deepEqual(commentsOfGrammar(grammar({ type: "PATTERN", value: "#.*" })), {});
 });
+
+test("a comment extra that no rule declares, such as an external scanner token, derives nothing", () => {
+  assert.deepEqual(commentsOfGrammar({ extras: [{ type: "SYMBOL", name: "comment" }], rules: {} }), {});
+});

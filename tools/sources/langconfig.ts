@@ -108,14 +108,14 @@ const TO_LINE_END = /^(?:\.\*|\[\^(?:\\[nr])+\]\*)$/;
 type Rule = { type?: string; name?: string; value?: unknown; content?: Rule; members?: Rule[] };
 type Grammar = { extras?: Rule[]; rules?: Record<string, Rule> };
 
-const unwrapped = (node: Rule): Rule => (WRAPPERS.has(node.type ?? "") && node.content ? unwrapped(node.content) : node);
+const unwrapped = (node: Rule | undefined): Rule | undefined => (WRAPPERS.has(node?.type ?? "") && node?.content ? unwrapped(node.content) : node);
 const ruleOf = (rules: Record<string, Rule>, name: string) => (Object.hasOwn(rules, name) ? rules[name] : undefined);
 
-function commentAlternatives(rules: Record<string, Rule>, node: Rule, seen: Set<string>): Rule[] {
+function commentAlternatives(rules: Record<string, Rule>, node: Rule | undefined, seen: Set<string>): (Rule | undefined)[] {
   const rule = unwrapped(node);
-  if (rule.type === "CHOICE") return rule.members!.flatMap((member) => commentAlternatives(rules, member, seen));
-  const named = rule.type === "SYMBOL" ? ruleOf(rules, rule.name!) : undefined;
-  if (named && !seen.has(rule.name!)) return commentAlternatives(rules, named, new Set([...seen, rule.name!]));
+  if (rule?.type === "CHOICE") return rule.members!.flatMap((member) => commentAlternatives(rules, member, seen));
+  const named = rule?.type === "SYMBOL" ? ruleOf(rules, rule.name!) : undefined;
+  if (named && !seen.has(rule!.name!)) return commentAlternatives(rules, named, new Set([...seen, rule!.name!]));
   return [rule];
 }
 
@@ -123,11 +123,11 @@ export function commentsOfGrammar(grammar: Grammar) {
   const names = (grammar.extras ?? []).filter((extra) => extra.type === "SYMBOL" && /comment/i.test(extra.name!)).map((extra) => extra.name!);
   if (!names.length) return {};
   const rules = grammar.rules!;
-  const alternatives = names.flatMap((name) => commentAlternatives(rules, rules[name]!, new Set([name])));
+  const alternatives = names.flatMap((name) => commentAlternatives(rules, rules[name], new Set([name])));
   const lines: unknown[] = [];
   const blocks: unknown[][] = [];
   for (const alternative of alternatives) {
-    const members = alternative.type === "SEQ" ? alternative.members!.map(unwrapped) : [];
+    const members = alternative?.type === "SEQ" ? alternative.members!.map(unwrapped) : [];
     const [first] = members;
     const last = members.at(-1);
     if (members.length < 2 || first!.type !== "STRING") return {};
