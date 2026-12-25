@@ -6,10 +6,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "validate": "node registry.mjs validate",
-    "duplication": "node tools/duplication.mjs",
-    "track": "node registry.mjs track",
-    "queries": "node registry.mjs queries",
+    "validate": "node registry.ts validate",
+    "duplication": "node tools/duplication.ts",
+    "track": "node registry.ts track",
+    "queries": "node registry.ts queries",
     "test": "eslint . && node --test"
   },
   "dependencies": {

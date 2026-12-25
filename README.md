@@ -11,25 +11,25 @@ Nothing in this repository is a hand typed version, tag, commit or sha256. An en
 
 ## Layout
 
-Git holds code, exceptions and a lock. Every table a generator writes is gitignored and built by `node registry.mjs materialize`, which fetches only at the shas in the lock. `tools/footprint.mjs` fails the tests when a generated path is tracked or when the tracked data passes `tools/footprint.budget.json`, which only goes down.
+Git holds code, exceptions and a lock. Every table a generator writes is gitignored and built by `node registry.ts materialize`, which fetches only at the shas in the lock. `tools/footprint.ts` fails the tests when a generated path is tracked or when the tracked data passes `tools/footprint.budget.json`, which only goes down.
 
 There are eleven folders. Each holds its entries, the assets generated from them, and the code that checks them.
 
 | Folder | Entries | Assets | Code |
 |---|---|---|---|
-| `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `settings_sources.yaml` and `digests.yaml` (the lock), `exceptions.yaml` (the one hand data file, every entry justified and checked) | derived by `materialize`, never committed: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, `toolchains.yaml`, `schemas.yaml`, `provenance.yaml`, with schemas in `schema/` | `track.mjs`, `generate.mjs`, `validate.mjs`, `lua.mjs`, `patterns.mjs`, `sources/` |
-| `clients/` | `<id>.yaml`: how to install a package of one type, or launch a binary through one runtime | | `schema.json`, `validate.mjs` |
-| `grammars/` | `sources.yaml`: one line per grammar `track` resolved from upstream releases, with the parser list shas it read | `grammars.yaml` and `pins.yaml` (derived by `materialize`, never committed, each query a pointer to its upstream revision and digest, the files are fetched and packed into `queries.zip` by CI) | `schema.json`, `track.mjs`, `refresh.mjs`, `discover.mjs`, `hosts.mjs`, `upstream.mjs`, `pins.mjs`, `build.mjs`, `built.mjs`, `generate.mjs`, `validate.mjs` |
-| `skills/` | `<id>.yaml`: the repo, path and ref a skill tracks | | `schema.json`, `track.mjs`, `validate.mjs` |
-| `agents/` | `<id>.yaml`: a preset agent, its prompt, its wake rule (`ask` or `diff`) and the skills it relies on | | `schema.json`, `track.mjs`, `validate.mjs` |
-| `runtimes/` | `<id>.yaml`: an agent runtime Jensen can drive, its program, its ACP adapter and how it takes an MCP server | | `schema.json`, `track.mjs`, `validate.mjs` |
-| `mcp/` | `<id>.yaml`: a server's package or url, its env, its auth, and the integrations it `serves` | `locks/<id>/`: the lockfile a stdio server installs from | `schema.json`, `track.mjs`, `checks.mjs`, `validate.mjs` |
-| `integrations/` | `<id>.yaml`: a service Jensen connects to | `icons/<name>.svg` | `schema.json`, `track.mjs`, `checks.mjs`, `validate.mjs`, `icons.mjs` |
-| `plugins/` | `sources.yaml`: the repositories whose releases are plugins | `index.json` (generated) | `schema.json`, `track.mjs`, `validate.mjs` |
-| `sandbox/` | `policies.yaml`: what each agent harness and each toolchain may write and reach inside Jensen's sandbox | | `schema/`, `validate.mjs` |
-| `architecture/` | `<provider>.yaml`: per Terraform resource type, its service name, purpose, role, key attributes and what it nests in | | `schema.json`, `validate.mjs` |
+| `tools/` | `upstreams.yaml` (what to follow, resolved by `track`), `settings_sources.yaml` and `digests.yaml` (the lock), `exceptions.yaml` (the one hand data file, every entry justified and checked) | derived by `materialize`, never committed: `packages.yaml`, `servers.yaml`, `formatters.yaml`, `linters.yaml`, `debuggers.yaml`, `filetypes.yaml`, `toolchains.yaml`, `schemas.yaml`, `provenance.yaml`, with schemas in `schema/` | `track.ts`, `generate.ts`, `validate.ts`, `lua.ts`, `patterns.ts`, `sources/` |
+| `clients/` | `<id>.yaml`: how to install a package of one type, or launch a binary through one runtime | | `schema.json`, `validate.ts` |
+| `grammars/` | `sources.yaml`: one line per grammar `track` resolved from upstream releases, with the parser list shas it read | `grammars.yaml` and `pins.yaml` (derived by `materialize`, never committed, each query a pointer to its upstream revision and digest, the files are fetched and packed into `queries.zip` by CI) | `schema.json`, `track.ts`, `refresh.ts`, `discover.ts`, `hosts.ts`, `upstream.ts`, `pins.ts`, `build.ts`, `built.ts`, `generate.ts`, `validate.ts` |
+| `skills/` | `<id>.yaml`: the repo, path and ref a skill tracks | | `schema.json`, `track.ts`, `validate.ts` |
+| `agents/` | `<id>.yaml`: a preset agent, its prompt, its wake rule (`ask` or `diff`) and the skills it relies on | | `schema.json`, `track.ts`, `validate.ts` |
+| `runtimes/` | `<id>.yaml`: an agent runtime Jensen can drive, its program, its ACP adapter and how it takes an MCP server | | `schema.json`, `track.ts`, `validate.ts` |
+| `mcp/` | `<id>.yaml`: a server's package or url, its env, its auth, and the integrations it `serves` | `locks/<id>/`: the lockfile a stdio server installs from | `schema.json`, `track.ts`, `checks.ts`, `validate.ts` |
+| `integrations/` | `<id>.yaml`: a service Jensen connects to | `icons/<name>.svg` | `schema.json`, `track.ts`, `checks.ts`, `validate.ts`, `icons.ts` |
+| `plugins/` | `sources.yaml`: the repositories whose releases are plugins | `index.json` (generated) | `schema.json`, `track.ts`, `validate.ts` |
+| `sandbox/` | `policies.yaml`: what each agent harness and each toolchain may write and reach inside Jensen's sandbox | | `schema/`, `validate.ts` |
+| `architecture/` | `<provider>.yaml`: per Terraform resource type, its service name, purpose, role, key attributes and what it nests in | | `schema.json`, `validate.ts` |
 
-At the root: `index.yaml` (generated, never hand edited), `checksums.txt`, `registry.mjs` (runs the folders), `bundle.mjs` (builds the release bundles), `latest.mjs` (the one place that picks the newest release), `verify.mjs`, `report.mjs`, `lib.mjs` (shared helpers) and `package.json`.
+At the root: `index.yaml` (generated, never hand edited), `checksums.txt`, `registry.ts` (runs the folders), `bundle.ts` (builds the release bundles), `latest.ts` (the one place that picks the newest release), `verify.ts`, `report.ts`, `lib.ts` (shared helpers) and `package.json`.
 
 - `index.yaml`: every entry resolved and pinned. Skills carry the commit, each file's url and sha256 and a content hash. Stdio servers carry an exact version and a hashed lockfile. Every server lists the env it needs. Tools are not captured: a server lists them itself once it is connected. Every integration lists the servers that serve it and its pinned icon.
 - `checksums.txt`: `<sha256>  index.yaml`. The readers of this registry that fetch files directly (skills, MCP servers, integrations, agents and any registry a user adds) check `index.yaml` against it. The release carries a different `checksums.txt`, described below.
@@ -41,7 +41,7 @@ One schema per top level resource, at `<resource>/schema.json`: `agents`, `clien
 filetypes, entrypoints and test runners are kinds inside it, each described under `tools/schema/`. `validate` checks every
 entry against its schema.
 
-`node registry.mjs bundle` compiles each resource into `dist/<resource>.json.zip`, one member `<resource>.json` shaped
+`node registry.ts bundle` compiles each resource into `dist/<resource>.json.zip`, one member `<resource>.json` shaped
 `{ schema_version, resource, data }`, and writes `dist/checksums.txt` with the sha256 of every bundle. The output is
 deterministic (sorted, fixed zip timestamps), so building twice gives the same bytes and `validate` rebuilds it to
 check ids. The `release` workflow does this on every push to `main`, the promotion of a `develop` that already built and validated everything, and publishes the ten files as a dated, immutable release,
@@ -60,7 +60,7 @@ Entries name what to follow, a repository, a package or a crate, and the tooling
 | Plugins | `track`, nightly | The newest release of each repository in `plugins/sources.yaml`, read from its `manifest.json` |
 | npm dependencies and GitHub Actions | the `deps` workflow, nightly | `ncu` and `pinact`, in a job that runs no project code |
 
-Every resolver takes only a release at least 7 days old, set in `latest.mjs` (`REGISTRY_COOLDOWN_DAYS` overrides it for one run, and `.npmrc` sets `min-release-age` for installs). A release that is younger, yanked or a prerelease is skipped and the previous pin stays. Commit pins use the commit date, which an upstream controls, so they are data that is read and never code that is run, and every move is a pull request. The npm lock step refuses an npm older than 11.10, which ignores `min-release-age`, and PyPI locks are compiled with `--no-build` and `--exclude-newer`.
+Every resolver takes only a release at least 7 days old, set in `latest.ts` (`REGISTRY_COOLDOWN_DAYS` overrides it for one run, and `.npmrc` sets `min-release-age` for installs). A release that is younger, yanked or a prerelease is skipped and the previous pin stays. Commit pins use the commit date, which an upstream controls, so they are data that is read and never code that is run, and every move is a pull request. The npm lock step refuses an npm older than 11.10, which ignores `min-release-age`, and PyPI locks are compiled with `--no-build` and `--exclude-newer`.
 
 `track` and `deps` each open a bump pull request against `develop` with the `REGISTRY_BUMP_TOKEN` secret, a fine grained token limited to this repository. Nothing merges on its own.
 
@@ -79,7 +79,7 @@ Only `exceptions.yaml`, `entrypoints.yaml`, `testrunners.yaml`, `upstreams.yaml`
 at the commit or release pinned in `tools/upstreams.yaml`, with no Lua runtime and no download of any
 tool, and writes generic YAML. Every file has `schema_version: 5`, an `upstream` block naming the pin it
 was generated from (`source: hand maintained in registry` for the two hand written catalogs), and a JSON schema under `tools/schema/`. Ids are sorted and keys are in a fixed
-order, so `node registry.mjs validate --online` regenerates everything from the pins and requires the
+order, so `node registry.ts validate --online` regenerates everything from the pins and requires the
 same bytes. A value that repeats in `servers.yaml` (`root`) or `formatters.yaml` (`args`) is stored once under `shared` and named by `root_ref` or `args_ref`; the `tools` bundle expands every reference, so consumers read full entries.
 
 | File | Source | Entry |
@@ -97,7 +97,7 @@ same bytes. A value that repeats in `servers.yaml` (`root`) or `formatters.yaml`
 Language ids are Helix's (`hcl`, `tfvars`, `jsx`). `grammar` is the Helix grammar name when the registry ships a grammar with that id, otherwise the registry grammar built from the same repository as the Helix grammar (`c-sharp` is `c_sharp`). A language with no such grammar has none and the generation report lists it. `embeds` come from `tools/exceptions.yaml`.
 
 `tools/provenance.yaml` is generated and says, for each entry, where a field did not come from the file's primary upstream: `root` from Helix `roots` or nvim-lspconfig `root_markers`, `grammar` found by repository, and `hand` for every field an override supplies.
-Every other source names languages its own way, so `tools/harmonize.mjs` resolves each name to one Helix language: an exact name, then Helix's `language-id` (the LSP id), then Helix's own
+Every other source names languages its own way, so `tools/harmonize.ts` resolves each name to one Helix language: an exact name, then Helix's `language-id` (the LSP id), then Helix's own
 `injection-regex`, then a file type that only one Helix language claims, then the file types the name claims in GitHub Linguist against the file types Helix assigns.
 A name that resolves to nothing or to several languages is left out, and the generation report lists it. A formatter, linter or debugger takes its
 `filetypes` from the names its package lists, resolved this way, and is left out when none resolves.
@@ -239,14 +239,14 @@ language, Jensen installs that language's grammar from here: it downloads the wa
 runtime. Nothing native is loaded.
 
 One catalog drives everything: the parser lists of Helix and nvim-treesitter are joined by repository and
-subfolder (`discover.mjs`), and a repository on github.com, gitlab.com, codeberg.org or git.sr.ht is read
-through its own raw and archive addresses (`hosts.mjs`). Every catalog grammar ends in one of two forms.
+subfolder (`discover.ts`), and a repository on github.com, gitlab.com, codeberg.org or git.sr.ht is read
+through its own raw and archive addresses (`hosts.ts`). Every catalog grammar ends in one of two forms.
 
 - Installable: the upstream project attaches a wasm to a settled release whose `tree-sitter.json` lists the
   grammar. `track` keeps `grammars/sources.yaml` current with no hand edit and picks the newest such release
   whose wasm loads in `web-tree-sitter`. Each entry records an `upstream_wasm` block (tag, asset url, sha256,
   `provenance`, `abi`). `provenance` says who vouches for the sha256: `github-digest` (GitHub publishes it),
-  `github-attestation` (a Sigstore attestation verified by `integrity.mjs`), `upstream-checksum` (a checksum
+  `github-attestation` (a Sigstore attestation verified by `integrity.ts`), `upstream-checksum` (a checksum
   file of the release) or `jensen-computed` (nothing upstream published one, so the registry hashed the
   download and says so in a `computed` block). `validate --online` repeats every check.
 - Source only: `grammars/pins.yaml` pins the repository at a commit (`source.repo`, `source.revision`,
@@ -279,14 +279,14 @@ generated from the grammar's own `src/node-types.json`:
 `highlights`, `indents` and `folds` are hosted copies of one vendor each, taken from a pinned tree with `; inherits:` parents written first: `highlights` from Helix, else from nvim-treesitter by parser name, `indents` from Helix, `folds` from nvim-treesitter (`tools/upstreams.yaml` pins both). The entry carries a `vendor` block (repo, revision, paths). `track` prints the highlights capture names that no Helix scope documents.
 
 `locals` and `injections` come from upstream only. A generated file starts with the line `; generated from
-node-types.json by registry.mjs` and its entry carries `generated: true`. A grammar whose repository ships no
+node-types.json by registry.ts` and its entry carries `generated: true`. A grammar whose repository ships no
 `node-types.json`, as with parsers that must be generated first, gets no generated query. A generated query
-that matches too much or too little is fixed in `grammars/generate.mjs` for every grammar, never with a file for
+that matches too much or too little is fixed in `grammars/generate.ts` for every grammar, never with a file for
 one. `npm run track` writes the queries of a new grammar, `npm run queries` writes all of them again, and
-`validate --online` regenerates every generated query and requires identical bytes. `node registry.mjs report`
+`validate --online` regenerates every generated query and requires identical bytes. `node registry.ts report`
 shows how many grammars use a generated query per kind, and `coverage.baseline.json` fails `validate` when a grammar loses a query.
 
-`config` queries say how a language reads configuration (environment variables, keys). `grammars/config.yaml` lists every grammar once, each with the `doc` page it was checked against. Under `grammars`, sample reads written in the language itself (`KEY` is the key, `DEFAULT` a fallback, `ANY` any argument, `wrap` the code around a read, `doc` the source) are parsed with that grammar's own wasm, turned into a query and proved on it: each sample reads a renamed key and a misspelled reader reads nothing. `like` reuses another entry's samples, `match` reads keys out of a node's text with a regex (`{key}` stands for the key shape) where the parser exposes no finer node. Under `unread`, the other grammars carry `why` they have no query. `injections` gives a host with no upstream injections query (or an unusable one) the language and node of its embedded code; each target must be in that language's `embeds`. An entry can hold `fallbacks` (templates around `§`, each one a read with a default), `more` groups of reads with their own `wrap`, `case: env`, `declares: true` (the sample gives a key a default elsewhere), `defaulted: true`, and `open` (node types whose other children are ignored). There is no hand written query. Captures: `@config.key` (required), `@config.read` (gives the line), `@config.default` (a fallback exists) and `@config.defaulted` (a key given a default elsewhere). `(#set! config.case "env")` uppercases and turns `.` and `-` into `_`, and `(#set! config.pattern "<regex>")` takes the named groups `key` and `default`. `grammars/config.test.mjs` runs derived queries on real snippets; `CONFIG_WASM_DIR` adds the grammars npm does not ship a wasm for.
+`config` queries say how a language reads configuration (environment variables, keys). `grammars/config.yaml` lists every grammar once, each with the `doc` page it was checked against. Under `grammars`, sample reads written in the language itself (`KEY` is the key, `DEFAULT` a fallback, `ANY` any argument, `wrap` the code around a read, `doc` the source) are parsed with that grammar's own wasm, turned into a query and proved on it: each sample reads a renamed key and a misspelled reader reads nothing. `like` reuses another entry's samples, `match` reads keys out of a node's text with a regex (`{key}` stands for the key shape) where the parser exposes no finer node. Under `unread`, the other grammars carry `why` they have no query. `injections` gives a host with no upstream injections query (or an unusable one) the language and node of its embedded code; each target must be in that language's `embeds`. An entry can hold `fallbacks` (templates around `§`, each one a read with a default), `more` groups of reads with their own `wrap`, `case: env`, `declares: true` (the sample gives a key a default elsewhere), `defaulted: true`, and `open` (node types whose other children are ignored). There is no hand written query. Captures: `@config.key` (required), `@config.read` (gives the line), `@config.default` (a fallback exists) and `@config.defaulted` (a key given a default elsewhere). `(#set! config.case "env")` uppercases and turns `.` and `-` into `_`, and `(#set! config.pattern "<regex>")` takes the named groups `key` and `default`. `grammars/config.test.ts` runs derived queries on real snippets; `CONFIG_WASM_DIR` adds the grammars npm does not ship a wasm for.
 
 ## Runtimes
 
@@ -308,16 +308,16 @@ the attributes worth showing (`show`), the types it nests in (`group_parent`) wi
 (`parent_ref`), and whether it is drawn compact. The `tools` bundle merges every file into its `architecture` key as
 `{ schema_version, types }`.
 
-`google.yaml` is generated, never hand edited: `snapshot-google.mjs` reads the `hashicorp/google` provider schema (`tofu providers schema -json`)
-and the provider's `website/docs/r` pages at the pinned tag into `google.input.json`, and `generate-google.mjs` applies the curated
-`google.rules.mjs` (containers, names, roles, compact types) to it. The resource descriptions come from the provider documentation
-(`hashicorp/terraform-provider-google`, MPL-2.0, text in `LICENSES/MPL-2.0.txt`). `node architecture/coverage-google.mjs` fails when the
+`google.yaml` is generated, never hand edited: `snapshot-google.ts` reads the `hashicorp/google` provider schema (`tofu providers schema -json`)
+and the provider's `website/docs/r` pages at the pinned tag into `google.input.json`, and `generate-google.ts` applies the curated
+`google.rules.ts` (containers, names, roles, compact types) to it. The resource descriptions come from the provider documentation
+(`hashicorp/terraform-provider-google`, MPL-2.0, text in `LICENSES/MPL-2.0.txt`). `node architecture/coverage-google.ts` fails when the
 snapshot and `google.yaml` disagree on a type or when `google.yaml` is not what the generator writes.
 
-`aws.yaml` is generated the same way: `extract-aws.mjs` reads the resource types registered by `hashicorp/terraform-provider-aws`
-(`internal/service/*/service_package_gen.go`) and their `website/docs/r` pages at a pinned tag into `aws-snapshot.json`, and `generate-aws.mjs`
-applies the curated `aws-rules.mjs` (containers and the attributes that reach them, service names, roles, compact types). The provider is MPL-2.0
-(text in `LICENSES/MPL-2.0.txt`) and the descriptions come from its docs. `node architecture/coverage-aws.mjs` prints the counts and fails when
+`aws.yaml` is generated the same way: `extract-aws.ts` reads the resource types registered by `hashicorp/terraform-provider-aws`
+(`internal/service/*/service_package_gen.go`) and their `website/docs/r` pages at a pinned tag into `aws-snapshot.json`, and `generate-aws.ts`
+applies the curated `aws-rules.ts` (containers and the attributes that reach them, service names, roles, compact types). The provider is MPL-2.0
+(text in `LICENSES/MPL-2.0.txt`) and the descriptions come from its docs. `node architecture/coverage-aws.ts` prints the counts and fails when
 the snapshot and `aws.yaml` disagree on a type, a `parent_ref` names an attribute the docs do not list, or `aws.yaml` is not what the generator writes.
 
 ## Plugins
@@ -330,10 +330,10 @@ the plugin's `manifest.json` (id, name, author, description, version, minimum ap
 
 Two checks protect a download. The registry's own files are checked against the release `checksums.txt`. The
 download itself is checked against the `sha256` its entry records, together with its provenance. Asking the source
-for its current value, so a difference can be named instead of only refused, is defined by `verify.mjs` and is not
+for its current value, so a difference can be named instead of only refused, is defined by `verify.ts` and is not
 built into the Jensen client yet. A grammar's `provenance` is one of `github-digest`, `github-attestation`, `upstream-checksum` (an upstream vouches for
 the digest), `jensen-computed` or `jensen-built` (Jensen vouches for it, and the client shows that).
-A package's provenance is derived by `verify.mjs`: `upstream-checksum` when the package manager publishes a
+A package's provenance is derived by `verify.ts`: `upstream-checksum` when the package manager publishes a
 checksum (npm, PyPI, crates.io, RubyGems, the Go checksum database, NuGet), `github-digest` when every file of
 a GitHub release carries GitHub's digest, otherwise `jensen-computed`.
 
@@ -345,7 +345,7 @@ a GitHub release carries GitHub's digest, otherwise `jensen-computed`.
 | differs from both | | | `altered-download` |
 | differs | differs, provenance `computed` | none | `unverifiable-change` |
 
-`classifyDownload` in `verify.mjs` is that table, and Jensen implements the same one. Each result is shown
+`classifyDownload` in `verify.ts` is that table, and Jensen implements the same one. Each result is shown
 with the item, the source url and the three values, and the install stops: it is never retried against
 another source.
 
@@ -390,7 +390,7 @@ and runs `npm ci --ignore-scripts` against the lockfile. For pypi it runs
 
 1. Add `skills/<id>.yaml`, `mcp/<id>.yaml`, `integrations/<id>.yaml`, `agents/<id>.yaml` or `runtimes/<id>.yaml`. For a plugin, add its repository to `plugins/sources.yaml`. A tool or grammar needs no file: `track` finds it upstream.
 2. Run `npm ci && npm run track` (needs `uv` for pypi servers and an npm of 11.10 or newer). It rewrites `index.yaml`, the lockfiles, the icons and `checksums.txt`.
-3. Open a pull request. `npm test` runs the unit tests and `node registry.mjs validate --online` regenerates the tool catalogs from their pins and checks every entry against its folder's `schema.json`, that `index.yaml` matches them, that every hash matches its file, and that every skill file still downloads to its pinned sha256.
+3. Open a pull request. `npm test` runs the unit tests and `node registry.ts validate --online` regenerates the tool catalogs from their pins and checks every entry against its folder's `schema.json`, that `index.yaml` matches them, that every hash matches its file, and that every skill file still downloads to its pinned sha256.
 
 ## Suggesting an entry
 

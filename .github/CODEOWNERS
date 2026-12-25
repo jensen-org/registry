@@ -4,13 +4,13 @@
 /skills/ @pallandir
 /mcp/ @pallandir
 /integrations/ @pallandir
-/lib.mjs @pallandir
-/registry.mjs @pallandir
+/lib.ts @pallandir
+/registry.ts @pallandir
 /index.yaml @pallandir
 /clients/ @pallandir
 /grammars/ @pallandir
-/bundle.mjs @pallandir
-/schemas.test.mjs @pallandir
+/bundle.ts @pallandir
+/schemas.test.ts @pallandir
 /plugins/ @pallandir
 /package.json @pallandir
 /package-lock.json @pallandir

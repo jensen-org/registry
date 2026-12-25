@@ -9,7 +9,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - run: node registry.mjs materialize
+    - run: node registry.ts materialize
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.token }}

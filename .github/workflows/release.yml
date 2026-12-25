@@ -27,14 +27,14 @@ jobs:
         with:
           token: ${{ github.token }}
       - run: npm test
-      - run: node registry.mjs validate --online
+      - run: node registry.ts validate --online
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Check that the grammars and the queries bundle the catalog points at are published
-        run: node registry.mjs verify-built
+        run: node registry.ts verify-built
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - run: node registry.mjs bundle
+      - run: node registry.ts bundle
       - name: Publish the bundles and checksums.txt as a release
         env:
           GH_TOKEN: ${{ github.token }}

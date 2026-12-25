@@ -35,7 +35,7 @@ jobs:
       - id: plan
         run: |
           set -euo pipefail
-          plan="$(node registry.mjs plan 16)"
+          plan="$(node registry.ts plan 16)"
           echo "pending=$(jq -r .pending <<<"$plan")" >> "$GITHUB_OUTPUT"
           echo "shards=$(jq -c .shards <<<"$plan")" >> "$GITHUB_OUTPUT"
 
@@ -68,7 +68,7 @@ jobs:
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
           echo "TREE_SITTER_WASI_SDK_PATH=$RUNNER_TEMP/wasi-sdk" >> "$GITHUB_ENV"
       - name: Build the grammars of this shard
-        run: node registry.mjs build "$SHARD" "$IDS"
+        run: node registry.ts build "$SHARD" "$IDS"
         env:
           SHARD: ${{ matrix.shard }}
           IDS: ${{ matrix.ids }}
@@ -108,11 +108,11 @@ jobs:
           jq -r '.results[] | "\(.sha256)  \(.file)"' dist/grammars/built-*.json | sort > expected.txt
           diff expected.txt published.txt
           gh release edit "$tag" --draft=false --prerelease
-          node registry.mjs record "$tag"
+          node registry.ts record "$tag"
       - uses: ./.github/actions/materialize
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-      - run: node registry.mjs validate --online
+      - run: node registry.ts validate --online
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
@@ -124,7 +124,7 @@ jobs:
           commit-message: "chore: record built grammars"
           title: "chore: record built grammars"
           body: |
-            Built on develop from pinned upstream commits by `registry.mjs build`, each digest read back from the GitHub release asset by `registry.mjs record`.
+            Built on develop from pinned upstream commits by `registry.ts build`, each digest read back from the GitHub release asset by `registry.ts record`.
             Nothing here merges on its own.
 
   queries:
@@ -146,7 +146,7 @@ jobs:
         id: bundle
         run: |
           set -euo pipefail
-          echo "tag=$(node registry.mjs queries)" >> "$GITHUB_OUTPUT"
+          echo "tag=$(node registry.ts queries)" >> "$GITHUB_OUTPUT"
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Publish the bundle as a pre-release of the develop channel
@@ -182,7 +182,7 @@ jobs:
       - id: verify
         run: |
           set -euo pipefail
-          tags="$(node registry.mjs verify-built)"
+          tags="$(node registry.ts verify-built)"
           echo "tags=$(tr '\n' ' ' <<<"$tags")" >> "$GITHUB_OUTPUT"
         env:
           GITHUB_TOKEN: ${{ github.token }}
