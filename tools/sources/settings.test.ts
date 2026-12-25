@@ -49,10 +49,12 @@ test("a key that is both a setting and a parent keeps both", () => {
   assert.deepEqual(at(schema, "properties", "a", "properties", "b"), { type: "string" });
 });
 
-test("a segment naming an object member is left out and never reaches the builtin", () => {
-  const schema = nest({ "a.toString.b": { type: "string" }, "a.__proto__.c": { type: "string" }, "a.d": { type: "number" } });
-  assert.deepEqual(Object.keys(record(at(schema, "properties", "a", "properties"), "schema node")), ["d"]);
-  assert.ok(!Object.hasOwn(Object.prototype, "properties") && !Object.hasOwn(Object.prototype.toString, "properties"));
+test("a segment naming an object member is published as its own key and never reaches the builtin", () => {
+  const schema = nest({ "a.toString.b": { type: "string" }, "a.constructor": { type: "number" } });
+  assert.deepEqual(at(schema, "properties", "a", "properties", "toString", "properties", "b"), { type: "string" });
+  assert.deepEqual(at(schema, "properties", "a", "properties", "constructor"), { type: "number" });
+  assert.ok(!Object.hasOwn(Object.prototype.toString, "properties"));
+  assert.throws(() => nest({ "a.__proto__.c": { type: "string" } }), /__proto__/);
 });
 
 test("pruning keeps the guiding fields and cuts a long description", () => {
