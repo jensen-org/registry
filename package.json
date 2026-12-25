@@ -31,7 +31,13 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
+    "@types/html-to-text": "9.0.4",
+    "@types/luaparse": "0.2.13",
+    "@types/node": "24.19.5",
+    "@types/semver": "7.8.0",
+    "@types/tar-stream": "3.1.5",
     "eslint": "10.16.0",
+    "json-schema-to-typescript": "16.0.0",
     "npm-check-updates": "22.2.9",
     "tree-sitter-c": "0.24.1",
     "tree-sitter-go": "0.25.0",
@@ -39,6 +45,8 @@
     "tree-sitter-javascript": "0.25.0",
     "tree-sitter-python": "0.25.0",
     "tree-sitter-rust": "0.24.0",
-    "tree-sitter-typescript": "0.23.2"
+    "tree-sitter-typescript": "0.23.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
   }
 }

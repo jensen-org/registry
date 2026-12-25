@@ -3,29 +3,39 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import Ajv2020 from "ajv/dist/2020.js";
-import pMapEach from "p-map";
+import { Ajv2020, type ErrorObject, type ValidateFunction } from "ajv/dist/2020.js";
+import pMapEach, { type Options as PMapOptions } from "p-map";
 import pRetry from "p-retry";
-import { Document, parse, stringify } from "yaml";
+import { Document, isCollection, isSeq, parse, stringify } from "yaml";
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
 export const SCHEMA_VERSION = 5;
 export const RAW_BASE = "https://raw.githubusercontent.com/jensen-org/registry";
 export const SCHEMA_BASE = "https://github.com/jensen-org/registry";
 
-export const schemaProblem = (label, error) => `${label}: ${error.instancePath === "" ? "/" : error.instancePath} ${error.message}`;
+export const schemaProblem = (label: string, error: ErrorObject) => `${label}: ${error.instancePath === "" ? "/" : error.instancePath} ${error.message}`;
 
-export const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+export const sha256 = (bytes: string | Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 
-export const readYaml = (path) => parse(readFileSync(join(ROOT, path), "utf8"));
+export const readYaml = (path: string): unknown => parse(readFileSync(join(ROOT, path), "utf8"));
 
-export function expandShared(doc, listKey) {
+export const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+
+export const errorOf = (error: unknown): Error & { code?: string; status?: number; stderr?: unknown } => {
+  if (error instanceof Error) return error;
+  throw new TypeError(`a value that is not an Error was thrown: ${String(error)}`);
+};
+
+export type Shared = Record<string, Record<string, unknown>>;
+
+export function expandShared<Key extends string>(doc: { shared?: Shared } & Record<Key, object[]>, listKey: Key): Record<string, unknown> {
   const { shared, ...rest } = doc;
   const entries = doc[listKey].map((entry) => {
-    const out = { ...entry };
-    for (const [key, name] of Object.entries(entry).filter(([key]) => key.endsWith("_ref"))) {
+    const out: Record<string, unknown> = { ...entry };
+    for (const [key, name] of Object.entries(out).filter(([key]) => key.endsWith("_ref"))) {
+      if (typeof name !== "string") throw new Error(`${listKey} entry ${out.id} names a shared block with ${String(name)}`);
       const field = key.slice(0, -4);
-      if (shared?.[field]?.[name] === undefined) throw new Error(`${listKey} entry ${entry.id} names the shared ${field} ${name}, which the file does not define`);
+      if (shared?.[field]?.[name] === undefined) throw new Error(`${listKey} entry ${out.id} names the shared ${field} ${name}, which the file does not define`);
       out[field] = structuredClone(shared[field][name]);
       delete out[key];
     }
@@ -34,11 +44,11 @@ export function expandShared(doc, listKey) {
   return { ...rest, [listKey]: entries };
 }
 
-export function factorShared(doc, listKey, fields) {
-  const shared = {};
-  const entries = doc[listKey].map((entry) => ({ ...entry }));
+export function factorShared<Key extends string>(doc: Record<Key, object[]>, listKey: Key, fields: readonly string[]) {
+  const shared: Shared = {};
+  const entries: Record<string, unknown>[] = doc[listKey].map((entry) => ({ ...entry }));
   for (const field of fields) {
-    const counts = new Map();
+    const counts = new Map<string, number>();
     for (const entry of entries) if (entry[field] !== undefined) counts.set(JSON.stringify(entry[field]), (counts.get(JSON.stringify(entry[field])) ?? 0) + 1);
     const repeated = [...counts].filter(([, count]) => count > 1).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
     const names = new Map(repeated.map(([text], index) => [text, `${field}-${index + 1}`]));
@@ -54,15 +64,20 @@ export function factorShared(doc, listKey, fields) {
   return { ...doc, shared, [listKey]: entries };
 }
 
-export const dump = (value) => stringify(value, { lineWidth: 0, sortMapEntries: false, aliasDuplicateObjects: false });
+export const dump = (value: unknown) => stringify(value, { lineWidth: 0, sortMapEntries: false, aliasDuplicateObjects: false });
 
-export function dumpLines(value, listKey) {
+export function dumpLines(value: object, listKey: string) {
   const doc = new Document(value, { aliasDuplicateObjects: false });
-  for (const item of doc.get(listKey).items) item.flow = true;
+  const list = doc.get(listKey);
+  if (!isSeq(list)) throw new Error(`${listKey} is not a list`);
+  for (const item of list.items) {
+    if (!isCollection(item)) throw new Error(`${listKey} holds an item that is not a map`);
+    item.flow = true;
+  }
   return doc.toString({ lineWidth: 0 });
 }
 
-const inlineJson = (value) => {
+const inlineJson = (value: unknown): string => {
   if (Array.isArray(value)) return value.length ? `[${value.map(inlineJson).join(", ")}]` : "[]";
   if (value !== null && typeof value === "object") {
     const entries = Object.entries(value);
@@ -71,14 +86,14 @@ const inlineJson = (value) => {
   return JSON.stringify(value);
 };
 
-export function compactJson(value, width = 140, indent = "") {
+export function compactJson(value: unknown, width = 140, indent = ""): string {
   const flat = inlineJson(value);
   if (typeof value !== "object" || value === null || indent.length + flat.length <= width) return flat;
   const next = `${indent}  `;
   if (Array.isArray(value) && value.every((item) => typeof item !== "object" || item === null)) {
-    const rows = [];
+    const rows: string[] = [];
     for (const item of value.map((entry) => JSON.stringify(entry))) {
-      if (rows.length && next.length + rows.at(-1).length + item.length + 2 <= width) rows[rows.length - 1] += `, ${item}`;
+      if (rows.length && next.length + rows[rows.length - 1]!.length + item.length + 2 <= width) rows[rows.length - 1] += `, ${item}`;
       else rows.push(item);
     }
     return `[\n${rows.map((row) => next + row).join(",\n")}\n${indent}]`;
@@ -87,7 +102,7 @@ export function compactJson(value, width = 140, indent = "") {
   return `{\n${Object.entries(value).map(([key, item]) => `${next}${JSON.stringify(key)}: ${compactJson(item, width, next)}`).join(",\n")}\n${indent}}`;
 }
 
-export const schemaHeader = (resource, def) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/${resource}/schema.json#/$defs/${def}\n`;
+export const schemaHeader = (resource: string, def: string) => `# yaml-language-server: $schema=https://raw.githubusercontent.com/jensen-org/registry/develop/${resource}/schema.json#/$defs/${def}\n`;
 
 export const checksummed = () => ["index.yaml"];
 
@@ -95,9 +110,9 @@ export function checksumsText(files = checksummed()) {
   return files.map((name) => `${sha256(readFileSync(join(ROOT, name)))}  ${name}\n`).join("");
 }
 
-export const writeText = (path, text) => writeFileSync(join(ROOT, path), text);
+export const writeText = (path: string, text: string) => writeFileSync(join(ROOT, path), text);
 
-export function entryFiles(dir) {
+export function entryFiles(dir: string) {
   if (!existsSync(join(ROOT, dir))) throw new Error(`${dir} does not exist`);
   return readdirSync(join(ROOT, dir))
     .filter((name) => name.endsWith(".yaml"))
@@ -105,11 +120,11 @@ export function entryFiles(dir) {
     .map((name) => `${dir}/${name}`);
 }
 
-export function loadEntries(dir) {
+export function loadEntries(dir: string) {
   return entryFiles(dir).map((path) => ({ path, entry: readYaml(path) }));
 }
 
-export function contentHash(files) {
+export function contentHash(files: Iterable<{ path: string; sha256: string }>) {
   const lines = [...files]
     .sort((a, b) => Buffer.compare(Buffer.from(a.path), Buffer.from(b.path)))
     .map((file) => `${file.path}\0${file.sha256}\n`)
@@ -117,7 +132,7 @@ export function contentHash(files) {
   return sha256(lines);
 }
 
-export function purl(ecosystem, name, version) {
+export function purl(ecosystem: string, name: string, version: string) {
   const encoded = name.startsWith("@") ? `%40${name.slice(1)}` : name;
   return `pkg:${ecosystem}/${encoded}@${version}`;
 }
@@ -137,16 +152,45 @@ function loadSchemas() {
 
 const PROBLEM_LIMIT = 20;
 
-export function schemaCheck(file, definition) {
+export type Check = (value: unknown, label: string) => string[];
+export type Validator = (folder: string, name: string) => Check;
+
+const problemsOf = (validate: ValidateFunction, label: string) => {
+  if (!validate.errors) throw new Error(`${label}: the schema rejected it without saying why`);
+  return validate.errors.slice(0, PROBLEM_LIMIT).map((error) => schemaProblem(label, error));
+};
+
+function compiled<T>(file: string, definition?: string) {
   loadSchemas();
-  const validate = ajv.getSchema(`${SCHEMA_BASE}/${file}${definition ? `#/$defs/${definition}` : ""}`);
+  const validate = ajv.getSchema<T>(`${SCHEMA_BASE}/${file}${definition ? `#/$defs/${definition}` : ""}`);
   if (!validate) throw new Error(`${file} is not a registered schema${definition ? ` or has no ${definition}` : ""}`);
-  return (value, label) => (validate(value) ? [] : validate.errors.slice(0, PROBLEM_LIMIT).map((error) => schemaProblem(label, error)));
+  return validate;
 }
 
-export const validator = () => (folder, name) => schemaCheck(`${folder}/schema.json`, name);
+export function schemaCheck(file: string, definition?: string): Check {
+  const validate = compiled(file, definition);
+  return (value, label) => (validate(value) ? [] : problemsOf(validate, label));
+}
 
-export function retryAfterSeconds(headers, now = Date.now()) {
+export const validator = (): Validator => (folder, name) => schemaCheck(`${folder}/schema.json`, name);
+
+export function asserted<T>(validate: ValidateFunction<T>, value: unknown, label: string): T {
+  if (validate(value)) return value;
+  throw new Error(problemsOf(validate, label).join("\n"));
+}
+
+export const conforming = <T>(value: unknown, label: string, file: string, definition?: string): T => asserted(compiled<T>(file, definition), value, label);
+
+const shapes = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, allowUnionTypes: true });
+const shapeCache = new WeakMap<object, ValidateFunction>();
+
+export function shaped<T>(schema: object, value: unknown, label: string): T {
+  let validate = shapeCache.get(schema);
+  if (!validate) shapeCache.set(schema, (validate = shapes.compile(schema)));
+  return asserted(validate as ValidateFunction<T>, value, label);
+}
+
+export function retryAfterSeconds(headers: Pick<Headers, "get">, now = Date.now()) {
   const wait = Number(headers.get("retry-after"));
   if (Number.isFinite(wait) && wait > 0) return wait;
   const reset = Number(headers.get("x-ratelimit-reset"));
@@ -156,7 +200,7 @@ export function retryAfterSeconds(headers, now = Date.now()) {
 
 const BODY_LIMIT = 240;
 
-export async function answeredError(url, response) {
+export async function answeredError(url: string, response: Response) {
   const retryAfter = retryAfterSeconds(response.headers);
   const detail = (await response.text()).replace(/\s+/g, " ").trim().slice(0, BODY_LIMIT);
   const remaining = response.headers.get("x-ratelimit-remaining");
@@ -166,24 +210,27 @@ export async function answeredError(url, response) {
     detail ? `said: ${detail}` : null,
   ].filter(Boolean);
   const error = new Error(`${url} answered ${response.status}${hints.length ? ` (${hints.join(", ")})` : ""}`);
-  error.status = response.status;
-  error.retryAfter = retryAfter;
-  return error;
+  return Object.assign(error, { status: response.status, retryAfter });
 }
 
-export function describeError(error) {
-  const parts = [error?.message, error?.code, ...(error?.errors ?? []).map(describeError), error?.cause && describeError(error.cause)].filter(Boolean);
+export function describeError(error: unknown): string {
+  const fields: Record<string, unknown> = typeof error === "object" && error !== null ? { message: "message" in error ? error.message : undefined, code: "code" in error ? error.code : undefined, errors: "errors" in error ? error.errors : undefined, cause: "cause" in error ? error.cause : undefined } : {};
+  const nested: unknown[] = Array.isArray(fields.errors) ? fields.errors : [];
+  const parts = [fields.message, fields.code, ...nested.map(describeError), fields.cause && describeError(fields.cause)].filter(Boolean);
   return [...new Set(parts)].join(": ") || `${error?.constructor?.name ?? typeof error} with no message`;
 }
 
 export const FETCH_ATTEMPTS = 6;
 export const LONGEST_WAIT_SECONDS = 15 * 60;
 
-const rateLimited = (response) => response.status === 403 && retryAfterSeconds(response.headers) !== null;
-const transientStatus = (response) => response.status === 429 || response.status >= 500 || rateLimited(response);
+const rateLimited = (response: Response) => response.status === 403 && retryAfterSeconds(response.headers) !== null;
+const transientStatus = (response: Response) => response.status === 429 || response.status >= 500 || rateLimited(response);
 
 class TransientAnswer extends Error {
-  constructor(response) {
+  response: Response;
+  waitSeconds: number;
+
+  constructor(response: Response) {
     super(`${response.url} answered ${response.status}`);
     this.response = response;
     this.waitSeconds = retryAfterSeconds(response.headers) ?? 0;
@@ -191,12 +238,17 @@ class TransientAnswer extends Error {
 }
 
 class NetworkFailure extends Error {
-  constructor(url, cause) {
-    super(`${url} failed before an answer was read: ${cause.cause?.code ?? cause.cause?.message ?? cause.message}`, { cause });
+  constructor(url: string, cause: unknown) {
+    const failure = errorOf(cause);
+    const inner: { code?: unknown; message?: unknown } = typeof failure.cause === "object" && failure.cause !== null ? failure.cause : {};
+    super(`${url} failed before an answer was read: ${inner.code ?? inner.message ?? failure.message}`, { cause });
   }
 }
 
-const attemptOnce = async (url, options, read) => {
+export type Retry = { attempts?: number; minTimeout?: number };
+type Read<T> = (response: Response) => Promise<T>;
+
+const attemptOnce = async <T>(url: string, options: RequestInit | undefined, read: Read<T>): Promise<T> => {
   let response;
   try {
     response = await fetch(url, options);
@@ -204,18 +256,12 @@ const attemptOnce = async (url, options, read) => {
     throw new NetworkFailure(url, error);
   }
   if (!response.ok && transientStatus(response)) throw new TransientAnswer(response);
-  if (!read) return response;
-  if (!response.ok) throw await answeredError(url, response);
-  try {
-    return await read(response);
-  } catch (error) {
-    throw new NetworkFailure(url, error);
-  }
+  return read(response);
 };
 
-const transientOnly = (error) => error instanceof NetworkFailure || (error instanceof TransientAnswer && error.waitSeconds <= LONGEST_WAIT_SECONDS);
+const transientOnly = (error: unknown) => error instanceof NetworkFailure || (error instanceof TransientAnswer && error.waitSeconds <= LONGEST_WAIT_SECONDS);
 
-async function requestWithRetry(url, options, read, { attempts = FETCH_ATTEMPTS, minTimeout = 1000 } = {}) {
+async function requestWithRetry<T>(url: string, options: RequestInit | undefined, read: Read<T>, exhausted: (response: Response) => Promise<T>, { attempts = FETCH_ATTEMPTS, minTimeout = 1000 }: Retry = {}): Promise<T> {
   try {
     return await pRetry(() => attemptOnce(url, options, read), {
       retries: attempts - 1,
@@ -227,25 +273,43 @@ async function requestWithRetry(url, options, read, { attempts = FETCH_ATTEMPTS,
       },
     });
   } catch (error) {
-    if (error instanceof TransientAnswer) {
-      if (read) throw await answeredError(url, error.response);
-      return error.response;
-    }
+    if (error instanceof TransientAnswer) return exhausted(error.response);
     throw error;
   }
 }
 
-export const fetchWithRetry = (url, options, retry) => requestWithRetry(url, options, null, retry);
+const answered = (url: string) => async (response: Response): Promise<never> => {
+  throw await answeredError(url, response);
+};
 
-export const getJson = (url, headers = {}, retry) => requestWithRetry(url, { headers: { "user-agent": "registry", ...headers } }, (response) => response.json(), retry);
-
-export const getBytes = (url, retry) => requestWithRetry(url, { headers: { "user-agent": "registry" } }, async (response) => Buffer.from(await response.arrayBuffer()), retry);
-
-export const hashUrl = (url, retry) =>
+const readWithRetry = <T>(url: string, options: RequestInit, read: Read<T>, retry?: Retry) =>
   requestWithRetry(
+    url,
+    options,
+    async (response) => {
+      if (!response.ok) throw await answeredError(url, response);
+      try {
+        return await read(response);
+      } catch (error) {
+        throw new NetworkFailure(url, error);
+      }
+    },
+    answered(url),
+    retry,
+  );
+
+export const fetchWithRetry = (url: string, options?: RequestInit, retry?: Retry) => requestWithRetry(url, options, async (response) => response, async (response) => response, retry);
+
+export const getJson = (url: string, headers: Record<string, string> = {}, retry?: Retry): Promise<unknown> => readWithRetry(url, { headers: { "user-agent": "registry", ...headers } }, (response) => response.json(), retry);
+
+export const getBytes = (url: string, retry?: Retry) => readWithRetry(url, { headers: { "user-agent": "registry" } }, async (response) => Buffer.from(await response.arrayBuffer()), retry);
+
+export const hashUrl = (url: string, retry?: Retry) =>
+  readWithRetry(
     url,
     { headers: { "user-agent": "jensen-registry" } },
     async (response) => {
+      if (!response.body) throw new Error(`${url} answered with no body`);
       const hash = createHash("sha256");
       for await (const chunk of response.body) hash.update(chunk);
       return hash.digest("hex");
@@ -253,17 +317,17 @@ export const hashUrl = (url, retry) =>
     retry,
   );
 
-export async function pMap(items, mapper, options) {
+export async function pMap<Item, Result>(items: Iterable<Item>, mapper: (item: Item, index: number) => Promise<Result> | Result, options?: PMapOptions): Promise<Result[]> {
   try {
     return await pMapEach(items, mapper, { ...options, stopOnError: false });
   } catch (error) {
     if (!(error instanceof AggregateError)) throw error;
-    const failures = error.errors.map((failure) => failure.message);
+    const failures = error.errors.map((failure: unknown) => errorOf(failure).message);
     throw new Error(`${failures.length} of the parallel steps failed:\n${failures.join("\n")}`, { cause: error });
   }
 }
 
-export async function github(path) {
+export async function github(path: string) {
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new Error(`GITHUB_TOKEN is not set, so ${path} would be read anonymously at a rate limit that cannot finish a run`);
   return getJson(`https://api.github.com${path}`, { authorization: `Bearer ${token}`, accept: "application/vnd.github+json" });
