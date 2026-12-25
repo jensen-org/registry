@@ -60,7 +60,8 @@ const privacy = shape({ properties: { environment: { properties: { private_direc
 test("reads that print a credential are secret operations", () => {
   const { programs } = secretive(readRule("guard"), "guard").guard;
   const refused = (name: string) => programs.find((program) => program.name === name)!.secret_operations!.map((operation) => operation.join(" "));
-  for (const operation of ["get values", "status -o", "status --output"]) assert.ok(refused("helm").includes(operation), operation);
+  for (const operation of ["get values", "status -o", "status --output", "env"]) assert.ok(refused("helm").includes(operation), operation);
+  for (const tool of ["terraform", "tofu"]) assert.ok(refused(tool).includes("console"), tool);
   assert.ok(refused("gh").includes("config get oauth_token"));
   assert.ok(refused("glab").includes("config get token"));
 });
