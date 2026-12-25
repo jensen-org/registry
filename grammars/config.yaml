@@ -273,15 +273,6 @@ grammars:
   ini: { doc: "https://www.php.net/manual/en/configuration.file.php", refs: [ "https://man7.org/linux/man-pages/man5/systemd.service.5.html" ], wrap: "a = §\n", key: "[A-Z_][A-Z0-9_]*", match: { node: setting_value, pattern: "(?:^|[^$])\\$\\{{key}(?::?-(?P<default>[^}]*))?\\}" }, reads: [ '${KEY}', '${KEY:-DEFAULT}', 'x ${KEY}/y' ] }
 injections:
   vue: { javascript: "(script_element (raw_text) @injection.content)" }
-  pug: { javascript: "(javascript) @injection.content" }
-  haml: { ruby: "(ruby_code) @injection.content" }
-  slim: { ruby: "(ruby_inline) @injection.content" }
-  menhir: { ocaml: "(ocaml) @injection.content" }
-  cylc: { bash: "(setting key: (key) @_key (unquoted_string (string_content) @injection.content) (#match? @_key \"script$\"))" }
-  nearley: { javascript: "(cont_inline (cont) @injection.content)" }
-  surface: { elixir: "(expression_value) @injection.content" }
-  rifleconf: { bash: "(command_list) @injection.content" }
-  sxhkdrc: { bash: "(command) @injection.content" }
 unread:
   batch: { doc: "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set_1", why: "%NAME% names environment variables and variables the script sets alike, a query cannot see where it was assigned" }
   abnf: { doc: "https://www.rfc-editor.org/rfc/rfc5234.txt", why: "grammar notation" }

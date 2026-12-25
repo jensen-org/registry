@@ -1,7 +1,6 @@
 {
   "debuggers.adapter": 2,
   "debuggers.filetypes": 3,
-  "filetypes.embeds": 4,
   "filetypes.markers": 14,
   "filetypes.servers": 23,
   "filetypes.shebangs": 1,

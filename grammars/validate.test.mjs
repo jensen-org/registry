@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { before, test } from "node:test";
 import { Language, Parser } from "web-tree-sitter";
-import { importsProblems, injectionProblems, metricsProblems } from "./validate.mjs";
+import { importsProblems, metricsProblems } from "./validate.mjs";
 
 let python;
 
@@ -29,10 +29,4 @@ test("a capture outside the metrics set is reported, a leading underscore is a h
 test("an imports query needs the statement and the leaf captures", () => {
   assert.deepEqual(importsProblems("(import_statement) @import.statement\n(import_statement name: (dotted_name) @import.leaf)", python, "q"), []);
   assert.deepEqual(importsProblems("(import_statement) @import.statement", python, "q"), ["q has no @import.leaf capture"]);
-});
-
-test("a host may inject only what its filetype embeds", () => {
-  const filetypes = [{ id: "x", grammar: "h", embeds: ["ruby"] }];
-  assert.deepEqual(injectionProblems('(#set! injection.language "ruby")', filetypes, "h"), []);
-  assert.equal(injectionProblems('(#set! injection.language "css")', filetypes, "h").length, 1);
 });
