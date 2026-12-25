@@ -4,11 +4,11 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { test } from "node:test";
 import { Language, Parser, Query } from "web-tree-sitter";
-import { ROOT, readYaml } from "../lib.ts";
+import { ROOT, readYaml, shape } from "../lib.ts";
 import { configText, derivedQuery, keysRead, readConfig, sampleOf } from "./config.ts";
 
 const resolve = createRequire(import.meta.url).resolve;
-const WASM = {
+const WASM: Record<string, string> = {
   python: "tree-sitter-python/tree-sitter-python.wasm",
   go: "tree-sitter-go/tree-sitter-go.wasm",
   rust: "tree-sitter-rust/tree-sitter-rust.wasm",
@@ -21,7 +21,7 @@ const OTHERS = process.env.CONFIG_WASM_DIR;
 for (const id of ["c_sharp", "ruby", "php"]) if (OTHERS) WASM[id] = join(OTHERS, `${id}.wasm`);
 
 // Each line is "code => expected reads", a trailing * marks a read with a default.
-const CASES = {
+const CASES: Record<string, string> = {
   python: `os.getenv("A") => A
 os.getenv("A", "x") => A*
 os.environ.get("A", 1) => A*
@@ -77,7 +77,21 @@ x = ENV['A'] || "d" => A*`,
 <?php echo $_SERVER["A"]; => A
 <?php $x = getenv('A') || 1; => A*`,
 };
-CASES.typescript = CASES.tsx = CASES.javascript;
+CASES.typescript = CASES.tsx = CASES.javascript!;
+
+const idsShape = shape({ properties: { grammars: { elements: { properties: { id: { type: "string" } }, additionalProperties: true } } }, additionalProperties: true });
+const exceptionsShape = shape({
+  properties: {
+    entries: {
+      elements: {
+        properties: { target: { optionalProperties: { id: { type: "string" } }, additionalProperties: true } },
+        optionalProperties: { set: { optionalProperties: { embeds: { elements: { type: "string" } } }, additionalProperties: true } },
+        additionalProperties: true,
+      },
+    },
+  },
+  additionalProperties: true,
+});
 
 test("each config query reads the keys and defaults of its language", async () => {
   await Parser.init();
@@ -86,9 +100,9 @@ test("each config query reads the keys and defaults of its language", async () =
     const language = await Language.load(id in { c_sharp: 1, ruby: 1, php: 1 } ? wasm : resolve(wasm));
     const query = new Query(language, configText({ config, id, language }));
     const parser = new Parser().setLanguage(language);
-    for (const line of CASES[id].split("\n")) {
-      const [code, expected] = line.split(" =>");
-      const tree = parser.parse(code);
+    for (const line of CASES[id]!.split("\n")) {
+      const [code = "", expected = ""] = line.split(" =>");
+      const tree = parser.parse(code)!;
       assert.equal(tree.rootNode.hasError, false, `${id} does not parse: ${code}`);
       assert.deepEqual(keysRead(query, tree.rootNode).sort(), expected.trim() ? expected.trim().split(",").sort() : [], `${id}: ${code}`);
     }
@@ -97,17 +111,17 @@ test("each config query reads the keys and defaults of its language", async () =
 
 test("a read behind a fallback chain reports the line of the reader", async () => {
   await Parser.init();
-  const language = await Language.load(resolve(WASM.javascript));
+  const language = await Language.load(resolve(WASM.javascript!));
   const query = new Query(language, configText({ config: readConfig(), id: "javascript", language }));
-  const tree = new Parser().setLanguage(language).parse('x = y ||\n process.env.A || "d";');
+  const tree = new Parser().setLanguage(language).parse('x = y ||\n process.env.A || "d";')!;
   const rows = query.captures(tree.rootNode).filter((capture) => capture.name === "config.read").map((capture) => capture.node.startPosition.row);
   assert.deepEqual([...new Set(rows)], [1]);
 });
 
 test("every grammar has a config query or a reason, and names its documentation", () => {
   const config = readConfig();
-  const sources = readYaml("grammars/sources.yaml").grammars;
-  const ids = new Set([...sources, ...readYaml("grammars/built.yaml").grammars].map((grammar) => grammar.id));
+  const sources = idsShape(readYaml("grammars/sources.yaml"), "sources").grammars;
+  const ids = new Set([...sources, ...idsShape(readYaml("grammars/built.yaml"), "built").grammars].map((grammar) => grammar.id));
   assert.deepEqual([...Object.keys(config.grammars), ...Object.keys(config.unread)].sort(), [...ids].sort());
   for (const [id, entry] of [...Object.entries(config.grammars), ...Object.entries(config.unread)]) assert.match(entry.doc ?? "", /^https?:\/\//, `${id} names no documentation`);
   for (const [id, entry] of Object.entries(config.grammars)) for (const url of entry.refs ?? []) assert.match(url, /^https:\/\//, id);
@@ -117,19 +131,19 @@ test("every grammar has a config query or a reason, and names its documentation"
 test("a derived query reads its samples and refuses a sample it cannot prove", async () => {
   await Parser.init();
   const language = await Language.load(resolve("tree-sitter-c/tree-sitter-c.wasm"));
-  const sample = sampleOf(readConfig(), "c");
+  const sample = sampleOf(readConfig(), "c")!;
   const parser = new Parser().setLanguage(language);
   const query = new Query(language, derivedQuery({ sample, language }));
-  const found = keysRead(query, parser.parse('void f() { getenv("A"); secure_getenv("B"); puts("C"); getenv(name); }').rootNode);
+  const found = keysRead(query, parser.parse('void f() { getenv("A"); secure_getenv("B"); puts("C"); getenv(name); }')!.rootNode);
   assert.deepEqual(found, ["A", "B"]);
   assert.throws(() => derivedQuery({ sample: { ...sample, reads: ['getenv("KEY"'] }, language }), /does not parse/);
 });
 
 test("every language a host injects is one its filetype embeds", () => {
-  const embeds = new Map(readYaml("tools/exceptions.yaml").entries.filter((entry) => entry.set?.embeds).map((entry) => [entry.target.id, entry.set.embeds]));
+  const embeds = new Map(exceptionsShape(readYaml("tools/exceptions.yaml"), "exceptions").entries.filter((entry) => entry.set?.embeds).map((entry) => [entry.target.id, entry.set!.embeds!]));
   const { injections, unread } = readConfig();
   for (const [host, targets] of Object.entries(injections)) {
-    if (!embeds.has(host)) assert.match(unread[host].why, /no registry language/, host);
-    else assert.deepEqual(Object.keys(targets).filter((target) => !embeds.get(host).includes(target)), [], host);
+    if (!embeds.has(host)) assert.match(unread[host]!.why!, /no registry language/, host);
+    else assert.deepEqual(Object.keys(targets).filter((target) => !embeds.get(host)!.includes(target)), [], host);
   }
 });

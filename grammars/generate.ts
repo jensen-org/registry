@@ -1,9 +1,26 @@
 //! Derives the tags, imports and metrics queries of a grammar from its node-types.json, for every grammar whose upstream publishes none.
 
-export const GENERATED_MARK = "; generated from node-types.json by registry.mjs\n";
-export const GENERATED_NAMES = ["tags", "imports", "metrics"];
+import { shape } from "../lib.ts";
 
-const KINDS = [
+const references = { elements: { properties: { type: { type: "string" }, named: { type: "boolean" } }, additionalProperties: true } } as const;
+const holder = { properties: { types: references }, optionalProperties: { required: { type: "boolean" } }, additionalProperties: true } as const;
+export const nodeTypesShape = shape({
+  elements: {
+    properties: { type: { type: "string" }, named: { type: "boolean" } },
+    optionalProperties: { fields: { values: holder }, children: holder, subtypes: references },
+    additionalProperties: true,
+  },
+});
+
+export type NodeType = ReturnType<typeof nodeTypesShape>[number];
+type Reference = NonNullable<NodeType["subtypes"]>[number];
+type Edge = { field: string | null; type: string };
+
+export const GENERATED_MARK = "; generated from node-types.json by registry.mjs\n";
+export const GENERATED_NAMES = ["tags", "imports", "metrics"] as const;
+export type GeneratedName = (typeof GENERATED_NAMES)[number];
+
+const KINDS: [string, RegExp][] = [
   ["function", /(^|_)(function|func|fn|procedure|subroutine|def)(_|$)/],
   ["method", /(^|_)method(_|$)/],
   ["class", /(^|_)(class|object)(_|$)/],
@@ -32,28 +49,28 @@ const SECONDARY_TOKENS = new Set(["arm", "case", "elif", "elsif", "elseif", "whe
 const NOT_FLOW_TOKENS = new Set(["type", "comment", "modifier", "pattern", "directive", "preproc", "label", "block", "body", "keyword"]);
 const BOOLEAN_TOKENS = ["&&", "||", "and", "or"];
 
-const concreteNamed = (nodeTypes) => nodeTypes.filter((node) => node.named && typeof node.type === "string" && !node.type.startsWith("_") && !node.subtypes);
-const hasField = (node, field) => Object.hasOwn(node.fields ?? {}, field);
-const hasToken = (type, wanted) => type.split("_").some((token) => wanted.has(token));
-const lines = (rules) => (rules.length ? `${GENERATED_MARK}${[...new Set(rules)].sort().join("\n")}\n` : null);
+const concreteNamed = (nodeTypes: NodeType[]) => nodeTypes.filter((node) => node.named && typeof node.type === "string" && !node.type.startsWith("_") && !node.subtypes);
+const hasField = (node: NodeType, field: string) => Object.hasOwn(node.fields ?? {}, field);
+const hasToken = (type: string, wanted: Set<string>) => type.split("_").some((token) => wanted.has(token));
+const lines = (rules: string[]) => (rules.length ? `${GENERATED_MARK}${[...new Set(rules)].sort().join("\n")}\n` : null);
 
-function expander(nodeTypes) {
+function expander(nodeTypes: NodeType[]) {
   const byType = new Map(nodeTypes.filter((node) => node.named).map((node) => [node.type, node]));
-  const expand = (reference, seen = new Set()) => {
+  const expand = (reference: Reference, seen = new Set<string>()): string[] => {
     if (!reference.named || seen.has(reference.type)) return [];
     seen.add(reference.type);
     const node = byType.get(reference.type);
     return node?.subtypes ? node.subtypes.flatMap((subtype) => expand(subtype, seen)) : [reference.type];
   };
-  const childTypes = (node) => [...new Set((node?.children?.types ?? []).flatMap((reference) => expand(reference)))].sort();
+  const childTypes = (node: NodeType | undefined) => [...new Set((node?.children?.types ?? []).flatMap((reference) => expand(reference)))].sort();
   return { byType, expand, childTypes };
 }
 
-const alternation = (types) => `[${types.map((type) => `(${type})`).join(" ")}]`;
+const alternation = (types: string[]) => `[${types.map((type) => `(${type})`).join(" ")}]`;
 
-export function generateTags(nodeTypes) {
+export function generateTags(nodeTypes: NodeType[]) {
   const { childTypes } = expander(nodeTypes);
-  const rules = [];
+  const rules: string[] = [];
   for (const node of concreteNamed(nodeTypes)) {
     if (!DEFINITION.test(node.type)) continue;
     const kind = KINDS.find(([, pattern]) => pattern.test(node.type))?.[0];
@@ -73,33 +90,33 @@ const QUALIFIER_FIELD = /^(path|scope|qualifier|module|namespace|prefix)$/;
 const IMPORT_CONTAINER = /(import|use|export|require|include|list|clause|specifier|spec|alias|tree|group|names|items|path|selector|dotted|namespace|extern|from|binding)/;
 const NOT_A_NAME = /wildcard|glob|asterisk|star/;
 
-function importLeafRules(nodeTypes, statements) {
+function importLeafRules(nodeTypes: NodeType[], statements: string[]) {
   const { byType, expand } = expander(nodeTypes);
-  const edgesOf = (type) =>
+  const edgesOf = (type: string): Edge[] =>
     [
-      ...Object.entries(byType.get(type)?.fields ?? {}).flatMap(([field, spec]) => spec.types.flatMap((reference) => expand(reference)).map((target) => ({ field, type: target }))),
-      ...(byType.get(type)?.children?.types ?? []).flatMap((reference) => expand(reference)).map((target) => ({ field: null, type: target })),
+      ...Object.entries(byType.get(type)?.fields ?? {}).flatMap(([field, spec]) => spec.types.flatMap((reference) => expand(reference)).map((target): Edge => ({ field, type: target }))),
+      ...(byType.get(type)?.children?.types ?? []).flatMap((reference) => expand(reference)).map((target): Edge => ({ field: null, type: target })),
     ].filter((edge) => byType.has(edge.type));
-  const childless = (type) => edgesOf(type).length === 0;
-  const isLeaf = (type) => LEAF_TYPE.test(type) && Object.keys(byType.get(type).fields ?? {}).length === 0 && !(edgesOf(type).length > 0 && edgesOf(type).every((edge) => LEAF_TYPE.test(edge.type)));
-  const qualified = (type) => hasField(byType.get(type), "name") && Object.keys(byType.get(type).fields).some((field) => QUALIFIER_FIELD.test(field));
-  const tailEdges = (type) => edgesOf(type).filter((edge) => !QUALIFIER_FIELD.test(edge.field ?? ""));
-  const segmented = (type) => !qualified(type) && tailEdges(type).length > 0 && Object.keys(byType.get(type).fields ?? {}).every((field) => QUALIFIER_FIELD.test(field)) && tailEdges(type).every((edge) => isLeaf(edge.type));
-  const container = (type) => IMPORT_CONTAINER.test(type) && !/modifier|attribute|comment/.test(type) && !childless(type) && !isLeaf(type) && !qualified(type) && !segmented(type) && !NOT_A_NAME.test(type);
-  const parents = new Map();
+  const childless = (type: string) => edgesOf(type).length === 0;
+  const isLeaf = (type: string) => LEAF_TYPE.test(type) && Object.keys(byType.get(type)!.fields ?? {}).length === 0 && !(edgesOf(type).length > 0 && edgesOf(type).every((edge) => LEAF_TYPE.test(edge.type)));
+  const qualified = (type: string) => hasField(byType.get(type)!, "name") && Object.keys(byType.get(type)!.fields!).some((field) => QUALIFIER_FIELD.test(field));
+  const tailEdges = (type: string) => edgesOf(type).filter((edge) => !QUALIFIER_FIELD.test(edge.field ?? ""));
+  const segmented = (type: string) => !qualified(type) && tailEdges(type).length > 0 && Object.keys(byType.get(type)!.fields ?? {}).every((field) => QUALIFIER_FIELD.test(field)) && tailEdges(type).every((edge) => isLeaf(edge.type));
+  const container = (type: string) => IMPORT_CONTAINER.test(type) && !/modifier|attribute|comment/.test(type) && !childless(type) && !isLeaf(type) && !qualified(type) && !segmented(type) && !NOT_A_NAME.test(type);
+  const parents = new Map<string, Set<string>>();
   for (const node of concreteNamed(nodeTypes)) for (const edge of edgesOf(node.type)) parents.set(edge.type, new Set([...(parents.get(edge.type) ?? []), node.type]));
   const roots = new Set(statements.filter((type) => ![...(parents.get(type) ?? [])].some((parent) => statements.includes(parent))));
-  const inside = new Set();
+  const inside = new Set<string>();
   const frontier = [...roots];
   while (frontier.length && inside.size < 40) {
-    for (const edge of edgesOf(frontier.pop())) if (container(edge.type) && !inside.has(edge.type) && !roots.has(edge.type)) {
+    for (const edge of edgesOf(frontier.pop()!)) if (container(edge.type) && !inside.has(edge.type) && !roots.has(edge.type)) {
       inside.add(edge.type);
       frontier.push(edge.type);
     }
   }
-  const leafRules = (owner, edges, stringModule) => {
+  const leafRules = (owner: string, edges: Edge[], stringModule: boolean) => {
     const nested = edges.some((edge) => inside.has(edge.type));
-    const rules = [];
+    const rules: string[] = [];
     for (const { field, type } of edges) {
       if (ALIAS_FIELD.test(field ?? "") || (field && QUALIFIER_FIELD.test(field) && nested)) continue;
       const aliased = Object.keys(byType.get(owner)?.fields ?? {}).some((name) => ALIAS_FIELD.test(name));
@@ -114,7 +131,7 @@ function importLeafRules(nodeTypes, statements) {
   const rules = [...roots].map((type) => `(${type}) @import.statement`);
   for (const type of inside) rules.push(...leafRules(type, edgesOf(type), false));
   for (const type of roots) {
-    const node = byType.get(type);
+    const node = byType.get(type)!;
     const field = IMPORT_FIELDS.find((candidate) => hasField(node, candidate));
     const edges = edgesOf(type);
     const module = edges.filter((edge) => field && edge.field === field);
@@ -128,12 +145,12 @@ function importLeafRules(nodeTypes, statements) {
   return rules;
 }
 
-export function generateImports(nodeTypes) {
+export function generateImports(nodeTypes: NodeType[]) {
   const { childTypes } = expander(nodeTypes);
-  const rules = [];
-  const statements = [];
+  const rules: string[] = [];
+  const statements: string[] = [];
   for (const node of concreteNamed(nodeTypes)) {
-    if (MODULE_DECLARATION.test(node.type) && hasField(node, "name") && node.fields.body?.required === false) {
+    if (MODULE_DECLARATION.test(node.type) && hasField(node, "name") && node.fields!.body?.required === false) {
       rules.push(`(${node.type} name: (_) @import !body)`, `(${node.type} name: (_) @import.leaf !body)`, `(${node.type} !body) @import.statement`);
       continue;
     }
@@ -151,10 +168,10 @@ export function generateImports(nodeTypes) {
   return lines(rules);
 }
 
-function parameterRules(node, { byType, expand, childTypes }) {
-  const declared = PARAMETER_FIELDS.filter((candidate) => hasField(node, candidate)).flatMap((field) => node.fields[field].types.flatMap((reference) => expand(reference)).map((list) => [field, list]));
-  const inferred = declared.length ? [] : childTypes(node).filter((type) => PARAMETER_LIST.test(type)).map((list) => [null, list]);
-  const rules = [];
+function parameterRules(node: NodeType, { byType, expand, childTypes }: ReturnType<typeof expander>) {
+  const declared = PARAMETER_FIELDS.filter((candidate) => hasField(node, candidate)).flatMap((field) => node.fields![field]!.types.flatMap((reference) => expand(reference)).map((list): [string | null, string] => [field, list]));
+  const inferred = declared.length ? [] : childTypes(node).filter((type) => PARAMETER_LIST.test(type)).map((list): [string | null, string] => [null, list]);
+  const rules: string[] = [];
   for (const [field, list] of [...declared, ...inferred]) {
     const members = childTypes(byType.get(list)).filter((type) => !NOT_A_PARAMETER.test(type));
     if (members.length) rules.push(`(${list} ${alternation(members)} @parameter)`);
@@ -163,16 +180,16 @@ function parameterRules(node, { byType, expand, childTypes }) {
   return rules;
 }
 
-function booleanRules(node) {
+function booleanRules(node: NodeType) {
   const tokens = (node.fields?.operator?.types ?? []).filter((reference) => !reference.named && BOOLEAN_TOKENS.includes(reference.type)).map((reference) => reference.type);
   return tokens.length ? [`(${node.type} operator: [${tokens.map((token) => JSON.stringify(token)).join(" ")}]) @boolean`] : [];
 }
 
-export function generateMetrics(nodeTypes) {
+export function generateMetrics(nodeTypes: NodeType[]) {
   const helpers = expander(nodeTypes);
   const all = concreteNamed(nodeTypes);
   const flow = all.filter((node) => !hasToken(node.type, NOT_FLOW_TOKENS));
-  const hasBody = (node) => hasField(node, "body") || helpers.childTypes(node).some((type) => BODY_CHILD.test(type));
+  const hasBody = (node: NodeType) => hasField(node, "body") || helpers.childTypes(node).some((type) => BODY_CHILD.test(type));
   const functions = all.filter((node) => hasBody(node) && hasToken(node.type, FUNCTION_TOKENS));
   if (!functions.length) return null;
   return lines([
@@ -185,12 +202,13 @@ export function generateMetrics(nodeTypes) {
   ]);
 }
 
-const GENERATORS = { tags: generateTags, imports: generateImports, metrics: generateMetrics };
+const GENERATORS: Record<string, (nodeTypes: NodeType[]) => string | null> = { tags: generateTags, imports: generateImports, metrics: generateMetrics };
 
-export const hasImportLeaf = (text) => text !== null && text.includes("@import.leaf");
+export const hasImportLeaf = (text: string | null) => text !== null && text.includes("@import.leaf");
 
-export function generateQueries(nodeTypes, names = GENERATED_NAMES) {
-  return Object.fromEntries(names.map((name) => [name, GENERATORS[name](nodeTypes)]).filter(([name, text]) => text !== null && (name !== "imports" || hasImportLeaf(text))));
+export function generateQueries(nodeTypes: NodeType[], names: readonly string[] = GENERATED_NAMES): Record<string, string> {
+  const generated = names.map((name): [string, string | null] => [name, GENERATORS[name]!(nodeTypes)]);
+  return Object.fromEntries(generated.filter((pair): pair is [string, string] => pair[1] !== null && (pair[0] !== "imports" || hasImportLeaf(pair[1]))));
 }
 
-export const isGenerated = (text) => text.startsWith(GENERATED_MARK);
+export const isGenerated = (text: string) => text.startsWith(GENERATED_MARK);

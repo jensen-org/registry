@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { classifyDownload, packageProvenance } from "./verify.ts";
+import { classifyDownload, packageProvenance, type Provenance } from "./verify.ts";
 
 const A = "a".repeat(64);
 const B = "b".repeat(64);
 const C = "c".repeat(64);
 
-const cases = [
+type Case = [string, { provenance: Provenance; recorded?: string; upstream?: string; downloaded: string }, string];
+
+const cases: Case[] = [
   ["the download, the record and the source agree", { provenance: "github-digest", recorded: A, upstream: A, downloaded: A }, "ok"],
   ["a computed hash has no source to disagree with", { provenance: "jensen-computed", recorded: A, downloaded: A }, "ok"],
   ["the download is the source's current value and the record is old", { provenance: "github-digest", recorded: A, upstream: B, downloaded: B }, "wrong-version"],

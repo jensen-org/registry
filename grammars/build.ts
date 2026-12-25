@@ -7,15 +7,17 @@ import { dirname, isAbsolute, join, normalize, sep } from "node:path";
 import { gunzipSync } from "fflate";
 import { Language, LANGUAGE_VERSION, MIN_COMPATIBLE_VERSION, Parser } from "web-tree-sitter";
 import pLimit from "p-limit";
-import { sha256 } from "../lib.ts";
+import { sha256, thrown } from "../lib.ts";
 import { untar } from "../tools/sources/fetch.ts";
 import { archiveUrl } from "./hosts.ts";
 import { archiveBytes } from "./queries.ts";
 
 export const WASM_DIR = "dist/grammars";
-export const wasmName = (entry) => `tree-sitter-${entry.id}-${entry.source.revision.slice(0, 12)}.wasm`;
+export type Buildable = { id: string; source: { repo: string; revision: string; location?: string | undefined; generate?: boolean | undefined } };
 
-export function writeTree(files, dir) {
+export const wasmName = (entry: Buildable) => `tree-sitter-${entry.id}-${entry.source.revision.slice(0, 12)}.wasm`;
+
+export function writeTree(files: Map<string, Buffer>, dir: string) {
   for (const [name, bytes] of files) {
     const target = normalize(join(dir, name));
     if (isAbsolute(name) || !target.startsWith(dir + sep)) throw new Error(`the source archive holds ${name}, which leaves its folder`);
@@ -25,30 +27,30 @@ export function writeTree(files, dir) {
 }
 
 export function cliVersion(cli = "tree-sitter") {
-  return /\d+\.\d+\.\d+/.exec(execFileSync(cli, ["--version"], { encoding: "utf8" }))[0];
+  return /\d+\.\d+\.\d+/.exec(execFileSync(cli, ["--version"], { encoding: "utf8" }))![0];
 }
 
-function run(cli, args, cwd) {
+function run(cli: string, args: string[], cwd?: string) {
   try {
     execFileSync(cli, args, { cwd, stdio: ["ignore", "inherit", "pipe"], encoding: "utf8" });
   } catch (error) {
-    const reason = String(error.stderr ?? "").replace(/\u001b\[[0-9;]*m/g, "").split("\n").map((line) => line.trim()).filter(Boolean).slice(0, 8).join("; ");
-    throw new Error(`tree-sitter ${args[0]} failed${reason ? `: ${reason}` : ` with status ${error.status}`}`, { cause: error });
+    const failure = thrown(error);
+    const reason = String(failure.stderr ?? "").replace(/\u001b\[[0-9;]*m/g, "").split("\n").map((line) => line.trim()).filter(Boolean).slice(0, 8).join("; ");
+    throw new Error(`tree-sitter ${args[0]} failed${reason ? `: ${reason}` : ` with status ${failure.status}`}`, { cause: error });
   }
 }
 
 const oneLoadAtATime = pLimit(1);
 
-export const abiOf = (bytes) =>
+export const abiOf = (bytes: Uint8Array) =>
   oneLoadAtATime(async () => {
     await Parser.init();
     const language = await Language.load(bytes);
     const { abiVersion } = language;
-    language.delete?.();
     return abiVersion;
   });
 
-export async function buildGrammar({ entry, cli = "tree-sitter", work = tmpdir() }) {
+export async function buildGrammar({ entry, cli = "tree-sitter", work = tmpdir() }: { entry: Buildable; cli?: string; work?: string }) {
   const dir = mkdtempSync(join(work, `grammar-${entry.id}-`));
   try {
     writeTree(await untar(gunzipSync(await archiveBytes(archiveUrl(entry.source.repo, entry.source.revision)))), dir);

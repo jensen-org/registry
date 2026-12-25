@@ -11,18 +11,18 @@ afterEach(() => {
 
 const noWait = { minTimeout: 1 };
 
-function script(steps) {
-  const calls = [];
+function script(steps: (Response | Error)[]) {
+  const calls: unknown[] = [];
   globalThis.fetch = async (url) => {
     calls.push(url);
     const step = steps[Math.min(calls.length - 1, steps.length - 1)];
     if (step instanceof Error) throw step;
-    return step;
+    return step!;
   };
   return calls;
 }
 
-const answer = (status, body = "{}", headers = {}) => new Response(body, { status, headers });
+const answer = (status: number, body = "{}", headers: Record<string, string> = {}) => new Response(body, { status, headers });
 
 test("getJson retries gateway errors and network failures until the upstream answers", async () => {
   const calls = script([answer(504, "<html>"), new TypeError("fetch failed"), answer(200, '{"ok":true}')]);
@@ -52,7 +52,7 @@ test("a marker in the generated filetypes may not be empty", () => {
   assert.deepEqual(filetypeMarkerProblems([{ id: "go", markers: ["go.mod", " "] }]), ["tools/filetypes.yaml: go lists an empty marker"]);
 });
 
-const server = (id, filetypes, extra = {}) => ({ id, package: id, filetypes, ...extra });
+const server = <Extra extends object>(id: string, filetypes: string[], extra?: Extra) => ({ id, package: id, filetypes, ...extra });
 
 test("a server that is not offered without a marker needs a root marker", () => {
   const servers = [server("a", ["x"], { root: { when_none: "not-offered" } }), server("b", ["x"], { root: { markers: ["go.mod"], when_none: "not-offered" } }), server("c", ["x"], { root: { when_none: "single-file" } })];
@@ -127,5 +127,5 @@ test("describeError never answers with an empty reason", async () => {
   const { describeError } = await import("./lib.ts");
   assert.match(describeError(new AggregateError([Object.assign(new Error(""), { code: "ETIMEDOUT" }), Object.assign(new Error(""), { code: "ENETUNREACH" })])), /ETIMEDOUT.*ENETUNREACH/);
   assert.equal(describeError(new Error("boom")), "boom");
-  assert.match(describeError(new Error(""), { cause: 1 }), /Error with no message/);
+  assert.match(describeError(new Error("")), /Error with no message/);
 });

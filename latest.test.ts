@@ -3,7 +3,7 @@ import test from "node:test";
 import { cutoff, newestSettled, settled } from "./latest.ts";
 
 const NOW = Date.parse("2026-11-28T12:00:00Z");
-const daysAgo = (days) => new Date(NOW - days * 24 * 60 * 60 * 1000).toISOString();
+const daysAgo = (days: number) => new Date(NOW - days * 24 * 60 * 60 * 1000).toISOString();
 
 test("a release younger than the cooldown is not adopted and the older one stays", () => {
   const picked = newestSettled(

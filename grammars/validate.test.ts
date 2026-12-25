@@ -4,7 +4,7 @@ import { before, test } from "node:test";
 import { Language, Parser } from "web-tree-sitter";
 import { importsProblems, metricsProblems } from "./validate.ts";
 
-let python;
+let python: Language;
 
 before(async () => {
   await Parser.init();
@@ -18,7 +18,7 @@ test("a metrics query with known captures and node types has no problems", () =>
 test("a node type the grammar does not have is reported", () => {
   const found = metricsProblems("(function_definishun) @function", python, "q");
   assert.equal(found.length, 1);
-  assert.match(found[0], /does not compile/);
+  assert.match(found[0]!, /does not compile/);
 });
 
 test("a capture outside the metrics set is reported, a leading underscore is a helper", () => {

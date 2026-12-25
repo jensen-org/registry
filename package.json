@@ -14,6 +14,7 @@
     "types": "node tools/types.ts"
   },
   "dependencies": {
+    "@sigstore/bundle": "5.0.1",
     "ajv": "8.20.0",
     "bidi-js": "1.1.0",
     "fflate": "0.8.3",

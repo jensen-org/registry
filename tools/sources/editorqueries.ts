@@ -2,9 +2,9 @@
 
 const INHERITS = /^;\s*inherits:\s*(.+)$/m;
 
-export const queryPathOf = (id, name) => `runtime/queries/${id}/${name}.scm`;
+export const queryPathOf = (id: string, name: string) => `runtime/queries/${id}/${name}.scm`;
 
-export function queryChain(files, id, name, seen = new Set(), missing = []) {
+export function queryChain(files: Map<string, Buffer>, id: string, name: string, seen = new Set<string>(), missing: string[] = []): { path: string; text: string }[] {
   const path = queryPathOf(id, name);
   const bytes = files.get(path);
   if (!bytes || seen.has(path)) return [];
@@ -21,10 +21,10 @@ export function queryChain(files, id, name, seen = new Set(), missing = []) {
   return [...inherited, { path, text }];
 }
 
-export const joinChain = (texts) => texts.map((text) => text.replace(INHERITS, "").trim()).filter(Boolean).join("\n\n");
+export const joinChain = (texts: string[]) => texts.map((text) => text.replace(INHERITS, "").trim()).filter(Boolean).join("\n\n");
 
-export function flattenedQuery(files, id, name) {
-  const missing = [];
+export function flattenedQuery(files: Map<string, Buffer>, id: string, name: string) {
+  const missing: string[] = [];
   const chain = queryChain(files, id, name, new Set(), missing);
   const text = joinChain(chain.map((entry) => entry.text));
   return text ? { text: `${text}\n`, paths: chain.map((entry) => entry.path), missing } : undefined;

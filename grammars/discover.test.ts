@@ -30,8 +30,8 @@ return {
 test("every parser with a repository is read, with its subfolder when it has one", () => {
   const parsers = parseParsers(LUA);
   assert.deepEqual([...parsers.keys()], ["ada", "apex", "c_sharp"]);
-  assert.equal(parsers.get("apex").location, "apex");
-  assert.equal(parsers.get("ada").url, "https://github.com/briot/tree-sitter-ada");
+  assert.equal(parsers.get("apex")!.location, "apex");
+  assert.equal(parsers.get("ada")!.url, "https://github.com/briot/tree-sitter-ada");
 });
 
 test("both upstream lists make one catalog keyed by repository and subfolder, nvim-treesitter naming the id and the revision", () => {
@@ -41,20 +41,20 @@ test("both upstream lists make one catalog keyed by repository and subfolder, nv
   ];
   const { catalog } = catalogOf({ nvim: parseParsers(LUA), helix });
   assert.deepEqual([...catalog.keys()].sort(), ["ada", "apex", "c_sharp", "lpf"]);
-  assert.equal(catalog.get("c_sharp").revision, "abc");
-  assert.deepEqual(catalog.get("c_sharp").origins, ["nvim-treesitter", "helix"]);
-  assert.equal(catalog.get("apex").location, "apex");
+  assert.equal(catalog.get("c_sharp")!.revision, "abc");
+  assert.deepEqual(catalog.get("c_sharp")!.origins, ["nvim-treesitter", "helix"]);
+  assert.equal(catalog.get("apex")!.location, "apex");
 });
 
 test("two repositories claiming one grammar id leave Helix out and say so", () => {
   const helix = [{ name: "ada", git: "https://github.com/other/tree-sitter-ada", rev: "d".repeat(40) }];
   const { catalog, conflicts } = catalogOf({ nvim: parseParsers(LUA), helix });
-  assert.equal(catalog.get("ada").url, "https://github.com/briot/tree-sitter-ada");
+  assert.equal(catalog.get("ada")!.url, "https://github.com/briot/tree-sitter-ada");
   assert.match(conflicts.join("\n"), /ada: helix names https:\/\/github.com\/other\/tree-sitter-ada/);
 });
 
 test("a fork is looked up with its parent after it and a plain repository alone", async () => {
-  const io = { lineage: async (repo) => (repo.startsWith("tree-sitter-grammars/") ? [repo, repo.replace("tree-sitter-grammars", "tree-sitter")] : [repo]) };
+  const io = { lineage: async (repo: string) => (repo.startsWith("tree-sitter-grammars/") ? [repo, repo.replace("tree-sitter-grammars", "tree-sitter")] : [repo]) };
   assert.deepEqual(await repositoriesOf("https://github.com/tree-sitter-grammars/tree-sitter-haskell", io), ["tree-sitter-grammars/tree-sitter-haskell", "tree-sitter/tree-sitter-haskell"]);
   assert.deepEqual(await repositoriesOf("https://github.com/briot/tree-sitter-ada", io), ["briot/tree-sitter-ada"]);
   assert.deepEqual(await repositoriesOf("https://codeberg.org/o/tree-sitter-x", io), []);
@@ -63,10 +63,10 @@ test("a fork is looked up with its parent after it and a plain repository alone"
 test("a wasm asset is tree-sitter-<id>.wasm, and only when tree-sitter.json lists that grammar", () => {
   const config = { grammars: [{ name: "c-sharp" }] };
   const assets = [{ name: "tree-sitter-c_sharp.wasm" }, { name: "other.wasm" }];
-  assert.equal(assetFor("c_sharp", config, assets).asset.name, "tree-sitter-c_sharp.wasm");
-  assert.equal(assetFor("c-sharp", config, assets).asset.name, "tree-sitter-c_sharp.wasm");
-  assert.match(assetFor("go", config, assets).problem, /lists no grammar named go/);
-  assert.match(assetFor("c_sharp", config, [{ name: "other.wasm" }]).problem, /no asset named tree-sitter-c_sharp.wasm/);
+  assert.equal(assetFor("c_sharp", config, assets).asset!.name, "tree-sitter-c_sharp.wasm");
+  assert.equal(assetFor("c-sharp", config, assets).asset!.name, "tree-sitter-c_sharp.wasm");
+  assert.match(assetFor("go", config, assets).problem!, /lists no grammar named go/);
+  assert.match(assetFor("c_sharp", config, [{ name: "other.wasm" }]).problem!, /no asset named tree-sitter-c_sharp.wasm/);
 });
 
 test("a parser with a url and no revision is a changed upstream shape", () => {

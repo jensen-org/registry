@@ -1,42 +1,53 @@
 //! Lists the grammars of the catalog that no upstream release carries a wasm for, each pinned to a commit the registry builds from.
 
-import { github, pMap } from "../lib.ts";
+import { github, pMap, shape, thrown } from "../lib.ts";
+import type { Pin, PinsFile, Query } from "../types/grammars.ts";
+import type { CatalogSource } from "./discover.ts";
 import { FULL_COMMIT, repoAddress } from "./hosts.ts";
-import { collectQueries, defaultIo as queryIo } from "./queries.ts";
+import { collectQueries, defaultIo as queryIo, type QueriesIo } from "./queries.ts";
 
 export const PINS_FILE = "grammars/pins.yaml";
-const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
-export const defaultIo = {
+export type PinsIo = QueriesIo & { commit: (repo: string, ref: string) => Promise<string> };
+
+const commitShape = shape({ properties: { sha: { type: "string" } }, additionalProperties: true });
+
+export const defaultIo: PinsIo = {
   ...queryIo,
-  commit: async (repo, ref) => (await github(`/repos/${repoAddress(repo).path}/commits/${encodeURIComponent(ref)}`)).sha,
+  commit: async (repo, ref) => commitShape(await github(`/repos/${repoAddress(repo).path}/commits/${encodeURIComponent(ref)}`), `${repo} commit ${ref}`).sha,
 };
 
-async function revisionOf(source, io) {
+async function revisionOf(source: CatalogSource, io: PinsIo) {
   if (FULL_COMMIT.test(source.revision)) return source.revision;
   if (repoAddress(source.url).host !== "github.com") throw new Error(`${source.url} pins ${source.revision}, which is not a commit, and only github.com resolves a reference to one`);
   return io.commit(source.url, source.revision);
 }
 
-export async function pinSources({ catalog, installedIds, io = defaultIo, gaps = [] }) {
-  const left = [];
+type Catalog = Map<string, CatalogSource>;
+
+export async function pinSources({ catalog, installedIds, io = defaultIo, gaps = [] }: { catalog: Catalog; installedIds: Set<string>; io?: PinsIo; gaps?: string[] }) {
+  const left: string[] = [];
   const found = await pMap(
     [...catalog].filter(([id]) => !installedIds.has(id)),
     async ([id, source]) => {
       try {
         const revision = await revisionOf(source, io);
-        return { id, revision, source: { repo: source.url, revision, ...(source.location ? { location: source.location } : {}), ...(source.generate ? { generate: true } : {}) } };
+        const pinned: Pin["source"] = { repo: source.url, revision, ...(source.location ? { location: source.location } : {}), ...(source.generate ? { generate: true } : {}) };
+        return { id, revision, source: pinned };
       } catch (error) {
-        return void left.push(`${id}: ${error.message}`);
+        return void left.push(`${id}: ${thrown(error).message}`);
       }
     },
     { concurrency: 8 },
   );
   gaps.push(...left);
-  return { sources: found.filter(Boolean).sort(byId), left };
+  return { sources: found.filter((entry) => entry !== undefined).sort(byId), left };
 }
 
-export async function pinEntries({ catalog, installedIds, io = defaultIo, log = console.log, gaps = [] }) {
+type PinOptions = { catalog: Catalog; io?: PinsIo; log?: (line: string) => void; gaps?: string[] };
+
+export async function pinEntries({ catalog, installedIds, io = defaultIo, log = console.log, gaps = [] }: PinOptions & { installedIds: Set<string> }): Promise<Pin[]> {
   const { sources, left } = await pinSources({ catalog, installedIds, io, gaps });
   const entries = await pMap(
     sources,
@@ -51,13 +62,16 @@ export async function pinEntries({ catalog, installedIds, io = defaultIo, log = 
   return entries;
 }
 
-export async function trackPins({ catalog, installed, io = defaultIo, log = console.log, gaps = [] }) {
+export async function trackPins({ catalog, installed, io = defaultIo, log = console.log, gaps = [] }: PinOptions & { installed: { id: string }[] }) {
   return pinEntries({ catalog, installedIds: new Set(installed.map((grammar) => grammar.id)), io, log, gaps });
 }
 
-export function pinsFileProblems({ published, installedIds }) {
+type PublishedQuery = Partial<Omit<Query, "name">> & { name: string };
+type PublishedPin = { id: string; version: string; source: { repo: string; revision: string }; queries: PublishedQuery[] };
+
+export function pinsFileProblems({ published, installedIds }: { published: { grammars?: PublishedPin[] | PinsFile["grammars"] }; installedIds: Set<string> }) {
   const label = PINS_FILE;
-  const problems = [];
+  const problems: string[] = [];
   const grammars = published.grammars ?? [];
   const ids = grammars.map((entry) => entry.id);
   if (JSON.stringify(ids) !== JSON.stringify([...new Set(ids)].sort())) problems.push(`${label}: ids must be unique and sorted`);
@@ -67,7 +81,7 @@ export function pinsFileProblems({ published, installedIds }) {
     try {
       repoAddress(entry.source?.repo ?? "");
     } catch (error) {
-      problems.push(`${label}: ${entry.id} ${error.message}`);
+      problems.push(`${label}: ${entry.id} ${thrown(error).message}`);
     }
     for (const query of entry.queries) {
       if (!/^[0-9a-f]{64}$/.test(query.sha256 ?? "")) problems.push(`${label}: ${entry.id} ${query.name} has no sha256`);

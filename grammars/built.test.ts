@@ -22,7 +22,7 @@ test("a built entry is installable, tagged jensen-built and names the source and
 });
 
 test("a grammar recorded as unbuildable is not pending, and a moved pin is pending again", () => {
-  const known = [{ id: "zzz", revision, location: "sub", cause: "cpp_scanner", detail: "x" }];
+  const known = [{ id: "zzz", revision, location: "sub", cause: "cpp_scanner" as const, detail: "x" }];
   assert.equal(isUnbuildable(known, buildable), true);
   assert.deepEqual(pendingOf([buildable], [], undefined, known), []);
   assert.deepEqual(pendingOf([{ ...buildable, source: { ...buildable.source, revision: "c".repeat(40) } }], [], undefined, known).length, 1);

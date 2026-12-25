@@ -1,14 +1,55 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, compactJson, readYaml } from "./lib.ts";
+import { ROOT, compactJson, readYaml, shape } from "./lib.ts";
+
+type CoveredType = { id: string; grammar?: string; related?: string[]; servers?: string[] };
+type CoveredGrammar = { id: string; queries?: { name: string; generated?: boolean }[] };
+type CoveredTool = { id?: string; filetypes?: string[] };
+type Inputs = { filetypes: CoveredType[]; grammars: CoveredGrammar[]; formatters: CoveredTool[]; linters: CoveredTool[] };
+export type Coverage = ReturnType<typeof coverage>;
+type Floor = ReturnType<typeof floorOf>;
+
+const strings = { elements: { type: "string" } } as const;
+const grammarsShape = shape({
+  properties: {
+    grammars: {
+      elements: {
+        properties: { id: { type: "string" } },
+        optionalProperties: { queries: { elements: { properties: { name: { type: "string" } }, optionalProperties: { generated: { type: "boolean" } }, additionalProperties: true } } },
+        additionalProperties: true,
+      },
+    },
+  },
+  additionalProperties: true,
+});
+const filetypesShape = shape({
+  properties: { filetypes: { elements: { properties: { id: { type: "string" } }, optionalProperties: { grammar: { type: "string" }, related: strings, servers: strings }, additionalProperties: true } } },
+  additionalProperties: true,
+});
+const toolShape = { elements: { optionalProperties: { id: { type: "string" }, filetypes: strings }, additionalProperties: true } } as const;
+const formattersShape = shape({ properties: { formatters: toolShape }, additionalProperties: true });
+const lintersShape = shape({ properties: { linters: toolShape }, additionalProperties: true });
+const counts = { values: { type: "uint32" } } as const;
+const floorShape = shape({
+  optionalProperties: {
+    grammars: { type: "uint32" },
+    withGrammar: { type: "uint32" },
+    withServer: { type: "uint32" },
+    withFormatter: { type: "uint32" },
+    withLinter: { type: "uint32" },
+    queries: counts,
+    queryIds: { values: strings },
+  },
+  additionalProperties: true,
+});
 
 const QUERY_KINDS = ["tags", "locals", "injections", "imports", "metrics"];
 
-export function coverage({ filetypes, grammars, formatters, linters }) {
+export function coverage({ filetypes, grammars, formatters, linters }: Inputs) {
   const grammarIds = new Set(grammars.map((grammar) => grammar.id));
-  const covered = (type, lists) => lists.some((list) => list.some((entry) => (entry.filetypes ?? []).includes(type.id)));
-  const grammarOf = (type) => [type.id, type.grammar, ...(type.related ?? [])].some((name) => name && grammarIds.has(name));
-  const missing = (test) => filetypes.filter((type) => !test(type)).map((type) => type.id);
+  const covered = (type: CoveredType, lists: CoveredTool[][]) => lists.some((list) => list.some((entry) => (entry.filetypes ?? []).includes(type.id)));
+  const grammarOf = (type: CoveredType) => [type.id, type.grammar, ...(type.related ?? [])].some((name) => name && grammarIds.has(name));
+  const missing = (test: (type: CoveredType) => unknown) => filetypes.filter((type) => !test(type)).map((type) => type.id);
   const queries = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind)).length]));
   const queryIds = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind)).map((grammar) => grammar.id).sort()]));
   const generated = Object.fromEntries(QUERY_KINDS.map((kind) => [kind, grammars.filter((grammar) => (grammar.queries ?? []).some((query) => query.name === kind && query.generated)).length]));
@@ -30,15 +71,16 @@ export function coverage({ filetypes, grammars, formatters, linters }) {
 }
 
 export function loadCoverage() {
+  const grammarsOf = (path: string) => grammarsShape(readYaml(path), path).grammars;
   return coverage({
-    filetypes: readYaml("tools/filetypes.yaml").filetypes,
-    grammars: [...new Map([...readYaml("grammars/pins.yaml").grammars, ...readYaml("grammars/grammars.yaml").grammars].map((grammar) => [grammar.id, grammar])).values()],
-    formatters: readYaml("tools/formatters.yaml").formatters,
-    linters: readYaml("tools/linters.yaml").linters,
+    filetypes: filetypesShape(readYaml("tools/filetypes.yaml"), "tools/filetypes.yaml").filetypes,
+    grammars: [...new Map([...grammarsOf("grammars/pins.yaml"), ...grammarsOf("grammars/grammars.yaml")].map((grammar) => [grammar.id, grammar])).values()],
+    formatters: formattersShape(readYaml("tools/formatters.yaml"), "tools/formatters.yaml").formatters,
+    linters: lintersShape(readYaml("tools/linters.yaml"), "tools/linters.yaml").linters,
   });
 }
 
-export function formatReport(result) {
+export function formatReport(result: Coverage) {
   const lines = [
     `filetypes ${result.filetypes}, grammars ${result.grammars}`,
     `filetypes with a grammar ${result.withGrammar}, a server ${result.withServer}, a formatter ${result.withFormatter}, a linter ${result.withLinter}`,
@@ -50,7 +92,7 @@ export function formatReport(result) {
 
 export const BASELINE_FILE = "coverage.baseline.json";
 
-const floorOf = (result) => ({
+const floorOf = (result: Coverage) => ({
   grammars: result.grammars,
   withGrammar: result.withGrammar,
   withServer: result.withServer,
@@ -60,28 +102,30 @@ const floorOf = (result) => ({
   queryIds: result.queryIds,
 });
 
-export function regressions(result, baseline) {
+export function regressions(result: Coverage, baseline: ReturnType<typeof floorShape>) {
   const now = floorOf(result);
-  const found = [];
+  const found: string[] = [];
   for (const [key, floor] of Object.entries(baseline)) {
     if (key === "queries") {
-      for (const [kind, count] of Object.entries(floor)) if ((now.queries[kind] ?? 0) < count) found.push(`${kind} queries dropped from ${count} to ${now.queries[kind] ?? 0}`);
+      for (const [kind, count] of Object.entries(baseline.queries!)) if ((now.queries[kind] ?? 0) < count) found.push(`${kind} queries dropped from ${count} to ${now.queries[kind] ?? 0}`);
     } else if (key === "queryIds") {
-      for (const [kind, ids] of Object.entries(floor)) {
+      for (const [kind, ids] of Object.entries(baseline.queryIds!)) {
         const lost = ids.filter((id) => !(now.queryIds[kind] ?? []).includes(id));
         if (lost.length) found.push(`${kind} query lost by ${lost.join(", ")}`);
       }
-    } else if (now[key] < floor) found.push(`${key} dropped from ${floor} to ${now[key]}`);
+    } else if (isCount(key) && typeof floor === "number" && now[key] < floor) found.push(`${key} dropped from ${floor} to ${now[key]}`);
   }
   return found;
 }
 
-export function writeBaseline(result) {
+const isCount = (key: string): key is "grammars" | "withGrammar" | "withServer" | "withFormatter" | "withLinter" => ["grammars", "withGrammar", "withServer", "withFormatter", "withLinter"].includes(key);
+
+export function writeBaseline(result: Coverage) {
   writeFileSync(join(ROOT, BASELINE_FILE), `${compactJson(floorOf(result))}\n`);
 }
 
-export function baselineProblems(result) {
+export function baselineProblems(result: Coverage) {
   const file = join(ROOT, BASELINE_FILE);
   if (!existsSync(file)) return [`${BASELINE_FILE} is missing, run node registry.ts report --update`];
-  return regressions(result, JSON.parse(readFileSync(file, "utf8"))).map((line) => `coverage regressed: ${line}`);
+  return regressions(result, floorShape(JSON.parse(readFileSync(file, "utf8")), BASELINE_FILE)).map((line) => `coverage regressed: ${line}`);
 }

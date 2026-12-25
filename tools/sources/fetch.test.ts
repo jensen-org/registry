@@ -3,7 +3,7 @@ import test from "node:test";
 import { sidecarDigestOf, untar } from "./fetch.ts";
 import { LONGEST_WAIT_SECONDS, fetchWithRetry, getJson, github, pMap, retryAfterSeconds } from "../../lib.ts";
 
-const headers = (values) => ({ get: (name) => values[name] ?? null });
+const headers = (values: Record<string, string>) => ({ get: (name: string) => values[name] ?? null });
 
 test("a rate limited answer waits until the limit resets, as the headers say", () => {
   assert.equal(retryAfterSeconds(headers({ "retry-after": "30" })), 30);
@@ -16,7 +16,7 @@ test("a rate limited answer is retried after the wait it names and a wait too lo
   const realFetch = globalThis.fetch;
   const answers = [new Response("{}", { status: 429, headers: { "retry-after": "0.01" } }), new Response("{}", { status: 200 })];
   let calls = 0;
-  globalThis.fetch = async () => answers[calls++];
+  globalThis.fetch = async () => answers[calls++]!;
   try {
     assert.equal((await fetchWithRetry("https://example.test/x", {}, { minTimeout: 1 })).status, 200);
     calls = 0;
@@ -67,7 +67,7 @@ test("untar drops the archive's top folder and keeps only the files asked for", 
   archive.finalize();
   const files = await untar(await buffer(archive), (name) => name.endsWith(".scm"));
   assert.deepEqual([...files.keys()], ["queries/a.scm"]);
-  assert.equal(files.get("queries/a.scm").toString(), "(a) @b");
+  assert.equal(files.get("queries/a.scm")!.toString(), "(a) @b");
 });
 
 test("parallel steps all run and every failure is reported together", async () => {

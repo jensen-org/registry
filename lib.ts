@@ -3,9 +3,12 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { Ajv2020, type ErrorObject, type ValidateFunction } from "ajv/dist/2020.js";
+import { Ajv2020, type ErrorObject, type SchemaObject, type ValidateFunction } from "ajv/dist/2020.js";
+import { Ajv as AjvJtd, type JTDDataType } from "ajv/dist/jtd.js";
 import pMapEach, { type Options as PMapOptions } from "p-map";
 import pRetry from "p-retry";
+import type { Client } from "./types/clients.ts";
+import type { BuiltFile, InstallableFile, PinsFile, UnbuildableFile } from "./types/grammars.ts";
 import { Document, isCollection, isSeq, parse, stringify } from "yaml";
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -21,10 +24,11 @@ export const readYaml = (path: string): unknown => parse(readFileSync(join(ROOT,
 
 export const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 
-export const errorOf = (error: unknown): Error & { code?: string; status?: number; stderr?: unknown } => {
-  if (error instanceof Error) return error;
-  throw new TypeError(`a value that is not an Error was thrown: ${String(error)}`);
-};
+export type Thrown = { message?: string; code?: string; status?: number; stderr?: unknown; cause?: unknown };
+
+const isThrown = (error: unknown): error is Thrown => typeof error === "object" && error !== null;
+
+export const thrown = (error: unknown): Thrown => (isThrown(error) ? error : {});
 
 export type Shared = Record<string, Record<string, unknown>>;
 
@@ -33,10 +37,9 @@ export function expandShared<Key extends string>(doc: { shared?: Shared } & Reco
   const entries = doc[listKey].map((entry) => {
     const out: Record<string, unknown> = { ...entry };
     for (const [key, name] of Object.entries(out).filter(([key]) => key.endsWith("_ref"))) {
-      if (typeof name !== "string") throw new Error(`${listKey} entry ${out.id} names a shared block with ${String(name)}`);
       const field = key.slice(0, -4);
-      if (shared?.[field]?.[name] === undefined) throw new Error(`${listKey} entry ${out.id} names the shared ${field} ${name}, which the file does not define`);
-      out[field] = structuredClone(shared[field][name]);
+      if (shared?.[field]?.[String(name)] === undefined) throw new Error(`${listKey} entry ${out.id} names the shared ${field} ${name}, which the file does not define`);
+      out[field] = structuredClone(shared[field]?.[String(name)]);
       delete out[key];
     }
     return out;
@@ -59,7 +62,7 @@ export function factorShared<Key extends string>(doc: Record<Key, object[]>, lis
         delete entry[field];
       }
     }
-    shared[field] = Object.fromEntries(repeated.map(([text]) => [names.get(text), JSON.parse(text)]));
+    shared[field] = Object.fromEntries(repeated.map(([text]): [string, unknown] => [String(names.get(text)), parseJson(text)]));
   }
   return { ...doc, shared, [listKey]: entries };
 }
@@ -70,10 +73,7 @@ export function dumpLines(value: object, listKey: string) {
   const doc = new Document(value, { aliasDuplicateObjects: false });
   const list = doc.get(listKey);
   if (!isSeq(list)) throw new Error(`${listKey} is not a list`);
-  for (const item of list.items) {
-    if (!isCollection(item)) throw new Error(`${listKey} holds an item that is not a map`);
-    item.flow = true;
-  }
+  for (const item of list.items) if (isCollection(item)) item.flow = true;
   return doc.toString({ lineWidth: 0 });
 }
 
@@ -145,7 +145,7 @@ function loadSchemas() {
   if (schemasLoaded) return;
   for (const folder of SCHEMA_ROOTS) {
     const files = folder.endsWith("schema") ? readdirSync(join(ROOT, folder)).filter((name) => name.endsWith(".json")).map((name) => `${folder}/${name}`) : [`${folder}/schema.json`];
-    for (const file of files) ajv.addSchema(JSON.parse(readFileSync(join(ROOT, file), "utf8")));
+    for (const file of files) ajv.addSchema(record(parseJson(readFileSync(join(ROOT, file), "utf8")), file));
   }
   schemasLoaded = true;
 }
@@ -174,20 +174,41 @@ export function schemaCheck(file: string, definition?: string): Check {
 
 export const validator = (): Validator => (folder, name) => schemaCheck(`${folder}/schema.json`, name);
 
-export function asserted<T>(validate: ValidateFunction<T>, value: unknown, label: string): T {
+const asserted = <T>(validate: ValidateFunction<T>, value: unknown, label: string): T => {
   if (validate(value)) return value;
   throw new Error(problemsOf(validate, label).join("\n"));
+};
+
+export function conforming<Key extends keyof Registered>(key: Key, value: unknown, label: string): Registered[Key] {
+  const [file = "", definition] = String(key).split("#");
+  return asserted(compiled<Registered[Key]>(file, definition), value, label);
 }
 
-export const conforming = <T>(value: unknown, label: string, file: string, definition?: string): T => asserted(compiled<T>(file, definition), value, label);
+const shapes = new AjvJtd({ allErrors: true });
 
-const shapes = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, allowUnionTypes: true });
-const shapeCache = new WeakMap<object, ValidateFunction>();
+export function shape<const Schema extends SchemaObject>(schema: Schema) {
+  let validate: ValidateFunction<JTDDataType<Schema>> | undefined;
+  return (value: unknown, label: string): JTDDataType<Schema> => asserted((validate ??= shapes.compile<JTDDataType<Schema>>(schema)), value, label);
+}
 
-export function shaped<T>(schema: object, value: unknown, label: string): T {
-  let validate = shapeCache.get(schema);
-  if (!validate) shapeCache.set(schema, (validate = shapes.compile(schema)));
-  return asserted(validate as ValidateFunction<T>, value, label);
+export interface Registered {
+  "clients/schema.json": Client;
+  "grammars/schema.json#installableFile": InstallableFile;
+  "grammars/schema.json#pinsFile": PinsFile;
+  "grammars/schema.json#builtFile": BuiltFile;
+  "grammars/schema.json#unbuildableFile": UnbuildableFile;
+}
+
+export function matches<Key extends keyof Registered>(key: Key, value: unknown): value is Registered[Key] {
+  const [file = "", definition] = String(key).split("#");
+  return compiled<Registered[Key]>(file, definition)(value) === true;
+}
+
+export const parseJson = (text: string): unknown => JSON.parse(text);
+
+export function record(value: unknown, label: string): Record<string, unknown> {
+  if (isRecord(value)) return value;
+  throw new TypeError(`${label} is not a map`);
 }
 
 export function retryAfterSeconds(headers: Pick<Headers, "get">, now = Date.now()) {
@@ -214,7 +235,7 @@ export async function answeredError(url: string, response: Response) {
 }
 
 export function describeError(error: unknown): string {
-  const fields: Record<string, unknown> = typeof error === "object" && error !== null ? { message: "message" in error ? error.message : undefined, code: "code" in error ? error.code : undefined, errors: "errors" in error ? error.errors : undefined, cause: "cause" in error ? error.cause : undefined } : {};
+  const fields: { message?: unknown; code?: unknown; errors?: unknown; cause?: unknown } = thrown(error);
   const nested: unknown[] = Array.isArray(fields.errors) ? fields.errors : [];
   const parts = [fields.message, fields.code, ...nested.map(describeError), fields.cause && describeError(fields.cause)].filter(Boolean);
   return [...new Set(parts)].join(": ") || `${error?.constructor?.name ?? typeof error} with no message`;
@@ -239,8 +260,8 @@ class TransientAnswer extends Error {
 
 class NetworkFailure extends Error {
   constructor(url: string, cause: unknown) {
-    const failure = errorOf(cause);
-    const inner: { code?: unknown; message?: unknown } = typeof failure.cause === "object" && failure.cause !== null ? failure.cause : {};
+    const failure = thrown(cause);
+    const inner = thrown(failure.cause);
     super(`${url} failed before an answer was read: ${inner.code ?? inner.message ?? failure.message}`, { cause });
   }
 }
@@ -311,7 +332,7 @@ export const hashUrl = (url: string, retry?: Retry) =>
     async (response) => {
       if (!response.body) throw new Error(`${url} answered with no body`);
       const hash = createHash("sha256");
-      for await (const chunk of response.body) hash.update(chunk);
+      await response.body.pipeTo(new WritableStream<Uint8Array>({ write: (chunk) => void hash.update(chunk) }));
       return hash.digest("hex");
     },
     retry,
@@ -322,7 +343,7 @@ export async function pMap<Item, Result>(items: Iterable<Item>, mapper: (item: I
     return await pMapEach(items, mapper, { ...options, stopOnError: false });
   } catch (error) {
     if (!(error instanceof AggregateError)) throw error;
-    const failures = error.errors.map((failure: unknown) => errorOf(failure).message);
+    const failures = error.errors.map((failure: unknown) => thrown(failure).message);
     throw new Error(`${failures.length} of the parallel steps failed:\n${failures.join("\n")}`, { cause: error });
   }
 }
