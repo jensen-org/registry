@@ -92,7 +92,7 @@ function withVersionOverride(source: Source, version: string): Source {
 
 const parseBin = (value: string): { client: string; target: string } => {
   const match = /^([a-z][a-z0-9-]*):(.*)$/s.exec(value);
-  return match ? { client: match[1]!, target: match[2]! } : { client: "path", target: value };
+  return match ? { client: match[1] === "exec" ? "path" : match[1]!, target: match[2]! } : { client: "path", target: value };
 };
 
 function artifactsOf(source: Source) {
@@ -103,9 +103,9 @@ function artifactsOf(source: Source) {
   ];
 }
 
-type Normalizing = { purl: Purl; binTemplates: Record<string, string>; miss: Miss; label: string };
+type Normalizing = { purl: Purl; binTemplates: Record<string, string>; bins: Record<string, Bin>; miss: Miss; label: string };
 
-function normalizeArtifact({ kind, entry }: ReturnType<typeof artifactsOf>[number], { purl, binTemplates, miss, label }: Normalizing) {
+function normalizeArtifact({ kind, entry }: ReturnType<typeof artifactsOf>[number], { purl, binTemplates, bins, miss, label }: Normalizing) {
   const targets = stringsShape(list(asRecord(entry, `${label} ${kind}`).target), `${label} ${kind} target`);
   const base = { version: purl.version, __targets: targets };
   const record = (message: string) => miss(`${label}: ${message}`);
@@ -131,7 +131,10 @@ function normalizeArtifact({ kind, entry }: ReturnType<typeof artifactsOf>[numbe
   const binMap: Record<string, string> = {};
   for (const [name, template] of Object.entries(binTemplates)) {
     const value = resolveDeep(template, context, record);
-    if (typeof value === "string" && value !== "") binMap[name] = value;
+    if (typeof value !== "string" || value === "") continue;
+    const { client, target } = parseBin(value);
+    binMap[name] = target;
+    if (client !== "path") bins[name] = { ...bins[name]!, client };
   }
   if (Object.keys(binMap).length) artifact.bin = binMap;
   if (Object.keys(rest).length) artifact.extra = rest;
@@ -153,7 +156,7 @@ export function normalizePackage(pkg: MasonPackage, { miss }: { miss: Miss }): B
     } else bin[name] = parsed;
   }
   const entries = artifactsOf(source);
-  const artifacts = entries.map((entry) => normalizeArtifact(entry, { purl, binTemplates: perArtifact, miss, label }));
+  const artifacts = entries.map((entry) => normalizeArtifact(entry, { purl, binTemplates: perArtifact, bins: bin, miss, label }));
   if (!entries.length) {
     for (const [name, template] of Object.entries(perArtifact)) {
       const value = resolveDeep(template, { version: purl.version, source: { bin: source.bin ?? {} } }, (message) => miss(`${label}: ${message}`));

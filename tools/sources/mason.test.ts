@@ -10,7 +10,7 @@ const registry: MasonPackage[] = [
     categories: ["LSP"],
     source: {
       id: "pkg:github/rust-lang/rust-analyzer@2026-10-19",
-      asset: [{ target: "linux_x64_gnu", file: "rust-analyzer-x86_64-unknown-linux-gnu.gz", bin: "rust-analyzer-x86_64-unknown-linux-gnu" }],
+      asset: [{ target: "linux_x64_gnu", file: "rust-analyzer-x86_64-unknown-linux-gnu.gz", bin: "exec:rust-analyzer-x86_64-unknown-linux-gnu" }],
     },
     bin: { "rust-analyzer": "{{source.asset.bin}}" },
     neovim: { lspconfig: "rust_analyzer" },
