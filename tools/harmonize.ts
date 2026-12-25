@@ -1,26 +1,38 @@
 import { byText } from "./sources/common.ts";
 
-const squash = (term) => String(term).toLowerCase().replace(/\s+/g, "");
+type Language = {
+  id: string;
+  language_id?: string | undefined;
+  file_types?: string[] | undefined;
+  globs?: string[] | undefined;
+  shebangs?: string[] | undefined;
+  injection_regex?: string | undefined;
+};
+export type Source = (term: string) => { extensions?: string[] | undefined; filenames?: string[] | undefined } | undefined;
+export type Hit = { ids: string[]; how: string; candidates?: string[] };
+export type Resolve = (term: string, ...sources: Source[]) => Hit;
 
-export const reachable = (language) => Boolean((language.file_types ?? []).length || (language.globs ?? []).length || (language.shebangs ?? []).length);
+const squash = (term: unknown) => String(term).toLowerCase().replace(/\s+/g, "");
 
-export function harmonizer(all) {
+export const reachable = (language: Language) => Boolean((language.file_types ?? []).length || (language.globs ?? []).length || (language.shebangs ?? []).length);
+
+export function harmonizer(all: Language[]): Resolve {
   const languages = all.filter(reachable);
   const names = new Map(languages.map((language) => [squash(language.id), language.id]));
-  const lspNames = new Map();
+  const lspNames = new Map<string, string[]>();
   for (const language of languages) {
     const key = squash(language.language_id ?? "");
     if (!key || names.has(key)) continue;
     lspNames.set(key, [...(lspNames.get(key) ?? []), language.id]);
   }
-  const owners = new Map();
+  const owners = new Map<string, string[]>();
   for (const language of languages) {
     for (const type of [...(language.file_types ?? []), ...(language.globs ?? []).filter((glob) => !/[*?[]/.test(glob))]) owners.set(type, [...(owners.get(type) ?? []), language.id]);
   }
   const patterns = languages.filter((language) => language.injection_regex).map((language) => ({ id: language.id, test: new RegExp(`^(?:${language.injection_regex})$`) }));
 
-  const byFiles = (evidence) => {
-    const scores = new Map();
+  const byFiles = (evidence: NonNullable<ReturnType<Source>>) => {
+    const scores = new Map<string, number>();
     for (const type of [...(evidence.extensions ?? []), ...(evidence.filenames ?? [])]) {
       for (const id of owners.get(type) ?? []) scores.set(id, (scores.get(id) ?? 0) + 1);
     }
@@ -28,7 +40,7 @@ export function harmonizer(all) {
     return [...scores].filter(([, score]) => score === best).map(([id]) => id).sort(byText);
   };
 
-  return function resolve(term, ...sources) {
+  return function resolve(term: string, ...sources: Source[]): Hit {
     const parts = String(term).split(".").filter(Boolean);
     if (parts.length > 1) {
       const hits = parts.map((part) => resolve(part, ...sources));
@@ -54,9 +66,9 @@ export function harmonizer(all) {
   };
 }
 
-export function resolveAll(terms, resolve, ...sources) {
-  const resolved = new Map();
-  const unresolved = [];
+export function resolveAll(terms: string[], resolve: Resolve, ...sources: Source[]) {
+  const resolved = new Map<string, string[]>();
+  const unresolved: { term: string; how: string; candidates: string[] }[] = [];
   for (const term of terms) {
     const hit = resolve(term, ...sources);
     if (hit.ids.length) resolved.set(term, hit.ids);
@@ -65,22 +77,24 @@ export function resolveAll(terms, resolve, ...sources) {
   return { resolved, unresolved: unresolved.sort((a, b) => byText(a.term, b.term)) };
 }
 
-const repoOf = (url) => /github\.com\/([^/]+\/[^/#]+?)(?:\.git)?(?:[/#]|$)/i.exec(url)?.[1].toLowerCase();
+const repoOf = (url = "") => /github\.com\/([^/]+\/[^/#]+?)(?:\.git)?(?:[/#]|$)/i.exec(url)?.[1]!.toLowerCase();
 
-export function grammarResolver(helixGrammars, registry) {
+type Registered = { id: string; url?: string | undefined; source?: { repo?: string | undefined } | undefined };
+
+export function grammarResolver(helixGrammars: { name: string; git?: string | undefined }[], registry: Registered[]) {
   const ids = new Set(registry.map((entry) => entry.id));
-  const byRepo = new Map();
+  const byRepo = new Map<string, string[]>();
   for (const entry of registry) {
     const repo = repoOf(entry.source?.repo ?? entry.url);
     if (repo) byRepo.set(repo, [...(byRepo.get(repo) ?? []), entry.id]);
   }
   const repos = new Map(helixGrammars.map((grammar) => [grammar.name, repoOf(grammar.git)]));
-  return (name) => {
+  return (name: string) => {
     if (ids.has(name)) return { id: name, how: "name" };
     const underscored = name.replaceAll("-", "_");
     if (ids.has(underscored)) return { id: underscored, how: "name" };
-    const found = byRepo.get(repos.get(name));
-    if (found?.length === 1) return { id: found[0], how: "repository" };
+    const found = byRepo.get(repos.get(name) ?? "");
+    if (found?.length === 1) return { id: found[0]!, how: "repository" };
     return undefined;
   };
 }

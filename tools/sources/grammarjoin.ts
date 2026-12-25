@@ -1,14 +1,23 @@
 //! Gives every grammar that no Helix language uses a language record, joined to the Linguist or VS Code language that names it, and reports each grammar it cannot place with the reason.
 
-import { pMap } from "../../lib.ts";
-import { parse } from "yaml";
+import { treeSitterShape } from "../../grammars/discover.ts";
+import type { QueriesIo, Source } from "../../grammars/queries.ts";
+import { pMap, parseJson } from "../../lib.ts";
 import { byText } from "./common.ts";
+import { languagesOf } from "./linguist.ts";
 
-const normalize = (term) => String(term).toLowerCase().replace(/[^a-z0-9+#]/g, "");
-const bare = (extension) => extension.replace(/^\./, "");
+export type CatalogEntry = { name: string; terms: string[]; extensions: string[]; filenames: string[]; interpreters: string[] };
+type Language = { id: string; language_id?: string | undefined; file_types?: string[] | undefined; globs?: string[] | undefined; shebangs?: string[] | undefined };
+type Contributed = { id: string; aliases: string[]; extensions: string[]; filenames: string[] };
+type Classification = { kind: string; of: string[] };
+type Joined = { id: string; language_id: string; file_types: string[]; shebangs: string[]; grammar: string; joined: string };
+type Unjoined = { id: string; reason: string; kind?: string; of?: string[] };
 
-export function linguistCatalog(text) {
-  return Object.entries(parse(text)).map(([name, language]) => ({
+const normalize = (term: unknown) => String(term).toLowerCase().replace(/[^a-z0-9+#]/g, "");
+const bare = (extension: string) => extension.replace(/^\./, "");
+
+export function linguistCatalog(text: string): CatalogEntry[] {
+  return Object.entries(languagesOf(text)).map(([name, language]) => ({
     name,
     terms: [name, ...(language.aliases ?? [])],
     extensions: (language.extensions ?? []).map(bare),
@@ -17,47 +26,47 @@ export function linguistCatalog(text) {
   }));
 }
 
-export const vscodeCatalog = (languages) =>
+export const vscodeCatalog = (languages: Contributed[]): CatalogEntry[] =>
   languages.map((language) => ({ name: language.id, terms: [language.id, ...language.aliases], extensions: language.extensions, filenames: language.filenames, interpreters: [] }));
 
-export async function treeSitterCatalog({ grammars, raw }) {
+export async function treeSitterCatalog({ grammars, raw }: { grammars: { id: string; source: Source }[]; raw: QueriesIo["raw"] }): Promise<CatalogEntry[]> {
   const entries = await pMap(
     grammars,
     async ({ id, source }) => {
       const bytes = await raw(source.repo, source.revision, "tree-sitter.json");
-      const declared = bytes ? (JSON.parse(bytes.toString("utf8")).grammars ?? []) : [];
+      const declared = bytes ? (treeSitterShape(parseJson(bytes.toString("utf8")), `${source.repo} tree-sitter.json`).grammars ?? []) : [];
       const own = declared.find((candidate) => candidate.name === id);
       return own ? { name: own.name, terms: [own.name], extensions: (own["file-types"] ?? []).map(bare), filenames: [], interpreters: [] } : null;
     },
     { concurrency: 8 },
   );
-  return entries.filter(Boolean);
+  return entries.filter((entry) => entry !== null);
 }
 
-const claimedKeys = (languages) => new Map(languages.flatMap((language) => [...(language.file_types ?? []), ...(language.globs ?? [])].map((key) => [key, language.id])));
+const claimedKeys = (languages: Language[]) => new Map(languages.flatMap((language) => [...(language.file_types ?? []), ...(language.globs ?? [])].map((key): [string, string] => [key, language.id])));
 
-export function joinGrammars({ grammarIds, languages, catalogs }) {
+export function joinGrammars({ grammarIds, languages, catalogs }: { grammarIds: Iterable<string>; languages: Language[]; catalogs: { source: string; entries: CatalogEntry[] }[] }) {
   const taken = new Set(languages.flatMap((language) => [language.id, language.language_id]));
   const claimed = claimedKeys(languages);
   const shebangs = new Set(languages.flatMap((language) => language.shebangs ?? []));
   const indexes = catalogs.map(({ source, entries }) => {
-    const index = new Map();
+    const index = new Map<string, CatalogEntry[]>();
     for (const entry of entries) for (const term of new Set(entry.terms.map(normalize))) index.set(term, [...(index.get(term) ?? []), entry]);
     return { source, index };
   });
-  const linguistOwners = new Map();
+  const linguistOwners = new Map<string, Set<string>>();
   for (const { source, entries } of catalogs) {
     if (source !== "Linguist") continue;
     for (const entry of entries) for (const key of [...entry.extensions, ...entry.filenames]) linguistOwners.set(key, new Set([...(linguistOwners.get(key) ?? []), normalize(entry.name)]));
   }
-  const sharedWithAnother = (key, entry) => [...(linguistOwners.get(key) ?? [])].some((name) => name !== normalize(entry.name));
-  const ownersOf = (keys) => [...new Set(keys.filter((key) => claimed.has(key)).map((key) => claimed.get(key)))].sort(byText);
-  const joined = [];
-  const unjoined = [];
+  const sharedWithAnother = (key: string, entry: { name: string }) => [...(linguistOwners.get(key) ?? [])].some((name) => name !== normalize(entry.name));
+  const ownersOf = (keys: string[]) => [...new Set(keys.filter((key) => claimed.has(key)).map((key) => claimed.get(key)!))].sort(byText);
+  const joined: Joined[] = [];
+  const unjoined: Unjoined[] = [];
   for (const id of [...grammarIds].sort(byText)) {
-    const reasons = [];
-    const classes = [];
-    let record;
+    const reasons: string[] = [];
+    const classes: Classification[] = [];
+    let record: Joined | undefined;
     for (const { source, index } of indexes) {
       const named = [...new Set(index.get(normalize(id)) ?? [])];
       if (named.length === 0) continue;
@@ -65,11 +74,11 @@ export function joinGrammars({ grammarIds, languages, catalogs }) {
         reasons.push(`${source} names ${named.map((entry) => entry.name).join(", ")} alike`);
         continue;
       }
-      const [entry] = named;
+      const entry = named[0]!;
       const all = [...new Set([...entry.extensions, ...entry.filenames])];
       const partlyServed = all.filter((key) => claimed.has(key));
       if (normalize(entry.name) !== normalize(id) && partlyServed.length) {
-        reasons.push(`${source} ${entry.name} names the grammar only as an alias and ${partlyServed.length} of its keys belong to ${[...new Set(partlyServed.map((key) => claimed.get(key)))].sort(byText).join(", ")}`);
+        reasons.push(`${source} ${entry.name} names the grammar only as an alias and ${partlyServed.length} of its keys belong to ${[...new Set(partlyServed.map((key) => claimed.get(key)!))].sort(byText).join(", ")}`);
         classes.push({ kind: "dialect", of: ownersOf(partlyServed) });
         continue;
       }
@@ -99,16 +108,16 @@ export function joinGrammars({ grammarIds, languages, catalogs }) {
     for (const name of record.shebangs) shebangs.add(name);
     joined.push(record);
   }
-  const moves = [];
+  const moves: { key: string; from: string; to: string }[] = [];
   const own = indexes.find((index) => index.source === "tree-sitter.json");
   const linguist = indexes.find((index) => index.source === "Linguist");
-  const stillUnjoined = [];
+  const stillUnjoined: Unjoined[] = [];
   for (const row of unjoined) {
     const ownKeys = [...new Set((own?.index.get(normalize(row.id)) ?? []).flatMap((entry) => entry.extensions))].sort(byText);
     const named = [...new Set(linguist?.index.get(normalize(row.id)) ?? [])];
-    const guard = named.length === 1 ? named[0] : { name: row.id };
+    const guard = named.length === 1 ? named[0]! : { name: row.id };
     const keys = row.of?.includes(row.id) ? [] : ownKeys.filter((key) => claimed.has(key) && !sharedWithAnother(key, guard));
-    const languageId = named.length === 1 && normalize(named[0].name) === normalize(row.id) ? named[0].name.toLowerCase() : row.id;
+    const languageId = named.length === 1 && normalize(named[0]!.name) === normalize(row.id) ? named[0]!.name.toLowerCase() : row.id;
     if (taken.has(row.id)) {
       stillUnjoined.push({ id: row.id, reason: `the language ${row.id} already exists and uses another grammar, so ${row.id} stays an alternative grammar of it; ${row.reason}`, kind: "alternative grammar", of: [row.id] });
       continue;
@@ -117,9 +126,9 @@ export function joinGrammars({ grammarIds, languages, catalogs }) {
       stillUnjoined.push(row);
       continue;
     }
-    const from = [...new Set(keys.map((key) => claimed.get(key)))].sort(byText);
+    const from = [...new Set(keys.map((key) => claimed.get(key)!))].sort(byText);
     for (const key of keys) {
-      moves.push({ key, from: claimed.get(key), to: row.id });
+      moves.push({ key, from: claimed.get(key)!, to: row.id });
       claimed.set(key, row.id);
     }
     taken.add(row.id);

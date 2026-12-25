@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { codeLoadingProblems, interpreterTrustProblems, loadCodeLoading, markConfig, markTables, runsBuildTool } from "./codeloading.ts";
+import { codeLoadingProblems, interpreterTrustProblems, loadCodeLoading, markConfig, markTables, runsBuildTool, type ConfigEntry } from "./codeloading.ts";
 
 const rules = loadCodeLoading();
 const context = { rules, programming: new Set(["js", "php"]) };
@@ -10,7 +10,7 @@ test("every config variant of a tool gets the code keys of its format", () => {
     { name: ".oxlintrc.json", code_keys: ["jsPlugins", "plugins"] },
     { name: ".oxlintrc.jsonc", code_keys: ["jsPlugins", "plugins"] },
   ]);
-  assert.deepEqual(markConfig(["mypy.ini", ".mypy.ini", "setup.cfg"], context).map((item) => item.code_keys), [["plugins"], ["plugins"], ["plugins"]]);
+  assert.deepEqual(markConfig(["mypy.ini", ".mypy.ini", "setup.cfg"], context).map((item) => (typeof item === "string" ? undefined : item.code_keys)), [["plugins"], ["plugins"], ["plugins"]]);
 });
 
 test("an extensionless rc file that holds code is marked from the declared list", () => {
@@ -18,12 +18,13 @@ test("an extensionless rc file that holds code is marked from the declared list"
 });
 
 test("config set by an exception cannot bypass the marks, and build tool linters get their project files", () => {
-  const tables = { formatter: [{ id: "mix", cmd: "mix", config: [] }], linter: [{ id: "credo", cmd: "mix" }, { id: "dialyxir", cmd: "mix" }, { id: "golangcilint", config: [".golangci.yml"] }] };
+  type Tool = { id: string; cmd?: string; config?: ConfigEntry[] };
+  const tables: Record<"formatter" | "linter", Tool[]> = { formatter: [{ id: "mix", cmd: "mix", config: [] }], linter: [{ id: "credo", cmd: "mix" }, { id: "dialyxir", cmd: "mix" }, { id: "golangcilint", config: [".golangci.yml"] }] };
   const marked = markTables(tables, context);
-  assert.deepEqual(marked.linter[0].config, [{ name: "mix.exs", executes: true }, { name: ".credo.exs", executes: true }]);
-  assert.deepEqual(marked.linter[1].config, [{ name: "mix.exs", executes: true }]);
-  assert.deepEqual(marked.formatter[0].config, [{ name: "mix.exs", executes: true }, { name: ".formatter.exs", executes: true }]);
-  assert.deepEqual(marked.linter[2].config, [{ name: ".golangci.yml", code_keys: ["linters.settings.custom", "linters-settings.custom"] }]);
+  assert.deepEqual(marked.linter[0]!.config, [{ name: "mix.exs", executes: true }, { name: ".credo.exs", executes: true }]);
+  assert.deepEqual(marked.linter[1]!.config, [{ name: "mix.exs", executes: true }]);
+  assert.deepEqual(marked.formatter[0]!.config, [{ name: "mix.exs", executes: true }, { name: ".formatter.exs", executes: true }]);
+  assert.deepEqual(marked.linter[2]!.config, [{ name: ".golangci.yml", code_keys: ["linters.settings.custom", "linters-settings.custom"] }]);
   assert.deepEqual(codeLoadingProblems({ formatters: marked.formatter, linters: marked.linter }, rules), []);
 });
 

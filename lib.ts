@@ -8,6 +8,24 @@ import { Ajv as AjvJtd, type JTDDataType } from "ajv/dist/jtd.js";
 import pMapEach, { type Options as PMapOptions } from "p-map";
 import pRetry from "p-retry";
 import type { Client } from "./types/clients.ts";
+import type { AgentEntry } from "./types/agents.ts";
+import type { SkillEntry } from "./types/skills.ts";
+import type { McpEntry } from "./types/mcp.ts";
+import type { RuntimeEntry } from "./types/runtimes.ts";
+import type { IntegrationEntry } from "./types/integrations.ts";
+import type { HttpsGithubComJensenOrgRegistrySandboxSchemaPoliciesJson as PoliciesFile } from "./types/policies.ts";
+import type { ArchitectureFile } from "./types/architecture.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaPackagesJson as PackagesFile } from "./types/packages.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaServersJson as ServersFile } from "./types/servers.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaFormattersJson as FormattersFile } from "./types/formatters.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaLintersJson as LintersFile } from "./types/linters.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaDebuggersJson as DebuggersFile } from "./types/debuggers.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaFiletypesJson as FiletypesFile } from "./types/filetypes.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaTestrunnersJson as TestrunnersFile } from "./types/testrunners.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaEntrypointsJson as EntrypointsFile } from "./types/entrypoints.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaToolchainsJson as ToolchainsFile } from "./types/toolchains.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaSchemasJson as SchemasFile } from "./types/schemas.ts";
+import type { HttpsGithubComJensenOrgRegistryToolsSchemaCodeLoadingJson as CodeLoadingFile } from "./types/code_loading.ts";
 import type { BuiltFile, InstallableFile, PinsFile, UnbuildableFile } from "./types/grammars.ts";
 import { Document, isCollection, isSeq, parse, stringify } from "yaml";
 
@@ -32,14 +50,19 @@ export const thrown = (error: unknown): Thrown => (isThrown(error) ? error : {})
 
 export type Shared = Record<string, Record<string, unknown>>;
 
-export function expandShared<Key extends string>(doc: { shared?: Shared } & Record<Key, object[]>, listKey: Key): Record<string, unknown> {
-  const { shared, ...rest } = doc;
-  const entries = doc[listKey].map((entry) => {
-    const out: Record<string, unknown> = { ...entry };
+export function expandShared<Doc extends object>(doc: Doc, listKey: string): Doc;
+export function expandShared(doc: object, listKey: string): object {
+  const { shared, ...rest } = record(doc, listKey);
+  const list = rest[listKey];
+  if (!Array.isArray(list)) throw new TypeError(`${listKey} is not a list`);
+  const entries = list.map((entry: unknown) => {
+    const out = { ...record(entry, listKey) };
     for (const [key, name] of Object.entries(out).filter(([key]) => key.endsWith("_ref"))) {
       const field = key.slice(0, -4);
-      if (shared?.[field]?.[String(name)] === undefined) throw new Error(`${listKey} entry ${out.id} names the shared ${field} ${name}, which the file does not define`);
-      out[field] = structuredClone(shared[field]?.[String(name)]);
+      const values = isRecord(shared) ? shared[field] : undefined;
+      const value = isRecord(values) ? values[String(name)] : undefined;
+      if (value === undefined) throw new Error(`${listKey} entry ${String(out.id)} names the shared ${field} ${String(name)}, which the file does not define`);
+      out[field] = structuredClone(value);
       delete out[key];
     }
     return out;
@@ -47,7 +70,7 @@ export function expandShared<Key extends string>(doc: { shared?: Shared } & Reco
   return { ...rest, [listKey]: entries };
 }
 
-export function factorShared<Key extends string>(doc: Record<Key, object[]>, listKey: Key, fields: readonly string[]) {
+export function factorShared<Key extends string, Doc extends Record<Key, object[]>>(doc: Doc, listKey: Key, fields: readonly string[]) {
   const shared: Shared = {};
   const entries: Record<string, unknown>[] = doc[listKey].map((entry) => ({ ...entry }));
   for (const field of fields) {
@@ -154,6 +177,8 @@ const PROBLEM_LIMIT = 20;
 
 export type Check = (value: unknown, label: string) => string[];
 export type Validator = (folder: string, name: string) => Check;
+export type Tracking = { check: Validator; problems: string[] };
+export type Validation = Tracking & { index: Record<string, unknown>; same: (label: string, left: unknown, right: unknown) => void };
 
 const problemsOf = (validate: ValidateFunction, label: string) => {
   if (!validate.errors) throw new Error(`${label}: the schema rejected it without saying why`);
@@ -193,6 +218,24 @@ export function shape<const Schema extends SchemaObject>(schema: Schema) {
 
 export interface Registered {
   "clients/schema.json": Client;
+  "agents/schema.json#agentEntry": AgentEntry;
+  "skills/schema.json#skillEntry": SkillEntry;
+  "mcp/schema.json#mcpEntry": McpEntry;
+  "runtimes/schema.json#runtimeEntry": RuntimeEntry;
+  "integrations/schema.json#integrationEntry": IntegrationEntry;
+  "sandbox/schema/policies.json": PoliciesFile;
+  "architecture/schema.json#architectureFile": ArchitectureFile;
+  "tools/schema/packages.json": PackagesFile;
+  "tools/schema/servers.json": ServersFile;
+  "tools/schema/formatters.json": FormattersFile;
+  "tools/schema/linters.json": LintersFile;
+  "tools/schema/debuggers.json": DebuggersFile;
+  "tools/schema/filetypes.json": FiletypesFile;
+  "tools/schema/testrunners.json": TestrunnersFile;
+  "tools/schema/entrypoints.json": EntrypointsFile;
+  "tools/schema/toolchains.json": ToolchainsFile;
+  "tools/schema/schemas.json": SchemasFile;
+  "tools/schema/code_loading.json": CodeLoadingFile;
   "grammars/schema.json#installableFile": InstallableFile;
   "grammars/schema.json#pinsFile": PinsFile;
   "grammars/schema.json#builtFile": BuiltFile;

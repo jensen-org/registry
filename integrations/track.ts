@@ -1,12 +1,17 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { RAW_BASE, ROOT, loadEntries, sha256 } from "../lib.ts";
+import { RAW_BASE, ROOT, conforming, loadEntries, record, sha256, thrown, type Tracking } from "../lib.ts";
+import type { IntegrationEntry } from "../types/integrations.ts";
+import type { McpEntry } from "../types/mcp.ts";
 import { integrationProblems, serving, servesProblems, skillProblems } from "./checks.ts";
 import { canonicalSvg, fromCanonical, simpleIcons } from "./icons.ts";
 
 const ICONS = "integrations/icons";
 
-function iconFor(entry, icons) {
+type Icons = ReturnType<typeof simpleIcons>;
+type Servers = { path: string; entry: McpEntry }[];
+
+function iconFor(entry: IntegrationEntry, icons: Icons) {
   if (entry.icon.simple_icons) {
     const slug = entry.icon.simple_icons;
     const { d, hex } = icons.resolve(slug);
@@ -18,7 +23,7 @@ function iconFor(entry, icons) {
   return { source: "local", path, svg, hex: entry.icon.hex };
 }
 
-function trackIntegration(entry, mcpEntries, icons, written) {
+function trackIntegration(entry: IntegrationEntry, mcpEntries: Servers, icons: Icons, written: Map<string, string>) {
   const icon = iconFor(entry, icons);
   if (written.has(icon.path) && written.get(icon.path) !== icon.svg) {
     throw new Error(`${icon.path} is claimed by two different icons`);
@@ -59,29 +64,31 @@ function trackIntegration(entry, mcpEntries, icons, written) {
   };
 }
 
-function removeOrphanIcons(kept) {
+function removeOrphanIcons(kept: Map<string, string>) {
   if (!existsSync(join(ROOT, ICONS))) return;
   for (const name of readdirSync(join(ROOT, ICONS))) {
     if (!kept.has(`${ICONS}/${name}`)) rmSync(join(ROOT, ICONS, name), { recursive: true });
   }
 }
 
-export function trackIntegrations({ check, problems, mcpEntries }) {
+export function trackIntegrations({ check, problems, mcpEntries }: Tracking & { mcpEntries: Servers }) {
   const entries = loadEntries("integrations");
-  const skillIds = new Set(loadEntries("skills").map(({ entry }) => entry.id));
-  problems.push(...servesProblems(mcpEntries, new Set(entries.map(({ entry }) => entry.id))));
+  const idOf = ({ path, entry }: { path: string; entry: unknown }) => String(record(entry, path).id);
+  const skillIds = new Set(loadEntries("skills").map(idOf));
+  problems.push(...servesProblems(mcpEntries, new Set(entries.map(idOf))));
   const icons = simpleIcons();
-  const written = new Map();
-  const integrations = [];
-  for (const { path, entry } of entries) {
-    problems.push(...check("integrations", "integrationEntry")(entry, path));
+  const written = new Map<string, string>();
+  const integrations: ReturnType<typeof trackIntegration>[] = [];
+  for (const { path, entry: declared } of entries) {
+    problems.push(...check("integrations", "integrationEntry")(declared, path));
     if (problems.length) continue;
+    const entry = conforming("integrations/schema.json#integrationEntry", declared, path);
     problems.push(...integrationProblems(entry, path, mcpEntries), ...skillProblems(entry, path, skillIds));
     if (problems.length) continue;
     try {
       integrations.push(trackIntegration(entry, mcpEntries, icons, written));
     } catch (error) {
-      problems.push(`${path}: ${error.message}`);
+      problems.push(`${path}: ${thrown(error).message}`);
     }
   }
   if (!problems.length) removeOrphanIcons(written);

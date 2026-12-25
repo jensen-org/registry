@@ -59,7 +59,7 @@ const lineageShape = shape({
   additionalProperties: true,
 });
 export const treeSitterShape = shape({
-  optionalProperties: { grammars: { elements: { properties: { name: text }, optionalProperties: { path: text, highlights: {} }, additionalProperties: true } } },
+  optionalProperties: { grammars: { elements: { properties: { name: text }, optionalProperties: { path: text, highlights: {}, "file-types": { elements: text, nullable: true } }, additionalProperties: true } } },
   additionalProperties: true,
 });
 export type TreeSitterConfig = ReturnType<typeof treeSitterShape>;

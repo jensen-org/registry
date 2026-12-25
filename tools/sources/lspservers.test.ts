@@ -3,8 +3,8 @@ import test from "node:test";
 import { harmonizer } from "../harmonize.ts";
 import { lspconfigServers } from "./lspservers.ts";
 
-const config = (cmd, filetypes) => Buffer.from(`return { cmd = { ${cmd.map((part) => `"${part}"`).join(", ")} }, filetypes = { ${filetypes.map((term) => `"${term}"`).join(", ")} } }`);
-const language = (id, ...types) => ({ id, file_types: types });
+const config = (cmd: string[], filetypes: string[]) => Buffer.from(`return { cmd = { ${cmd.map((part) => `"${part}"`).join(", ")} }, filetypes = { ${filetypes.map((term) => `"${term}"`).join(", ")} } }`);
+const language = (id: string, ...types: string[]) => ({ id, file_types: types });
 
 test("a server of the nvim-lspconfig registry fills a language that has none, and a generic one does not", () => {
   const resolve = harmonizer([language("xml", "xml"), language("sql", "sql"), language("go", "go"), language("a", "a"), language("b", "b"), language("c", "c"), language("d", "d"), language("e", "e")]);

@@ -9,7 +9,7 @@ test("a quote is found across line breaks and a missing or unreadable one is rep
     { id: "wrong", evidence: [{ url: "https://a.test/", quote: "start with ##" }] },
     { id: "gone", evidence: [{ url: "https://b.test/", quote: "anything here" }] },
   ];
-  const read = async (url) => {
+  const read = async (url: string) => {
     if (url === "https://b.test/") throw new Error("answered 404");
     return "Line comments start with // and end";
   };

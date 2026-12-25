@@ -1,6 +1,8 @@
+import type { LuaTable } from "./lua.ts";
+
 export class Untranslatable extends Error {}
 
-const FIELD = {
+const FIELD: Record<string, string> = {
   file: "path",
   lnum: "line",
   col: "column",
@@ -11,7 +13,7 @@ const FIELD = {
   message: "message",
 };
 
-const CLASS = {
+const CLASS: Record<string, string> = {
   a: "A-Za-z",
   d: "0-9",
   l: "a-z",
@@ -23,11 +25,11 @@ const CLASS = {
   c: "\\x00-\\x1f\\x7f",
   g: "!-~",
 };
-const NEGATED = { S: "\\S", D: "\\D", W: "\\W" };
+const NEGATED: Record<string, string> = { S: "\\S", D: "\\D", W: "\\W" };
 
-const escapeLiteral = (char) => (/[\\^$.|?*+()[\]{}\-/]/.test(char) ? `\\${char}` : char);
+const escapeLiteral = (char: string) => (/[\\^$.|?*+()[\]{}\-/]/.test(char) ? `\\${char}` : char);
 
-function luaSet(pattern, start) {
+function luaSet(pattern: string, start: number) {
   let index = start + 1;
   let out = "[";
   if (pattern[index] === "^") {
@@ -39,7 +41,7 @@ function luaSet(pattern, start) {
     first = false;
     const char = pattern[index];
     if (char === "%") {
-      const next = pattern[index + 1];
+      const next = pattern[index + 1]!;
       if (next in CLASS) out += CLASS[next];
       else if (next in NEGATED) out += NEGATED[next];
       else if (/[A-Z]/.test(next)) throw new Untranslatable(`%${next} inside a set`);
@@ -57,14 +59,14 @@ function luaSet(pattern, start) {
   return { text: `${out}]`, end: index + 1 };
 }
 
-export function luaPatternToRegex(pattern, names) {
+export function luaPatternToRegex(pattern: string, names?: string[]) {
   let out = "";
   let index = 0;
   let captures = 0;
-  const open = [];
+  const open: number[] = [];
   while (index < pattern.length) {
-    const char = pattern[index];
-    let item = null;
+    const char = pattern[index]!;
+    let item: string | undefined;
     if (char === "^" && index === 0) {
       out += "^";
       index += 1;
@@ -91,7 +93,7 @@ export function luaPatternToRegex(pattern, names) {
       continue;
     }
     if (char === "%") {
-      const next = pattern[index + 1];
+      const next = pattern[index + 1]!;
       if (next === "b" || next === "f" || /\d/.test(next)) throw new Untranslatable(`%${next}`);
       if (next in CLASS) item = `[${CLASS[next]}]`;
       else if (next in NEGATED) item = NEGATED[next];
@@ -124,11 +126,11 @@ export function luaPatternToRegex(pattern, names) {
   return out;
 }
 
-const EFM = { f: "path", l: "line", c: "column", e: "end_line", k: "end_column", m: "message", t: "severity", n: "code" };
-const EFM_PATTERN = { path: ".+?", line: "\\d+", column: "\\d+", end_line: "\\d+", end_column: "\\d+", message: ".*", severity: "[A-Za-z]", code: "\\d+" };
+const EFM: Record<string, string> = { f: "path", l: "line", c: "column", e: "end_line", k: "end_column", m: "message", t: "severity", n: "code" };
+const EFM_PATTERN: Record<string, string> = { path: ".+?", line: "\\d+", column: "\\d+", end_line: "\\d+", end_column: "\\d+", message: ".*", severity: "[A-Za-z]", code: "\\d+" };
 
-function splitEfm(text) {
-  const parts = [];
+function splitEfm(text: string) {
+  const parts: string[] = [];
   let current = "";
   for (let index = 0; index < text.length; index += 1) {
     if (text[index] === "\\" && text[index + 1] === ",") {
@@ -143,20 +145,20 @@ function splitEfm(text) {
   return parts.filter(Boolean);
 }
 
-function efmToRegex(format) {
+function efmToRegex(format: string) {
   let out = "^";
-  const seen = new Set();
+  const seen = new Set<string>();
   for (let index = 0; index < format.length; index += 1) {
-    const char = format[index];
+    const char = format[index]!;
     if (char !== "%") {
       out += escapeLiteral(char);
       continue;
     }
-    const next = format[index + 1];
+    const next = format[index + 1]!;
     index += 1;
     if (next === "%") out += "%";
     else if (next in EFM) {
-      const name = EFM[next];
+      const name = EFM[next]!;
       if (seen.has(name)) throw new Untranslatable(`%${next} twice`);
       seen.add(name);
       out += `(?<${name}>${EFM_PATTERN[name]})`;
@@ -179,22 +181,22 @@ function efmToRegex(format) {
   return `${out}$`;
 }
 
-export function errorformatToPatterns(errorformat) {
+export function errorformatToPatterns(errorformat: string) {
   return splitEfm(errorformat).map(efmToRegex);
 }
 
-function severityMap(map) {
+function severityMap(map: unknown) {
   if (!map || typeof map !== "object") return undefined;
   return Object.fromEntries(Object.entries(map).map(([key, value]) => [String(key), value]));
 }
 
-export function translateParser(parser) {
+export function translateParser(parser: LuaTable) {
   if (parser.parser === "pattern") {
     if (typeof parser.pattern !== "string" || !Array.isArray(parser.groups)) throw new Untranslatable("pattern or groups not literal");
     const names = parser.groups.map((group, position) => {
       if (group === "_") return `skip${position}`;
-      if (!(group in FIELD)) throw new Untranslatable(`group ${group}`);
-      return FIELD[group];
+      if (!Object.hasOwn(FIELD, String(group))) throw new Untranslatable(`group ${String(group)}`);
+      return FIELD[String(group)]!;
     });
     if (new Set(names).size !== names.length) throw new Untranslatable("repeated group");
     return {

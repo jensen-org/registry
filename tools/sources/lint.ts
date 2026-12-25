@@ -1,16 +1,17 @@
+import { isIndexable } from "../lua.ts";
 import { Untranslatable, translateParser } from "../patterns.ts";
-import { bySource, compact, packageForBin, readEntries, tally } from "./common.ts";
+import { bySource, compact, packageForBin, readEntries, tally, type Binary } from "./common.ts";
 
-export function readLinters(files, packages) {
+export function readLinters(files: Map<string, Buffer>, packages: Binary[]) {
   const unextractable = tally();
-  const untranslatable = [];
-  const ambiguous = [];
+  const untranslatable: string[] = [];
+  const ambiguous: string[] = [];
   const bins = bySource(packages);
   const { entries, unreadable, unevaluated } = readEntries(files, "lua/lint/linters", {
     onFile(id, value, misses) {
-      for (const path of new Set(misses.map((miss) => miss.split(".")[0]))) unextractable.add(path);
-      let parser;
-      if (value.parser && typeof value.parser === "object") {
+      for (const path of new Set(misses.map((miss) => miss.split(".")[0]!))) unextractable.add(path);
+      let parser: ReturnType<typeof translateParser> | undefined;
+      if (isIndexable(value.parser)) {
         try {
           parser = translateParser(value.parser);
         } catch (error) {

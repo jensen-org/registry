@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import type { LooseReleasePin } from "../pins.ts";
 import { releasePackage, releasePinProblems } from "./releases.ts";
 
 const pin = () => ({
@@ -21,15 +22,15 @@ test("a release pin becomes a github package with one artifact per target and th
   assert.equal(pkg.version, "v5.7.0");
   assert.deepEqual(pkg.bin, { rg: { client: "path" } });
   assert.deepEqual(pkg.artifacts.map((artifact) => artifact.targets[0]), ["linux_x64_gnu", "win_x64"]);
-  assert.equal(pkg.artifacts[0].files[0].url, "https://github.com/BurntSushi/ripgrep/releases/download/v5.7.0/rg-v5.7.0-linux.tar.gz");
-  assert.equal(pkg.artifacts[0].files[0].sha256, "c".repeat(64));
-  assert.deepEqual(pkg.artifacts[0].bin, { rg: "rg" });
-  assert.deepEqual(pkg.artifacts[1].bin, { rg: "rg.exe" });
+  assert.equal(pkg.artifacts[0]!.files[0]!.url, "https://github.com/BurntSushi/ripgrep/releases/download/v5.7.0/rg-v5.7.0-linux.tar.gz");
+  assert.equal(pkg.artifacts[0]!.files[0]!.sha256, "c".repeat(64));
+  assert.deepEqual(pkg.artifacts[0]!.bin, { rg: "rg" });
+  assert.deepEqual(pkg.artifacts[1]!.bin, { rg: "rg.exe" });
 });
 
 test("a pin with a missing sha256, an unknown target or no commit is refused with its name", () => {
-  const broken = pin();
-  delete broken.assets.win_x64.sha256;
+  const broken: LooseReleasePin & { assets: NonNullable<LooseReleasePin["assets"]> } = pin();
+  delete broken.assets.win_x64!.sha256;
   broken.assets.amiga = { name: "x", sha256: "d".repeat(64) };
   delete broken.commit;
   const problems = releasePinProblems({ rg: broken });

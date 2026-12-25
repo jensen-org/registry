@@ -15,8 +15,8 @@ test("Helix gives the first comment token, the first block pair and the indent u
 });
 
 test("Helix writes a block comment as a table, a list of tables or a pair of strings", () => {
-  assert.deepEqual(fromHelix({ block_comment_tokens: ["#-", "-#"] }).comments.blockComment, ["#-", "-#"]);
-  assert.deepEqual(fromHelix({ block_comment_tokens: { start: "{{#", end: "#}}" } }).comments.blockComment, ["{{#", "#}}"]);
+  assert.deepEqual(fromHelix({ block_comment_tokens: ["#-", "-#"] }).comments!.blockComment, ["#-", "-#"]);
+  assert.deepEqual(fromHelix({ block_comment_tokens: { start: "{{#", end: "#}}" } }).comments!.blockComment, ["{{#", "#}}"]);
 });
 
 test("brackets come from the tokens a highlights query captures, and an angle bracket is not paired", () => {
@@ -30,7 +30,7 @@ test("the higher source wins, its name is recorded, and a disagreement is report
   assert.deepEqual(merged.configuration, { comments: { lineComment: "#" }, indent: { unit: "  ", tabSize: 2 } });
   assert.deepEqual(merged.provenance, { comments: "vscode", indent: "helix" });
   assert.equal(merged.conflicts.length, 1);
-  assert.equal(merged.conflicts[0].field, "comments.lineComment");
+  assert.equal(merged.conflicts[0]!.field, "comments.lineComment");
   assert.deepEqual(mergeConfiguration({ helix: {} }).configuration, {});
 });
 
@@ -41,8 +41,8 @@ test("a line comment from one source and a block comment from another are joined
   assert.equal(merged.conflicts.length, 0);
 });
 
-const str = (value) => ({ type: "STRING", value });
-const grammar = (comment) => ({ extras: [{ type: "SYMBOL", name: "comment" }], rules: { comment } });
+const str = (value: string) => ({ type: "STRING", value });
+const grammar = (comment: NonNullable<NonNullable<Parameters<typeof commentsOfGrammar>[0]["rules"]>[string]>) => ({ extras: [{ type: "SYMBOL", name: "comment" }], rules: { comment } });
 
 test("a grammar comment rule gives its line and block tokens only when every alternative is classified", () => {
   const line = { type: "TOKEN", content: { type: "SEQ", members: [str("//"), { type: "PATTERN", value: ".*" }] } };

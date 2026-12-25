@@ -123,7 +123,7 @@ export const ALWAYS_COMPACT = [
   "aws_iam_service_linked_role", "aws_iam_account_alias", "aws_iam_account_password_policy", "aws_ec2_tag", "aws_ami_launch_permission", "aws_s3_bucket_policy",
 ];
 
-export const ROLE_BY_SUBCATEGORY = [
+export const ROLE_BY_SUBCATEGORY: [string, RegExp][] = [
   ["network", /^(VPC|API Gateway|App Mesh|CloudFront|Cloud Map|Direct Connect|ELB|Global Accelerator|Network|Route 53|Transit Gateway|VPN|Verified Access|Outposts|Wavelength|Cloud Control|Client VPN)/],
   ["identity", /^(IAM|ACM|AWS KMS|KMS|Secrets Manager|Cognito|SSO|Organizations|Directory Service|Verified Permissions|Roles Anywhere|Signer|CloudHSM|Audit Manager|Security|GuardDuty|Inspector|Macie|Detective|WAF|Shield|FMS|RAM|Account|Payment Cryptography|Access Analyzer)/],
   ["compute", /^(EC2|Auto Scaling|Batch|ECS|EKS|Lambda|App Runner|Elastic Beanstalk|Lightsail|EMR|GameLift|AppStream|WorkSpaces|Amplify|Mainframe|DRS|Elastic Transcoder|Elemental)/],
@@ -131,7 +131,7 @@ export const ROLE_BY_SUBCATEGORY = [
   ["workload", /^(SQS|SNS|SFN|SWF|EventBridge|Kinesis|Managed Streaming|Glue|Athena|Bedrock|SageMaker|AppSync|AppFlow|AppIntegrations|SES|SESv2|Connect|Lex|IoT|MQ|Comprehend|Transcribe|Rekognition|Kendra|QuickSight|Amazon Q|Location|Transfer|Data Pipeline|DataZone|Data Exchange|MWAA|Chime|Pinpoint|End User Messaging|WorkMail|Device Farm|Clean Rooms|Chatbot|Step)/],
 ];
 
-export const SERVICE = {
+export const SERVICE: Partial<Record<string, string>> = {
   aws_vpc: "VPC", aws_subnet: "Subnet", aws_instance: "EC2 instance", aws_lb: "Application Load Balancer", aws_alb: "Application Load Balancer",
   aws_lb_listener: "Load balancer listener", aws_alb_listener: "Load balancer listener", aws_lb_listener_rule: "Listener rule", aws_alb_listener_rule: "Listener rule",
   aws_lb_target_group: "Target group", aws_alb_target_group: "Target group", aws_lb_target_group_attachment: "Target group attachment",
@@ -160,7 +160,7 @@ export const SERVICE = {
   aws_default_vpc: "Default VPC", aws_default_subnet: "Default subnet", aws_default_security_group: "Default security group",
 };
 
-export const WORDS = {
+export const WORDS: Partial<Record<string, string>> = {
   aws: "AWS", iam: "IAM", ec2: "EC2", ebs: "EBS", ecs: "ECS", eks: "EKS", ecr: "ECR", efs: "EFS", elb: "ELB", alb: "ALB", nlb: "NLB", lb: "load balancer", vpc: "VPC",
   s3: "S3", sqs: "SQS", sns: "SNS", kms: "KMS", rds: "RDS", db: "DB", dms: "DMS", dax: "DAX", emr: "EMR", msk: "MSK", waf: "WAF", wafv2: "WAF", acm: "ACM",
   ses: "SES", sesv2: "SES", sso: "SSO", ssoadmin: "SSO", ssm: "SSM", sfn: "Step Functions", api: "API", apigatewayv2: "API Gateway V2", api_gateway: "API Gateway",

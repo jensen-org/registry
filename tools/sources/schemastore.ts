@@ -1,32 +1,42 @@
 //! Reads the SchemaStore catalog: the schemas that name a tool's config file, and every schema as a pointer with its globs and the filetypes they reach.
 
-const normal = (text) => String(text).toLowerCase().replace(/[^a-z0-9]/g, "");
-const literal = (pattern) => pattern.replace(/^\*\*\//, "");
-const plain = (name) => !/[*?[\]{}/]/.test(name);
+import { parseJson, shape } from "../../lib.ts";
 
-export function schemaStoreLookup(catalogText) {
-  const bySubject = new Map();
-  for (const schema of JSON.parse(catalogText).schemas) {
-    const basename = schema.url.split("/").at(-1).replace(/\.(schema\.)?json$/, "");
+const text = { type: "string" } as const;
+const catalogShape = shape({
+  properties: { schemas: { elements: { properties: { name: text, url: text }, optionalProperties: { fileMatch: { elements: text } }, additionalProperties: true } } },
+  additionalProperties: true,
+});
+const schemasOf = (catalogText: string) => catalogShape(parseJson(catalogText), "the SchemaStore catalog").schemas;
+type Named = { url: string; names: string[] };
+
+const normal = (text: unknown) => String(text).toLowerCase().replace(/[^a-z0-9]/g, "");
+const literal = (pattern: string) => pattern.replace(/^\*\*\//, "");
+const plain = (name: string) => !/[*?[\]{}/]/.test(name);
+
+export function schemaStoreLookup(catalogText: string) {
+  const bySubject = new Map<string, Named[]>();
+  for (const schema of schemasOf(catalogText)) {
+    const basename = schema.url.split("/").at(-1)!.replace(/\.(schema\.)?json$/, "");
     const names = (schema.fileMatch ?? []).map(literal).filter(plain);
     for (const key of new Set([normal(schema.name), normal(basename)])) bySubject.set(key, [...(bySubject.get(key) ?? []), { url: schema.url, names }]);
   }
   return bySubject;
 }
 
-export function configNames(lookup, ...subjects) {
-  const found = new Map();
+export function configNames(lookup: Map<string, Named[]>, ...subjects: (string | undefined)[]) {
+  const found = new Map<string, Named>();
   for (const subject of subjects.filter(Boolean)) for (const schema of lookup.get(normal(subject)) ?? []) found.set(schema.url, schema);
   if (found.size > 1) throw new Error(`SchemaStore names ${found.size} schemas for ${subjects.join(" or ")}: ${[...found.keys()].join(", ")}`);
   const [schema] = found.values();
   return schema?.names.length ? schema.names : undefined;
 }
 
-const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-const basenameOf = (glob) => glob.split("/").at(-1);
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const basenameOf = (glob: string) => glob.split("/").at(-1)!;
 const ESCAPED = /[.+^$()|{}[\]\\]/g;
 
-export function globRegex(glob) {
+export function globRegex(glob: string) {
   if (/[!{}[\]()]/.test(glob)) throw new Error(`the glob ${glob} uses a form the regular expression conversion does not cover`);
   const body = glob
     .replace(ESCAPED, "\\$&")
@@ -39,18 +49,22 @@ export function globRegex(glob) {
   return `(^|/)${body}$`;
 }
 
-const reaches = (glob, filetypes) => {
+type Filetype = { id: string; file_types?: string[] | undefined };
+
+const reaches = (glob: string, filetypes: Filetype[]) => {
   const name = basenameOf(glob);
   const extension = /\.([a-z0-9]+)$/i.exec(name)?.[1];
   return filetypes.filter((entry) => (entry.file_types ?? []).some((type) => type === name || (extension && type === extension))).map((entry) => entry.id);
 };
 
-export function schemaEntries(catalogText, filetypes) {
-  const seen = new Set();
-  const entries = [];
-  const unmatched = [];
-  const withoutGlobs = [];
-  for (const schema of JSON.parse(catalogText).schemas) {
+type Entry = { id: string; url: string; file_match: string[]; file_match_regex?: string[]; filetypes?: string[] };
+
+export function schemaEntries(catalogText: string, filetypes: Filetype[]) {
+  const seen = new Set<string>();
+  const entries: Entry[] = [];
+  const unmatched: string[] = [];
+  const withoutGlobs: string[] = [];
+  for (const schema of schemasOf(catalogText)) {
     if (!schema.fileMatch?.length) {
       withoutGlobs.push(schema.name);
       continue;

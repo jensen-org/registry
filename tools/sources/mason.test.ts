@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildPackages, parsePurl } from "./mason.ts";
+import { buildPackages, parsePurl, type MasonPackage } from "./mason.ts";
 import { resolveString } from "./mason-template.ts";
 
-const registry = [
+const registry: MasonPackage[] = [
   {
     name: "rust-analyzer",
     languages: ["Rust"],
@@ -58,7 +58,7 @@ const run = () =>
     digests: {
       github: async () => new Map([["rust-analyzer-x86_64-unknown-linux-gnu.gz", "ab".repeat(32)]]),
       hashicorp: async () => new Map([["terraform-ls_0.39.1_linux_amd64.zip", "cd".repeat(32)]]),
-      sidecar: async (url) => (url.endsWith(".tar.gz") ? "ef".repeat(32) : undefined),
+      sidecar: async (url: string) => (url.endsWith(".tar.gz") ? "ef".repeat(32) : undefined),
       download: async () => "12".repeat(32),
     },
   });
@@ -66,37 +66,37 @@ const run = () =>
 test("github asset gets its url, digest and resolved bin", async () => {
   const { packages } = await run();
   const pkg = packages.find((entry) => entry.id === "rust-analyzer");
-  assert.equal(pkg.lspconfig, "rust_analyzer");
-  assert.deepEqual(pkg.bin, { "rust-analyzer": { client: "path" } });
-  assert.equal(pkg.artifacts[0].files[0].url, "https://github.com/rust-lang/rust-analyzer/releases/download/2026-10-19/rust-analyzer-x86_64-unknown-linux-gnu.gz");
-  assert.equal(pkg.artifacts[0].files[0].sha256, "ab".repeat(32));
-  assert.deepEqual(pkg.artifacts[0].bin, { "rust-analyzer": "rust-analyzer-x86_64-unknown-linux-gnu" });
+  assert.equal(pkg!.lspconfig, "rust_analyzer");
+  assert.deepEqual(pkg!.bin, { "rust-analyzer": { client: "path" } });
+  assert.equal(pkg!.artifacts![0]!.files![0]!.url, "https://github.com/rust-lang/rust-analyzer/releases/download/2026-10-19/rust-analyzer-x86_64-unknown-linux-gnu.gz");
+  assert.equal(pkg!.artifacts![0]!.files![0]!.sha256, "ab".repeat(32));
+  assert.deepEqual(pkg!.artifacts![0]!.bin, { "rust-analyzer": "rust-analyzer-x86_64-unknown-linux-gnu" });
 });
 
 test("npm and pyvenv bins split into client and target", async () => {
   const { packages } = await run();
-  assert.deepEqual(packages.find((entry) => entry.id === "prettier").bin, { prettier: { client: "npm", target: "prettier" } });
-  assert.deepEqual(packages.find((entry) => entry.id === "debugpy").bin, { "debugpy-adapter": { client: "pyvenv", target: "debugpy.adapter" } });
+  assert.deepEqual(packages.find((entry) => entry.id === "prettier")!.bin, { prettier: { client: "npm", target: "prettier" } });
+  assert.deepEqual(packages.find((entry) => entry.id === "debugpy")!.bin, { "debugpy-adapter": { client: "pyvenv", target: "debugpy.adapter" } });
 });
 
 test("generic download resolves strip_prefix", async () => {
   const { packages } = await run();
-  assert.equal(packages.find((entry) => entry.id === "jdtls").artifacts[0].files[0].url, "https://example.test/jdt-1.62.0.tar.gz");
+  assert.equal(packages.find((entry) => entry.id === "jdtls")!.artifacts![0]!.files![0]!.url, "https://example.test/jdt-1.62.0.tar.gz");
 });
 
 test("a generic package served from releases.hashicorp.com gets its digest by filename, not through github's api", async () => {
   const { packages } = await run();
   const pkg = packages.find((entry) => entry.id === "terraform-ls");
-  assert.equal(pkg.source, "generic");
-  assert.equal(pkg.artifacts[0].files[0].sha256, "cd".repeat(32));
+  assert.equal(pkg!.source, "generic");
+  assert.equal(pkg!.artifacts![0]!.files![0]!.sha256, "cd".repeat(32));
 });
 
 test("build packages keep their script and are marked", async () => {
   const { packages, summary } = await run();
   const pkg = packages.find((entry) => entry.id === "cabal-thing");
-  assert.equal(pkg.runs_script, true);
-  assert.equal(pkg.artifacts[0].run, "cabal install\n");
-  assert.deepEqual(pkg.artifacts[0].env, { VERSION: "1.0.0" });
+  assert.equal(pkg!.runs_script, true);
+  assert.equal(pkg!.artifacts![0]!.run, "cabal install\n");
+  assert.deepEqual(pkg!.artifacts![0]!.env, { VERSION: "1.0.0" });
   assert.equal(summary.build, 1);
 });
 
@@ -123,9 +123,9 @@ test("templates cover the filters Mason uses and refuse the rest", () => {
 
 test("a url with no publisher digest takes its sidecar, then a pin of the downloaded bytes", async () => {
   const { packages } = await run();
-  const files = packages.find((entry) => entry.id === "jdtls").artifacts[0].files;
-  assert.equal(files[0].sha256, "ef".repeat(32));
-  assert.equal(packages.find((entry) => entry.id === "debugpy").artifacts, undefined);
+  const files = packages.find((entry) => entry.id === "jdtls")!.artifacts![0]!.files!;
+  assert.equal(files[0]!.sha256, "ef".repeat(32));
+  assert.equal(packages.find((entry) => entry.id === "debugpy")!.artifacts, undefined);
 });
 
 test("a recorded digest is kept for a versioned url and re-read for an unversioned one", async () => {
@@ -133,25 +133,25 @@ test("a recorded digest is kept for a versioned url and re-read for an unversion
     ["https://example.test/jdt-1.62.0.tar.gz", "99".repeat(32)],
     ["https://example.test/latest/tool.jar", "88".repeat(32)],
   ]);
-  const withLatest = [
+  const withLatest: MasonPackage[] = [
     {
       name: "tool",
       source: { id: "pkg:generic/x/tool@1.0.0", download: [{ target: "linux", files: { "tool.jar": "https://example.test/latest/tool.jar" } }] },
       bin: { tool: "path:tool" },
     },
-    registry[3],
+    registry[3]!,
   ];
-  const { packages } = await buildPackages(withLatest, { digests: { sidecar: async () => undefined, download: async () => "12".repeat(32) }, known });
-  assert.equal(packages.find((entry) => entry.id === "jdtls").artifacts[0].files[0].sha256, "99".repeat(32));
-  assert.equal(packages.find((entry) => entry.id === "tool").artifacts[0].files[0].sha256, "12".repeat(32));
+  const { packages } = await buildPackages(withLatest, { digests: { github: async () => new Map(), hashicorp: async () => new Map(), sidecar: async () => undefined, download: async () => "12".repeat(32) }, known });
+  assert.equal(packages.find((entry) => entry.id === "jdtls")!.artifacts![0]!.files![0]!.sha256, "99".repeat(32));
+  assert.equal(packages.find((entry) => entry.id === "tool")!.artifacts![0]!.files![0]!.sha256, "12".repeat(32));
 });
 
 test("an artifact whose file answers 404 is dropped and recorded on its package, not hidden", async () => {
   const gone = Object.assign(new Error("answered 404"), { status: 404 });
-  const tool = { name: "tool", source: { id: "pkg:github/o/tool@1.0.0", asset: [{ target: "darwin_arm64", file: "tool-darwin.tar.gz" }, { target: "linux_x64", file: "tool-linux.tar.gz" }] }, bin: { tool: "tool" } };
+  const tool: MasonPackage = { name: "tool", source: { id: "pkg:github/o/tool@1.0.0", asset: [{ target: "darwin_arm64", file: "tool-darwin.tar.gz" }, { target: "linux_x64", file: "tool-linux.tar.gz" }] }, bin: { tool: "tool" } };
   const { packages } = await buildPackages([tool], {
-    digests: { github: async () => new Map(), sidecar: async () => undefined, download: async (url) => (url.endsWith("tool-darwin.tar.gz") ? Promise.reject(gone) : "12".repeat(32)) },
+    digests: { github: async () => new Map(), hashicorp: async () => new Map(), sidecar: async () => undefined, download: async (url: string) => (url.endsWith("tool-darwin.tar.gz") ? Promise.reject(gone) : "12".repeat(32)) },
   });
-  assert.deepEqual(packages[0].artifacts.map((artifact) => artifact.targets), [["linux_x64"]]);
-  assert.deepEqual(packages[0].unavailable, [{ cause: "asset_missing", detail: "darwin_arm64: https://github.com/o/tool/releases/download/1.0.0/tool-darwin.tar.gz answers 404" }]);
+  assert.deepEqual(packages[0]!.artifacts!.map((artifact) => artifact.targets), [["linux_x64"]]);
+  assert.deepEqual(packages[0]!.unavailable, [{ cause: "asset_missing", detail: "darwin_arm64: https://github.com/o/tool/releases/download/1.0.0/tool-darwin.tar.gz answers 404" }]);
 });

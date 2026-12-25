@@ -9,6 +9,7 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
+    "paths": { "bidi-js": ["./tools/bidi-js.d.cts"] },
     "skipLibCheck": true
   },
   "include": ["**/*.ts"],

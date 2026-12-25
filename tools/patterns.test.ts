@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Untranslatable, errorformatToPatterns, luaPatternToRegex, translateParser } from "./patterns.ts";
 
-const groups = (regex, text) => new RegExp(regex).exec(text)?.groups;
+const groups = (regex: string | undefined, text: string) => new RegExp(regex!).exec(text)?.groups;
 
 test("flake8 style pattern", () => {
   const regex = luaPatternToRegex("[^:]+:(%d+):(%d+):(%w+):(.+)", ["line", "column", "code", "message"]);

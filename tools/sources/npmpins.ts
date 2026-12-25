@@ -1,14 +1,28 @@
-import { getJson } from "../../lib.ts";
+import { getJson, isRecord, shape } from "../../lib.ts";
 import { npmLatest } from "../../latest.ts";
+import { npmPinSchema, type LooseNpmPin, type NpmPin } from "../pins.ts";
 
 const INTEGRITY = /^sha512-[A-Za-z0-9+/]{86}==$/;
 const NAME = /^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
 
-const packument = (name, version) => getJson(`https://registry.npmjs.org/${name.replace("/", "%2F")}/${version}`);
+const text = { type: "string" } as const;
+const open = { additionalProperties: true } as const;
+const pinShape = shape(npmPinSchema);
+const packumentShape = shape({
+  optionalProperties: {
+    dist: { optionalProperties: { integrity: text }, ...open },
+    license: text,
+    engines: { optionalProperties: { node: text }, ...open },
+    bin: {},
+  },
+  ...open,
+});
 
-export function npmPinProblems(pins = {}) {
-  const problems = [];
+const packument = async (name: string, version: string) => packumentShape(await getJson(`https://registry.npmjs.org/${name.replace("/", "%2F")}/${version}`), `${name}@${version}`);
+
+export function npmPinProblems(pins: Record<string, LooseNpmPin> = {}) {
+  const problems: string[] = [];
   for (const [id, pin] of Object.entries(pins)) {
     const at = `tools/upstreams.yaml: npm.${id}`;
     if (!/^[a-z0-9][a-z0-9._-]*$/.test(id)) problems.push(`${at} is not a lowercase package id`);
@@ -24,9 +38,10 @@ export function npmPinProblems(pins = {}) {
   return problems;
 }
 
-export function npmPackage(id, pin) {
-  const problems = npmPinProblems({ [id]: pin });
+export function npmPackage(id: string, declared: LooseNpmPin) {
+  const problems = npmPinProblems({ [id]: declared });
   if (problems.length) throw new Error(problems.join("\n"));
+  const pin = pinShape(declared, `npm.${id}`);
   return {
     id,
     source: "npm",
@@ -39,17 +54,17 @@ export function npmPackage(id, pin) {
   };
 }
 
-export async function verifyNpm(id, pin) {
+export async function verifyNpm(id: string, pin: NpmPin) {
   const published = await packument(pin.name, pin.version);
   const at = `tools/upstreams.yaml: npm.${id}`;
   if (published.dist?.integrity !== pin.integrity) throw new Error(`${at}: ${pin.name}@${pin.version} is pinned to ${pin.integrity} and npm publishes ${published.dist?.integrity}`);
   if (published.license !== pin.license) throw new Error(`${at}: license is pinned to ${pin.license} and npm publishes ${published.license}`);
   if (published.engines?.node !== pin.node) throw new Error(`${at}: node is pinned to ${pin.node} and npm publishes ${published.engines?.node}`);
-  if (!published.bin?.[pin.bin]) throw new Error(`${at}: ${pin.name}@${pin.version} ships no binary ${pin.bin}`);
+  if (!(isRecord(published.bin) && published.bin[pin.bin])) throw new Error(`${at}: ${pin.name}@${pin.version} ships no binary ${pin.bin}`);
 }
 
-export async function buildNpmPackages(pins = {}) {
-  const packages = [];
+export async function buildNpmPackages(pins: Record<string, NpmPin> = {}) {
+  const packages: ReturnType<typeof npmPackage>[] = [];
   for (const [id, pin] of Object.entries(pins)) {
     await verifyNpm(id, pin);
     packages.push(npmPackage(id, pin));
@@ -57,10 +72,10 @@ export async function buildNpmPackages(pins = {}) {
   return packages;
 }
 
-export async function newestNpm(id, pin) {
+export async function newestNpm(id: string, pin: NpmPin): Promise<NpmPin> {
   const latest = await npmLatest(pin.name);
   if (!latest) throw new Error(`npm.${id}: ${pin.name} has no stable version older than the cooldown`);
   if (latest === pin.version) return pin;
   const published = await packument(pin.name, latest);
-  return { ...pin, version: latest, integrity: published.dist.integrity, license: published.license, node: published.engines?.node };
+  return { ...pin, version: latest, integrity: published.dist!.integrity!, license: published.license!, node: published.engines?.node };
 }

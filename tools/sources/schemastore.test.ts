@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { programmingExtensions } from "./linguist.ts";
+import { parseJson, record } from "../../lib.ts";
 import { configNames, globRegex, schemaEntries, schemaStoreLookup } from "./schemastore.ts";
 
 const catalog = JSON.stringify({
@@ -39,8 +40,14 @@ test("a TOML glob becomes a regular expression of the dialect taplo reads, and a
   assert.throws(() => globRegex("a/!(b).toml"), /does not cover/);
 });
 
+const listed = (): unknown[] => {
+  const { schemas } = record(parseJson(catalog), "catalog");
+  assert.ok(Array.isArray(schemas));
+  return schemas;
+};
+
 test("every schema with globs is a pointer to the filetypes its globs reach", () => {
-  const found = schemaEntries(JSON.stringify({ schemas: JSON.parse(catalog).schemas.slice(0, 3) }), [{ id: "toml", file_types: ["toml"] }, { id: "json", file_types: ["json"] }]);
+  const found = schemaEntries(JSON.stringify({ schemas: listed().slice(0, 3) }), [{ id: "toml", file_types: ["toml"] }, { id: "json", file_types: ["json"] }]);
   assert.deepEqual(found.entries.find((entry) => entry.id === "stylua-config"), { id: "stylua-config", url: "https://www.schemastore.org/stylua.json", file_match: [".stylua.toml", "stylua.toml"], file_match_regex: ["(^|/)\\.stylua\\.toml$", "(^|/)stylua\\.toml$"], filetypes: ["toml"] });
   assert.deepEqual(found.unmatched, ["Rubocop"]);
 });

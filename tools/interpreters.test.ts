@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { interpreterKeyProblems, unverifiedInterpreterKeys } from "./interpreters.ts";
 
-const server = (path, schema) => ({ id: "s", settings_schema: schema, interpreter: { receives: { in: "settings", path, value: "executable" } } });
+const server = (path: string[], schema?: object) => ({ id: "s", settings_schema: schema, interpreter: { receives: { in: "settings", path, value: "executable" } } });
 const schema = { properties: { "pylsp.plugins.jedi.environment": {}, nested: { properties: { "a.b": {} } } } };
 
 test("a receiving key is found as a flat dotted property or a nested one and a wrong key fails", () => {

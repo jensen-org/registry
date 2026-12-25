@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { censusOf, compare } from "./census.ts";
+import { censusOf, compare, type Catalog } from "./census.ts";
 
-const catalog = (servers, filetypes = []) => ({ servers, formatters: [], linters: [], debuggers: [], packages: [], filetypes });
-const ids = (count, runnable = true) => Array.from({ length: count }, (_, index) => ({ id: `s${index}`, ...(runnable ? {} : { runnable: false, unavailable: [{ cause: "missing_field", detail: "cmd" }] }) }));
+const catalog = (servers: Catalog["servers"], filetypes: Catalog["filetypes"] = []): Catalog => ({ servers, formatters: [], linters: [], debuggers: [], packages: [], filetypes });
+const ids = (count: number, runnable = true): Catalog["servers"] => Array.from({ length: count }, (_, index) => ({ id: `s${index}`, ...(runnable ? {} : { runnable: false, unavailable: [{ cause: "missing_field", detail: "cmd" }] }) }));
 
 test("a run that loses more entries than it may stops, and names them", () => {
   const before = censusOf(catalog(ids(40)));
   const small = compare(censusOf(catalog(ids(40).map((entry, index) => (index < 2 ? { ...entry, runnable: false, unavailable: [{ cause: "package_binary", detail: "x" }] } : entry)))), before);
   assert.deepEqual(small.problems, []);
   const large = compare(censusOf(catalog(ids(40).map((entry, index) => (index < 6 ? { ...entry, runnable: false, unavailable: [{ cause: "package_binary", detail: "x" }] } : entry)))), before);
-  assert.match(large.problems[0], /servers: 6 entries .* more than the 5/);
+  assert.match(large.problems[0]!, /servers: 6 entries .* more than the 5/);
 });
 
 test("a language is placed in the tier its grammar and its usable servers give", () => {

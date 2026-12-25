@@ -3,30 +3,30 @@ import { test } from "node:test";
 import { unzipSync } from "fflate";
 import { INDEX_FILE, RESOURCES, bundleOf, bundleProblems, buildBundles } from "./bundle.ts";
 import { architectureCheck } from "./architecture/validate.ts";
-import { sha256, validator } from "./lib.ts";
+import { parseJson, record, sha256, validator } from "./lib.ts";
 
 test("every top level resource gets one bundle and checksums.txt names each by its sha256", () => {
   const files = buildBundles();
   assert.deepEqual([...files.keys()].sort(), [...RESOURCES.map((name) => `${name}.json.zip`), INDEX_FILE, "checksums.txt"].sort());
-  const lines = files.get("checksums.txt").toString().trim().split("\n");
+  const lines = files.get("checksums.txt")!.toString().trim().split("\n");
   assert.equal(lines.length, RESOURCES.length + 1);
   for (const line of lines) {
     const [hash, name] = line.split("  ");
-    assert.equal(sha256(files.get(name)), hash, name);
+    assert.equal(sha256(files.get(name!)!), hash, name);
   }
 });
 
 test("building twice gives the same bytes", () => {
   const [first, second] = [buildBundles(), buildBundles()];
-  for (const [name, bytes] of first) assert.ok(bytes.equals(second.get(name)), name);
+  for (const [name, bytes] of first) assert.ok(bytes.equals(second.get(name)!), name);
 });
 
 test("a bundle unzips to the resource it names and nothing else", () => {
   const files = buildBundles();
   for (const resource of RESOURCES) {
-    const unzipped = unzipSync(new Uint8Array(files.get(`${resource}.json.zip`)));
+    const unzipped = unzipSync(new Uint8Array(files.get(`${resource}.json.zip`)!));
     assert.deepEqual(Object.keys(unzipped), [`${resource}.json`]);
-    const parsed = JSON.parse(Buffer.from(unzipped[`${resource}.json`]).toString());
+    const parsed = record(parseJson(Buffer.from(unzipped[`${resource}.json`]!).toString()), resource);
     assert.equal(parsed.resource, resource);
     assert.deepEqual(parsed, JSON.parse(JSON.stringify(bundleOf(resource))));
   }

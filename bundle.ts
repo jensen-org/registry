@@ -1,29 +1,35 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { zipSync } from "fflate";
+import { catalogShape } from "./architecture/shapes.ts";
 import { architectureCheck, architectureFiles } from "./architecture/validate.ts";
 import { rulesOf } from "./rules/validate.ts";
-import { ROOT, SCHEMA_VERSION, entryFiles, expandShared, readYaml, sha256 } from "./lib.ts";
+import { ROOT, SCHEMA_VERSION, entryFiles, expandShared, isRecord, parseJson, readYaml, record, sha256, shape } from "./lib.ts";
 
 export const DIST_DIR = "dist";
 export const INDEX_FILE = "index.yaml";
-export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "toolchains", "tools"];
+export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "toolchains", "tools"] as const;
+type Resource = (typeof RESOURCES)[number];
 const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "schemas", "exceptions"];
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
 
-const readTool = (kind) => {
-  const doc = readYaml(`tools/${kind}.yaml`);
+const rowsShape = shape({ elements: { properties: {}, additionalProperties: true } });
+
+const fileRecord = (path: string) => record(readYaml(path), path);
+
+const readTool = (kind: string) => {
+  const doc = fileRecord(`tools/${kind}.yaml`);
   return doc.shared ? expandShared(doc, kind) : doc;
 };
 
-const json = (value) => `${JSON.stringify(value)}\n`;
-const fromIndex = (key) => () => {
-  const list = readYaml("index.yaml")[key];
+const json = (value: object) => `${JSON.stringify(value)}\n`;
+const fromIndex = (key: string) => () => {
+  const list = fileRecord("index.yaml")[key];
   if (!Array.isArray(list)) throw new Error(`index.yaml has no ${key} list, so no ${key} bundle can be built`);
   return { [key]: list };
 };
 
-export const architectureOf = () => ({ schema_version: 1, types: architectureFiles().flatMap(({ entry }) => entry.types) });
+export const architectureOf = () => ({ schema_version: 1, types: architectureFiles().flatMap(({ path, entry }) => catalogShape(entry, path).types!) });
 
 const SOURCES = {
   agents: fromIndex("agents"),
@@ -31,19 +37,22 @@ const SOURCES = {
   mcp: fromIndex("mcp"),
   integrations: fromIndex("integrations"),
   runtimes: fromIndex("runtimes"),
-  plugins: () => JSON.parse(readFileSync(join(ROOT, "plugins/index.json"), "utf8")),
-  toolchains: () => ({ toolchains: readYaml("tools/toolchains.yaml").toolchains }),
+  plugins: () => record(parseJson(readFileSync(join(ROOT, "plugins/index.json"), "utf8")), "plugins/index.json"),
+  toolchains: () => ({ toolchains: fileRecord("tools/toolchains.yaml").toolchains }),
   clients: () => ({ clients: entryFiles("clients").map((path) => readYaml(path)) }),
   grammars: () => ({ installable: readYaml("grammars/grammars.yaml") }),
   tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readTool(kind)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf(), rules: rulesOf() }),
-};
+} satisfies Record<Resource, () => object>;
 
-export function bundleOf(resource) {
-  return { schema_version: SCHEMA_VERSION, resource, data: SOURCES[resource]() };
+type Data = { [Name in Resource]: ReturnType<(typeof SOURCES)[Name]> };
+const READERS: { [Name in Resource]: () => Data[Name] } = SOURCES;
+
+export function bundleOf<Name extends Resource>(resource: Name) {
+  return { schema_version: SCHEMA_VERSION, resource, data: READERS[resource]() };
 }
 
 export function buildBundles() {
-  const files = new Map();
+  const files = new Map<string, Buffer>();
   for (const resource of RESOURCES) {
     const text = json(bundleOf(resource));
     const zip = zipSync({ [`${resource}.json`]: Buffer.from(text) }, { level: 9, mtime: FIXED_TIME });
@@ -62,7 +71,7 @@ export function writeBundles(files = buildBundles()) {
   return files;
 }
 
-const LISTS = {
+const LISTS: Record<Resource, string[]> = {
   agents: ["agents"],
   skills: ["skills"],
   mcp: ["mcp"],
@@ -75,10 +84,10 @@ const LISTS = {
   tools: ["packages.packages", "servers.servers", "formatters.formatters", "linters.linters", "debuggers.debuggers", "exceptions.entries"],
 };
 
-const at = (value, path) => path.split(".").reduce((found, key) => found?.[key], value);
+const at = (value: unknown, path: string) => path.split(".").reduce((found, key) => (isRecord(found) ? found[key] : undefined), value);
 
 export function bundleProblems(files = buildBundles()) {
-  const problems = [];
+  const problems: string[] = [];
   for (const resource of RESOURCES) {
     if (!files.has(`${resource}.json.zip`)) problems.push(`${resource}.json.zip is not built`);
     const { data } = bundleOf(resource);
@@ -88,7 +97,7 @@ export function bundleProblems(files = buildBundles()) {
         problems.push(`${resource}.json: ${path} is not a list`);
         continue;
       }
-      const ids = list.map((entry) => entry.id);
+      const ids = rowsShape(list, `${resource}.json ${path}`).map((entry) => entry.id);
       const seen = new Set();
       for (const id of ids) {
         if (seen.has(id)) problems.push(`${resource}.json: ${path} lists ${id} twice`);

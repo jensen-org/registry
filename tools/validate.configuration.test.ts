@@ -13,7 +13,7 @@ test("every language must state every required field, not applicable counts as s
   ];
   const problems = configurationProblems(rows);
   assert.equal(problems.length, 2);
-  assert.match(problems[0], /b lacks brackets, autoClosingPairs, surroundingPairs/);
+  assert.match(problems[0]!, /b lacks brackets, autoClosingPairs, surroundingPairs/);
 });
 
 test("a fence name belongs to one language and every language lists its own id", () => {

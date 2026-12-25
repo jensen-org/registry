@@ -1,12 +1,14 @@
-import { loadEntries } from "../lib.ts";
+import { conforming, loadEntries, record, type Tracking } from "../lib.ts";
+import type { AgentEntry } from "../types/agents.ts";
 
-export function trackAgents({ check, problems }) {
-  const skillIds = new Set(loadEntries("skills").map(({ entry }) => entry.id));
-  const agents = [];
-  for (const { path, entry } of loadEntries("agents")) {
-    const found = check("agents", "agentEntry")(entry, path);
+export function trackAgents({ check, problems }: Tracking) {
+  const skillIds = new Set(loadEntries("skills").map(({ path, entry }) => record(entry, path).id));
+  const agents: AgentEntry[] = [];
+  for (const { path, entry: declared } of loadEntries("agents")) {
+    const found = check("agents", "agentEntry")(declared, path);
     problems.push(...found);
     if (found.length) continue;
+    const entry = conforming("agents/schema.json#agentEntry", declared, path);
     for (const skill of entry.skills ?? []) {
       if (!skillIds.has(skill)) problems.push(`${path}: skill ${skill} is not in skills/`);
     }

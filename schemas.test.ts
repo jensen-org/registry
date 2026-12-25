@@ -3,10 +3,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { architectureFiles, architectureProblems } from "./architecture/validate.ts";
-import { ROOT, schemaCheck, validator } from "./lib.ts";
+import { ROOT, parseJson, schemaCheck, shape, validator } from "./lib.ts";
 
 const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "tools"];
-const schemaOf = (resource) => JSON.parse(readFileSync(join(ROOT, resource, "schema.json"), "utf8"));
+const text = { type: "string" } as const;
+const identityShape = shape({ properties: { $schema: text, $id: text }, additionalProperties: true });
+const schemaOf = (resource: string) => identityShape(parseJson(readFileSync(join(ROOT, resource, "schema.json"), "utf8")), resource);
 
 test("each top level resource has one schema of its own that names itself", () => {
   for (const resource of RESOURCES) {
@@ -40,7 +42,7 @@ test("the tools schema reaches every kind and refuses a broken server file", () 
 
 test("an entry marked not runnable must say why, and a reason without the mark is refused", () => {
   const linters = schemaCheck("tools/schema/linters.json");
-  const file = (entry) => ({ schema_version: 5, upstream: {}, linters: [{ id: "x", ...entry }] });
+  const file = (entry: object) => ({ schema_version: 5, upstream: {}, linters: [{ id: "x", ...entry }] });
   assert.deepEqual(linters(file({ runnable: false, unavailable: [{ cause: "missing_field", detail: "parser" }] }), "ok"), []);
   assert.ok(linters(file({ runnable: false }), "no reason").length > 0);
   assert.ok(linters(file({ unavailable: [{ cause: "missing_field", detail: "parser" }] }), "no mark").length > 0);

@@ -1,3 +1,5 @@
+import type { McpEntry } from "../types/mcp.ts";
+
 const FORBIDDEN_HEADERS = new Set([
   "host",
   "content-length",
@@ -11,8 +13,8 @@ const FORBIDDEN_HEADERS = new Set([
   "mcp-session-id",
 ]);
 
-export function mcpProblems(entry, label) {
-  const problems = [];
+export function mcpProblems(entry: McpEntry, label: string) {
+  const problems: string[] = [];
   const sourced = (entry.env ?? []).filter((variable) => variable.from);
   for (const variable of sourced) {
     const where = `${label}: env ${variable.name}`;
@@ -33,7 +35,7 @@ export function mcpProblems(entry, label) {
     if (header.scheme === "basic") {
       if (!header.user) problems.push(`${where} uses basic and needs a user`);
       else if (!env.has(header.user)) problems.push(`${where} user must name an env variable`);
-      else if (env.get(header.user).secret) problems.push(`${where} user must not be a secret`);
+      else if (env.get(header.user)!.secret) problems.push(`${where} user must not be a secret`);
     } else if (header.user) {
       problems.push(`${where} only basic takes a user`);
     }

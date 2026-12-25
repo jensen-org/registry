@@ -15,7 +15,7 @@ test("an npm package with no dependencies and no install script is class A with 
 test("a pure wheel with only extra dependencies is class A and its sha256 becomes an integrity", () => {
   const wheel = { packagetype: "bdist_wheel", filename: "a-1-py3-none-any.whl", url: "https://files/a.whl", digests: { sha256: "ab".repeat(32) } };
   const release = { info: { requires_dist: ['pytest; extra == "dev"'] }, urls: [wheel] };
-  assert.equal(pypiClass(release, "a").qualifiers.integrity, `sha256-${Buffer.from("ab".repeat(32), "hex").toString("base64")}`);
+  assert.equal(pypiClass(release, "a").qualifiers!.integrity, `sha256-${Buffer.from("ab".repeat(32), "hex").toString("base64")}`);
   assert.equal(pypiClass({ ...release, info: { requires_dist: ["lsp>=1"] } }, "a").class, "B");
   assert.equal(pypiClass({ ...release, urls: [] }, "a").class, "B");
 });
@@ -27,7 +27,7 @@ test("a platform package must carry a platform, the parent's maintainers and a s
   assert.deepEqual(platform, { name: "a-linux-x64", version: "1.0.0", os: ["linux"], cpu: ["x64"], libc: ["glibc"], integrity: SRI, url: dist.tarball });
   assert.throws(() => platformPackage(parent, "a-evil", { version: "1.0.0", os: ["linux"], maintainers: [{ name: "z" }], dist }), /maintainers/);
   assert.throws(() => platformPackage(parent, "x", { version: "1", maintainers: parent.maintainers, dist }), /no os or cpu/);
-  assert.equal(npmClass({ ...parent, optionalDependencies: { x: "1" } }, [platform]).platform_packages.length, 1);
+  assert.equal(npmClass({ ...parent, optionalDependencies: { x: "1" } }, [platform]).platform_packages!.length, 1);
   assert.equal(npmClass({ ...parent, optionalDependencies: { x: "1" } }).class, "B");
 });
 

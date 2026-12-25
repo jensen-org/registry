@@ -1,30 +1,33 @@
 //! Builds the table of lowercase Markdown fence names per language from ids, language ids, aliases and the names Linguist joins to a language, and refuses a name that two languages claim.
 
+import type { Resolve, Source } from "../harmonize.ts";
 import { byText } from "./common.ts";
 
 export const FENCE_JOINS = ["name", "language_id", "injection", "file_type"];
 export const PROBES = ["c++", "csharp", "cs", "console", "patch", "docker", "js", "ts", "py", "sh", "yml", "rs", "golang", "objc", "tsx", "jsx"];
 
-export function linguistFenceNames(terms, resolve, evidence) {
-  const joined = new Map();
-  const unresolved = [];
+export function linguistFenceNames(terms: { name: string; names: string[] }[], resolve: Resolve, evidence: Source[]) {
+  const joined = new Map<string, string[]>();
+  const unresolved: string[] = [];
   for (const { name, names } of terms) {
     const { ids, how } = resolve(name, ...evidence);
     if (ids.length !== 1 || !FENCE_JOINS.includes(how)) {
       unresolved.push(name);
       continue;
     }
-    joined.set(ids[0], [...(joined.get(ids[0]) ?? []), ...names]);
+    joined.set(ids[0]!, [...(joined.get(ids[0]!) ?? []), ...names]);
   }
   return { joined, unresolved: unresolved.sort(byText) };
 }
 
-export function fenceTable(languages, joined) {
-  const own = new Map();
+type Language = { id: string; language_id: string; aliases?: string[] | undefined };
+
+export function fenceTable(languages: Language[], joined: Map<string, string[]>) {
+  const own = new Map<string, string[]>();
   for (const language of languages) for (const name of [language.id, language.language_id].map((entry) => entry.toLowerCase())) own.set(name, [...new Set([...(own.get(name) ?? []), language.id])]);
-  const shadowed = [];
-  const names = new Map();
-  const owners = new Map();
+  const shadowed: string[] = [];
+  const names = new Map<string, string[]>();
+  const owners = new Map<string, string[]>();
   for (const language of languages) {
     const claimed = [language.id, language.language_id, ...(language.aliases ?? []), ...(joined.get(language.id) ?? [])].map((name) => name.toLowerCase()).filter((name) => !/\s/.test(name));
     const kept = [...new Set(claimed)].filter((name) => {

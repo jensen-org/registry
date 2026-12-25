@@ -1,18 +1,28 @@
-import { readModule } from "../lua.ts";
-import { resolveAll } from "../harmonize.ts";
+import { isIndexable, readModule } from "../lua.ts";
+import { resolveAll, type Resolve, type Source } from "../harmonize.ts";
 import { byText } from "./common.ts";
 
 export const MOST_LANGUAGES_OF_A_SPECIFIC_SERVER = 4;
 
-const strings = (value) => Array.isArray(value) && value.length > 0 && value.every((item) => typeof item === "string");
+const strings = (value: unknown): value is string[] => Array.isArray(value) && value.length > 0 && value.every((item) => typeof item === "string");
 
-export function lspconfigServers({ files, packages, linked, taken, installable, resolve, evidence }) {
-  const servers = [];
-  const links = new Map();
-  const unreadable = [];
-  const generic = [];
-  const untied = [];
-  const named = [];
+type Options = {
+  files: Map<string, Buffer>;
+  packages: { id: string; lspconfig?: string | undefined; categories?: string[] | undefined }[];
+  linked: { has: (id: string) => boolean };
+  taken: { has: (id: string) => boolean };
+  installable: { has: (id: string) => boolean };
+  resolve: Resolve;
+  evidence: Source[];
+};
+
+export function lspconfigServers({ files, packages, linked, taken, installable, resolve, evidence }: Options) {
+  const servers: { id: string; package: string; cmd: string[]; filetypes: string[] }[] = [];
+  const links = new Map<string, string[]>();
+  const unreadable: string[] = [];
+  const generic: string[] = [];
+  const untied: string[] = [];
+  const named: string[] = [];
   const candidates = packages.filter((pkg) => pkg.lspconfig && pkg.categories?.includes("LSP") && !linked.has(pkg.id));
   for (const pkg of candidates) {
     if (taken.has(pkg.id)) {
@@ -25,13 +35,15 @@ export function lspconfigServers({ files, packages, linked, taken, installable, 
       continue;
     }
     const { value } = readModule(bytes.toString("utf8"));
-    if (!strings(value?.cmd) || !strings(value?.filetypes)) {
+    const cmd = isIndexable(value) ? value.cmd : undefined;
+    const filetypes = isIndexable(value) ? value.filetypes : undefined;
+    if (!strings(cmd) || !strings(filetypes)) {
       unreadable.push(`${pkg.id}: lsp/${pkg.lspconfig}.lua has no literal cmd and filetypes`);
       continue;
     }
-    const ids = [...new Set([...resolveAll(value.filetypes, resolve, ...evidence).resolved.values()].flat())].sort(byText);
+    const ids = [...new Set([...resolveAll(filetypes, resolve, ...evidence).resolved.values()].flat())].sort(byText);
     if (!ids.length) {
-      untied.push(`${pkg.id}: ${value.filetypes.join(", ")}`);
+      untied.push(`${pkg.id}: ${filetypes.join(", ")}`);
       continue;
     }
     if (ids.length > MOST_LANGUAGES_OF_A_SPECIFIC_SERVER) {
@@ -40,7 +52,7 @@ export function lspconfigServers({ files, packages, linked, taken, installable, 
     }
     const gaps = ids.filter((id) => !installable.has(id));
     if (!gaps.length) continue;
-    servers.push({ id: pkg.id, package: pkg.id, cmd: value.cmd, filetypes: gaps });
+    servers.push({ id: pkg.id, package: pkg.id, cmd, filetypes: gaps });
     for (const id of gaps) links.set(id, [...(links.get(id) ?? []), pkg.id]);
   }
   return { servers, links, unreadable, generic, untied, named };

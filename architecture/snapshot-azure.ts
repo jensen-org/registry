@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT } from "../lib.ts";
+import { ROOT, parseJson } from "../lib.ts";
+import { azureSnapshotShape, providerSchemaShape, type Attribute, type AzureSnapshot, type Block, type ProviderSchema } from "./shapes.ts";
 
 export const AZURE_PROVIDER = { source: "hashicorp/azurerm", version: "5.15.0", docs_tag: "v5.15.0", licence: "MPL-2.0" };
 export const AZURE_SNAPSHOT = "architecture/azure-input.json";
@@ -13,11 +14,13 @@ const SHOW_CANDIDATES = [
 ];
 const NESTED_SHOW = new Set(["sku", "default_node_pool"]);
 
-const isWritable = (attribute) => attribute.required || attribute.optional;
-const isString = (type) => type === "string" || (Array.isArray(type) && ["list", "set"].includes(type[0]) && type[1] === "string");
-const isScalar = (type) => ["string", "number", "bool"].includes(type) || isString(type);
+const isWritable = (attribute: Attribute) => attribute.required || attribute.optional;
+const isString = (type: unknown) => type === "string" || (Array.isArray(type) && (type[0] === "list" || type[0] === "set") && type[1] === "string");
+const isScalar = (type: unknown) => (typeof type === "string" && ["string", "number", "bool"].includes(type)) || isString(type);
 
-function walk(block, prefix, depth, visit) {
+type Docs = Partial<Record<string, { subcategory?: string | undefined; description: string }>>;
+
+function walk(block: Block, prefix: string, depth: number, visit: (path: string, attribute: Attribute, prefix: string) => void) {
   for (const [name, attribute] of Object.entries(block.attributes ?? {})) visit(prefix ? `${prefix}.${name}` : name, attribute, prefix);
   if (depth === 0) return;
   for (const [name, nested] of Object.entries(block.block_types ?? {})) {
@@ -25,31 +28,31 @@ function walk(block, prefix, depth, visit) {
   }
 }
 
-export function snapshotOf(schema, docs) {
-  const resources = Object.values(schema.provider_schemas)[0].resource_schemas;
-  const types = {};
+export function snapshotOf(schema: ProviderSchema, docs: Docs) {
+  const resources = Object.values(schema.provider_schemas)[0]!.resource_schemas;
+  const types: AzureSnapshot["types"] = {};
   for (const name of Object.keys(resources).sort()) {
-    const refs = [];
-    const shows = new Map();
-    walk(resources[name].block, "", 3, (path, attribute, prefix) => {
+    const refs: string[] = [];
+    const shows = new Set<string>();
+    walk(resources[name]!.block, "", 3, (path, attribute, prefix) => {
       if (!isWritable(attribute) || attribute.sensitive) return;
-      const leaf = path.split(".").pop();
+      const leaf = path.split(".").pop()!;
       if (REF_NAME.test(leaf) && !/_wo(_version)?$/.test(leaf) && isString(attribute.type)) refs.push(path);
-      if ((!prefix || NESTED_SHOW.has(prefix)) && SHOW_CANDIDATES.includes(path) && isScalar(attribute.type)) shows.set(path, true);
+      if ((!prefix || NESTED_SHOW.has(prefix)) && SHOW_CANDIDATES.includes(path) && isScalar(attribute.type)) shows.add(path);
     });
-    types[name] = { c: docs[name].subcategory ?? "", d: docs[name].description, r: refs, s: SHOW_CANDIDATES.filter((path) => shows.has(path)) };
+    types[name] = { c: docs[name]!.subcategory ?? "", d: docs[name]!.description, r: refs, s: SHOW_CANDIDATES.filter((path) => shows.has(path)) };
   }
   return { provider: AZURE_PROVIDER, types };
 }
 
-export const snapshotText = (snapshot) =>
+export const snapshotText = (snapshot: { provider: object; types: object }) =>
   `{"provider":${JSON.stringify(snapshot.provider)},"types":{\n${Object.entries(snapshot.types).map(([name, value]) => `${JSON.stringify(name)}:${JSON.stringify(value)}`).join(",\n")}\n}}\n`;
 
-export const readSnapshot = () => JSON.parse(readFileSync(join(ROOT, AZURE_SNAPSHOT), "utf8"));
+export const readSnapshot = () => azureSnapshotShape(parseJson(readFileSync(join(ROOT, AZURE_SNAPSHOT), "utf8")), AZURE_SNAPSHOT);
 
-async function docsOf(names) {
+async function docsOf(names: string[]) {
   const base = `https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/${AZURE_PROVIDER.docs_tag}/website/docs/r`;
-  const docs = {};
+  const docs: Docs = {};
   const queue = [...names];
   await Promise.all(Array.from({ length: 16 }, async () => {
     for (let name = queue.shift(); name; name = queue.shift()) {
@@ -68,7 +71,7 @@ async function docsOf(names) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const schemaPath = process.argv[2];
   if (!schemaPath) throw new Error("usage: node architecture/snapshot-azure.ts <tofu providers schema -json output>");
-  const schema = JSON.parse(readFileSync(schemaPath, "utf8"));
-  const names = Object.keys(Object.values(schema.provider_schemas)[0].resource_schemas);
+  const schema = providerSchemaShape(parseJson(readFileSync(schemaPath, "utf8")), schemaPath);
+  const names = Object.keys(Object.values(schema.provider_schemas)[0]!.resource_schemas);
   writeFileSync(join(ROOT, AZURE_SNAPSHOT), snapshotText(snapshotOf(schema, await docsOf(names))));
 }

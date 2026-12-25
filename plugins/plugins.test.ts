@@ -6,7 +6,7 @@ import { pluginOnlineProblems } from "./validate.ts";
 
 const manifest = { id: "dev.jensen.demo", name: "Demo", version: "1.2.0", minAppVersion: "0.4.0", author: "Jensen", description: "Does a thing" };
 const bytes = Buffer.from(JSON.stringify(manifest));
-const release = (digest = `sha256:${sha256(bytes)}`) => ({ tag_name: "demo-v1.2.0", assets: [{ name: "manifest.json", digest, browser_download_url: "https://example.test/manifest.json" }] });
+const release = (digest: string | null = `sha256:${sha256(bytes)}`) => ({ tag_name: "demo-v1.2.0", assets: [{ name: "manifest.json", digest, browser_download_url: "https://example.test/manifest.json" }] });
 const download = async () => bytes;
 
 test("a plugin entry is built from its manifest and the release, with only the category declared", async () => {

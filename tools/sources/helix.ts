@@ -30,7 +30,7 @@ const helixShape = shape({
         ...open,
       },
     },
-    "language-server": { values: { optionalProperties: { command: text, args: { elements: {} }, config: {}, environment: {}, timeout: {} }, ...open } },
+    "language-server": { values: { optionalProperties: { command: text, args: { elements: text }, config: {}, environment: {}, timeout: {} }, ...open } },
     grammar: { elements: { properties: { name: text, source: { optionalProperties: { git: text, rev: text, subpath: text }, ...open } }, ...open } },
   },
   ...open,

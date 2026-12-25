@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, SCHEMA_VERSION, checksumsText, dump, loadEntries, readYaml, validator, writeText } from "./lib.ts";
+import { ROOT, SCHEMA_VERSION, checksumsText, conforming, dump, loadEntries, readYaml, record, validator, writeText, type Validation } from "./lib.ts";
 import { buildBundle, verifyBundle } from "./grammars/render.ts";
 import { baselineProblems, formatReport, loadCoverage, writeBaseline } from "./report.ts";
 import { trackRuntimes } from "./runtimes/track.ts";
@@ -27,7 +27,9 @@ import { pluginOnlineProblems, pluginProblems } from "./plugins/validate.ts";
 import { DIST_DIR, bundleProblems, writeBundles } from "./bundle.ts";
 import { footprintProblems } from "./tools/footprint.ts";
 
-const KINDS = [
+type Context = Validation & { online: boolean; mcpEntries: ReturnType<typeof loadEntries> };
+
+const KINDS: { name: string; validate: (context: Context) => unknown }[] = [
   { name: "tools", validate: validateTools },
   { name: "rules", validate: validateRules },
   { name: "sandbox", validate: validateSandbox },
@@ -42,10 +44,10 @@ const KINDS = [
 
 async function track() {
   const check = validator();
-  const previous = existsSync(join(ROOT, "index.yaml")) ? readYaml("index.yaml") : {};
-  const problems = [];
+  const previous = existsSync(join(ROOT, "index.yaml")) ? record(readYaml("index.yaml"), "index.yaml") : {};
+  const problems: string[] = [];
   const skills = await trackSkills({ check, previous, problems });
-  const { mcp, entries: mcpEntries } = await trackMcpServers({ check, previous, problems });
+  const { mcp, entries: mcpEntries } = await trackMcpServers({ check, problems });
   const integrations = trackIntegrations({ check, problems, mcpEntries });
   const agents = trackAgents({ check, problems });
   const runtimes = trackRuntimes({ check, problems });
@@ -63,12 +65,12 @@ async function track() {
   console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers, ${integrations.length} integrations and ${grammars.entries.length} installable and ${grammars.pins.length} pins grammars`);
 }
 
-async function validate(online) {
+async function validate(online: boolean) {
   const check = validator();
-  const problems = [];
-  const index = readYaml("index.yaml");
+  const problems: string[] = [];
+  const index = record(readYaml("index.yaml"), "index.yaml");
   if (index.schema_version !== SCHEMA_VERSION) problems.push(`index.yaml: schema_version must be ${SCHEMA_VERSION}`);
-  const same = (label, left, right) => {
+  const same = (label: string, left: unknown, right: unknown) => {
     if (JSON.stringify(left ?? null) !== JSON.stringify(right ?? null)) problems.push(`${label} differs from its entry file`);
   };
   const context = { check, index, problems, same, online, mcpEntries: loadEntries("mcp") };
@@ -80,16 +82,21 @@ async function validate(online) {
     console.error(problems.join("\n"));
     process.exit(1);
   }
-  console.log(`ok: ${index.skills?.length ?? 0} skills, ${index.mcp?.length ?? 0} mcp servers, ${index.integrations?.length ?? 0} integrations`);
+  const count = (key: string) => {
+    const list = index[key];
+    return Array.isArray(list) ? list.length : 0;
+  };
+  console.log(`ok: ${count("skills")} skills, ${count("mcp")} mcp servers, ${count("integrations")} integrations`);
 }
 
-const requiredEnv = (name) => {
-  if (!process.env[name]) throw new Error(`${name} is not set`);
-  return process.env[name];
+const requiredEnv = (name: string) => {
+  const value = process.env[name];
+  if (!value) throw new Error(`${name} is not set`);
+  return value;
 };
 
 const [command, flag] = process.argv.slice(2);
-const commands = {
+const commands: Partial<Record<string, () => Promise<void>>> = {
   track,
   queries: async () => {
     console.log((await buildBundle()).tag);
@@ -107,21 +114,21 @@ const commands = {
   },
   build: async () => {
     const [, shard, list] = process.argv.slice(2);
-    const wanted = new Set(list.split(","));
+    const wanted = new Set(list!.split(","));
     const entries = (await grammarLock()).pinned.filter((entry) => wanted.has(entry.id));
     if (entries.length !== wanted.size) throw new Error(`the grammar lock does not pin ${[...wanted].filter((id) => !entries.some((entry) => entry.id === id)).join(", ")}`);
-    await buildPending({ entries, shard });
+    await buildPending({ entries, shard: shard! });
     console.log(`${entries.length} built`);
   },
   "verify-built": async () => {
     const wasm = await verifyBuilt({ ledger: loadLedger() });
-    const queries = await verifyBundle({ published: readYaml("grammars/grammars.yaml") });
+    const queries = await verifyBundle({ published: conforming("grammars/schema.json#installableFile", readYaml("grammars/grammars.yaml"), "grammars/grammars.yaml") });
     const problems = [...wasm.problems, ...queries.problems];
     if (problems.length) throw new Error(problems.join("\n"));
     console.log([...wasm.tags, ...queries.tags].join("\n"));
   },
   record: async () => {
-    const failed = await recordBuilt({ tag: flag, env: process.env });
+    const failed = await recordBuilt({ tag: flag!, env: process.env });
     for (const result of failed) console.error(`${result.id}: ${result.failed}`);
   },
   materialize: async () => {
@@ -135,12 +142,13 @@ const commands = {
     console.log(`built ${files.size - 1} bundles and checksums.txt in ${DIST_DIR}/`);
   },
 };
-if (!commands[command]) {
+const run = commands[command ?? ""];
+if (!run) {
   console.error("usage: node registry.ts track | plan <shards> | build <shard> <ids> | record <tag> | verify-built | materialize | bundle | queries | report [--update] | validate [--online]");
   process.exit(2);
 }
 try {
-  await commands[command]();
+  await run();
 } catch (error) {
   console.error(error);
   process.exit(1);

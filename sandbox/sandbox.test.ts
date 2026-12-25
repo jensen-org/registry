@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { policyProblems } from "./validate.ts";
 
-const policies = (harnesses, toolchains = []) => ({ harnesses, toolchains });
+type Entry = Parameters<typeof policyProblems>[0]["harnesses"][number] & { source: string };
+const policies = (harnesses: Entry[], toolchains: Entry[] = []) => ({ harnesses, toolchains });
 
 test("a harness that names no runtime, a repeated id and an unsorted list are each reported", () => {
   const problems = policyProblems(

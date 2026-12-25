@@ -85,7 +85,7 @@ export const COMPACT_TYPES = new Set([
 
 export const COMPACT_PATTERNS = [IAM_SUFFIX, /^google_project_iam_/, /_firewall_policy_association$/, /_security_policy_rule$/];
 
-export const PRODUCTS = {
+export const PRODUCTS: Partial<Record<string, string>> = {
   compute: "Compute",
   container: "GKE",
   gke: "GKE",
@@ -185,14 +185,14 @@ export const PRODUCTS = {
   project_service: "Project service",
 };
 
-export const ACRONYMS = {
+export const ACRONYMS: Partial<Record<string, string>> = {
   vpc: "VPC", sql: "SQL", iam: "IAM", gke: "GKE", dns: "DNS", kms: "KMS", ssl: "SSL", tls: "TLS", url: "URL", vpn: "VPN", nat: "NAT", ip: "IP",
   cidr: "CIDR", api: "API", ai: "AI", ml: "ML", ssh: "SSH", http: "HTTP", https: "HTTPS", tcp: "TCP", udp: "UDP", grpc: "gRPC", os: "OS",
   ca: "CA", bgp: "BGP", psc: "PSC", cdn: "CDN", jwt: "JWT", oidc: "OIDC", sa: "SA", cx: "CX", gcs: "GCS", hl7: "HL7", fhir: "FHIR", dicom: "DICOM",
   ssd: "SSD", ha: "HA", lb: "LB", mtls: "mTLS", rbac: "RBAC", saml: "SAML", sso: "SSO", vm: "VM", cpu: "CPU", gpu: "GPU", tpu: "TPU", ui: "UI",
 };
 
-export const SERVICE_OVERRIDES = {
+export const SERVICE_OVERRIDES: Partial<Record<string, string>> = {
   google_compute_network: "VPC network",
   google_compute_subnetwork: "Subnetwork",
   google_container_cluster: "GKE cluster",
@@ -261,7 +261,7 @@ export const SERVICE_OVERRIDES = {
   google_alloydb_instance: "AlloyDB instance",
 };
 
-export const ROLE_BY_FIRST_TOKEN = {
+export const ROLE_BY_FIRST_TOKEN: Record<string, string[]> = {
   network: ["network", "vpc", "dns", "edgenetwork", "service_networking", "vpcaccess"],
   compute: ["gke", "container", "dataproc", "composer", "dataflow", "vmwareengine", "oracle", "hypercomputecluster", "edgecontainer", "gkeonprem", "os", "workstations", "workbench", "colab", "migration", "cloudbuild", "cloudbuildv2", "batch"],
   workload: ["cloudfunctions", "cloudfunctions2", "app", "vertex", "dialogflow", "ces", "gemini", "agent", "agentic", "apphub", "apihub", "apigee", "integration", "integrations", "eventarc", "pubsub", "clouddeploy", "workflows", "datastream", "transcoder", "dataform", "looker", "model", "design", "blockchain", "document", "discovery", "contact", "saas", "sourcerepo", "endpoints", "developer", "deployment", "config", "recaptcha", "site"],
@@ -269,12 +269,12 @@ export const ROLE_BY_FIRST_TOKEN = {
   identity: ["iam", "identity", "kms", "secret", "access", "iap", "privateca", "certificate", "beyondcorp", "apikeys", "securityposture", "scc", "secure", "binary", "assured", "essential", "chronicle", "privileged", "parameter", "org", "active"],
 };
 
-export const COMPUTE_ROLE_RULES = [
+export const COMPUTE_ROLE_RULES: [RegExp, string][] = [
   [/^google_compute_(.*_)?(disk|snapshot|image|machine_image)(_|$)/, "storage"],
   [/^google_compute_(.*_)?(network|subnetwork|firewall|router|address|forwarding_rule|vpn|route|interconnect|ssl|url_map|backend|health_check|target_|security_policy|packet_mirroring|service_attachment|psc|global_address|external_vpn|managed_ssl|cross_site|wire_group|zone_vm)/, "network"],
 ];
 
-export const ROLE_RULES = [
+export const ROLE_RULES: [RegExp, string][] = [
   [/^google_service_account|^google_project_iam|_iam_(member|binding|policy|audit_config)$|^google_cloud_identity/, "identity"],
   [/^google_cloud_(run|scheduler|tasks)/, "workload"],
   [/^google_cloud_ids/, "network"],
@@ -284,7 +284,7 @@ export const FACT_NAMES = ["location", "region", "zone", "machine_type", "ip_cid
 export const FACT_LIMIT = 3;
 export const IAM_FACTS = ["role", "member", "members", "audit_log_config"];
 
-export const CURATED = {
+export const CURATED: Partial<Record<string, { role?: string; purpose?: string; show?: string[]; compact?: boolean }>> = {
   google_compute_network: { role: "network", purpose: "Private network the cluster nodes and other resources live in", show: ["auto_create_subnetworks", "routing_mode"] },
   google_compute_subnetwork: { role: "network", purpose: "Address range inside the VPC network where the cluster nodes get their IPs", show: ["ip_cidr_range", "region"] },
   google_container_cluster: { role: "compute", purpose: "Managed Kubernetes control plane that runs the workloads", show: ["location"] },
@@ -298,7 +298,7 @@ export const CURATED = {
   google_artifact_registry_repository: { role: "storage", purpose: "Stores the container images the cluster pulls", show: ["format", "location"] },
 };
 
-export const EXPECTED_LEVELS = {
+export const EXPECTED_LEVELS: Partial<Record<string, number>> = {
   google_compute_network: 1,
   google_compute_subnetwork: 2,
   google_container_cluster: 3,

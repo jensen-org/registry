@@ -1,4 +1,25 @@
-function satisfiable(server, entry) {
+import { shape } from "../lib.ts";
+import type { IntegrationEntry } from "../types/integrations.ts";
+import type { McpEntry } from "../types/mcp.ts";
+
+const text = { type: "string" } as const;
+const open = { additionalProperties: true } as const;
+
+export const serverShape = shape({
+  properties: { id: text },
+  optionalProperties: {
+    serves: { elements: text },
+    oauth: { type: "boolean" },
+    env: { elements: { properties: { name: text }, optionalProperties: { optional: { type: "boolean" } }, ...open } },
+  },
+  ...open,
+});
+
+type Server = Pick<McpEntry, "id"> & { serves?: string[] | undefined; oauth?: boolean | undefined; env?: { name: string; optional?: boolean | undefined }[] | undefined };
+type Loaded<Entry> = { path: string; entry: Entry };
+type Integration = Pick<IntegrationEntry, "id" | "auth" | "default_mcp" | "default_on" | "permissions" | "native">;
+
+function satisfiable(server: Server, entry: Integration) {
   const required = (server.env ?? []).filter((variable) => !variable.optional).map((variable) => variable.name);
   return entry.auth.some((auth) => {
     if (auth.method === "oauth") return Boolean(server.oauth);
@@ -11,11 +32,11 @@ function satisfiable(server, entry) {
   });
 }
 
-export const serving = (integrationId, mcpEntries) =>
+export const serving = (integrationId: string, mcpEntries: Pick<Loaded<Server>, "entry">[]) =>
   mcpEntries.map(({ entry }) => entry).filter((server) => (server.serves ?? []).includes(integrationId));
 
-export function integrationProblems(entry, label, mcpEntries) {
-  const problems = [];
+export function integrationProblems(entry: Integration, label: string, mcpEntries: Pick<Loaded<Server>, "entry">[]) {
+  const problems: string[] = [];
   const methods = new Set(entry.auth.map((auth) => auth.method));
   if (methods.size !== entry.auth.length) problems.push(`${label}: an auth method is listed twice`);
   for (const auth of entry.auth) {
@@ -44,14 +65,14 @@ export function integrationProblems(entry, label, mcpEntries) {
   return problems;
 }
 
-export function skillProblems(entry, label, skillIds) {
+export function skillProblems(entry: Pick<IntegrationEntry, "skills">, label: string, skillIds: Set<string>) {
   return (entry.skills ?? [])
     .filter((id) => !skillIds.has(id))
     .map((id) => `${label}: skill ${id} has no entry in skills/`);
 }
 
-export function servesProblems(mcpEntries, integrationIds) {
-  const problems = [];
+export function servesProblems(mcpEntries: Loaded<Server>[], integrationIds: Set<string>) {
+  const problems: string[] = [];
   for (const { path, entry } of mcpEntries) {
     for (const id of entry.serves ?? []) {
       if (!integrationIds.has(id)) problems.push(`${path}: serves ${id}, which has no entry in integrations/`);

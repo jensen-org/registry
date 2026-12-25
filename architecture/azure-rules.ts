@@ -16,7 +16,7 @@ const SERVICES_LEVEL_3 = [
 
 const SERVICES_LEVEL_4 = ["mssql_elasticpool", "netapp_pool", "eventhub", "servicebus_topic", "cosmosdb_sql_database", "eventgrid_topic"];
 
-export const CONTAINERS = {
+export const CONTAINERS: Partial<Record<string, number>> = {
   azurerm_subscription: 1,
   azurerm_management_group: 1,
   azurerm_resource_group: 2,
@@ -27,7 +27,7 @@ export const CONTAINERS = {
   ...Object.fromEntries(SERVICES_LEVEL_4.map((name) => [`azurerm_${name}`, 4])),
 };
 
-export const MEMBERS = {
+export const MEMBERS: Partial<Record<string, RegExp>> = {
   azurerm_service_plan: /^azurerm_(linux|windows)_(web|function)_app$|^azurerm_(app_service|function_app|logic_app_standard)(_|$)/,
   azurerm_log_analytics_workspace: /^azurerm_sentinel_/,
   azurerm_virtual_network_gateway: /^azurerm_virtual_network_gateway_/,
@@ -42,7 +42,7 @@ export const COMPACT = [
   /^azurerm_monitor_(metric_alert|activity_log_alert|scheduled_query_rules_alert.*)$/, /_custom_domain$/, /_virtual_network_rule$/, /_private_endpoint_connection$/,
 ];
 
-export const ROLE_BY_CATEGORY = {
+export const ROLE_BY_CATEGORY: Record<string, string[]> = {
   network: ["Network", "Load Balancer", "DNS", "Private DNS", "Private DNS Resolver", "CDN", "Service Networking", "Network Function", "Palo Alto", "NGINX", "Lighthouse"],
   compute: ["Compute", "Container", "Container Apps", "App Service (Web Apps)", "Batch", "Service Fabric", "Service Fabric Managed Clusters", "Spring Cloud",
     "Azure VMware Solution", "Azure Stack HCI", "Desktop Virtualization", "Hybrid Compute", "ArcKubernetes", "Arc Resource Bridge", "Red Hat OpenShift", "Dev Test",
@@ -55,7 +55,7 @@ export const ROLE_BY_CATEGORY = {
     "Fluid Relay", "Healthcare", "Elastic", "Datadog", "Dynatrace", "New Relic", "Qumulo", "Fabric", "PowerBI", "Load Test", "Chaos Studio", "Custom Providers", "Databox Edge"],
 };
 
-export const WORDS = {
+export const WORDS: Partial<Record<string, string>> = {
   dns: "DNS", sql: "SQL", mssql: "SQL", vm: "VM", ip: "IP", nat: "NAT", ssl: "SSL", tls: "TLS", api: "API", cdn: "CDN", vpn: "VPN", nsg: "NSG", nic: "NIC", ssh: "SSH",
   ad: "AD", b2c: "B2C", iot: "IoT", iothub: "IoT Hub", ai: "AI", ml: "ML", hsm: "HSM", sap: "SAP", nfs: "NFS", smb: "SMB", http: "HTTP", https: "HTTPS", url: "URL",
   os: "OS", db: "DB", cors: "CORS", sas: "SAS", rbac: "RBAC", ddos: "DDoS", waf: "WAF", sku: "SKU", vnet: "VNet", wan: "WAN", kubernetes: "AKS", mysql: "MySQL",
@@ -65,7 +65,7 @@ export const WORDS = {
   oauth: "OAuth", openid: "OpenID", saml: "SAML", sso: "SSO", ftp: "FTP", ftps: "FTPS", mq: "MQ", amqp: "AMQP", mqtt: "MQTT",
 };
 
-export const SERVICE_OVERRIDES = {
+export const SERVICE_OVERRIDES: Partial<Record<string, string>> = {
   azurerm_kubernetes_cluster: "AKS cluster",
   azurerm_kubernetes_cluster_node_pool: "AKS node pool",
   azurerm_lb: "Load balancer",

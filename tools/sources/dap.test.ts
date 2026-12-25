@@ -18,7 +18,7 @@ test("program_kind is source only when every launch configuration names its prog
 
 test("the debugger schema accepts a VS Code variable and refuses an unknown one", () => {
   const check = schemaCheck("tools/schema/debuggers.json", "configuration");
-  const configuration = (cwd) => ({ name: "n", type: "t", request: "launch", cwd });
+  const configuration = (cwd: string) => ({ name: "n", type: "t", request: "launch", cwd });
   assert.deepEqual(check(configuration("${fileDirname}"), "ok"), []);
   assert.equal(check(configuration("${nowhere}"), "bad").length > 0, true);
 });

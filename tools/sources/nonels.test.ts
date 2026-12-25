@@ -4,7 +4,7 @@ import { harmonized } from "../generate.ts";
 import { harmonizer } from "../harmonize.ts";
 import { helixFormatterLanguages, readNonels } from "./nonels.ts";
 
-const builtin = (name, filetypes, command) =>
+const builtin = (name: string, filetypes: string[], command: string) =>
   Buffer.from(`return require("null-ls.helpers").make_builtin({ name = "${name}", filetypes = { ${filetypes.map((term) => `"${term}"`).join(", ")} }, generator_opts = { command = "${command}" } })`);
 
 test("a tool without a package takes the languages that none-ls and Helix declare for its command", () => {

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { validator } from "../lib.ts";
 
-const entry = (pkg) => ({
+const entry = (pkg: object) => ({
   id: "demo",
   description: "Demo server.",
   advised: false,

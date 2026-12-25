@@ -3,24 +3,27 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import semver from "semver";
-import { RAW_BASE, ROOT, loadEntries, purl, sha256 } from "../lib.ts";
+import { RAW_BASE, ROOT, conforming, loadEntries, purl, sha256, type Tracking } from "../lib.ts";
+import type { McpEntry } from "../types/mcp.ts";
 import { MIN_RELEASE_AGE_DAYS, cutoff, npmLatest, pypiLatest, pypiPythonRequirement, requireNpmCooldown } from "../latest.ts";
 import { mcpProblems } from "./checks.ts";
 
-async function latestVersion(pkg) {
+type Package = NonNullable<McpEntry["package"]>;
+
+async function latestVersion(pkg: Package) {
   const version = await (pkg.ecosystem === "npm" ? npmLatest(pkg.name) : pypiLatest(pkg.name));
   if (!version) throw new Error(`${pkg.name} has no stable ${pkg.ecosystem} release older than the cooldown`);
   return version;
 }
 
-async function pythonVersion(pkg, version) {
+async function pythonVersion(pkg: Package, version: string) {
   const requirement = await pypiPythonRequirement(pkg.name, version);
   const minimum = requirement && semver.minVersion(semver.validRange(requirement.replaceAll(/\s+/g, "").replaceAll(",", " ")) ?? "");
   if (!minimum) throw new Error(`${pkg.name} ${version} declares no usable requires_python (${requirement})`);
   return minimum.version;
 }
 
-function run(command, args, options) {
+function run(command: string, args: string[], options?: { cwd: string }) {
   const { GITHUB_TOKEN, GH_TOKEN, REGISTRY_BUMP_TOKEN, ...environment } = process.env;
   const result = spawnSync(command, args, { encoding: "utf8", env: environment, ...options });
   if (result.status !== 0) {
@@ -29,17 +32,17 @@ function run(command, args, options) {
   return result.stdout;
 }
 
-export const npmManifest = (name, version) =>
+export const npmManifest = (name: string, version: string) =>
   `${JSON.stringify({ name: "jensen-mcp", private: true, dependencies: { [name]: version } }, null, 2)}\n`;
 
-function lockNpm(pkg, version, dir) {
+function lockNpm(pkg: Package, version: string, dir: string) {
   requireNpmCooldown(run("npm", ["--version"]).trim());
   writeFileSync(join(dir, "package.json"), npmManifest(pkg.name, version));
   run("npm", ["install", "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund", `--min-release-age=${MIN_RELEASE_AGE_DAYS}`], { cwd: dir });
   return "package-lock.json";
 }
 
-function lockPypi(pkg, version, python, dir) {
+function lockPypi(pkg: Package, version: string, python: string, dir: string) {
   writeFileSync(join(dir, "requirements.in"), `${pkg.name}==${version}\n`);
   run(
     "uv",
@@ -49,12 +52,12 @@ function lockPypi(pkg, version, python, dir) {
   return "requirements.txt";
 }
 
-const httpAuth = (entry) => ({
+const httpAuth = (entry: McpEntry) => ({
   ...(entry.headers?.length ? { headers: entry.headers } : {}),
   ...(entry.oauth ? { oauth: true } : {}),
 });
 
-async function trackMcp(entry, previous) {
+async function trackMcp(entry: McpEntry) {
   const base = {
     id: entry.id,
     description: entry.description,
@@ -69,7 +72,7 @@ async function trackMcp(entry, previous) {
   if (entry.transport === "http") {
     return { ...base, url: entry.url, env, ...httpAuth(entry) };
   }
-  const pkg = entry.package;
+  const pkg = entry.package!;
   const version = await latestVersion(pkg);
   const lockName = pkg.ecosystem === "npm" ? "package-lock.json" : "requirements.txt";
   const lockPath = `mcp/locks/${entry.id}/${lockName}`;
@@ -98,15 +101,17 @@ async function trackMcp(entry, previous) {
   };
 }
 
-export async function trackMcpServers({ check, previous, problems }) {
-  const entries = loadEntries("mcp");
-  const mcp = [];
-  for (const { path, entry } of entries) {
-    problems.push(...check("mcp", "mcpEntry")(entry, path));
+export async function trackMcpServers({ check, problems }: Tracking) {
+  const entries: { path: string; entry: McpEntry }[] = [];
+  const mcp: Awaited<ReturnType<typeof trackMcp>>[] = [];
+  for (const { path, entry: declared } of loadEntries("mcp")) {
+    problems.push(...check("mcp", "mcpEntry")(declared, path));
     if (problems.length) continue;
+    const entry = conforming("mcp/schema.json#mcpEntry", declared, path);
+    entries.push({ path, entry });
     problems.push(...mcpProblems(entry, path));
     if (problems.length) continue;
-    mcp.push(await trackMcp(entry, previous.mcp?.find((server) => server.id === entry.id)));
+    mcp.push(await trackMcp(entry));
   }
   return { mcp, entries };
 }
