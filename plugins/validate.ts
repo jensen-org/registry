@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, github, parseJson, readYaml, schemaCheck, shape, thrown } from "../lib.ts";
 import { releaseShape } from "../latest.ts";
-import { manifestOf, sourcesShape, type Published } from "./track.ts";
+import { manifestOf, sourcesShape } from "./track.ts";
+import type { PluginRelease as Published } from "../interfaces/integrity.ts";
 
 export const PLUGIN_INDEX = "plugins/index.json";
 

@@ -1,6 +1,7 @@
 import { isIndexable } from "../lua.ts";
 import { Untranslatable, translateParser } from "../patterns.ts";
-import { bySource, compact, packageForBin, readEntries, tally, type Binary } from "./common.ts";
+import { bySource, compact, packageForBin, readEntries, tally } from "./common.ts";
+import type { Binary } from "../../interfaces/sources.ts";
 
 export function readLinters(files: Map<string, Buffer>, packages: Binary[]) {
   const unextractable = tally();

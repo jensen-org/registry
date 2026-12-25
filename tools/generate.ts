@@ -3,17 +3,13 @@ import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, conforming, dump, dumpLines, entryFiles, factorShared, pMap, readYaml, sha256, shape } from "../lib.ts";
 import type { Client } from "../types/clients.ts";
 import type { Cause } from "../types/common.ts";
-import type { Upstreams } from "./pins.ts";
-import type { Resolve, Source } from "./harmonize.ts";
-import type { ConfigEntry } from "./codeloading.ts";
-import type { Source as QuerySource } from "../grammars/queries.ts";
 import { grammarLock } from "../grammars/lock.ts";
 import { applyExceptions, listServers, loadExceptions } from "./exceptions.ts";
 import { loadCodeLoading, markTables } from "./codeloading.ts";
 import { unverifiedInterpreterKeys } from "./interpreters.ts";
 import { grammarResolver, harmonizer, reachable, resolveAll } from "./harmonize.ts";
 import { readFormatters } from "./sources/conform.ts";
-import { bySource, byText, compact, packageForBin, type Binary } from "./sources/common.ts";
+import { bySource, byText, compact, packageForBin } from "./sources/common.ts";
 import { readDebuggers } from "./sources/dap.ts";
 import { downloadDigest, hashicorpDigests, masonRegistry, rawText, releaseDigests, repoFiles, sidecarDigest } from "./sources/fetch.ts";
 import { lspconfigServers } from "./sources/lspservers.ts";
@@ -32,10 +28,14 @@ import { linguistLockFiles, linguistLookup, linguistNames, linguistRuleLists, pr
 import { configNames, schemaEntries, schemaStoreLookup } from "./sources/schemastore.ts";
 import { readEmmetLanguages } from "./sources/emmet.ts";
 import { INDEX_PATH, readSettingsSchemas } from "./sources/settings.ts";
-import { buildPackages, masonShape, type BuiltPackage } from "./sources/mason.ts";
-import { withInstallClass, type Classified } from "./sources/installclass.ts";
+import { buildPackages, masonShape } from "./sources/mason.ts";
+import { withInstallClass } from "./sources/installclass.ts";
 import { buildNpmPackages } from "./sources/npmpins.ts";
 import { buildReleasePackages } from "./sources/releases.ts";
+import type { QuerySource } from "../interfaces/grammars.ts";
+import type { Binary, BuiltPackage, Classified, Resolve, TermSource as Source } from "../interfaces/sources.ts";
+import type { ConfigEntry, Upstreams } from "../interfaces/tools.ts";
+import type { GenerateOptions, Generated } from "../interfaces/tools.ts";
 
 export const DERIVED = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "toolchains", "schemas", "provenance"].map((name) => `tools/${name}.yaml`).concat("rules/lock-files.yaml", "rules/linguist-lists.yaml");
 
@@ -201,7 +201,7 @@ export function harmonized<Entry extends Named>(entries: Entry[], packages: { id
   return { kept, dropped, joined };
 }
 
-export async function generate(upstreams: Upstreams, { repin = false, pinned = false } = {}) {
+export async function generate(upstreams: Upstreams, { repin = false, pinned = false }: GenerateOptions = {}): Promise<Generated> {
   const { mason, sources } = upstreams;
   const registry = masonShape(await masonRegistry(mason), "mason registry");
   const built = await buildPackages(registry, {
@@ -527,5 +527,5 @@ export async function generate(upstreams: Upstreams, { repin = false, pinned = f
     gaps: { ...gaps, lspconfig_file_missing: rootGaps, grammar: grammarGaps, unmatchable_markers: markerGaps },
   };
   const catalog = { servers: merged.server, formatters: merged.formatter, linters: merged.linter, debuggers: merged.debugger, packages, filetypes };
-  return { files, generated, merged, summary, catalog };
+  return { files, summary, catalog };
 }

@@ -3,24 +3,10 @@
 import { bundleFromJSON, bundleToJSON } from "@sigstore/bundle";
 import { verify } from "sigstore";
 import { getBytes, github, sha256, shape, thrown } from "./lib.ts";
+import type { Attested, FoundRelease, IntegrityIo, PublishedDigest } from "./interfaces/integrity.ts";
 
-export type ReleaseAsset = { name: string; browser_download_url?: string; digest?: string | null };
-type FoundRelease = { assets: ReleaseAsset[] };
-type Signed = { dsseEnvelope: { payload: string } };
-type Attestation = { bundle: Signed };
-type Expected = { repo: string; tag: string; commit: string };
-type Signer = { identity?: { subjectAlternativeName?: string } };
 
-export type IntegrityIo = {
-  release: (repo: string, tag: string) => Promise<FoundRelease | null>;
-  attestations: (repo: string, digest: string) => Promise<Attestation[]>;
-  bytes: (url: string) => Promise<Buffer>;
-  tagCommit: (repo: string, tag: string) => Promise<string>;
-  verify: (bundle: Signed, expected: Expected) => Promise<Signer>;
-};
 
-export type Attested = { commit: string; signer: string };
-export type Published = { sha256: string; provenance: (typeof UPSTREAM_PROVENANCE)[number]; attested?: Attested };
 
 export const releaseShape = shape({
   properties: {
@@ -117,7 +103,7 @@ async function checksumFileDigest({ release, name, io }: { release: FoundRelease
   return null;
 }
 
-export async function publishedDigest({ repo, tag, name, bytes, io = defaultIo }: { repo: string; tag: string; name: string; bytes: Uint8Array; io?: IntegrityIo }): Promise<Published | null> {
+export async function publishedDigest({ repo, tag, name, bytes, io = defaultIo }: { repo: string; tag: string; name: string; bytes: Uint8Array; io?: IntegrityIo }): Promise<PublishedDigest | null> {
   const release = await io.release(repo, tag);
   if (!release) throw new Error(`${repo} has no release ${tag}, so ${name} has no source of digests`);
   const digest = sha256(bytes);

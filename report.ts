@@ -1,34 +1,11 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, compactJson, readYaml, shape } from "./lib.ts";
+import { ROOT, compactJson, conforming, readYaml, shape } from "./lib.ts";
+import type { CoveredGrammar, Coverage, CoverageInputs, CoveredTool, CoveredType } from "./interfaces/report.ts";
 
-type CoveredType = { id: string; grammar?: string; related?: string[]; servers?: string[] };
-type CoveredGrammar = { id: string; queries?: { name: string; generated?: boolean }[] };
-type CoveredTool = { id?: string; filetypes?: string[] };
-type Inputs = { filetypes: CoveredType[]; grammars: CoveredGrammar[]; formatters: CoveredTool[]; linters: CoveredTool[] };
-export type Coverage = ReturnType<typeof coverage>;
 type Floor = ReturnType<typeof floorOf>;
 
 const strings = { elements: { type: "string" } } as const;
-const grammarsShape = shape({
-  properties: {
-    grammars: {
-      elements: {
-        properties: { id: { type: "string" } },
-        optionalProperties: { queries: { elements: { properties: { name: { type: "string" } }, optionalProperties: { generated: { type: "boolean" } }, additionalProperties: true } } },
-        additionalProperties: true,
-      },
-    },
-  },
-  additionalProperties: true,
-});
-const filetypesShape = shape({
-  properties: { filetypes: { elements: { properties: { id: { type: "string" } }, optionalProperties: { grammar: { type: "string" }, related: strings, servers: strings }, additionalProperties: true } } },
-  additionalProperties: true,
-});
-const toolShape = { elements: { optionalProperties: { id: { type: "string" }, filetypes: strings }, additionalProperties: true } } as const;
-const formattersShape = shape({ properties: { formatters: toolShape }, additionalProperties: true });
-const lintersShape = shape({ properties: { linters: toolShape }, additionalProperties: true });
 const counts = { values: { type: "uint32" } } as const;
 const floorShape = shape({
   optionalProperties: {
@@ -45,7 +22,7 @@ const floorShape = shape({
 
 const QUERY_KINDS = ["tags", "locals", "injections", "imports", "metrics"];
 
-export function coverage({ filetypes, grammars, formatters, linters }: Inputs) {
+export function coverage({ filetypes, grammars, formatters, linters }: CoverageInputs): Coverage {
   const grammarIds = new Set(grammars.map((grammar) => grammar.id));
   const covered = (type: CoveredType, lists: CoveredTool[][]) => lists.some((list) => list.some((entry) => (entry.filetypes ?? []).includes(type.id)));
   const grammarOf = (type: CoveredType) => [type.id, type.grammar, ...(type.related ?? [])].some((name) => name && grammarIds.has(name));
@@ -71,12 +48,13 @@ export function coverage({ filetypes, grammars, formatters, linters }: Inputs) {
 }
 
 export function loadCoverage() {
-  const grammarsOf = (path: string) => grammarsShape(readYaml(path), path).grammars;
+  const pins = conforming("grammars/schema.json#pinsFile", readYaml("grammars/pins.yaml"), "grammars/pins.yaml");
+  const installable = conforming("grammars/schema.json#installableFile", readYaml("grammars/grammars.yaml"), "grammars/grammars.yaml");
   return coverage({
-    filetypes: filetypesShape(readYaml("tools/filetypes.yaml"), "tools/filetypes.yaml").filetypes,
-    grammars: [...new Map([...grammarsOf("grammars/pins.yaml"), ...grammarsOf("grammars/grammars.yaml")].map((grammar) => [grammar.id, grammar])).values()],
-    formatters: formattersShape(readYaml("tools/formatters.yaml"), "tools/formatters.yaml").formatters,
-    linters: lintersShape(readYaml("tools/linters.yaml"), "tools/linters.yaml").linters,
+    filetypes: conforming("tools/schema/filetypes.json", readYaml("tools/filetypes.yaml"), "tools/filetypes.yaml").filetypes,
+    grammars: [...new Map([...pins.grammars, ...installable.grammars].map((grammar): [string, CoveredGrammar] => [grammar.id, grammar])).values()],
+    formatters: conforming("tools/schema/formatters.json", readYaml("tools/formatters.yaml"), "tools/formatters.yaml").formatters,
+    linters: conforming("tools/schema/linters.json", readYaml("tools/linters.yaml"), "tools/linters.yaml").linters,
   });
 }
 

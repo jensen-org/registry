@@ -5,21 +5,19 @@ import type { Attested, Computed } from "../types/grammars.ts";
 import { readHelixSource } from "../tools/sources/helix.ts";
 import { rawText } from "../tools/sources/fetch.ts";
 import { repoAddress, repoKey } from "./hosts.ts";
+import type { CatalogSource, HelixGrammar, Pin, Repositories, Sources, TreeSitterConfig } from "../interfaces/grammars.ts";
+import type { Parse } from "../interfaces/validation.ts";
 
 export const SOURCES_FILE = "grammars/sources.yaml";
 const PARSERS_FILE = "lua/nvim-treesitter/parsers.lua";
 const PACK_FILE = "sources/language_definitions.json";
 
-export type CatalogSource = { url: string; revision: string; location?: string | undefined; generate?: boolean | undefined };
-export type Catalog = Map<string, CatalogSource & { origins: string[] }>;
-export type HelixGrammar = { name: string; git: string; rev: string; subpath?: string | undefined };
 type PackGrammar = CatalogSource & { id: string };
-export type Pin = { repo: string; sha: string };
 
 const text = { type: "string" } as const;
 const pin = { properties: { repo: text, sha: text }, additionalProperties: true } as const;
 
-export const sourcesShape = shape({
+export const sourcesShape: Parse<Sources> = shape({
   optionalProperties: { schema_version: { type: "uint32" } },
   properties: {
     upstream: pin,
@@ -46,9 +44,6 @@ export const sourcesShape = shape({
   },
   additionalProperties: true,
 });
-export type UpstreamWasm = { tag: string; url: string; sha256: string; provenance: "github-digest" | "github-attestation" | "upstream-checksum" | "jensen-computed"; abi?: number; attested?: Attested; computed?: Computed };
-export type SourceGrammar = { id: string; version: string; repo?: string; revision?: string; location?: string; inherit_queries?: string[]; upstream_wasm: UpstreamWasm };
-export type Sources = { schema_version?: number; upstream: Pin; language_pack: Pin; grammars: SourceGrammar[] };
 
 const packShape = shape({
   values: { optionalProperties: { local: text, repo: text, rev: text, directory: text, generate: { type: "boolean" } }, additionalProperties: true },
@@ -58,12 +53,10 @@ const lineageShape = shape({
   optionalProperties: { fork: { type: "boolean" }, parent: { properties: { full_name: text }, additionalProperties: true } },
   additionalProperties: true,
 });
-export const treeSitterShape = shape({
+export const treeSitterShape: Parse<TreeSitterConfig> = shape({
   optionalProperties: { grammars: { elements: { properties: { name: text }, optionalProperties: { path: text, highlights: {}, "file-types": { elements: text, nullable: true } }, additionalProperties: true } } },
   additionalProperties: true,
 });
-export type TreeSitterConfig = ReturnType<typeof treeSitterShape>;
-export type Repositories = { lineage: (repo: string) => Promise<string[]> };
 
 export function parseParsers(lua: string) {
   const parsers = new Map<string, CatalogSource>();

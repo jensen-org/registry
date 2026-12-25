@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { before, test } from "node:test";
 import { Language, Parser, Query } from "web-tree-sitter";
 import { parseJson } from "../lib.ts";
-import { GENERATED_MARK, generateImports, generateMetrics, generateQueries, generateTags, isGenerated, nodeTypesShape, type NodeType } from "./generate.ts";
+import { GENERATED_MARK, generateImports, generateMetrics, generateQueries, generateTags, isGenerated, nodeTypesShape } from "./generate.ts";
+import type { NodeType } from "../interfaces/grammars.ts";
 
 const nodeTypes: NodeType[] = [
   { type: "function_definition", named: true, fields: { name: { types: [] }, body: { types: [] } } },

@@ -2,11 +2,13 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { defaultIo as integrityIo, publishedDigest, type IntegrityIo } from "../integrity.ts";
+import { defaultIo as integrityIo, publishedDigest } from "../integrity.ts";
 import { ROOT, SCHEMA_VERSION, conforming, describeError, dumpLines, parseJson, pMap, readYaml, schemaHeader, sha256, shape, writeText } from "../lib.ts";
 import type { Installable, Query, Record as BuiltRecord, UnbuildableFile } from "../types/grammars.ts";
 import { releaseDigests } from "../tools/sources/fetch.ts";
-import { WASM_DIR, buildGrammar, cliVersion, wasmName, type Buildable } from "./build.ts";
+import { WASM_DIR, buildGrammar, cliVersion, wasmName } from "./build.ts";
+import type { IntegrityIo } from "../interfaces/integrity.ts";
+import type { Buildable } from "../interfaces/grammars.ts";
 
 export const BUILT_FILE = "grammars/built.yaml";
 export const REGISTRY_REPO = "jensen-org/registry";

@@ -1,5 +1,6 @@
-import { isIndexable, type LuaValue } from "../lua.ts";
+import { isIndexable } from "../lua.ts";
 import { byText, readEntries } from "./common.ts";
+import type { LuaValue } from "../../interfaces/sources.ts";
 
 const BUILTINS = "lua/null-ls/builtins";
 

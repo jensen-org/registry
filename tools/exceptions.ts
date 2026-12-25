@@ -1,31 +1,12 @@
-import { fetchWithRetry, isRecord, pMap, readYaml, record, schemaCheck, shape } from "../lib.ts";
+import { conforming, fetchWithRetry, isRecord, pMap, readYaml, record, schemaCheck, shape } from "../lib.ts";
+import type { Exceptions } from "../interfaces/tools.ts";
+import type { Entry as Exception } from "../types/exceptions.ts";
 
 const text = { type: "string" } as const;
 const open = { additionalProperties: true } as const;
-const exceptionsShape = shape({
-  properties: {
-    entries: {
-      elements: {
-        properties: { id: text, target: { properties: { kind: text, id: text } } },
-        optionalProperties: {
-          set: { values: {} },
-          exclude: {},
-          remove_when: { optionalProperties: { generated_has: text }, ...open },
-          evidence: { elements: { properties: { url: text, quote: text }, ...open } },
-          upstream_to_ask: text,
-        },
-        ...open,
-      },
-    },
-  },
-  optionalProperties: { max_entries: { type: "uint32" } },
-  ...open,
-});
 const needsShape = shape({ elements: { properties: { runtime: text, phase: text }, ...open } });
 const stringsShape = shape({ elements: text });
 
-export type Exceptions = ReturnType<typeof exceptionsShape>;
-type Exception = Exceptions["entries"][number];
 type Row = { id: string };
 type Tables = Record<string, Row[]>;
 type Hit = { table: string; entry: Row };
@@ -58,7 +39,7 @@ const PACKAGE_KINDS = ["formatter", "linter"];
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const source = (id: string) => `exception:${id}`;
 
-export const loadExceptions = () => exceptionsShape(readYaml(EXCEPTIONS_FILE), EXCEPTIONS_FILE);
+export const loadExceptions = () => conforming("tools/schema/exceptions.json", readYaml(EXCEPTIONS_FILE), EXCEPTIONS_FILE);
 
 function hitsOf({ kind, id }: Exception["target"], tables: Tables): Hit[] {
   if (kind === "package") return PACKAGE_KINDS.flatMap((table) => tables[table]!.filter((entry) => Reflect.get(entry, "package") === id).map((entry) => ({ table, entry })));
@@ -154,13 +135,13 @@ type Outputs = { tables: Tables; provenance: Provenance };
 export function exceptionProblems(declared: unknown, outputs: Outputs) {
   const problems = schemaCheck("tools/schema/exceptions.json")(declared, EXCEPTIONS_FILE);
   if (problems.length) return problems;
-  const file = exceptionsShape(declared, EXCEPTIONS_FILE);
+  const file = conforming("tools/schema/exceptions.json", declared, EXCEPTIONS_FILE);
   const seen = new Set<string>();
   for (const entry of file.entries) {
     const label = `${EXCEPTIONS_FILE}: ${entry.id}`;
     if (seen.has(entry.id)) problems.push(`${label} is declared twice`);
     seen.add(entry.id);
-    const awaited = entry.remove_when?.generated_has;
+    const awaited = "generated_has" in entry.remove_when ? entry.remove_when.generated_has : undefined;
     if (entry.set && !(awaited && Object.hasOwn(entry.set, awaited))) problems.push(`${label} names ${awaited} in remove_when, which its set does not hold`);
     const stated = entry.target.kind === "toolchain" || (entry.target.kind === "language" && entry.set?.configuration);
     if (stated && !entry.evidence?.length) problems.push(`${label} states a fact and quotes no evidence, add the sentence of the source that says it`);

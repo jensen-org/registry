@@ -1,25 +1,16 @@
 //! Adopts the wasm a grammar's upstream releases, classifies where its digest comes from and checks it again online.
 
 import { Language, Parser } from "web-tree-sitter";
-import { PROVENANCE, defaultIo as integrityIo, publishedDigest, tagCommit, type Attested, type Published } from "../integrity.ts";
+import { PROVENANCE, defaultIo as integrityIo, publishedDigest, tagCommit } from "../integrity.ts";
 import { getBytes, github, parseJson, sha256, thrown } from "../lib.ts";
 import type { Computed } from "../types/grammars.ts";
 import { releaseShape, settled } from "../latest.ts";
-import { assetFor, treeSitterShape, type TreeSitterConfig, type UpstreamWasm } from "./discover.ts";
+import { assetFor, treeSitterShape } from "./discover.ts";
+import type { Attested, PublishedDigest as Published } from "../interfaces/integrity.ts";
+import type { FoundWasm, GrammarRelease, TreeSitterConfig, UpstreamIo, UpstreamWasm } from "../interfaces/grammars.ts";
 
 export { PROVENANCE };
 
-export type GrammarRelease = { tag: string; prerelease: boolean; publishedAt: string; assets: { name: string; url: string; digest?: string | null }[] };
-type Found = { repo: string; tag: string; name: string; bytes: Buffer };
-export type UpstreamIo = {
-  releases: (repo: string) => Promise<GrammarRelease[]>;
-  bytes: (url: string) => Promise<Buffer>;
-  treeSitterConfig: (repo: string, tag: string) => Promise<TreeSitterConfig | null>;
-  load: (bytes: Uint8Array) => Promise<number>;
-  published: (found: Found) => Promise<{ provenance: Published["provenance"]; attested?: Attested | undefined } | null>;
-  tagCommit: (repo: string, tag: string) => Promise<string>;
-  today: () => string;
-};
 type Wasm = UpstreamWasm;
 type Klass = { provenance: UpstreamWasm["provenance"]; attested?: Attested; computed?: Computed };
 
@@ -60,7 +51,7 @@ export const defaultIo: UpstreamIo = {
   today: () => new Date().toISOString().slice(0, 10),
 };
 
-export async function classify({ repo, tag, name, bytes, previous, io = defaultIo }: Found & { previous?: Partial<Wasm>; io?: UpstreamIo }): Promise<Klass> {
+export async function classify({ repo, tag, name, bytes, previous, io = defaultIo }: FoundWasm & { previous?: Partial<Wasm>; io?: UpstreamIo }): Promise<Klass> {
   const found = await io.published({ repo, tag, name, bytes });
   if (found) return { provenance: found.provenance, ...(found.attested ? { attested: found.attested } : {}) };
   const kept = previous?.provenance === "jensen-computed" && previous.sha256 === sha256(bytes) ? previous.computed : null;

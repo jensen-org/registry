@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { shape } from "../lib.ts";
 import { listServers, applyExceptions, exceptionProblems } from "./exceptions.ts";
+import type { Entry } from "../types/exceptions.ts";
 
 const phases = shape({ elements: { properties: { phase: { type: "string" } }, additionalProperties: true } });
-const entry = (over: object = {}) => ({ id: "x-config", target: { kind: "linter", id: "x" }, set: { config: ["x.toml"] }, fact: "f", reason: "r", consumer: "a/b.rs", upstream_to_ask: "https://example.test", remove_when: { generated_has: "config" }, ...over });
-const file = (...entries: ReturnType<typeof entry>[]) => ({ entries });
+const entry = (over: object = {}): Entry => ({ id: "x-config", target: { kind: "linter", id: "x" }, set: { config: ["x.toml"] }, fact: "f", reason: "r", consumer: "a/b.rs", upstream_to_ask: "https://example.test", remove_when: { generated_has: "config" }, ...over });
+const file = (...entries: Entry[]) => ({ entries });
 type Row = { id: string } & Record<string, unknown>;
 const tables = (): Record<"linter" | "formatter" | "server" | "debugger" | "interpreter", Row[]> => ({ linter: [{ id: "x", package: "px" }, { id: "y", package: "px", runnable: false }], formatter: [{ id: "z", package: "px" }], server: [], debugger: [], interpreter: [] });
 

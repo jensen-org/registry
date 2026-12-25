@@ -1,6 +1,8 @@
 //! Shapes of the pinned upstreams in tools/upstreams.yaml.
 
 import { readYaml, shape } from "../lib.ts";
+import type { Parse } from "../interfaces/validation.ts";
+import type { Upstreams } from "../interfaces/tools.ts";
 
 const text = { type: "string" } as const;
 const open = { additionalProperties: true } as const;
@@ -25,7 +27,7 @@ export const npmPinSchema = {
 
 const source = { properties: { repo: text, sha: text }, ...open } as const;
 
-const upstreamsShape = shape({
+const upstreamsShape: Parse<Upstreams> = shape({
   properties: {
     schema_version: { type: "uint32" },
     mason: { properties: { repo: text, tag: text, sha256: text }, ...open },
@@ -47,10 +49,5 @@ export const declaredUpstreamsShape = shape({
   ...open,
 });
 
-export type Upstreams = ReturnType<typeof upstreamsShape>;
-export type ReleasePin = Upstreams["releases"][string];
-export type NpmPin = Upstreams["npm"][string];
-export type LooseReleasePin = NonNullable<ReturnType<typeof declaredUpstreamsShape>["releases"]>[string];
-export type LooseNpmPin = NonNullable<ReturnType<typeof declaredUpstreamsShape>["npm"]>[string];
 
 export const readUpstreams = () => upstreamsShape(readYaml("tools/upstreams.yaml"), "tools/upstreams.yaml");

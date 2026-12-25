@@ -1,9 +1,9 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, dump } from "../lib.ts";
-import type { AzureSnapshot, Row } from "./shapes.ts";
 import { ADMIT_ANY, COMPACT, CONTAINERS, MEMBERS, ROLE_BY_CATEGORY, SERVICE_OVERRIDES, VM_TYPES, WORDS } from "./azure-rules.ts";
 import { readSnapshot } from "./snapshot-azure.ts";
+import type { AzureSnapshot, Row } from "../interfaces/architecture.ts";
 
 export const AZURE_FILE = "architecture/azurerm.yaml";
 

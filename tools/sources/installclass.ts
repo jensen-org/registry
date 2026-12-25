@@ -2,6 +2,7 @@
 
 import { unzipSync } from "fflate";
 import { getBytes, getJson, pMap, shape } from "../../lib.ts";
+import type { Classified, PlatformPackage } from "../../interfaces/sources.ts";
 
 export const CLASS_C = new Set(["golang", "cargo", "opam"]);
 export const CLASS_B = new Set(["composer", "luarocks"]);
@@ -47,8 +48,6 @@ const catalogShape = shape({ optionalProperties: { packageHashAlgorithm: text, p
 const gemShape = shape({ optionalProperties: { ruby_version: { type: "string", nullable: true } }, ...open });
 type Manifest = ReturnType<typeof manifestShape>;
 type Release = ReturnType<typeof releaseShape>;
-type PlatformPackage = { name: string; version: string; os: string[]; cpu: string[]; libc?: string[]; integrity: string; url: string };
-export type Classified = { class: "A" | "B" | "C"; qualifiers?: Partial<Record<string, string>>; platform_packages?: PlatformPackage[] };
 type Installable = { id: string; source: string; coordinate: string; version: string; qualifiers?: Partial<Record<string, string>> | undefined };
 
 const listOf = (value: unknown) => stringsShape(typeof value === "string" ? [value] : value ?? [], "a platform list");

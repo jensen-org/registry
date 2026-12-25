@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { sha256 } from "../lib.ts";
-import { newestWasm, reclassify, upstreamBytes, upstreamProblems, versionOf, type GrammarRelease, type UpstreamIo } from "./upstream.ts";
+import { newestWasm, reclassify, upstreamBytes, upstreamProblems, versionOf } from "./upstream.ts";
+import type { GrammarRelease, UpstreamIo } from "../interfaces/grammars.ts";
 
 const bytes = Buffer.from("wasm");
 const asset = (name: string) => ({ name, url: `https://github.com/x/y/releases/download/v1.0.0/${name}` });

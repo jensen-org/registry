@@ -1,5 +1,6 @@
-import { isIndexable, type LuaValue } from "../lua.ts";
-import { bySource, compact, packageForBin, readEntries, tally, type Binary } from "./common.ts";
+import { isIndexable } from "../lua.ts";
+import { bySource, compact, packageForBin, readEntries, tally } from "./common.ts";
+import type { Binary, LuaValue } from "../../interfaces/sources.ts";
 
 const PLACEHOLDERS: Record<string, string> = { $FILENAME: "{file}", $DIRNAME: "{dir}", $RELATIVE_FILEPATH: "{relative_file}", $FILEEXT: "{ext}" };
 

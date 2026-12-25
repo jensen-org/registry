@@ -3,7 +3,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Document, isScalar, visit } from "yaml";
 import { parseJson } from "../lib.ts";
-import { googleInputShape, type GoogleInput, type Row } from "./shapes.ts";
+import { googleInputShape } from "./shapes.ts";
+import type { GoogleInput, Row } from "../interfaces/architecture.ts";
 import {
   ACRONYMS, COMPACT_PATTERNS, COMPACT_TYPES, CONTAINERS, COMPUTE_ROLE_RULES, CURATED, FACT_LIMIT, IAM_SUFFIX, PRODUCTS,
   ROLE_BY_FIRST_TOKEN, ROLE_RULES, SERVICE_OVERRIDES,

@@ -1,5 +1,6 @@
-import { isIndexable, readModule, type LuaTable, type LuaValue } from "../lua.ts";
+import { isIndexable, readModule } from "../lua.ts";
 import { asList, byText, compact } from "./common.ts";
+import type { LuaTable, LuaValue } from "../../interfaces/sources.ts";
 
 const read = (files: Map<string, Buffer>, path: string) => {
   const file = files.get(path);

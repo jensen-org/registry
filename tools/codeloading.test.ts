@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { codeLoadingProblems, interpreterTrustProblems, loadCodeLoading, markConfig, markTables, runsBuildTool, type ConfigEntry } from "./codeloading.ts";
+import { codeLoadingProblems, interpreterTrustProblems, loadCodeLoading, markConfig, markTables, runsBuildTool } from "./codeloading.ts";
+import type { ConfigEntry } from "../interfaces/tools.ts";
 
 const rules = loadCodeLoading();
 const context = { rules, programming: new Set(["js", "php"]) };

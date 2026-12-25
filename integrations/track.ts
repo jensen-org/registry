@@ -1,10 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { RAW_BASE, ROOT, conforming, loadEntries, record, sha256, thrown, type Tracking } from "../lib.ts";
+import { RAW_BASE, ROOT, conforming, loadEntries, record, sha256, thrown } from "../lib.ts";
 import type { IntegrationEntry } from "../types/integrations.ts";
 import type { McpEntry } from "../types/mcp.ts";
 import { integrationProblems, serving, servesProblems, skillProblems } from "./checks.ts";
 import { canonicalSvg, fromCanonical, simpleIcons } from "./icons.ts";
+import type { Tracking } from "../interfaces/validation.ts";
 
 const ICONS = "integrations/icons";
 

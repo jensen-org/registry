@@ -4,17 +4,18 @@ import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { PINS_FILE, trackPins } from "./pins.ts";
 import { BUILT_FILE, builtEntry, loadLedger, recordFor } from "./built.ts";
-import { SOURCES_FILE, loadCatalog, type SourceGrammar, type Sources } from "./discover.ts";
+import { SOURCES_FILE, loadCatalog } from "./discover.ts";
 import { readSources } from "./lock.ts";
 import { latestParsersPin, refreshSources, requireCatalog } from "./refresh.ts";
-import { QUERIES_DIR, collectQueries, composeQueries, hostedFile, queryPath, writeQuery, type Source, type Versioned } from "./queries.ts";
+import { QUERIES_DIR, collectQueries, composeQueries, hostedFile, queryPath, writeQuery } from "./queries.ts";
 import { bundleUrl, hostedQueries, queriesZip, sourceOf } from "./render.ts";
 import { compilerFor, languageOf } from "./compiles.ts";
-import { derivedText, readConfig, type Config } from "./config.ts";
+import { derivedText, readConfig } from "./config.ts";
 import { scopesOf, vendorEntries, withUnavailable } from "./vendor.ts";
 import { repoFiles } from "../tools/sources/fetch.ts";
 import { ROOT, SCHEMA_VERSION, dump, dumpLines, pMap, readYaml, schemaHeader, sha256, shape, writeText } from "../lib.ts";
 import type { Installable, Query, UnavailableQuery } from "../types/grammars.ts";
+import type { Config, QuerySource as Source, SourceGrammar, Sources, Versioned } from "../interfaces/grammars.ts";
 
 export const GRAMMARS_FILE = "grammars/grammars.yaml";
 

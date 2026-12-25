@@ -5,11 +5,12 @@ import { catalogShape } from "./architecture/shapes.ts";
 import { architectureCheck, architectureFiles } from "./architecture/validate.ts";
 import { rulesOf } from "./rules/validate.ts";
 import { ROOT, SCHEMA_VERSION, entryFiles, expandShared, isRecord, parseJson, readYaml, record, sha256, shape } from "./lib.ts";
+import type { Resource } from "./interfaces/report.ts";
+import type { Bundle } from "./interfaces/report.ts";
 
 export const DIST_DIR = "dist";
 export const INDEX_FILE = "index.yaml";
 export const RESOURCES = ["agents", "clients", "grammars", "integrations", "mcp", "plugins", "runtimes", "skills", "toolchains", "tools"] as const;
-type Resource = (typeof RESOURCES)[number];
 const TOOL_KINDS = ["packages", "servers", "formatters", "linters", "debuggers", "filetypes", "testrunners", "entrypoints", "schemas", "exceptions"];
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
 
@@ -47,7 +48,7 @@ const SOURCES = {
 type Data = { [Name in Resource]: ReturnType<(typeof SOURCES)[Name]> };
 const READERS: { [Name in Resource]: () => Data[Name] } = SOURCES;
 
-export function bundleOf<Name extends Resource>(resource: Name) {
+export function bundleOf<Name extends Resource>(resource: Name): Bundle<Name, Data[Name]> {
   return { schema_version: SCHEMA_VERSION, resource, data: READERS[resource]() };
 }
 

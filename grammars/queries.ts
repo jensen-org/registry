@@ -6,19 +6,18 @@ import { gunzipSync } from "fflate";
 import pRetry from "p-retry";
 import { FETCH_ATTEMPTS, ROOT, describeError, getBytes, parseJson, sha256, shape, thrown } from "../lib.ts";
 import type { Query, QueryInput, UnavailableQuery } from "../types/grammars.ts";
-import { untar, type Files } from "../tools/sources/fetch.ts";
-import { GENERATED_NAMES, generateImports, generateQueries, hasImportLeaf, isGenerated, nodeTypesShape, type NodeType } from "./generate.ts";
+import { untar } from "../tools/sources/fetch.ts";
+import { GENERATED_NAMES, generateImports, generateQueries, hasImportLeaf, isGenerated, nodeTypesShape } from "./generate.ts";
 import { get } from "node:https";
 import { setTimeout as sleep } from "node:timers/promises";
 import { archiveUrl } from "./hosts.ts";
+import type { NodeType, QueriesIo, QuerySource, Versioned } from "../interfaces/grammars.ts";
+import type { Files } from "../interfaces/sources.ts";
 
 export const QUERIES_DIR = "dist/queries";
 export const QUERY_NAMES: Query["name"][] = ["highlights", "tags", "locals", "injections", "metrics", "imports", "folds", "indents", "config"];
 const UPSTREAM_QUERIES: Query["name"][] = ["tags", "locals", "injections", "imports"];
 
-export type QueriesIo = { raw: (repo: string, revision: string, path: string) => Promise<Buffer | null> };
-export type Versioned = { id: string; version: string };
-export type Source = { repo: string; revision: string; location?: string | undefined };
 
 const grammarJsonShape = shape({ additionalProperties: true, properties: {} });
 
@@ -87,7 +86,7 @@ export const defaultIo: QueriesIo = {
 
 const withLocation = (location: string | undefined, file: string) => [location, file].filter(Boolean).join("/");
 
-async function upstreamQueries(grammar: Versioned, source: Source, io: QueriesIo) {
+async function upstreamQueries(grammar: Versioned, source: QuerySource, io: QueriesIo) {
   const found: Query[] = [];
   for (const name of UPSTREAM_QUERIES) {
     for (const path of [source.location && `${source.location}/queries/${name}.scm`, `queries/${name}.scm`].filter((path): path is string => Boolean(path))) {
@@ -103,17 +102,17 @@ async function upstreamQueries(grammar: Versioned, source: Source, io: QueriesIo
   return found;
 }
 
-export async function nodeTypesOf(source: Source, io = defaultIo): Promise<NodeType[] | null> {
+export async function nodeTypesOf(source: QuerySource, io = defaultIo): Promise<NodeType[] | null> {
   const bytes = await io.raw(source.repo, source.revision, withLocation(source.location, "src/node-types.json"));
   return bytes ? nodeTypesShape(parseJson(bytes.toString("utf8")), `${source.repo} node-types.json`) : null;
 }
 
-export async function grammarJsonOf(source: Source, io = defaultIo) {
+export async function grammarJsonOf(source: QuerySource, io = defaultIo) {
   const bytes = await io.raw(source.repo, source.revision, withLocation(source.location, "src/grammar.json"));
   return bytes ? grammarJsonShape(parseJson(bytes.toString("utf8")), `${source.repo} grammar.json`) : null;
 }
 
-async function generatedQueries(grammar: Versioned, source: Source, upstream: Query[], io: QueriesIo, gaps: string[]) {
+async function generatedQueries(grammar: Versioned, source: QuerySource, upstream: Query[], io: QueriesIo, gaps: string[]) {
   const unavailable: UnavailableQuery[] = [];
   const missing: Query["name"][] = GENERATED_NAMES.filter((name) => !upstream.some((query) => query.name === name));
   const nodeTypes = missing.length ? await nodeTypesOf(source, io) : null;
@@ -127,7 +126,7 @@ async function generatedQueries(grammar: Versioned, source: Source, upstream: Qu
   return { queries: queryEntries(grammar).filter((query) => missing.includes(query.name)), unavailable };
 }
 
-export async function collectQueries({ grammar, source, io = defaultIo, gaps = [] }: { grammar: Versioned; source: Source; io?: QueriesIo; gaps?: string[] }) {
+export async function collectQueries({ grammar, source, io = defaultIo, gaps = [] }: { grammar: Versioned; source: QuerySource; io?: QueriesIo; gaps?: string[] }) {
   const upstream = await upstreamQueries(grammar, source, io);
   const generated = await generatedQueries(grammar, source, upstream, io, gaps);
   return { queries: [...upstream, ...generated.queries], unavailable: generated.unavailable };

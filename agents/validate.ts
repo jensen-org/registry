@@ -1,5 +1,6 @@
-import { loadEntries, record, shape, type Validation } from "../lib.ts";
+import { loadEntries, record, shape } from "../lib.ts";
 import { trackAgents } from "./track.ts";
+import type { Validation } from "../interfaces/validation.ts";
 
 const itemsShape = shape({ elements: { properties: {}, additionalProperties: true } });
 

@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { rmSync } from "node:fs";
 import test, { after } from "node:test";
 import { ROOT, sha256 } from "../lib.ts";
-import type { CatalogSource } from "./discover.ts";
 import { pinEntries, pinsFileProblems } from "./pins.ts";
 import { QUERIES_DIR } from "./queries.ts";
+import type { CatalogSource } from "../interfaces/grammars.ts";
 
 const SHA = "a".repeat(40);
 after(() => ["zzz", "lab", "tag"].forEach((id) => rmSync(`${ROOT}/${QUERIES_DIR}/${id}`, { recursive: true, force: true })));

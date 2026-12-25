@@ -5,7 +5,8 @@ import { parseJson, sha256 } from "../lib.ts";
 import type { Query, UnavailableQuery } from "../types/grammars.ts";
 import { treeSitterShape } from "./discover.ts";
 import { flattenedQuery } from "../tools/sources/editorqueries.ts";
-import { defaultIo, hostedFile, queryPath, writeQuery, type QueriesIo, type Source, type Versioned } from "./queries.ts";
+import { defaultIo, hostedFile, queryPath, writeQuery } from "./queries.ts";
+import type { QueriesIo, QuerySource as Source, Versioned } from "../interfaces/grammars.ts";
 
 const OWN = "grammar";
 type VendorName = "highlights" | "indents" | "folds";

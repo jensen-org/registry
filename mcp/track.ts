@@ -3,10 +3,11 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import semver from "semver";
-import { RAW_BASE, ROOT, conforming, loadEntries, purl, sha256, type Tracking } from "../lib.ts";
+import { RAW_BASE, ROOT, conforming, loadEntries, purl, sha256 } from "../lib.ts";
 import type { McpEntry } from "../types/mcp.ts";
 import { MIN_RELEASE_AGE_DAYS, cutoff, npmLatest, pypiLatest, pypiPythonRequirement, requireNpmCooldown } from "../latest.ts";
 import { mcpProblems } from "./checks.ts";
+import type { Tracking } from "../interfaces/validation.ts";
 
 type Package = NonNullable<McpEntry["package"]>;
 

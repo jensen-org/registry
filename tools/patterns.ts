@@ -1,4 +1,5 @@
-import type { LuaTable } from "./lua.ts";
+
+import type { LuaTable } from "../interfaces/sources.ts";
 
 export class Untranslatable extends Error {}
 

@@ -1,6 +1,8 @@
 //! Shapes of the generated architecture files and of the pinned provider snapshots they come from.
 
 import { shape } from "../lib.ts";
+import type { Parse } from "../interfaces/validation.ts";
+import type { AwsSnapshot, AzureSnapshot, GoogleInput, ProviderSchema } from "../interfaces/architecture.ts";
 
 const text = { type: "string" } as const;
 const strings = { elements: text } as const;
@@ -21,34 +23,21 @@ export const catalogShape = shape({
   ...open,
 });
 
-export type Row = {
-  type: string;
-  service: string;
-  purpose: string;
-  role: string;
-  group_level?: number | undefined;
-  group_parent?: string[];
-  parent_ref?: string[];
-  show?: string[];
-  compact?: boolean;
-};
 
-export const awsSnapshotShape = shape({
+export const awsSnapshotShape: Parse<AwsSnapshot> = shape({
   properties: {
     provider_version: text,
     types: { elements: { properties: { t: text, c: text, d: text, a: strings }, ...open } },
   },
   ...open,
 });
-export type AwsSnapshot = ReturnType<typeof awsSnapshotShape>;
 
-export const azureSnapshotShape = shape({
+export const azureSnapshotShape: Parse<AzureSnapshot> = shape({
   properties: { types: { values: { properties: { c: text, d: text, r: strings, s: strings }, ...open } } },
   ...open,
 });
-export type AzureSnapshot = ReturnType<typeof azureSnapshotShape>;
 
-export const googleInputShape = shape({
+export const googleInputShape: Parse<GoogleInput> = shape({
   properties: {
     provider_version: text,
     types: {
@@ -61,9 +50,8 @@ export const googleInputShape = shape({
   },
   ...open,
 });
-export type GoogleInput = ReturnType<typeof googleInputShape>;
 
-export const providerSchemaShape = shape({
+export const providerSchemaShape: Parse<ProviderSchema> = shape({
   definitions: {
     block: {
       optionalProperties: {
@@ -89,6 +77,3 @@ export const providerSchemaShape = shape({
   },
   ...open,
 });
-export type ProviderSchema = ReturnType<typeof providerSchemaShape>;
-export type Block = ProviderSchema["provider_schemas"][string]["resource_schemas"][string]["block"];
-export type Attribute = NonNullable<Block["attributes"]>[string];

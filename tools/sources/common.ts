@@ -1,5 +1,6 @@
 import { thrown } from "../../lib.ts";
-import { ForbiddenKey, dropShiftedArrays, isIndexable, readModule, type LuaTable } from "../lua.ts";
+import { ForbiddenKey, dropShiftedArrays, isIndexable, readModule } from "../lua.ts";
+import type { Binary, LuaTable } from "../../interfaces/sources.ts";
 
 export const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -46,7 +47,6 @@ export function readEntries<Entry>(files: Map<string, Buffer>, directory: string
   return { entries, unreadable, unevaluated };
 }
 
-export type Binary = { id: string; bin?: object; categories?: string[] };
 
 export function bySource<Package extends Binary>(packages: Package[]) {
   const map = new Map<string, Package[]>();

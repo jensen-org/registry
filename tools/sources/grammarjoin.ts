@@ -1,12 +1,12 @@
 //! Gives every grammar that no Helix language uses a language record, joined to the Linguist or VS Code language that names it, and reports each grammar it cannot place with the reason.
 
 import { treeSitterShape } from "../../grammars/discover.ts";
-import type { QueriesIo, Source } from "../../grammars/queries.ts";
 import { pMap, parseJson } from "../../lib.ts";
 import { byText } from "./common.ts";
 import { languagesOf } from "./linguist.ts";
+import type { QueriesIo, QuerySource as Source } from "../../interfaces/grammars.ts";
+import type { CatalogEntry } from "../../interfaces/sources.ts";
 
-export type CatalogEntry = { name: string; terms: string[]; extensions: string[]; filenames: string[]; interpreters: string[] };
 type Language = { id: string; language_id?: string | undefined; file_types?: string[] | undefined; globs?: string[] | undefined; shebangs?: string[] | undefined };
 type Contributed = { id: string; aliases: string[]; extensions: string[]; filenames: string[] };
 type Classification = { kind: string; of: string[] };

@@ -1,7 +1,7 @@
 //! Builds the table of lowercase Markdown fence names per language from ids, language ids, aliases and the names Linguist joins to a language, and refuses a name that two languages claim.
 
-import type { Resolve, Source } from "../harmonize.ts";
 import { byText } from "./common.ts";
+import type { Resolve, TermSource as Source } from "../../interfaces/sources.ts";
 
 export const FENCE_JOINS = ["name", "language_id", "injection", "file_type"];
 export const PROBES = ["c++", "csharp", "cs", "console", "patch", "docker", "js", "ts", "py", "sh", "yml", "rs", "golang", "objc", "tsx", "jsx"];

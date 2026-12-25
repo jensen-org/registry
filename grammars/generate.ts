@@ -1,6 +1,7 @@
 //! Derives the tags, imports and metrics queries of a grammar from its node-types.json, for every grammar whose upstream publishes none.
 
 import { isRecord, shape } from "../lib.ts";
+import type { NodeType } from "../interfaces/grammars.ts";
 
 const references = { elements: { properties: { type: { type: "string" }, named: { type: "boolean" } }, additionalProperties: true } } as const;
 const holder = { properties: { types: references }, optionalProperties: { required: { type: "boolean" } }, additionalProperties: true } as const;
@@ -15,7 +16,6 @@ const nodesShape = shape({
 const isMarker = (entry: unknown) => isRecord(entry) && "@generated" in entry;
 export const nodeTypesShape = (value: unknown, label: string) => nodesShape(Array.isArray(value) ? value.filter((entry) => !isMarker(entry)) : value, label);
 
-export type NodeType = ReturnType<typeof nodesShape>[number];
 type Reference = NonNullable<NodeType["subtypes"]>[number];
 type Edge = { field: string | null; type: string };
 

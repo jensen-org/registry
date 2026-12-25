@@ -1,6 +1,7 @@
 import { getBytes, parseJson, readYaml, sha256, shape, writeText } from "../lib.ts";
-import { githubReleaseLatest, type Release } from "../latest.ts";
+import { githubReleaseLatest } from "../latest.ts";
 import { PLUGIN_INDEX } from "./validate.ts";
+import type { PluginRelease, Release } from "../interfaces/integrity.ts";
 
 const MANIFEST = "manifest.json";
 
@@ -10,10 +11,9 @@ const manifestShape = shape({ optionalProperties: { id: text, name: text, author
 export const sourcesShape = shape({ properties: { plugins: { elements: { properties: { repo: text, tag_prefix: text }, optionalProperties: { category: text }, ...open } } }, ...open });
 
 type Source = { repo: string; category?: string | undefined };
-export type Published = Pick<Release, "tag_name" | "assets">;
 type Download = (url: string) => Promise<Buffer>;
 
-export function pluginEntry({ source, release, manifest }: { source: Source; release: Published; manifest: ReturnType<typeof manifestShape> }) {
+export function pluginEntry({ source, release, manifest }: { source: Source; release: PluginRelease; manifest: ReturnType<typeof manifestShape> }) {
   return {
     id: manifest.id,
     name: manifest.name,
@@ -27,7 +27,7 @@ export function pluginEntry({ source, release, manifest }: { source: Source; rel
   };
 }
 
-export async function manifestOf(release: Published, { download = getBytes }: { download?: Download | undefined } = {}) {
+export async function manifestOf(release: PluginRelease, { download = getBytes }: { download?: Download | undefined } = {}) {
   const asset = (release.assets ?? []).find((candidate) => candidate.name === MANIFEST);
   if (!asset) throw new Error(`${release.tag_name} publishes no ${MANIFEST}`);
   if (!asset.digest?.startsWith("sha256:")) throw new Error(`${release.tag_name} ${MANIFEST} has no sha256 digest on GitHub`);

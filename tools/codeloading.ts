@@ -2,18 +2,17 @@
 
 import { conforming, readYaml, shape } from "../lib.ts";
 import type { HttpsGithubComJensenOrgRegistryToolsSchemaCodeLoadingJson as CodeLoadingFile } from "../types/code_loading.ts";
+import type { ConfigEntry, ConfigItem } from "../interfaces/tools.ts";
 
 export const CODE_LOADING_FILE = "tools/code_loading.yaml";
 const BUILD_TOOLS = new Set(["mix", "cargo", "npm", "npx", "yarn", "pnpm", "gradle", "gradlew", "make", "rake", "bundle", "mvn", "dotnet"]);
 export type Rule = Pick<CodeLoadingFile["rules"][number], "id" | "names" | "executes" | "code_keys" | "attach">;
-type Item = { name: string; executes?: boolean; code_keys?: string[] };
-export type ConfigEntry = string | Item;
 type Context = { rules: Rule[]; programming: Set<string> };
 type Tool = { id: string; cmd?: string | string[] | undefined; command?: string | undefined; args?: unknown[] | undefined; config?: unknown[] | undefined };
 
 const itemShape = shape({ properties: { name: { type: "string" } }, optionalProperties: { executes: { type: "boolean" }, code_keys: { elements: { type: "string" } } }, additionalProperties: true });
-const asItem = (item: unknown): Item => (typeof item === "string" ? { name: item } : itemShape(item, "a config entry"));
-const plain = (item: Item): ConfigEntry => (Object.keys(item).length === 1 ? item.name : item);
+const asItem = (item: unknown): ConfigItem => (typeof item === "string" ? { name: item } : itemShape(item, "a config entry"));
+const plain = (item: ConfigItem): ConfigEntry => (Object.keys(item).length === 1 ? item.name : item);
 const union = (a: string[] = [], b: string[] = []) => [...new Set([...a, ...b])];
 
 export const loadCodeLoading = () => {

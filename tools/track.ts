@@ -4,7 +4,8 @@ import { censusOf, compare, publishedCatalog } from "./census.ts";
 import { DERIVED, generate, settingsPinned } from "./generate.ts";
 import { newestNpm } from "./sources/npmpins.ts";
 import { newestRelease } from "./sources/releases.ts";
-import { readUpstreams, type Upstreams } from "./pins.ts";
+import { readUpstreams } from "./pins.ts";
+import type { Upstreams } from "../interfaces/tools.ts";
 
 export const upstreams = readUpstreams;
 

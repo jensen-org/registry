@@ -1,8 +1,9 @@
 import { githubReleaseLatest } from "../../latest.ts";
 import { github, shape } from "../../lib.ts";
-import { releasePinSchema, type LooseReleasePin, type ReleasePin } from "../pins.ts";
+import { releasePinSchema } from "../pins.ts";
 import { byText } from "./common.ts";
 import { releaseDigests } from "./fetch.ts";
+import type { LooseReleasePin, ReleasePin } from "../../interfaces/tools.ts";
 
 const SHA256 = /^[0-9a-f]{64}$/;
 const FULL_SHA = /^[0-9a-f]{40}$/;

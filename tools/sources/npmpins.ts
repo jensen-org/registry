@@ -1,6 +1,7 @@
 import { getJson, isRecord, shape } from "../../lib.ts";
 import { npmLatest } from "../../latest.ts";
-import { npmPinSchema, type LooseNpmPin, type NpmPin } from "../pins.ts";
+import { npmPinSchema } from "../pins.ts";
+import type { LooseNpmPin, NpmPin } from "../../interfaces/tools.ts";
 
 const INTEGRITY = /^sha512-[A-Za-z0-9+/]{86}==$/;
 const NAME = /^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;

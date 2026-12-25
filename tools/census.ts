@@ -1,6 +1,7 @@
 //! Counts what a generated catalog ships and compares it with the published one, so a run prints its own trend and stops on a large loss.
 import { unzipSync } from "fflate";
 import { getBytes, parseJson, shape } from "../lib.ts";
+import type { Census, CensusTool } from "../interfaces/tools.ts";
 
 const text = { type: "string" } as const;
 const open = { additionalProperties: true } as const;
@@ -23,19 +24,15 @@ const publishedShape = shape({
   ...open,
 });
 
-type Unavailable = { cause: string }[];
-type Tool = { id: string; runnable?: boolean | undefined; package?: string | undefined; unavailable?: Unavailable | undefined };
-type Language = { id: string; grammar?: string | undefined; servers?: string[] | undefined };
-export type Catalog = { servers: Tool[]; formatters: Tool[]; linters: Tool[]; debuggers: Tool[]; packages: { unavailable?: Unavailable | undefined }[]; filetypes: Language[] };
 
 export const KINDS = ["servers", "formatters", "linters", "debuggers"] as const;
 export const PUBLISHED_TOOLS = "https://github.com/jensen-org/registry/releases/latest/download/tools.json.zip";
 export const MOST_LOST_PER_KIND = 5;
 export const MOST_LOST_SHARE = 0.05;
 
-const runnableIds = (entries: Tool[]) => new Set(entries.filter((entry) => entry.runnable !== false).map((entry) => entry.id));
+const runnableIds = (entries: CensusTool[]) => new Set(entries.filter((entry) => entry.runnable !== false).map((entry) => entry.id));
 
-export function languageTiers({ filetypes, servers }: Pick<Catalog, "filetypes" | "servers">) {
+export function languageTiers({ filetypes, servers }: Pick<Census, "filetypes" | "servers">) {
   const byId = new Map(servers.map((entry) => [entry.id, entry]));
   const tiers = new Map<string, string[]>();
   for (const language of filetypes) {
@@ -49,7 +46,7 @@ export function languageTiers({ filetypes, servers }: Pick<Catalog, "filetypes" 
   return tiers;
 }
 
-export function censusOf(catalog: Catalog) {
+export function censusOf(catalog: Census) {
   const kinds = Object.fromEntries(
     KINDS.map((kind) => {
       const entries = catalog[kind];
@@ -63,9 +60,9 @@ export function censusOf(catalog: Catalog) {
   return { kinds, assets, tiers: languageTiers(catalog), languages: catalog.filetypes.length };
 }
 
-type Census = ReturnType<typeof censusOf>;
+type CensusCounts = ReturnType<typeof censusOf>;
 
-export function compare(current: Census, previous: Census) {
+export function compare(current: CensusCounts, previous: CensusCounts) {
   const lines: string[] = [];
   const problems: string[] = [];
   for (const kind of KINDS) {
@@ -83,7 +80,7 @@ export function compare(current: Census, previous: Census) {
   return { lines, problems };
 }
 
-export async function publishedCatalog(): Promise<Catalog> {
+export async function publishedCatalog(): Promise<Census> {
   const entries = unzipSync(new Uint8Array(await getBytes(PUBLISHED_TOOLS)));
   const { data } = publishedShape(parseJson(Buffer.from(entries["tools.json"]!).toString("utf8")), "published tools.json");
   return { servers: data.servers.servers, formatters: data.formatters.formatters, linters: data.linters.linters, debuggers: data.debuggers.debuggers, packages: data.packages.packages, filetypes: data.filetypes.filetypes };

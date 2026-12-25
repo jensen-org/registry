@@ -1,16 +1,18 @@
 import { LANGUAGE_VERSION, Language, MIN_COMPATIBLE_VERSION, Parser, Query } from "web-tree-sitter";
 import { isGrammarMismatch, queryError } from "./compiles.ts";
 import { publishedDigest } from "../integrity.ts";
-import { SCHEMA_VERSION, getBytes, matches, readYaml, sha256, thrown, type Validator } from "../lib.ts";
+import { SCHEMA_VERSION, getBytes, matches, readYaml, sha256, thrown } from "../lib.ts";
 import type { Installable, Record as BuiltRecord } from "../types/grammars.ts";
 import { PINS_FILE, pinsFileProblems } from "./pins.ts";
 import { BUILT_FILE, REGISTRY_REPO, UNBUILDABLE_FILE, isUnbuildable, loadLedger, loadUnbuildable } from "./built.ts";
-import { SOURCES_FILE, type SourceGrammar } from "./discover.ts";
+import { SOURCES_FILE } from "./discover.ts";
 import { readSources } from "./lock.ts";
 import { bundleProblems, renderQueries, targetsOf } from "./render.ts";
 import { withUnavailable } from "./vendor.ts";
 import { GRAMMARS_FILE, installableEntry } from "./track.ts";
 import { upstreamBytes, upstreamProblems } from "./upstream.ts";
+import type { Validator } from "../interfaces/validation.ts";
+import type { SourceGrammar } from "../interfaces/grammars.ts";
 
 const METRIC_CAPTURES = new Set(["function", "parameter", "branch", "loop", "boolean", "nesting"]);
 

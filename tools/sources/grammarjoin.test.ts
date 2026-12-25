@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { joinGrammars, type CatalogEntry } from "./grammarjoin.ts";
+import { joinGrammars } from "./grammarjoin.ts";
+import type { CatalogEntry } from "../../interfaces/sources.ts";
 
 const entry = (name: string, extra: Partial<CatalogEntry> = {}): CatalogEntry => ({ name, terms: [name], extensions: [], filenames: [], interpreters: [], ...extra });
 const run = (grammarIds: string[], languages: Parameters<typeof joinGrammars>[0]["languages"], entries: CatalogEntry[]) => joinGrammars({ grammarIds, languages, catalogs: [{ source: "Linguist", entries }] });

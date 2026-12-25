@@ -2,6 +2,8 @@
 
 import { Parser, Query, type Language, type Node } from "web-tree-sitter";
 import { readYaml, shape } from "../lib.ts";
+import type { Config, Sample } from "../interfaces/grammars.ts";
+import type { Parse } from "../interfaces/validation.ts";
 
 const strings = { elements: { type: "string" } } as const;
 const group = {
@@ -16,7 +18,7 @@ const group = {
   match: { properties: { node: {}, pattern: { type: "string" } } },
 } as const;
 const sampleShape = { optionalProperties: { ...group, like: { type: "string" }, more: { elements: { optionalProperties: group } }, refs: strings, doc: { type: "string" }, why: { type: "string" } }, additionalProperties: true } as const;
-const configShape = shape({
+const configShape: Parse<Config> = shape({
   properties: {
     grammars: { values: sampleShape },
     unread: { values: { optionalProperties: { doc: { type: "string" }, why: { type: "string" }, refs: strings }, additionalProperties: true } },
@@ -25,8 +27,6 @@ const configShape = shape({
   additionalProperties: true,
 });
 
-export type Config = ReturnType<typeof configShape>;
-export type Sample = Config["grammars"][string];
 type Group = NonNullable<Sample["more"]>[number];
 type Written = Group & { wrap: string; snippet: string; within?: [number, number]; inner?: boolean };
 type Parsed = { tree: Node; node: Node; start: number; end: number };

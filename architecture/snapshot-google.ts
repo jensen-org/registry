@@ -1,8 +1,9 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseJson } from "../lib.ts";
-import { googleInputShape, providerSchemaShape, type Attribute, type Block, type GoogleInput, type ProviderSchema } from "./shapes.ts";
+import { googleInputShape, providerSchemaShape } from "./shapes.ts";
 import { CONTAINERS, FACT_NAMES, IAM_BASE_ATTRS, IAM_FACTS, IAM_SUFFIX, PROVIDER_VERSION } from "./google.rules.ts";
+import type { Attribute, Block, GoogleInput, ProviderSchema } from "../interfaces/architecture.ts";
 
 const REF_NAMES = new Set(CONTAINERS.flatMap((container) => container.aliases));
 const MAX_DEPTH = 4;

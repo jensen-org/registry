@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { LooseReleasePin } from "../pins.ts";
 import { releasePackage, releasePinProblems } from "./releases.ts";
+import type { LooseReleasePin } from "../../interfaces/tools.ts";
 
 const pin = () => ({
   repo: "BurntSushi/ripgrep",

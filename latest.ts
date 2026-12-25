@@ -1,7 +1,8 @@
 import semver from "semver";
 import { getJson, github, shape } from "./lib.ts";
+import type { Candidate, Release } from "./interfaces/integrity.ts";
+import type { Parse } from "./interfaces/validation.ts";
 
-export type Candidate = { version: string; at: string; yanked?: boolean };
 type Age = { now?: number; days?: number };
 
 const packumentShape = shape({
@@ -21,7 +22,7 @@ const pypiVersionShape = shape({
   properties: { info: { optionalProperties: { requires_python: { type: "string", nullable: true } }, additionalProperties: true } },
   additionalProperties: true,
 });
-export const releaseShape = shape({
+export const releaseShape: Parse<Release[]> = shape({
   elements: {
     properties: { draft: { type: "boolean" }, prerelease: { type: "boolean" }, published_at: { type: "string", nullable: true }, tag_name: { type: "string" } },
     optionalProperties: {
@@ -31,7 +32,6 @@ export const releaseShape = shape({
   },
 });
 const commitsShape = shape({ elements: { properties: { sha: { type: "string" } }, additionalProperties: true } });
-export type Release = ReturnType<typeof releaseShape>[number];
 const publishedAtOf = (release: Release) => new Date(release.published_at ?? 0);
 
 const cooldownDays = () => {

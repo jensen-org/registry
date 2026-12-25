@@ -1,8 +1,8 @@
 {
   "lines": 2794,
   "kinds": {
-    "code": 9915,
-    "tests": 2802,
+    "code": 10338,
+    "tests": 2810,
     "schemas": 2696,
     "workflows": 482,
     "locks": 1316

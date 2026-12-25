@@ -28,6 +28,7 @@ import type { HttpsGithubComJensenOrgRegistryToolsSchemaSchemasJson as SchemasFi
 import type { HttpsGithubComJensenOrgRegistryToolsSchemaCodeLoadingJson as CodeLoadingFile } from "./types/code_loading.ts";
 import type { BuiltFile, InstallableFile, PinsFile, UnbuildableFile } from "./types/grammars.ts";
 import { Document, isCollection, isSeq, parse, stringify } from "yaml";
+import type { Check, Registered, Retry, Shared, Thrown, Validator } from "./interfaces/validation.ts";
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
 export const SCHEMA_VERSION = 5;
@@ -42,13 +43,11 @@ export const readYaml = (path: string): unknown => parse(readFileSync(join(ROOT,
 
 export const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 
-export type Thrown = { message?: string; code?: string; status?: number; stderr?: unknown; cause?: unknown };
 
 const isThrown = (error: unknown): error is Thrown => typeof error === "object" && error !== null;
 
 export const thrown = (error: unknown): Thrown => (isThrown(error) ? error : {});
 
-export type Shared = Record<string, Record<string, unknown>>;
 
 export function expandShared<Doc extends object>(doc: Doc, listKey: string): Doc;
 export function expandShared(doc: object, listKey: string): object {
@@ -175,10 +174,6 @@ function loadSchemas() {
 
 const PROBLEM_LIMIT = 20;
 
-export type Check = (value: unknown, label: string) => string[];
-export type Validator = (folder: string, name: string) => Check;
-export type Tracking = { check: Validator; problems: string[] };
-export type Validation = Tracking & { index: Record<string, unknown>; same: (label: string, left: unknown, right: unknown) => void };
 
 const problemsOf = (validate: ValidateFunction, label: string) => {
   if (!validate.errors) throw new Error(`${label}: the schema rejected it without saying why`);
@@ -209,6 +204,20 @@ export function conforming<Key extends keyof Registered>(key: Key, value: unknow
   return asserted(compiled<Registered[Key]>(file, definition), value, label);
 }
 
+export function conformingAll<Key extends keyof Registered>(key: Key, rows: { label: string; value: unknown }[], problems: string[]) {
+  const [file = "", definition] = String(key).split("#");
+  const found = rows.flatMap(({ label, value }) => schemaCheck(file, definition)(value, label));
+  problems.push(...found);
+  return found.length ? undefined : rows.map(({ label, value }) => conforming(key, value, label));
+}
+
+export function listOf(value: unknown, label: string) {
+  if (!Array.isArray(value)) throw new TypeError(`${label} is not a list`);
+  return value.map((item: unknown) => ({ label: `${label}/${String(isRecord(item) ? item.id : undefined)}`, value: item }));
+}
+
+export const entryRows = (dir: string) => loadEntries(dir).map(({ path, entry }) => ({ label: path, value: entry }));
+
 const shapes = new AjvJtd({ allErrors: true });
 
 export function shape<const Schema extends SchemaObject>(schema: Schema) {
@@ -216,31 +225,6 @@ export function shape<const Schema extends SchemaObject>(schema: Schema) {
   return (value: unknown, label: string): JTDDataType<Schema> => asserted((validate ??= shapes.compile<JTDDataType<Schema>>(schema)), value, label);
 }
 
-export interface Registered {
-  "clients/schema.json": Client;
-  "agents/schema.json#agentEntry": AgentEntry;
-  "skills/schema.json#skillEntry": SkillEntry;
-  "mcp/schema.json#mcpEntry": McpEntry;
-  "runtimes/schema.json#runtimeEntry": RuntimeEntry;
-  "integrations/schema.json#integrationEntry": IntegrationEntry;
-  "sandbox/schema/policies.json": PoliciesFile;
-  "architecture/schema.json#architectureFile": ArchitectureFile;
-  "tools/schema/packages.json": PackagesFile;
-  "tools/schema/servers.json": ServersFile;
-  "tools/schema/formatters.json": FormattersFile;
-  "tools/schema/linters.json": LintersFile;
-  "tools/schema/debuggers.json": DebuggersFile;
-  "tools/schema/filetypes.json": FiletypesFile;
-  "tools/schema/testrunners.json": TestrunnersFile;
-  "tools/schema/entrypoints.json": EntrypointsFile;
-  "tools/schema/toolchains.json": ToolchainsFile;
-  "tools/schema/schemas.json": SchemasFile;
-  "tools/schema/code_loading.json": CodeLoadingFile;
-  "grammars/schema.json#installableFile": InstallableFile;
-  "grammars/schema.json#pinsFile": PinsFile;
-  "grammars/schema.json#builtFile": BuiltFile;
-  "grammars/schema.json#unbuildableFile": UnbuildableFile;
-}
 
 export function matches<Key extends keyof Registered>(key: Key, value: unknown): value is Registered[Key] {
   const [file = "", definition] = String(key).split("#");
@@ -309,7 +293,6 @@ class NetworkFailure extends Error {
   }
 }
 
-export type Retry = { attempts?: number; minTimeout?: number };
 type Read<T> = (response: Response) => Promise<T>;
 
 const attemptOnce = async <T>(url: string, options: RequestInit | undefined, read: Read<T>): Promise<T> => {

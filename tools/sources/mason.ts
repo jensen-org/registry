@@ -2,6 +2,7 @@ import { pMap, record as asRecord, shape, thrown } from "../../lib.ts";
 import semver from "semver";
 import type { Reason } from "../../types/packages.ts";
 import { resolveDeep, type Context } from "./mason-template.ts";
+import type { Bin, BuiltArtifact, BuiltPackage, Digests, FileSpec } from "../../interfaces/sources.ts";
 
 const text = { type: "string" } as const;
 const strings = { elements: text } as const;
@@ -44,45 +45,6 @@ export type MasonPackage = ReturnType<typeof masonShape>[number];
 type Source = MasonPackage["source"];
 type Purl = ReturnType<typeof parsePurl> & { sourceBin?: unknown };
 type Miss = (message: string) => void;
-type FileSpec = { name: string; url?: string; dest?: string; sha256?: string };
-export type BuiltArtifact = {
-  targets: string[];
-  files?: FileSpec[];
-  file?: string;
-  run?: unknown;
-  env?: unknown;
-  staged?: unknown;
-  bin?: Record<string, string>;
-  extra?: Record<string, unknown>;
-  gone?: boolean;
-};
-type Bin = { client: string; target?: unknown };
-export type BuiltPackage = {
-  id: string;
-  source: string;
-  coordinate: string;
-  version: string;
-  qualifiers?: Record<string, string> | undefined;
-  description?: string | undefined;
-  homepage?: string | undefined;
-  languages?: string[] | undefined;
-  categories?: string[] | undefined;
-  lspconfig?: string | undefined;
-  extra_packages?: string[] | undefined;
-  supported_platforms?: string[] | undefined;
-  runs_script?: true | undefined;
-  bin?: Record<string, Bin> | undefined;
-  share?: unknown;
-  opt?: unknown;
-  artifacts?: BuiltArtifact[];
-  unavailable?: Reason[];
-};
-export type Digests = {
-  github: (coordinate: string, version: string) => Promise<Map<string, string>>;
-  hashicorp: (product: string, version: string) => Promise<Map<string, string>>;
-  sidecar: (url: string) => Promise<string | undefined>;
-  download: (url: string) => Promise<string>;
-};
 
 const resolvedShape = shape({
   optionalProperties: { file: {}, files: texts, run: {}, env: {}, bin: {}, staged: {}, target: {} },

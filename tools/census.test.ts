@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { censusOf, compare, type Catalog } from "./census.ts";
+import { censusOf, compare } from "./census.ts";
+import type { Census as Catalog } from "../interfaces/tools.ts";
 
 const catalog = (servers: Catalog["servers"], filetypes: Catalog["filetypes"] = []): Catalog => ({ servers, formatters: [], linters: [], debuggers: [], packages: [], filetypes });
 const ids = (count: number, runnable = true): Catalog["servers"] => Array.from({ length: count }, (_, index) => ({ id: `s${index}`, ...(runnable ? {} : { runnable: false, unavailable: [{ cause: "missing_field", detail: "cmd" }] }) }));

@@ -3,6 +3,7 @@ import { gunzipSync, unzipSync } from "fflate";
 import { extract } from "tar-stream";
 import { releaseShape } from "../../integrity.ts";
 import { getBytes, github, hashUrl, sha256, thrown } from "../../lib.ts";
+import type { Files } from "../../interfaces/sources.ts";
 
 const memoized = <Value>() => {
   const memo = new Map<string, Value>();
@@ -15,7 +16,6 @@ const memoized = <Value>() => {
   };
 };
 
-export type Files = Map<string, Buffer>;
 const texts = memoized<Promise<string>>();
 const trees = memoized<Promise<Files>>();
 const masons = memoized<Promise<unknown>>();

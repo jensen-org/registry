@@ -11,9 +11,9 @@ import { sha256, thrown } from "../lib.ts";
 import { untar } from "../tools/sources/fetch.ts";
 import { archiveUrl } from "./hosts.ts";
 import { archiveBytes } from "./queries.ts";
+import type { Buildable } from "../interfaces/grammars.ts";
 
 export const WASM_DIR = "dist/grammars";
-export type Buildable = { id: string; source: { repo: string; revision: string; location?: string | undefined; generate?: boolean | undefined } };
 
 export const wasmName = (entry: Buildable) => `tree-sitter-${entry.id}-${entry.source.revision.slice(0, 12)}.wasm`;
 

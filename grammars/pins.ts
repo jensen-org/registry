@@ -2,14 +2,13 @@
 
 import { github, pMap, shape, thrown } from "../lib.ts";
 import type { Pin, PinsFile, Query } from "../types/grammars.ts";
-import type { CatalogSource } from "./discover.ts";
 import { FULL_COMMIT, repoAddress } from "./hosts.ts";
-import { collectQueries, defaultIo as queryIo, type QueriesIo } from "./queries.ts";
+import { collectQueries, defaultIo as queryIo } from "./queries.ts";
+import type { CatalogSource, PinsIo, QueriesIo } from "../interfaces/grammars.ts";
 
 export const PINS_FILE = "grammars/pins.yaml";
 const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
-export type PinsIo = QueriesIo & { commit: (repo: string, ref: string) => Promise<string> };
 
 const commitShape = shape({ properties: { sha: { type: "string" } }, additionalProperties: true });
 

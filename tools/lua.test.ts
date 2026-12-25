@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ForbiddenKey, isIndexable, readModule, type LuaValue } from "./lua.ts";
+import { ForbiddenKey, isIndexable, readModule } from "./lua.ts";
+import type { LuaValue } from "../interfaces/sources.ts";
 
 const tableOf = (value: LuaValue) => {
   assert.ok(isIndexable(value));

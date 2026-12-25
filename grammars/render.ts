@@ -5,21 +5,18 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, conforming, pMap, readYaml, sha256, thrown } from "../lib.ts";
 import type { Query } from "../types/grammars.ts";
-import type { SourceGrammar } from "./discover.ts";
 import { readSources } from "./lock.ts";
 import { REGISTRY_REPO } from "./built.ts";
 import { releaseDigests } from "../tools/sources/fetch.ts";
 import { joinChain } from "../tools/sources/editorqueries.ts";
 import { generateQueries } from "./generate.ts";
-import { defaultIo, nodeTypesOf, type QueriesIo, type Source } from "./queries.ts";
+import { defaultIo, nodeTypesOf } from "./queries.ts";
 import { languageOf } from "./compiles.ts";
 import { derivedText, readConfig } from "./config.ts";
+import type { QueriesIo, QuerySource as Source, RenderEntry, RenderQuery, SourceGrammar, Target } from "../interfaces/grammars.ts";
 
 export const BUNDLE_NAME = "queries.zip";
 const FIXED_TIME = new Date("2000-01-01T00:00:00Z");
-type RenderQuery = Omit<Query, "name"> & { name: string };
-export type RenderEntry = { id: string; url?: string; sha256?: string; queries?: RenderQuery[]; source?: Source; built?: Source };
-export type Target = { entry: RenderEntry; source: Source };
 type Bundle = { url: string; sha256: string };
 type Published = { queries_bundle?: Bundle; grammars: { id: string; queries?: RenderQuery[] }[] };
 

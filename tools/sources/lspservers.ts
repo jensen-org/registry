@@ -1,6 +1,7 @@
 import { isIndexable, readModule } from "../lua.ts";
-import { resolveAll, type Resolve, type Source } from "../harmonize.ts";
+import { resolveAll } from "../harmonize.ts";
 import { byText } from "./common.ts";
+import type { Resolve, TermSource as Source } from "../../interfaces/sources.ts";
 
 export const MOST_LANGUAGES_OF_A_SPECIFIC_SERVER = 4;
 

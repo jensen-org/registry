@@ -1,6 +1,8 @@
 import { parse } from "yaml";
-import { conforming, contentHash, getBytes, github, isRecord, loadEntries, sha256, shape, type Tracking } from "../lib.ts";
-import type { SkillEntry } from "../types/skills.ts";
+import { conforming, contentHash, getBytes, github, isRecord, loadEntries, sha256, shape } from "../lib.ts";
+import type { IndexSkill, SkillEntry } from "../types/skills.ts";
+import type { Parse } from "../interfaces/validation.ts";
+import type { Tracking } from "../interfaces/validation.ts";
 
 const text = { type: "string" } as const;
 const open = { additionalProperties: true } as const;
@@ -8,8 +10,8 @@ const fileShape = { properties: { path: text, url: text, sha256: text, size: { t
 const licenseShape = shape({ optionalProperties: { license: { nullable: true, optionalProperties: { spdx_id: { type: "string", nullable: true } }, ...open } }, ...open });
 const commitShape = shape({ properties: { sha: text }, ...open });
 const treeShape = shape({ properties: { truncated: { type: "boolean" }, tree: { elements: { properties: { type: text, path: text }, ...open } } }, ...open });
-const previousShape = shape({ elements: { properties: { id: text }, optionalProperties: { commit: text, name: text, description: text, files: { elements: fileShape } }, ...open } });
-type Previous = ReturnType<typeof previousShape>[number];
+const previousShape: Parse<(Pick<IndexSkill, "id"> & Partial<IndexSkill>)[]> = shape({ elements: { properties: { id: text }, optionalProperties: { commit: text, name: text, description: text, files: { elements: fileShape } }, ...open } });
+type Previous = Partial<IndexSkill>;
 
 function frontmatter(text: string): unknown {
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);

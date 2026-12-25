@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, SCHEMA_VERSION, checksumsText, conforming, dump, loadEntries, readYaml, record, validator, writeText, type Validation } from "./lib.ts";
+import { ROOT, SCHEMA_VERSION, checksumsText, conforming, dump, loadEntries, readYaml, record, validator, writeText } from "./lib.ts";
 import { buildBundle, verifyBundle } from "./grammars/render.ts";
 import { baselineProblems, formatReport, loadCoverage, writeBaseline } from "./report.ts";
 import { trackRuntimes } from "./runtimes/track.ts";
@@ -26,6 +26,7 @@ import { trackPlugins } from "./plugins/track.ts";
 import { pluginOnlineProblems, pluginProblems } from "./plugins/validate.ts";
 import { DIST_DIR, bundleProblems, writeBundles } from "./bundle.ts";
 import { footprintProblems } from "./tools/footprint.ts";
+import type { Validation } from "./interfaces/validation.ts";
 
 type Context = Validation & { online: boolean; mcpEntries: ReturnType<typeof loadEntries> };
 

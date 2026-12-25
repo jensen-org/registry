@@ -1,5 +1,6 @@
-import { conforming, loadEntries, type Tracking } from "../lib.ts";
+import { conforming, loadEntries } from "../lib.ts";
 import type { RuntimeEntry } from "../types/runtimes.ts";
+import type { Tracking } from "../interfaces/validation.ts";
 
 export function trackRuntimes({ check, problems }: Tracking) {
   const runtimes: RuntimeEntry[] = [];

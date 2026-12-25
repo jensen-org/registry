@@ -41,7 +41,7 @@ One schema per top level resource, at `<resource>/schema.json`: `agents`, `clien
 filetypes, entrypoints and test runners are kinds inside it, each described under `tools/schema/`. `validate` checks every
 entry against its schema.
 
-The types in `types/` are generated from the schema files by `npm run types`, and `npm test` fails when they drift.
+The types in `types/` are generated from the schema files by `npm run types`, and `npm test` fails when they drift. The shapes modules hand each other are written by hand in `interfaces/`, one file per domain.
 
 `node registry.ts bundle` compiles each resource into `dist/<resource>.json.zip`, one member `<resource>.json` shaped
 `{ schema_version, resource, data }`, and writes `dist/checksums.txt` with the sha256 of every bundle. The output is

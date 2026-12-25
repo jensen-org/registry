@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { attestationOf, checksumLines, publishedDigest, type IntegrityIo, type ReleaseAsset } from "./integrity.ts";
+import { attestationOf, checksumLines, publishedDigest } from "./integrity.ts";
 import { sha256 } from "./lib.ts";
+import type { IntegrityIo, ReleaseAsset } from "./interfaces/integrity.ts";
 
 const bytes = Buffer.from("wasm");
 const digest = sha256(bytes);

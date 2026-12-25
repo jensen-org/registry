@@ -1,11 +1,11 @@
 //! Brings the pinned grammars up to date: the newest settled release of each that attaches a loadable wasm, and every catalog grammar not pinned yet.
 
 import { pMap } from "../lib.ts";
-import type { Catalog, Repositories, SourceGrammar, Sources, UpstreamWasm } from "./discover.ts";
 import { githubCommitLatest } from "../latest.ts";
 import { defaultRepositories, repositoriesOf } from "./discover.ts";
 import { repoAddress } from "./hosts.ts";
-import { defaultIo, newestWasm, reclassify, versionOf, type GrammarRelease } from "./upstream.ts";
+import { defaultIo, newestWasm, reclassify, versionOf } from "./upstream.ts";
+import type { Catalog, GrammarRelease, Repositories, SourceGrammar, Sources, UpstreamWasm } from "../interfaces/grammars.ts";
 
 const MINIMUM_CATALOG = 250;
 const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);

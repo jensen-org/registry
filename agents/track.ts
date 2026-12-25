@@ -1,5 +1,6 @@
-import { conforming, loadEntries, record, type Tracking } from "../lib.ts";
+import { conforming, loadEntries, record } from "../lib.ts";
 import type { AgentEntry } from "../types/agents.ts";
+import type { Tracking } from "../interfaces/validation.ts";
 
 export function trackAgents({ check, problems }: Tracking) {
   const skillIds = new Set(loadEntries("skills").map(({ path, entry }) => record(entry, path).id));

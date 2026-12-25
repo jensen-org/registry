@@ -1,7 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, parseJson } from "../lib.ts";
-import { azureSnapshotShape, providerSchemaShape, type Attribute, type AzureSnapshot, type Block, type ProviderSchema } from "./shapes.ts";
+import { azureSnapshotShape, providerSchemaShape } from "./shapes.ts";
+import type { Attribute, AzureSnapshot, Block, ProviderSchema } from "../interfaces/architecture.ts";
 
 export const AZURE_PROVIDER = { source: "hashicorp/azurerm", version: "5.15.0", docs_tag: "v5.15.0", licence: "MPL-2.0" };
 export const AZURE_SNAPSHOT = "architecture/azure-input.json";

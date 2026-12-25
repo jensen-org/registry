@@ -1,4 +1,5 @@
 import { byText } from "./sources/common.ts";
+import type { Hit, Resolve, TermSource } from "../interfaces/sources.ts";
 
 type Language = {
   id: string;
@@ -8,9 +9,6 @@ type Language = {
   shebangs?: string[] | undefined;
   injection_regex?: string | undefined;
 };
-export type Source = (term: string) => { extensions?: string[] | undefined; filenames?: string[] | undefined } | undefined;
-export type Hit = { ids: string[]; how: string; candidates?: string[] };
-export type Resolve = (term: string, ...sources: Source[]) => Hit;
 
 const squash = (term: unknown) => String(term).toLowerCase().replace(/\s+/g, "");
 
@@ -31,7 +29,7 @@ export function harmonizer(all: Language[]): Resolve {
   }
   const patterns = languages.filter((language) => language.injection_regex).map((language) => ({ id: language.id, test: new RegExp(`^(?:${language.injection_regex})$`) }));
 
-  const byFiles = (evidence: NonNullable<ReturnType<Source>>) => {
+  const byFiles = (evidence: NonNullable<ReturnType<TermSource>>) => {
     const scores = new Map<string, number>();
     for (const type of [...(evidence.extensions ?? []), ...(evidence.filenames ?? [])]) {
       for (const id of owners.get(type) ?? []) scores.set(id, (scores.get(id) ?? 0) + 1);
@@ -40,7 +38,7 @@ export function harmonizer(all: Language[]): Resolve {
     return [...scores].filter(([, score]) => score === best).map(([id]) => id).sort(byText);
   };
 
-  return function resolve(term: string, ...sources: Source[]): Hit {
+  return function resolve(term: string, ...sources: TermSource[]): Hit {
     const parts = String(term).split(".").filter(Boolean);
     if (parts.length > 1) {
       const hits = parts.map((part) => resolve(part, ...sources));
@@ -66,7 +64,7 @@ export function harmonizer(all: Language[]): Resolve {
   };
 }
 
-export function resolveAll(terms: string[], resolve: Resolve, ...sources: Source[]) {
+export function resolveAll(terms: string[], resolve: Resolve, ...sources: TermSource[]) {
   const resolved = new Map<string, string[]>();
   const unresolved: { term: string; how: string; candidates: string[] }[] = [];
   for (const term of terms) {

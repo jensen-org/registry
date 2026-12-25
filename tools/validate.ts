@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { validateClients } from "../clients/validate.ts";
-import { ROOT, SCHEMA_VERSION, expandShared, matches, parseJson, readYaml, schemaCheck, shape, thrown, type Registered } from "../lib.ts";
+import { ROOT, SCHEMA_VERSION, expandShared, matches, parseJson, readYaml, schemaCheck, shape, thrown } from "../lib.ts";
 import { declaredUpstreamsShape } from "./pins.ts";
 import { npmPinProblems } from "./sources/npmpins.ts";
 import { releasePinProblems } from "./sources/releases.ts";
@@ -12,6 +12,7 @@ import { HELIX_LICENSE, HELIX_OUTPUTS } from "./generate.ts";
 import { REQUIRED, missingFields } from "./sources/langconfig.ts";
 import { codeLoadingProblems, interpreterTrustProblems, loadCodeLoading } from "./codeloading.ts";
 import { exceptionProblems, exceptionUrlProblems, loadExceptions } from "./exceptions.ts";
+import type { Registered } from "../interfaces/validation.ts";
 
 const LEGACY = ["tools.yaml", "upstreams.yaml", "tools/tools.yaml"];
 const FULL_SHA = /^[0-9a-f]{40}$/;

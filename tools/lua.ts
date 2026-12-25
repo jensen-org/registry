@@ -1,7 +1,6 @@
 import luaparse, { type Expression, type FunctionDeclaration, type Node, type Statement, type StringLiteral } from "luaparse";
+import type { LuaTable, LuaValue } from "../interfaces/sources.ts";
 
-export type LuaValue = string | number | boolean | null | undefined | LuaValue[] | LuaTable;
-export type LuaTable = { [key: string]: LuaValue };
 type Evaluated = LuaValue | typeof MISSING;
 type Helper = (args: LuaValue[]) => Evaluated;
 export type Helpers = Record<string, Helper>;
