@@ -1,10 +1,12 @@
+import tseslint from "typescript-eslint";
+
 const swallow = "CatchClause:not(:has(ThrowStatement)):not(:has(CallExpression[callee.property.name='push'])):not(:has(CallExpression[callee.name='fail'])):not(:has(CallExpression[callee.object.name='process'][callee.property.name='exit']))";
 
 export default [
   { ignores: ["node_modules/**", "dist/**"] },
   {
     files: ["**/*.ts"],
-    languageOptions: { ecmaVersion: "latest", sourceType: "module" },
+    languageOptions: { parser: tseslint.parser, ecmaVersion: "latest", sourceType: "module" },
     rules: {
       "no-empty": ["error", { allowEmptyCatch: false }],
       "no-unsafe-finally": "error",

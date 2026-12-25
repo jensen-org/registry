@@ -21,6 +21,7 @@ const lines = (path) => readFileSync(join(ROOT, path), "utf8").split("\n").lengt
 const entryCount = (value) => (Array.isArray(value) ? value.length : Object.keys(value).length);
 
 const KIND_OF = [
+  ["types", /^types\//],
   ["tests", /\.test\.ts$/],
   ["code", /\.(ts|js)$/],
   ["schemas", /(^|\/)schema(\/|\.json$)/],

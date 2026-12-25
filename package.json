@@ -3,14 +3,15 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=24.12.0"
   },
   "scripts": {
     "validate": "node registry.ts validate",
     "duplication": "node tools/duplication.ts",
     "track": "node registry.ts track",
     "queries": "node registry.ts queries",
-    "test": "eslint . && node --test"
+    "test": "eslint . && node --test",
+    "types": "node tools/types.ts"
   },
   "dependencies": {
     "ajv": "8.20.0",
