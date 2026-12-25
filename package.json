@@ -10,7 +10,7 @@
     "duplication": "node tools/duplication.ts",
     "track": "node registry.ts track",
     "queries": "node registry.ts queries",
-    "test": "eslint . && node --test",
+    "test": "tsc && eslint . && node --test",
     "types": "node tools/types.ts"
   },
   "dependencies": {
