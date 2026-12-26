@@ -69,6 +69,7 @@ export interface BuiltArtifact {
   env?: unknown;
   staged?: unknown;
   bin?: Record<string, string>;
+  clients?: Record<string, string>;
   extra?: Record<string, unknown>;
   gone?: boolean;
 }

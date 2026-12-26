@@ -103,9 +103,9 @@ function artifactsOf(source: Source) {
   ];
 }
 
-type Normalizing = { purl: Purl; binTemplates: Record<string, string>; bins: Record<string, Bin>; miss: Miss; label: string };
+type Normalizing = { purl: Purl; binTemplates: Record<string, string>; named: Map<BuiltArtifact, Record<string, string>>; miss: Miss; label: string };
 
-function normalizeArtifact({ kind, entry }: ReturnType<typeof artifactsOf>[number], { purl, binTemplates, bins, miss, label }: Normalizing) {
+function normalizeArtifact({ kind, entry }: ReturnType<typeof artifactsOf>[number], { purl, binTemplates, named, miss, label }: Normalizing) {
   const targets = stringsShape(list(asRecord(entry, `${label} ${kind}`).target), `${label} ${kind} target`);
   const base = { version: purl.version, __targets: targets };
   const record = (message: string) => miss(`${label}: ${message}`);
@@ -129,16 +129,32 @@ function normalizeArtifact({ kind, entry }: ReturnType<typeof artifactsOf>[numbe
     if (staged !== undefined) artifact.staged = staged;
   }
   const binMap: Record<string, string> = {};
+  const clients: Record<string, string> = {};
+  named.set(artifact, clients);
   for (const [name, template] of Object.entries(binTemplates)) {
     const value = resolveDeep(template, context, record);
     if (typeof value !== "string" || value === "") continue;
     const { client, target } = parseBin(value);
     binMap[name] = target;
-    if (client !== "path") bins[name] = { ...bins[name]!, client };
+    clients[name] = client;
   }
   if (Object.keys(binMap).length) artifact.bin = binMap;
   if (Object.keys(rest).length) artifact.extra = rest;
   return artifact;
+}
+
+// A client every platform shares sits on the package, an artifact states only its own.
+function shareClients(bin: Record<string, Bin>, named: Map<BuiltArtifact, Record<string, string>>) {
+  for (const name of Object.keys(bin)) {
+    const found = new Set([...named.values()].flatMap((clients) => clients[name] ?? []));
+    const [only, ...others] = found;
+    if (only && !others.length && only !== "path") bin[name] = { ...bin[name]!, client: only };
+    if (!others.length) continue;
+    for (const [artifact, clients] of named) {
+      const client = clients[name];
+      if (client && client !== bin[name]!.client) artifact.clients = { ...artifact.clients, [name]: client };
+    }
+  }
 }
 
 export function normalizePackage(pkg: MasonPackage, { miss }: { miss: Miss }): BuiltPackage {
@@ -156,7 +172,9 @@ export function normalizePackage(pkg: MasonPackage, { miss }: { miss: Miss }): B
     } else bin[name] = parsed;
   }
   const entries = artifactsOf(source);
-  const artifacts = entries.map((entry) => normalizeArtifact(entry, { purl, binTemplates: perArtifact, bins: bin, miss, label }));
+  const named = new Map<BuiltArtifact, Record<string, string>>();
+  const artifacts = entries.map((entry) => normalizeArtifact(entry, { purl, binTemplates: perArtifact, named, miss, label }));
+  shareClients(bin, named);
   if (!entries.length) {
     for (const [name, template] of Object.entries(perArtifact)) {
       const value = resolveDeep(template, { version: purl.version, source: { bin: source.bin ?? {} } }, (message) => miss(`${label}: ${message}`));

@@ -87,6 +87,9 @@ file?: string
 bin?: {
 [k: string]: string
 }
+clients?: {
+[k: string]: string
+}
 run?: string
 env?: {
 [k: string]: string

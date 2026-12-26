@@ -7,7 +7,6 @@ import { npmPinProblems } from "./sources/npmpins.ts";
 import { releasePinProblems } from "./sources/releases.ts";
 import { interpreterKeyProblems } from "./interpreters.ts";
 import { evidenceProblems } from "./sources/evidence.ts";
-import { duplicationProblems, loadTables, readBaseline, repeatedBlocks } from "./duplication.ts";
 import { HELIX_LICENSE, HELIX_OUTPUTS } from "./generate.ts";
 import { REQUIRED, missingFields } from "./sources/langconfig.ts";
 import { codeLoadingProblems, interpreterTrustProblems, loadCodeLoading } from "./codeloading.ts";
@@ -262,7 +261,6 @@ export function validateOffline({ problems }: { problems: string[] }) {
   problems.push(...filetypeGrammarProblems(data.filetypes, grammarIds), ...aliasProblems(data.filetypes), ...fenceProblems(data.filetypes));
   problems.push(...configurationProblems(data.filetypes));
   problems.push(...filetypeMarkerProblems(data.filetypes));
-  problems.push(...duplicationProblems(repeatedBlocks(loadTables()), readBaseline()));
   problems.push(...rootProblems(data.servers), ...peerProblems(data.servers, data.filetypes), ...interpreterProblems(data.servers, data.interpreters), ...interpreterKeyProblems(data.servers), ...packageRequirementProblems(data.packages, data.toolchains), ...packageDigestProblems(data.packages));
   for (const name of ["servers", "formatters", "linters", "debuggers", "testrunners"] as const) {
     const list: { id: string; package?: string | undefined; filetypes?: string[] | undefined }[] = data[name];

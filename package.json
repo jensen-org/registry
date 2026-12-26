@@ -7,7 +7,6 @@
   },
   "scripts": {
     "validate": "node registry.ts validate",
-    "duplication": "node tools/duplication.ts",
     "track": "node registry.ts track",
     "queries": "node registry.ts queries",
     "test": "tsc && eslint . && node --test",

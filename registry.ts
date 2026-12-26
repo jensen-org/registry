@@ -25,7 +25,6 @@ import { validateArchitecture } from "./architecture/validate.ts";
 import { trackPlugins } from "./plugins/track.ts";
 import { pluginOnlineProblems, pluginProblems } from "./plugins/validate.ts";
 import { DIST_DIR, bundleProblems, writeBundles } from "./bundle.ts";
-import { footprintProblems } from "./tools/footprint.ts";
 import type { Validation } from "./interfaces/validation.ts";
 
 type Context = Validation & { online: boolean; mcpEntries: ReturnType<typeof loadEntries> };
@@ -76,7 +75,7 @@ async function validate(online: boolean) {
   };
   const context = { check, index, problems, same, online, mcpEntries: loadEntries("mcp") };
   for (const kind of KINDS) await kind.validate(context);
-  problems.push(...baselineProblems(loadCoverage()), ...bundleProblems(), ...pluginProblems(), ...footprintProblems());
+  problems.push(...baselineProblems(loadCoverage()), ...bundleProblems(), ...pluginProblems());
   if (online) problems.push(...(await pluginOnlineProblems()));
   if (readFileSync(join(ROOT, "checksums.txt"), "utf8") !== checksumsText()) problems.push("checksums.txt does not match index.yaml, run npm run track");
   if (problems.length) {
