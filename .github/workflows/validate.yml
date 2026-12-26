@@ -25,8 +25,8 @@ jobs:
           skip_push: true
       - run: git diff --exit-code .github
       - run: bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/393031adb9afb225ee52ae2ccd7a5af5525e03e8/scripts/download-actionlint.bash) 1.7.11 && ./actionlint -color
-      - run: node registry.mjs validate
+      - run: node registry.ts validate
       - if: github.event_name == 'push'
-        run: node registry.mjs validate --online
+        run: node registry.ts validate --online
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

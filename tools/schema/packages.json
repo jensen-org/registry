@@ -30,6 +30,7 @@
         "files": { "type": "array", "items": { "$ref": "#/$defs/file" } },
         "file": { "type": "string" },
         "bin": { "type": "object", "additionalProperties": { "type": "string" } },
+        "clients": { "type": "object", "additionalProperties": { "type": "string" } },
         "run": { "type": "string" },
         "env": { "type": "object", "additionalProperties": { "type": "string" } },
         "staged": { "type": "boolean" },

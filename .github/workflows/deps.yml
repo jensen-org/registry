@@ -21,7 +21,7 @@ jobs:
           ref: develop
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: npx ncu --upgrade --cooldown 7
+      - run: npx ncu --upgrade --cooldown 7 --peer
       - run: npm install --ignore-scripts --no-audit --no-fund
       - uses: suzuki-shunsuke/pinact-action@b1a1f46bb10f2908950d95f626ca8cc109e2cf7d # v3.1.0
         with:

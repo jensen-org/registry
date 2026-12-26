@@ -687,28 +687,6 @@ skills:
         url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/setup-matt-pocock-skills/triage-labels.md
         sha256: ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa
         size: 1057
-  - id: setup-pre-commit
-    name: setup-pre-commit
-    description: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.
-    provider: Matt Pocock
-    license: MIT
-    advised: false
-    tags:
-      - misc
-    repo: mattpocock/skills
-    path: skills/misc/setup-pre-commit
-    ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 62b7558d8aa3e8c24c6148dbc1ffa129f614894658c2a97f9fd8c7a445bc0c4e
-    files:
-      - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/misc/setup-pre-commit/SKILL.md
-        sha256: c9819d7f1e3b198064edc1faa3154224ed67395e9f07f5d3cea4b67cf0a11a98
-        size: 2258
-      - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/misc/setup-pre-commit/agents/openai.yaml
-        sha256: acf41db398c5c43afe504008bb7d615a97b6498b0f1f6c5b2395254c0bfb57d1
-        size: 99
   - id: tdd
     name: tdd
     description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
