@@ -823,24 +823,6 @@ skills:
         url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/misc/scaffold-exercises/agents/openai.yaml
         sha256: 525b33913340bea7947ad2de17f2a7c5fb94be543345fe80ae753b9a44ba601d
         size: 108
-  - id: sentry-code-review
-    name: code-review
-    description: Perform code reviews following Sentry engineering practices. Use when reviewing pull requests, examining code changes, or providing feedback on code quality. Covers security, performance, testing, and design review.
-    provider: Sentry
-    license: Apache-2.0
-    advised: false
-    categories:
-      - review
-    repo: getsentry/skills
-    path: skills/code-review
-    ref: main
-    commit: 6bc9c0e69772c3511c424a063e78f396566927dd
-    content_hash: 1106a007174d22fa80f1482f7757dd6a04136d1f9324bb15d96ec3e63207ab37
-    files:
-      - path: SKILL.md
-        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/code-review/SKILL.md
-        sha256: ec5fc8855cb4648b4f2c79b608f8c8824a2da6a683330524c4d6283e4a3954c4
-        size: 2768
   - id: setup-matt-pocock-skills
     name: setup-matt-pocock-skills
     description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."

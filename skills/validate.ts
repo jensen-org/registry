@@ -3,6 +3,11 @@ import { loadLedger } from "../grammars/built.ts";
 import { readSources } from "../grammars/lock.ts";
 import type { Validation } from "../interfaces/validation.ts";
 
+export function duplicateNames(skills: { id: string; name: string }[]) {
+  const owners = Map.groupBy(skills, (skill) => skill.name);
+  return [...owners].filter(([, held]) => held.length > 1).map(([name, held]) => `index.yaml: skills ${held.map((skill) => skill.id).join(" and ")} are both named ${name}`);
+}
+
 export async function validateSkills({ index, problems, same, online }: Validation & { online: boolean }) {
   const fail = (message: string) => problems.push(message);
   const rows = entryRows("skills");
@@ -36,6 +41,7 @@ export async function validateSkills({ index, problems, same, online }: Validati
   for (const entry of entries) {
     if (!skills.some((skill) => skill.id === entry.id)) fail(`index.yaml: missing skill ${entry.id}, run npm run track`);
   }
+  for (const problem of duplicateNames(skills)) fail(problem);
   if (!online) return;
   for (const skill of skills) {
     for (const file of skill.files) {
