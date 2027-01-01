@@ -1,6 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, SCHEMA_VERSION, checksumsText, conforming, dump, loadEntries, readYaml, record, validator, writeText } from "./lib.ts";
+import { ROOT, SCHEMA_VERSION, checksumsText, conforming, dump, listOf, loadEntries, readYaml, record, validator, writeText } from "./lib.ts";
 import { buildBundle, verifyBundle } from "./grammars/render.ts";
 import { baselineProblems, formatReport, loadCoverage, writeBaseline } from "./report.ts";
 import { trackRuntimes } from "./runtimes/track.ts";
@@ -46,7 +46,7 @@ async function track() {
   const check = validator();
   const previous = existsSync(join(ROOT, "index.yaml")) ? record(readYaml("index.yaml"), "index.yaml") : {};
   const problems: string[] = [];
-  const skills = await trackSkills({ check, previous, problems });
+  const skills = listOf(previous.skills ?? [], "index.yaml skills").map(({ value }) => value);
   const { mcp, entries: mcpEntries } = await trackMcpServers({ check, problems });
   const integrations = trackIntegrations({ check, problems, mcpEntries });
   const agents = trackAgents({ check, problems });
@@ -65,14 +65,30 @@ async function track() {
   console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers, ${integrations.length} integrations and ${grammars.entries.length} installable and ${grammars.pins.length} pins grammars`);
 }
 
+const comparing = (problems: string[]) => (label: string, left: unknown, right: unknown) => {
+  if (JSON.stringify(left ?? null) !== JSON.stringify(right ?? null)) problems.push(`${label} differs from its entry file`);
+};
+
+async function skills(reportPath: string | undefined) {
+  const index = record(readYaml("index.yaml"), "index.yaml");
+  const tracked = await trackSkills(listOf(index.skills ?? [], "index.yaml skills").map(({ value }) => value));
+  writeText("index.yaml", dump({ ...index, skills: tracked.skills }));
+  writeText("checksums.txt", checksumsText());
+  const problems: string[] = [];
+  const same = comparing(problems);
+  await validateSkills({ check: validator(), index: record(readYaml("index.yaml"), "index.yaml"), problems, same, online: false });
+  if (problems.length) throw new Error(problems.join("\n"));
+  for (const line of tracked.kept) console.log(`::warning title=skill kept::${line.replaceAll("**", "").replace(/^- /, "")}`);
+  console.log(tracked.report);
+  if (reportPath) writeFileSync(reportPath, `${tracked.report}\n`);
+}
+
 async function validate(online: boolean) {
   const check = validator();
   const problems: string[] = [];
   const index = record(readYaml("index.yaml"), "index.yaml");
   if (index.schema_version !== SCHEMA_VERSION) problems.push(`index.yaml: schema_version must be ${SCHEMA_VERSION}`);
-  const same = (label: string, left: unknown, right: unknown) => {
-    if (JSON.stringify(left ?? null) !== JSON.stringify(right ?? null)) problems.push(`${label} differs from its entry file`);
-  };
+  const same = comparing(problems);
   const context = { check, index, problems, same, online, mcpEntries: loadEntries("mcp") };
   for (const kind of KINDS) await kind.validate(context);
   problems.push(...baselineProblems(loadCoverage()), ...bundleProblems(), ...pluginProblems());
@@ -98,6 +114,7 @@ const requiredEnv = (name: string) => {
 const [command, flag] = process.argv.slice(2);
 const commands: Partial<Record<string, () => Promise<void>>> = {
   track,
+  skills: () => skills(flag),
   queries: async () => {
     console.log((await buildBundle()).tag);
   },
@@ -144,7 +161,7 @@ const commands: Partial<Record<string, () => Promise<void>>> = {
 };
 const run = commands[command ?? ""];
 if (!run) {
-  console.error("usage: node registry.ts track | plan <shards> | build <shard> <ids> | record <tag> | verify-built | materialize | bundle | queries | report [--update] | validate [--online]");
+  console.error("usage: node registry.ts track | skills [report] | plan <shards> | build <shard> <ids> | record <tag> | verify-built | materialize | bundle | queries | report [--update] | validate [--online]");
   process.exit(2);
 }
 try {
