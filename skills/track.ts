@@ -4,11 +4,13 @@ import { parse } from "yaml";
 import { conforming, contentHash, describeError, getBytes, github, isRecord, loadEntries, schemaCheck, sha256, shape } from "../lib.ts";
 import type { IndexSkill, SkillEntry } from "../types/skills.ts";
 import { rawUrl, usablePath } from "./paths.ts";
-import { scanSkills, type Files, type Scan } from "./scan.ts";
+import { scanSkill, type Files, type Scan } from "./scan.ts";
 
 const COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
 const FILE_LIMIT = 2 * 1024 * 1024;
 const SKILL_LIMIT = 16 * 1024 * 1024;
+const PROBE: Files = [{ path: "SKILL.md", bytes: Buffer.from("---\nname: probe\ndescription: probe\n---\n") }];
+const oneLine = (reason: string) => reason.replaceAll(/\s+/g, " ").slice(0, 500);
 const SCRIPT = /\.(sh|bash|zsh|py|js|mjs|cjs|ts|rb|ps1|pl)$/;
 
 const text = { type: "string" } as const;
@@ -96,6 +98,10 @@ const relisted = (entry: SkillEntry, previous: IndexSkill, license = entry.licen
   files: previous.files,
 });
 
+async function relation(repo: string, base: string, head: string) {
+  return compareShape(await github(`/repos/${repo}/compare/${base}...${encodeURIComponent(head)}?per_page=1`), `${repo} compare`).status;
+}
+
 async function candidate(entry: SkillEntry, previous: IndexSkill | undefined, until: string): Promise<Candidate | null> {
   const pinned = previous && sameSource(entry, previous) ? previous : undefined;
   const query = new URLSearchParams({ sha: entry.ref, path: entry.path, until, per_page: "1" });
@@ -107,9 +113,11 @@ async function candidate(entry: SkillEntry, previous: IndexSkill | undefined, un
   const commit = latest.sha;
   if (pinned) {
     if (pinned.commit === commit) return null;
-    const { status } = compareShape(await github(`/repos/${entry.repo}/compare/${pinned.commit}...${commit}?per_page=1`), `${entry.repo} compare`);
+    const status = await relation(entry.repo, pinned.commit, commit);
     if (status === "behind" || status === "identical") return null;
-    if (status !== "ahead") throw new Error(`${entry.repo} ${entry.ref} was rewritten, it no longer contains the pinned ${pinned.commit}`);
+    if (status !== "ahead" && !["ahead", "identical"].includes(await relation(entry.repo, pinned.commit, entry.ref))) {
+      throw new Error(`${entry.repo} ${entry.ref} was rewritten, it no longer contains the pinned ${pinned.commit}`);
+    }
   }
   const files = await download(entry.repo, commit, entry.path);
   const listed = files.map((file) => ({ path: file.path, url: rawUrl(entry.repo, commit, `${entry.path}/${file.path}`), sha256: sha256(file.bytes), size: file.bytes.length }));
@@ -144,8 +152,9 @@ function moveLines({ entry, previous, skill, upstreamLicense: upstream }: Candid
   ];
 }
 
-export async function trackSkills(known: unknown[], { scan = scanSkills, now = Date.now(), entries = loadEntries("skills") }: { scan?: Scan; now?: number; entries?: { path: string; entry: unknown }[] } = {}) {
+export async function trackSkills(known: unknown[], { scan = scanSkill, now = Date.now(), entries = loadEntries("skills") }: { scan?: Scan; now?: number; entries?: { path: string; entry: unknown }[] } = {}) {
   await github("/rate_limit");
+  await scan(PROBE);
   const previous = new Map(known.map((item) => conforming("skills/schema.json#indexSkill", item, "index.yaml skills")).map((skill) => [skill.id, skill]));
   const until = new Date(now - COOLDOWN_MS).toISOString();
   const kept: string[] = [];
@@ -172,36 +181,30 @@ export async function trackSkills(known: unknown[], { scan = scanSkills, now = D
   if (failed.length && failed.length === entries.length) throw new Error(`every skill failed, which is not an upstream problem:\n${failed.map(({ entry, reason }) => `${entry.id}: ${reason}`).join("\n")}`);
 
   const moved: string[] = [];
-  try {
-    const before = new Map<string, Files>();
-    for (const move of moves) if (move.previous) before.set(move.entry.id, await pinnedFiles(move.previous));
-    const old = await scan(before);
-    const fresh = await scan(new Map(moves.map((move) => [move.entry.id, move.files])));
-    const names = new Map([...results.values(), ...previous.values()].map((skill) => [skill.name, skill.id]));
-    for (const move of moves) {
-      const { id } = move.entry;
-      const found = fresh.get(id);
-      const accepted = new Set(old.get(id));
-      const added = found?.filter((finding) => !accepted.has(finding));
+  const names = new Map([...results.values(), ...previous.values()].map((skill) => [skill.name, skill.id]));
+  for (const move of moves) {
+    const { id } = move.entry;
+    try {
+      const accepted = new Set(move.previous ? await scan(await pinnedFiles(move.previous)) : []);
+      const added = (await scan(move.files)).filter((finding) => !accepted.has(finding));
       const owner = names.get(move.skill.name);
-      if (!added) failed.push({ entry: move.entry, reason: "the security scanner returned no result for it" });
-      else if (added.length) failed.push({ entry: move.entry, reason: `the security scanner found: ${added.join("; ")}` });
+      if (added.length) failed.push({ entry: move.entry, reason: `the security scanner found: ${added.join("; ")}` });
       else if (owner && owner !== id) failed.push({ entry: move.entry, reason: `its name ${move.skill.name} is already used by ${owner}` });
       else {
         names.set(move.skill.name, id);
         results.set(id, move.skill);
         moved.push(...moveLines(move));
       }
+    } catch (error) {
+      failed.push({ entry: move.entry, reason: `it could not be scanned: ${describeError(error)}` });
     }
-  } catch (error) {
-    failed.push(...moves.map((move) => ({ entry: move.entry, reason: `it could not be scanned: ${describeError(error)}` })));
   }
   for (const { entry, reason } of failed) {
     const pinned = previous.get(entry.id);
     if (pinned && sameSource(entry, pinned)) {
       results.set(entry.id, relisted(entry, pinned));
-      kept.push(`- **${entry.id}** ${reason}`);
-    } else fatal.push(`${entry.id}: ${reason}`);
+      kept.push(`- **${entry.id}** ${oneLine(reason)}`);
+    } else fatal.push(`${entry.id}: ${oneLine(reason)}`);
   }
   if (fatal.length) throw new Error(fatal.join("\n"));
 

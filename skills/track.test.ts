@@ -16,7 +16,7 @@ function pinned(id: string) {
 
 const entry = (id: string) => ({ path: `skills/${id}.yaml`, entry: { id, repo: "acme/skills", path: id, ref: "main", advised: false, categories: ["review"] } });
 
-function serve(ids: string[], missing: string[]) {
+function serve(ids: string[], missing: string[], history = { pin: "ahead", branch: "ahead" }) {
   mock.method(globalThis, "fetch", async (input: string) => {
     const url = new URL(input);
     if (url.hostname === "raw.githubusercontent.com") {
@@ -25,14 +25,22 @@ function serve(ids: string[], missing: string[]) {
     }
     if (url.pathname === "/rate_limit") return Response.json({});
     if (url.pathname.endsWith("/commits")) return Response.json([{ sha: NEW }]);
-    if (url.pathname.includes("/compare/")) return Response.json({ status: "ahead" });
+    if (url.pathname.includes("/compare/")) return Response.json({ status: url.pathname.endsWith(NEW) ? history.pin : history.branch });
     if (url.pathname.includes("/git/trees/")) return Response.json({ truncated: false, tree: ids.filter((id) => !missing.includes(id)).map((id) => ({ type: "blob", path: `${id}/SKILL.md`, size: 100 })) });
     return Response.json({ license: { spdx_id: "MIT" } });
   });
 }
 
-const run = (ids: string[], findings: Record<string, string[]> = {}) =>
-  trackSkills(ids.map(pinned), { entries: ids.map(entry), scan: async (skills) => new Map([...skills.keys()].map((id) => [id, (skills.get(id)![0]!.bytes.length > Buffer.byteLength(body(id)) ? findings[id] : undefined) ?? []])) });
+const run = (ids: string[], findings: Record<string, string[] | Error> = {}) =>
+  trackSkills(ids.map(pinned), {
+    entries: ids.map(entry),
+    scan: async (files) => {
+      const text = Buffer.from(files[0]!.bytes).toString();
+      const found = text.endsWith("more\n") ? findings[text.split("\n")[1]!.replace("name: ", "")] : undefined;
+      if (found instanceof Error) throw found;
+      return found ?? [];
+    },
+  });
 
 test("a broken skill keeps its pin and is named while the others move", async () => {
   process.env.GITHUB_TOKEN = "test";
@@ -48,6 +56,22 @@ test("a new serious scanner finding keeps the old version", async () => {
   const { skills, kept } = await run(["good", "risky"], { risky: ["HIGH bad"] });
   assert.equal(skills.find((skill) => skill.id === "risky")!.commit, OLD);
   assert.match(kept.join(), /risky.*HIGH bad/);
+});
+
+test("one failed scan does not hold back the others", async () => {
+  process.env.GITHUB_TOKEN = "test";
+  serve(["good", "crash"], []);
+  const { skills, kept } = await run(["good", "crash"], { crash: new Error("boom") });
+  assert.deepEqual(skills.map((skill) => skill.commit), [NEW, OLD]);
+  assert.match(kept.join(), /crash.*boom/);
+});
+
+test("a commit merged from a side branch still moves, a rewritten branch does not", async () => {
+  process.env.GITHUB_TOKEN = "test";
+  serve(["good"], [], { pin: "diverged", branch: "ahead" });
+  assert.equal((await run(["good"])).skills[0]!.commit, NEW);
+  serve(["good"], [], { pin: "diverged", branch: "diverged" });
+  await assert.rejects(run(["good"]), /rewritten/);
 });
 
 test("the run fails when every skill fails", async () => {
