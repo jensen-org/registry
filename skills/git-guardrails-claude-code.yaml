@@ -4,5 +4,6 @@ path: skills/misc/git-guardrails-claude-code
 ref: main
 provider: Matt Pocock
 advised: false
-tags:
-  - misc
+categories:
+  - setup
+  - delivery

@@ -4,5 +4,5 @@ path: skills/misc/scaffold-exercises
 ref: main
 provider: Matt Pocock
 advised: false
-tags:
-  - misc
+categories:
+  - teaching

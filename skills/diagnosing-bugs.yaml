@@ -4,5 +4,5 @@ path: skills/engineering/diagnosing-bugs
 ref: main
 provider: Matt Pocock
 advised: true
-tags:
-  - engineering
+categories:
+  - debugging

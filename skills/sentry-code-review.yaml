@@ -1,0 +1,8 @@
+id: sentry-code-review
+repo: getsentry/skills
+path: skills/code-review
+ref: main
+provider: Sentry
+advised: false
+categories:
+  - review

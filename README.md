@@ -391,6 +391,7 @@ and runs `npm ci --ignore-scripts` against the lockfile. For pypi it runs
 ## Adding an item
 
 1. Add `skills/<id>.yaml`, `mcp/<id>.yaml`, `integrations/<id>.yaml`, `agents/<id>.yaml` or `runtimes/<id>.yaml`. For a plugin, add its repository to `plugins/sources.yaml`. A tool or grammar needs no file: `track` finds it upstream.
+   A skill entry also names its `categories` from the list in `skills/schema.json`, and its `languages` when it only fits some.
 2. Run `npm ci && npm run track` (needs `uv` for pypi servers and an npm of 11.10 or newer). It rewrites `index.yaml`, the lockfiles, the icons and `checksums.txt`.
 3. Open a pull request. `npm test` runs the unit tests and `node registry.ts validate --online` regenerates the tool catalogs from their pins and checks every entry against its folder's `schema.json`, that `index.yaml` matches them, that every hash matches its file, and that every skill file still downloads to its pinned sha256.
 

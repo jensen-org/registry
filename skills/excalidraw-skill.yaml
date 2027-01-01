@@ -4,5 +4,5 @@ path: skills/excalidraw-skill
 ref: main
 provider: yctimlin
 advised: true
-tags:
+categories:
   - diagrams

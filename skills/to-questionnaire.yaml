@@ -4,5 +4,6 @@ path: skills/productivity/to-questionnaire
 ref: main
 provider: Matt Pocock
 advised: false
-tags:
-  - productivity
+categories:
+  - writing
+  - planning

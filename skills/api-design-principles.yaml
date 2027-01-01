@@ -1,0 +1,9 @@
+id: api-design-principles
+repo: wshobson/agents
+path: plugins/backend-development/skills/api-design-principles
+ref: main
+provider: wshobson
+advised: false
+categories:
+  - design
+  - backend

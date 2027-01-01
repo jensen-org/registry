@@ -4,5 +4,6 @@ path: skills/engineering/to-spec
 ref: main
 provider: Matt Pocock
 advised: true
-tags:
-  - engineering
+categories:
+  - planning
+  - writing

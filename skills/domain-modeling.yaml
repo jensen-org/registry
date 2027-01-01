@@ -4,5 +4,6 @@ path: skills/engineering/domain-modeling
 ref: main
 provider: Matt Pocock
 advised: false
-tags:
-  - engineering
+categories:
+  - design
+  - writing

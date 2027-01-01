@@ -1,0 +1,11 @@
+id: vue-best-practices
+repo: vuejs-ai/skills
+path: skills/vue-best-practices
+ref: main
+provider: Vue.js AI
+advised: false
+categories:
+  - implementation
+  - frontend
+languages:
+  - vue

@@ -4,6 +4,6 @@ path: skills/bounded-model-check
 ref: main
 provider: Daniel Moka
 advised: true
-tags:
+categories:
   - testing
   - verification

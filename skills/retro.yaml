@@ -4,5 +4,5 @@ path: skills/engineering/retro
 ref: main
 provider: Matt Pocock
 advised: false
-tags:
-  - engineering
+categories:
+  - planning
