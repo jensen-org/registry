@@ -4,6 +4,7 @@ tier: 1
 program: agy
 docs:
   - https://antigravity.google/docs/cli/acp.md
+hooks: antigravity
 config_dir: .gemini/antigravity-cli
 acp_registry: antigravity-acp
 acp:

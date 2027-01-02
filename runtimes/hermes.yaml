@@ -4,6 +4,7 @@ tier: 1
 program: hermes
 docs:
   - https://hermes-agent.nousresearch.com/docs/user-guide/features/acp
+hooks: hermes
 config_dir: .hermes
 acp:
   program: hermes

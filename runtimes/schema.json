@@ -246,7 +246,9 @@
           "enum": [
             "claude",
             "codex",
-            "gemini"
+            "gemini",
+            "antigravity",
+            "hermes"
           ]
         },
         "launch": {
