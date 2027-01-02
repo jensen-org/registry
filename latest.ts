@@ -86,12 +86,14 @@ export async function pypiPythonRequirement(name: string, version: string) {
 }
 
 export async function githubReleaseLatest(repo: string, { now = Date.now(), days = MIN_RELEASE_AGE_DAYS, filter = () => true }: Age & { filter?: (release: Release) => boolean } = {}) {
-  const releases = releaseShape(await github(`/repos/${repo}/releases?per_page=100`), `${repo} releases`);
-  return (
-    releases
+  for (let page = 1; ; page++) {
+    const releases = releaseShape(await github(`/repos/${repo}/releases?per_page=100&page=${page}`), `${repo} releases`);
+    const found = releases
       .filter((release) => !release.draft && !release.prerelease && filter(release) && settled(release.published_at ?? 0, now, days))
-      .sort((a, b) => publishedAtOf(b).getTime() - publishedAtOf(a).getTime())[0] ?? null
-  );
+      .sort((a, b) => publishedAtOf(b).getTime() - publishedAtOf(a).getTime())[0];
+    if (found) return found;
+    if (releases.length < 100) return null;
+  }
 }
 
 // committer dates are set by the pusher, so this bounds accidents and not a hostile upstream; its pins are parsed as data and every move is reviewed in a pull request

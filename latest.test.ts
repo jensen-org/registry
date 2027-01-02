@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cutoff, newestSettled, settled } from "./latest.ts";
+import { cutoff, githubReleaseLatest, newestSettled, settled } from "./latest.ts";
 
 const NOW = Date.parse("2026-11-28T12:00:00Z");
 const daysAgo = (days: number) => new Date(NOW - days * 24 * 60 * 60 * 1000).toISOString();
@@ -49,4 +49,13 @@ test("a pypi release is only as old as its newest file", async () => {
   const { pypiCandidates } = await import("./latest.ts");
   const project = { releases: { "1.0.0": [{ upload_time_iso_8601: daysAgo(60) }, { upload_time_iso_8601: daysAgo(1) }], "0.9.0": [{ upload_time_iso_8601: daysAgo(60) }] } };
   assert.equal(newestSettled(pypiCandidates(project), { now: NOW, days: 7 }), "0.9.0");
+});
+
+test("a release older than the cooldown is found past the first page", async (context) => {
+  process.env.GITHUB_TOKEN = "test";
+  const release = (tag: string, at: string) => ({ tag_name: tag, draft: false, prerelease: false, published_at: at });
+  context.mock.method(globalThis, "fetch", async (input: string | URL | Request) =>
+    Response.json(new URL(String(input instanceof Request ? input.url : input)).searchParams.get("page") === "1" ? Array.from({ length: 100 }, (_, index) => release(`new-${index}`, new Date().toISOString())) : [release("old", "2026-01-01T00:00:00Z")]),
+  );
+  assert.equal((await githubReleaseLatest("owner/name"))?.tag_name, "old");
 });

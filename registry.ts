@@ -64,6 +64,9 @@ async function track(reportPath: string | undefined) {
     move: async () => {
       const { gaps } = await trackGrammars();
       console.log(`grammar gaps (${gaps.length}):\n${gaps.map((line) => `  ${line}`).join("\n")}`);
+      const broken = baselineProblems(loadCoverage());
+      await validateGrammars({ check: validator(), problems: broken, online: false });
+      if (broken.length) throw new Error(broken.join("; "));
     },
     rebuild: () => trackGrammars({ move: false }),
     kept,

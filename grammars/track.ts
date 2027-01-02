@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { PINS_FILE, trackPins } from "./pins.ts";
-import { BUILT_FILE, builtEntry, loadLedger, recordFor } from "./built.ts";
+import { BUILT_FILE, UNBUILDABLE_FILE, builtEntry, isUnbuildable, loadLedger, loadUnbuildable, recordFor } from "./built.ts";
 import { SOURCES_FILE, loadCatalog } from "./discover.ts";
 import { readSources } from "./lock.ts";
 import { latestParsersPin, refreshSources, requireCatalog } from "./refresh.ts";
@@ -95,7 +95,12 @@ export async function trackGrammars({ log = console.log, move = true }: { log?: 
   const unfinished = await trackPins({ catalog, installed: entries, gaps });
   const sourceOnly = await pMap(unfinished, async (entry) => ({ ...entry, queries: [...entry.queries, ...(await vendored(entry, entry.source)).entries] }), { concurrency: 8 });
   const ledger = loadLedger();
-  if (move) writeText(BUILT_FILE, schemaHeader("grammars", "builtFile") + dump({ schema_version: SCHEMA_VERSION, grammars: ledger }));
+  if (move) {
+    writeText(BUILT_FILE, schemaHeader("grammars", "builtFile") + dump({ schema_version: SCHEMA_VERSION, grammars: ledger }));
+    const known = loadUnbuildable();
+    const current = known.filter((entry) => sourceOnly.some((pin) => isUnbuildable([entry], pin)));
+    if (current.length < known.length) writeText(UNBUILDABLE_FILE, schemaHeader("grammars", "unbuildableFile") + dumpLines({ schema_version: SCHEMA_VERSION, grammars: current }, "grammars"));
+  }
   const built = sourceOnly.filter((entry) => recordFor(ledger, entry)).map((entry) => builtEntry(recordFor(ledger, entry)!, entry));
   const pins = sourceOnly.map(withUnavailable);
   const config = readConfig();
