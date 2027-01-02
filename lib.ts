@@ -159,7 +159,7 @@ export function purl(ecosystem: string, name: string, version: string) {
   return `pkg:${ecosystem}/${encoded}@${version}`;
 }
 
-const SCHEMA_ROOTS = ["skills", "mcp", "integrations", "agents", "runtimes", "grammars", "architecture", "clients", "plugins", "sandbox/schema", "guards/schema", "tools", "tools/schema"];
+const SCHEMA_ROOTS = ["skills", "mcp", "integrations", "agents", "runtimes", "grammars", "architecture", "clients", "plugins", "sandbox/schema", "tools", "tools/schema"];
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
 let schemasLoaded = false;
 

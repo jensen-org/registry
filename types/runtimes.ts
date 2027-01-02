@@ -112,6 +112,15 @@ file: Path
 include?: Path
 }
 hooks?: ("claude" | "codex" | "gemini")
+/**
+ * @minItems 1
+ */
+hook_events?: {
+event: string
+matcher?: string
+timeout: number
+}[]
+hooks_file?: Path
 launch?: Launch
 trusted_mcp?: Strings
 assets?: Assets

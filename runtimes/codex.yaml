@@ -30,6 +30,16 @@ mcp:
 guidance:
   file: AGENTS.md
 hooks: codex
+hooks_file: .codex/hooks.json
+hook_events:
+  - { event: SessionStart, timeout: 5 }
+  - { event: UserPromptSubmit, timeout: 5 }
+  - { event: PreToolUse, timeout: 5, matcher: "*" }
+  - { event: PostToolUse, timeout: 5, matcher: "*" }
+  - { event: PermissionRequest, timeout: 5 }
+  - { event: Stop, timeout: 5 }
+  - { event: Interrupt, timeout: 5 }
+  - { event: SessionEnd, timeout: 3 }
 launch:
   writable_root_flag: --add-dir
   print_args:

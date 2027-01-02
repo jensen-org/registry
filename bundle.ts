@@ -42,7 +42,7 @@ const SOURCES = {
   toolchains: () => ({ toolchains: fileRecord("tools/toolchains.yaml").toolchains }),
   clients: () => ({ clients: entryFiles("clients").map((path) => readYaml(path)) }),
   grammars: () => ({ installable: readYaml("grammars/grammars.yaml") }),
-  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readTool(kind)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf(), rules: rulesOf(), guards: readYaml("guards/guards.yaml") }),
+  tools: () => ({ ...Object.fromEntries(TOOL_KINDS.map((kind) => [kind, readTool(kind)])), sandbox: readYaml("sandbox/policies.yaml"), architecture: architectureOf(), rules: rulesOf() }),
 } satisfies Record<Resource, () => object>;
 
 type Data = { [Name in Resource]: ReturnType<(typeof SOURCES)[Name]> };

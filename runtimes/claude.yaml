@@ -37,6 +37,17 @@ guidance:
   file: JENSEN.md
   include: CLAUDE.md
 hooks: claude
+hook_events:
+  - { event: SessionStart, timeout: 5 }
+  - { event: UserPromptSubmit, timeout: 5 }
+  - { event: PreToolUse, timeout: 5, matcher: "*" }
+  - { event: PostToolUse, timeout: 5, matcher: "*" }
+  - { event: PostToolUseFailure, timeout: 5, matcher: "*" }
+  - { event: Notification, timeout: 5, matcher: "permission_prompt|agent_needs_input|elicitation_dialog" }
+  - { event: PermissionRequest, timeout: 5 }
+  - { event: Stop, timeout: 5 }
+  - { event: Interrupt, timeout: 5 }
+  - { event: SessionEnd, timeout: 5 }
 launch:
   writable_root_flag: --add-dir
   print_args:
