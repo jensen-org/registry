@@ -46,7 +46,7 @@ The types in `types/` are generated from the schema files by `npm run types`, an
 `node registry.ts bundle` compiles each resource into `dist/<resource>.json.zip`, one member `<resource>.json` shaped
 `{ schema_version, resource, data }`, and writes `dist/checksums.txt` with the sha256 of every bundle. The output is
 deterministic (sorted, fixed zip timestamps), so building twice gives the same bytes and `validate` rebuilds it to
-check ids. The `release` workflow does this on every push to `main`, the promotion of a `develop` that already built and validated everything, and publishes the ten files as a dated, immutable release,
+check ids. The `release` workflow does this on every push to `main`, the promotion of a `develop` that already built and validated everything, and publishes the ten files and the signature as a dated, immutable release,
 `releases/latest/download/<file>` being the stable address and a tag the way to pin one. Nothing is paged: a client
 downloads `checksums.txt`, and only the bundles whose hash changed.
 
@@ -74,7 +74,7 @@ The `skills` job of the same workflow refreshes each skill on its own. A skill t
 
 - **Review:** `develop` and `main` are protected: changes arrive by pull request, with linear history, no force push and no deletion. `.github/CODEOWNERS` names the maintainer for every trusted path. `validate`, which runs the tests and the online checks, is a required status check.
 - **Releases:** a published release and its tag cannot change. The release workflow runs `gh release verify` on the tag it publishes.
-- **Verification by the client:** the client checks each bundle and `index.yaml` against `checksums.txt`, and every download against the sha256 its entry pins. There is no signing layer on top: trust rests on HTTPS to GitHub, the hashes, and review of every change.
+- **Verification by the client:** the client checks each bundle and `index.yaml` against `checksums.txt`, and every download against the sha256 its entry pins. Each release also carries `checksums.txt.sigstore.json`, the build provenance the `release` workflow signs through Sigstore, so a client can check offline that `checksums.txt` came from that workflow on `main` or `develop`.
 - **Workflows:** only listed GitHub Actions run, each pinned to a commit and kept current by `pinact`. Token permissions default to read only and a job that writes asks for it. The job that moves dependencies and actions runs no project code, and the job that runs project code does not move them.
 - **Outside contributions:** pull requests from outside the organisation are closed automatically. Suggestions go through the issue form.
 - **Scanning:** CodeQL and secret scanning are on. Dependabot only moves the GitHub Actions versions, which the run token may not write.
