@@ -89,7 +89,7 @@ export function applyExceptions<Held extends Tables>(tables: Held, exceptions: E
     }
     for (const { table, entry } of hits) {
       if (exclude) {
-        if (Reflect.get(entry, "runnable") !== false) problems.push(`${label} excludes ${table} ${entry.id}, which upstream now resolves in full, remove the entry`);
+        if (exclude.cause !== "replaced" && Reflect.get(entry, "runnable") !== false) problems.push(`${label} excludes ${table} ${entry.id}, which upstream now resolves in full, remove the entry`);
         Reflect.set(out, table, out[table]!.filter((candidate) => candidate !== entry));
         note(table, entry.id, "excluded", id);
         continue;

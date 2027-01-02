@@ -1,5 +1,5 @@
 schema_version: 5
-max_entries: 67
+max_entries: 68
 entries:
   - id: python-environment
     target:
@@ -1502,3 +1502,15 @@ entries:
     evidence:
       - url: https://github.com/microsoft/vscode/blob/main/extensions/emmet/src/util.ts
         quote: "'jade': ['!', '.', '}', ':', '*', '$', ']', '/', '>',"
+  - id: marksman-replaced-by-rumdl
+    target:
+      kind: server
+      id: marksman
+    exclude:
+      cause: replaced
+    fact: Marksman does not index git ignored files and reports links to them as missing documents.
+    reason: rumdl, which Helix also lists for markdown, checks a link target with a file existence test on disk.
+    consumer: backend/crates/host/src/domain/manifest.rs
+    upstream_to_ask: https://github.com/artempyanykh/marksman/issues/410
+    remove_when:
+      generated_resolves: true

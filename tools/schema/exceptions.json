@@ -39,7 +39,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["cause"],
-      "properties": { "cause": { "$ref": "common.json#/$defs/cause" } }
+      "properties": { "cause": { "anyOf": [{ "$ref": "common.json#/$defs/cause" }, { "const": "replaced" }] } }
     },
     "serverSet": {
       "type": "object",
