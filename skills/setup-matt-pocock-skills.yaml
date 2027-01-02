@@ -4,5 +4,5 @@ path: skills/engineering/setup-matt-pocock-skills
 ref: main
 provider: Matt Pocock
 advised: false
-tags:
-  - engineering
+categories:
+  - setup

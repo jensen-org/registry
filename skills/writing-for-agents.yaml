@@ -4,5 +4,5 @@ path: skills/productivity/writing-for-agents
 ref: main
 provider: Matt Pocock
 advised: false
-tags:
-  - productivity
+categories:
+  - writing

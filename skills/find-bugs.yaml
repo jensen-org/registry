@@ -1,0 +1,8 @@
+id: find-bugs
+repo: getsentry/skills
+path: skills/find-bugs
+ref: main
+provider: Sentry
+advised: false
+categories:
+  - review

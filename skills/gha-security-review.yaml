@@ -1,0 +1,10 @@
+id: gha-security-review
+repo: getsentry/skills
+path: skills/gha-security-review
+ref: main
+provider: Sentry
+advised: false
+categories:
+  - review
+languages:
+  - yaml

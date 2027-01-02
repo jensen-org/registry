@@ -4,5 +4,5 @@ path: skills/productivity/grilling
 ref: main
 provider: Matt Pocock
 advised: false
-tags:
-  - productivity
+categories:
+  - planning

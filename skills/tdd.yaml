@@ -4,5 +4,6 @@ path: skills/engineering/tdd
 ref: main
 provider: Matt Pocock
 advised: true
-tags:
-  - engineering
+categories:
+  - testing
+  - implementation

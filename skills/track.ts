@@ -64,15 +64,17 @@ async function trackSkill(entry: SkillEntry, previous: Previous | undefined) {
     name = required("name");
     description = required("description");
   }
-  const license = entry.license ?? (await repoLicense(entry.repo)) ?? undefined;
+  const license = entry.license ?? (await repoLicense(entry.repo));
+  if (!license || license === "NOASSERTION") throw new Error(`${entry.repo}/${entry.path} declares no licence`);
   return {
     id: entry.id,
     name,
     description,
     ...(entry.provider ? { provider: entry.provider } : {}),
-    ...(license ? { license } : {}),
+    license,
     advised: entry.advised,
-    ...(entry.tags?.length ? { tags: entry.tags } : {}),
+    categories: entry.categories,
+    ...(entry.languages ? { languages: entry.languages } : {}),
     repo: entry.repo,
     path: entry.path,
     ref: entry.ref,

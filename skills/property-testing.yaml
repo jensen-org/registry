@@ -4,6 +4,6 @@ path: skills/property-testing
 ref: main
 provider: Daniel Moka
 advised: true
-tags:
+categories:
   - testing
   - verification

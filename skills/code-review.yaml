@@ -4,5 +4,5 @@ path: skills/engineering/code-review
 ref: main
 provider: Matt Pocock
 advised: true
-tags:
-  - engineering
+categories:
+  - review

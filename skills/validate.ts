@@ -1,5 +1,12 @@
 import { conformingAll, contentHash, entryRows, getBytes, listOf, record, sha256, thrown } from "../lib.ts";
+import { loadLedger } from "../grammars/built.ts";
+import { readSources } from "../grammars/lock.ts";
 import type { Validation } from "../interfaces/validation.ts";
+
+export function duplicateNames(skills: { id: string; name: string }[]) {
+  const owners = Map.groupBy(skills, (skill) => skill.name);
+  return [...owners].filter(([, held]) => held.length > 1).map(([name, held]) => `index.yaml: skills ${held.map((skill) => skill.id).join(" and ")} are both named ${name}`);
+}
 
 export async function validateSkills({ index, problems, same, online }: Validation & { online: boolean }) {
   const fail = (message: string) => problems.push(message);
@@ -7,6 +14,10 @@ export async function validateSkills({ index, problems, same, online }: Validati
   const entries = conformingAll("skills/schema.json#skillEntry", rows, problems);
   const skills = conformingAll("skills/schema.json#indexSkill", listOf(index.skills ?? [], "index.yaml skills"), problems);
   if (!entries || !skills) return;
+  const grammars = new Set([...readSources().grammars, ...loadLedger()].map((grammar) => grammar.id));
+  for (const entry of entries) {
+    for (const language of entry.languages ?? []) if (!grammars.has(language)) fail(`skills/${entry.id}.yaml: ${language} is not a grammar of the registry`);
+  }
   for (const [at, entry] of entries.entries()) if (rows[at]!.label !== `skills/${entry.id}.yaml`) fail(`${rows[at]!.label}: the file name must be the id`);
   for (const skill of skills) {
     const source = entries.find((entry) => entry.id === skill.id);
@@ -15,7 +26,7 @@ export async function validateSkills({ index, problems, same, online }: Validati
       continue;
     }
     const listed = record(skill, skill.id);
-    for (const key of ["repo", "path", "ref", "advised", "provider"]) same(`index.yaml skill ${skill.id} ${key}`, listed[key], record(source, skill.id)[key]);
+    for (const key of ["repo", "path", "ref", "advised", "provider", "categories", "languages"]) same(`index.yaml skill ${skill.id} ${key}`, listed[key], record(source, skill.id)[key]);
     const { files } = skill;
     if (contentHash(files) !== skill.content_hash) fail(`index.yaml: skill ${skill.id} content_hash does not match its files`);
     if (!files.some((file) => file.path === "SKILL.md")) fail(`index.yaml: skill ${skill.id} has no SKILL.md`);
@@ -30,6 +41,7 @@ export async function validateSkills({ index, problems, same, online }: Validati
   for (const entry of entries) {
     if (!skills.some((skill) => skill.id === entry.id)) fail(`index.yaml: missing skill ${entry.id}, run npm run track`);
   }
+  for (const problem of duplicateNames(skills)) fail(problem);
   if (!online) return;
   for (const skill of skills) {
     for (const file of skill.files) {

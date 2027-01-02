@@ -4,5 +4,7 @@ path: skills/misc/migrate-to-shoehorn
 ref: main
 provider: Matt Pocock
 advised: false
-tags:
-  - misc
+categories:
+  - testing
+languages:
+  - typescript

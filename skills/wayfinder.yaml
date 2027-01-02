@@ -4,5 +4,5 @@ path: skills/engineering/wayfinder
 ref: main
 provider: Matt Pocock
 advised: false
-tags:
-  - engineering
+categories:
+  - planning

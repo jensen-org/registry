@@ -21,7 +21,8 @@
         "repo",
         "path",
         "ref",
-        "advised"
+        "advised",
+        "categories"
       ],
       "properties": {
         "id": {
@@ -48,11 +49,11 @@
         "advised": {
           "type": "boolean"
         },
-        "tags": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+        "categories": {
+          "$ref": "#/$defs/categories"
+        },
+        "languages": {
+          "$ref": "#/$defs/languages"
         }
       }
     },
@@ -69,17 +70,23 @@
         "ref",
         "commit",
         "content_hash",
-        "files"
+        "files",
+        "categories",
+        "license"
       ],
       "properties": {
         "id": {
           "$ref": "#/$defs/id"
         },
         "name": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 64
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
         },
         "provider": {
           "type": "string"
@@ -89,12 +96,6 @@
         },
         "advised": {
           "type": "boolean"
-        },
-        "tags": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
         },
         "repo": {
           "type": "string"
@@ -141,7 +142,46 @@
               }
             }
           }
+        },
+        "categories": {
+          "$ref": "#/$defs/categories"
+        },
+        "languages": {
+          "$ref": "#/$defs/languages"
         }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "review",
+          "planning",
+          "design",
+          "implementation",
+          "testing",
+          "verification",
+          "debugging",
+          "delivery",
+          "setup",
+          "writing",
+          "research",
+          "teaching",
+          "diagrams",
+          "backend",
+          "frontend"
+        ]
+      }
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
       }
     }
   }

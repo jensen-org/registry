@@ -4,5 +4,6 @@ path: skills/engineering/pr
 ref: main
 provider: Matt Pocock
 advised: true
-tags:
-  - engineering
+categories:
+  - delivery
+  - writing

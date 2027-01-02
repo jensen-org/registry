@@ -4,5 +4,5 @@ path: skills/engineering/codebase-design
 ref: main
 provider: Matt Pocock
 advised: true
-tags:
-  - engineering
+categories:
+  - design

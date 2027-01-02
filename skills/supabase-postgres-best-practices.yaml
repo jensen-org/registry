@@ -1,0 +1,12 @@
+id: supabase-postgres-best-practices
+repo: supabase/agent-skills
+path: skills/supabase-postgres-best-practices
+ref: main
+provider: Supabase
+advised: false
+categories:
+  - design
+  - backend
+  - implementation
+languages:
+  - sql

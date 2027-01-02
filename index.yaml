@@ -1,29 +1,68 @@
 schema_version: 5
 skills:
+  - id: api-design-principles
+    name: api-design-principles
+    description: Master REST and GraphQL API design principles to build intuitive, scalable, and maintainable APIs that delight developers. Use when designing new APIs, reviewing API specifications, or establishing API design standards.
+    provider: wshobson
+    license: MIT
+    advised: false
+    categories:
+      - design
+      - backend
+    repo: wshobson/agents
+    path: plugins/backend-development/skills/api-design-principles
+    ref: main
+    commit: 6bd882757248cbe78282d8625b61fec169bf3045
+    content_hash: 1796ba0c19c4deaa26c93c41c97305ed74f3269e14c92fee3213851951b96082
+    files:
+      - path: SKILL.md
+        url: https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/backend-development/skills/api-design-principles/SKILL.md
+        sha256: 1f6166c23c0a0f32d703c19d84b3c30c2873daefb9e8732339a009934fa17013
+        size: 3603
+      - path: assets/api-design-checklist.md
+        url: https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/backend-development/skills/api-design-principles/assets/api-design-checklist.md
+        sha256: ef98cb8910cdc555514198df7becc6de8b04e1a98e2291b1440bc62e14cd07e5
+        size: 3884
+      - path: assets/rest-api-template.py
+        url: https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/backend-development/skills/api-design-principles/assets/rest-api-template.py
+        sha256: ff594a173b353fd359a6d7e391a6e15324434a5754cc51ae9a90a2e3625dd0c9
+        size: 5439
+      - path: references/details.md
+        url: https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/backend-development/skills/api-design-principles/references/details.md
+        sha256: e8b19b192ab1e1e99a5d7fed285670c2cfc0f23877338efe68da56eeaeaf1649
+        size: 9808
+      - path: references/graphql-schema-design.md
+        url: https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/backend-development/skills/api-design-principles/references/graphql-schema-design.md
+        sha256: 918937ba5341e589458874f2c48a8a188af61741d5ee19977fcf029dfe160a67
+        size: 9323
+      - path: references/rest-best-practices.md
+        url: https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/backend-development/skills/api-design-principles/references/rest-best-practices.md
+        sha256: 675fbafdd5a6d5ac2c17ab97e17c90aa0a10c2a5608860128a8be14764130fae
+        size: 7571
   - id: ask-matt
     name: ask-matt
     description: Ask which skill or flow fits your situation. A router over the skills in this repo.
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - setup
     repo: mattpocock/skills
     path: skills/engineering/ask-matt
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 4883bf7b2a2937c8daab1af2bdccfe4f5920a8837e3ddb4729e2787c8fbba78a
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: b6f0b545b559923a43a4640b567c1bfaa205336fe472db297bc725f4a094a1d3
     files:
       - path: PHASE-BOUNDARIES.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
         sha256: a8aa20158609ef39e2b308b6ba0660c91066838d07a867202e63a7744a88a3ed
         size: 4249
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/ask-matt/SKILL.md
-        sha256: 1371f5ce005de0992a44b137748bfb960a56948aa9871b405fe9d90b24332e3c
-        size: 12594
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/ask-matt/SKILL.md
+        sha256: e2256c5fe1e7a0e674eb7eb3fb5e0c70462d09cfd6ceb3dbe0afcaecc1cdbfbe
+        size: 12623
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/ask-matt/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/ask-matt/agents/openai.yaml
         sha256: bdffbc5a0a99ed1b6ef3253d251d755fd18162b9845972e380007f844b09b05c
         size: 137
   - id: bounded-model-check
@@ -32,7 +71,7 @@ skills:
     provider: Daniel Moka
     license: MIT
     advised: true
-    tags:
+    categories:
       - testing
       - verification
     repo: dmoka/skills
@@ -79,20 +118,20 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: true
-    tags:
-      - engineering
+    categories:
+      - review
     repo: mattpocock/skills
     path: skills/engineering/code-review
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 5cf1a4aca73fc2fc8eaeab0dbddf280b0a4e355d2243fab96abf549414789702
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: e6396262fd34006fd831c63c80d78b4296ab3614897f71d26b161a799bad9296
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/code-review/SKILL.md
-        sha256: 9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd
-        size: 6721
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/code-review/SKILL.md
+        sha256: a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81
+        size: 6672
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/code-review/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/code-review/agents/openai.yaml
         sha256: 8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352
         size: 100
   - id: codebase-design
@@ -101,28 +140,28 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: true
-    tags:
-      - engineering
+    categories:
+      - design
     repo: mattpocock/skills
     path: skills/engineering/codebase-design
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: 66b6f0d1cbc584ae17931ee414f8812d11738de55c8097cb8673bc01cb29ca1a
     files:
       - path: DEEPENING.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/codebase-design/DEEPENING.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/codebase-design/DEEPENING.md
         sha256: f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1
         size: 2553
       - path: DESIGN-IT-TWICE.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/codebase-design/DESIGN-IT-TWICE.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/codebase-design/DESIGN-IT-TWICE.md
         sha256: c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a
         size: 2699
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/codebase-design/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/codebase-design/SKILL.md
         sha256: 2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2
         size: 6446
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/codebase-design/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/codebase-design/agents/openai.yaml
         sha256: edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f
         size: 102
   - id: diagnosing-bugs
@@ -131,24 +170,24 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: true
-    tags:
-      - engineering
+    categories:
+      - debugging
     repo: mattpocock/skills
     path: skills/engineering/diagnosing-bugs
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: 3314cd62e50cf688d13abdc4eb4cedcbcfdfe6f053fe3331f4a79928a0fe3c7f
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/diagnosing-bugs/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/diagnosing-bugs/SKILL.md
         sha256: 849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d
         size: 8664
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/diagnosing-bugs/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/diagnosing-bugs/agents/openai.yaml
         sha256: 3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b
         size: 103
       - path: scripts/hitl-loop.template.sh
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh
         sha256: 35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503
         size: 1316
   - id: domain-modeling
@@ -157,28 +196,29 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - design
+      - writing
     repo: mattpocock/skills
     path: skills/engineering/domain-modeling
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 103c6bca31a313a3fc5a2b3988e35559fbb09bf1c61f044860c6e3e7a0f79d7d
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: b0b5dc9e69f91666a500a0aff0e3675ce8b1c90ce8ebd183d44884df54b8262b
     files:
       - path: ADR-FORMAT.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/domain-modeling/ADR-FORMAT.md
-        sha256: 944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0
-        size: 2733
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/domain-modeling/ADR-FORMAT.md
+        sha256: 76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4
+        size: 2981
       - path: GLOSSARY-FORMAT.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md
         sha256: 479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6
         size: 2504
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/domain-modeling/SKILL.md
-        sha256: 7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3
-        size: 3346
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/domain-modeling/SKILL.md
+        sha256: 52fa37ac49e192742ebb8b58fae5cc32d06f6a634b02ea6ea546afbd704778a3
+        size: 3694
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/domain-modeling/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/domain-modeling/agents/openai.yaml
         sha256: f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b
         size: 101
   - id: excalidraw-skill
@@ -187,50 +227,125 @@ skills:
     provider: yctimlin
     license: MIT
     advised: true
-    tags:
+    categories:
       - diagrams
     repo: yctimlin/mcp_excalidraw
     path: skills/excalidraw-skill
     ref: main
-    commit: 81720ac819d2325177cd6137c6ad41d52d0f5374
+    commit: 891b02d3425c4bda09b70dcc1232da5eb06b5180
     content_hash: f9753ac0b4282b64d06180a16794b5d6172f85d5e5d2c67b32eaf2fd0c13657e
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/yctimlin/mcp_excalidraw/81720ac819d2325177cd6137c6ad41d52d0f5374/skills/excalidraw-skill/SKILL.md
+        url: https://raw.githubusercontent.com/yctimlin/mcp_excalidraw/891b02d3425c4bda09b70dcc1232da5eb06b5180/skills/excalidraw-skill/SKILL.md
         sha256: 8acab04d093e6d9dbd1d576572e0ceaaf41df39f7ec4ea5f61a58f6ad7ff247d
         size: 19144
       - path: evals/evals.json
-        url: https://raw.githubusercontent.com/yctimlin/mcp_excalidraw/81720ac819d2325177cd6137c6ad41d52d0f5374/skills/excalidraw-skill/evals/evals.json
+        url: https://raw.githubusercontent.com/yctimlin/mcp_excalidraw/891b02d3425c4bda09b70dcc1232da5eb06b5180/skills/excalidraw-skill/evals/evals.json
         sha256: fea2f19e867e141cefb4fda970b91615c5e3a29a41eba6ca5d94cb1854919a57
         size: 3388
       - path: references/cheatsheet.md
-        url: https://raw.githubusercontent.com/yctimlin/mcp_excalidraw/81720ac819d2325177cd6137c6ad41d52d0f5374/skills/excalidraw-skill/references/cheatsheet.md
+        url: https://raw.githubusercontent.com/yctimlin/mcp_excalidraw/891b02d3425c4bda09b70dcc1232da5eb06b5180/skills/excalidraw-skill/references/cheatsheet.md
         sha256: d39e85a89f0231ae0c8e5908f3904481bd38ae1ff1da8b4b1350560af3228f03
         size: 12044
+  - id: find-bugs
+    name: find-bugs
+    description: Find bugs, security vulnerabilities, and code quality issues in local branch changes. Use when asked to review changes, find bugs, security review, or audit code on the current branch.
+    provider: Sentry
+    license: Apache-2.0
+    advised: false
+    categories:
+      - review
+    repo: getsentry/skills
+    path: skills/find-bugs
+    ref: main
+    commit: 6bc9c0e69772c3511c424a063e78f396566927dd
+    content_hash: 1569822dd3a3fb1f977df88483b071d7d76bca5572a5e2b3f267bd380ef9ee3b
+    files:
+      - path: SKILL.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/find-bugs/SKILL.md
+        sha256: 08664c3698f89116a4b04d12f699f95cff1aadb725da353b7f24f8ad73b02003
+        size: 2830
+  - id: gha-security-review
+    name: gha-security-review
+    description: GitHub Actions security review for workflow exploitation vulnerabilities. Use when asked to "review GitHub Actions", "audit workflows", "check CI security", "GHA security", "workflow security review", or review .github/workflows/ for pwn requests, expression injection, credential theft, and supply chain attacks. Exploitation-focused with concrete PoC scenarios.
+    provider: Sentry
+    license: Apache-2.0
+    advised: false
+    categories:
+      - review
+    languages:
+      - yaml
+    repo: getsentry/skills
+    path: skills/gha-security-review
+    ref: main
+    commit: 6bc9c0e69772c3511c424a063e78f396566927dd
+    content_hash: 70c7e6df3fe318ed765812bb9ac74f3cef1b638f31f5001af48aa757b710e9b7
+    files:
+      - path: SKILL.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/SKILL.md
+        sha256: b75c6c43ff99c82b3cf44519bd30723917de97064f225e392ecfd6fdcd7455bd
+        size: 8966
+      - path: references/ai-prompt-injection-via-ci.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/references/ai-prompt-injection-via-ci.md
+        sha256: 9177d24968ac5b8d719b9f6748f91751d5e157ae0afa4d41cd0bb760356f23a2
+        size: 5452
+      - path: references/comment-triggered-commands.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/references/comment-triggered-commands.md
+        sha256: 243526302999b7cbcbff4bbdd01c7d16377b1c60a86ee8877326c2b2b040a0b3
+        size: 5608
+      - path: references/credential-escalation.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/references/credential-escalation.md
+        sha256: 7febad6c0e4073dabfb338ee4646c2dd484251ad7d18b500ea83ad6fd9ac1a1d
+        size: 6659
+      - path: references/expression-injection.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/references/expression-injection.md
+        sha256: f701049355e4758207f77efc53c8e4a42f377eaa15240a2c867446154041d4f0
+        size: 8644
+      - path: references/permissions-and-secrets.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/references/permissions-and-secrets.md
+        sha256: 6b6837c5f37ff85cf18c1f611f882202ce0ce41cb006b55dd49c4da52f976779
+        size: 7917
+      - path: references/pwn-request.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/references/pwn-request.md
+        sha256: 6dd84c91ce77d57883059edf95c2f1c64ea1ec39551c5c8208e0cadb9c3ca673
+        size: 5902
+      - path: references/real-world-attacks.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/references/real-world-attacks.md
+        sha256: 761260977a220264a1ee30e0b961618495723c2e6cc4e91893b7d9d4a9408718
+        size: 9468
+      - path: references/runner-infrastructure.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/references/runner-infrastructure.md
+        sha256: cb427fa29c34c10aef18766441e0be8e0123632bb87c307bdb8d1c40b47fc81e
+        size: 8040
+      - path: references/supply-chain.md
+        url: https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/references/supply-chain.md
+        sha256: 1f80df872a1be8f70ccf1be0bb25b2e24ee1ec2ac6a9f3d7a53800cb361bfa86
+        size: 9616
   - id: git-guardrails-claude-code
     name: git-guardrails-claude-code
     description: Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - misc
+    categories:
+      - setup
+      - delivery
     repo: mattpocock/skills
     path: skills/misc/git-guardrails-claude-code
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: e003cea1f2a81a56d118e177e7101a3fc322015a9bf40b05dab2d00376a82c56
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/misc/git-guardrails-claude-code/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/misc/git-guardrails-claude-code/SKILL.md
         sha256: 69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764
         size: 2313
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/misc/git-guardrails-claude-code/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/misc/git-guardrails-claude-code/agents/openai.yaml
         sha256: d53cd783fc0ac208dec9a4c267989284384785aab6422dccdaed42f9e40243ec
         size: 112
       - path: scripts/block-dangerous-git.sh
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh
         sha256: 234922b83c0a1737ee7300806c21ac0f389b07aaeb65c2d71ccedafbc5e1ea4b
         size: 507
   - id: grill-me
@@ -239,20 +354,20 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: true
-    tags:
-      - productivity
+    categories:
+      - planning
     repo: mattpocock/skills
     path: skills/productivity/grill-me
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: 8d501635f6935280c1e493a7551658038fef32a346fb3a4acd21a727ceee3b64
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grill-me/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/grill-me/SKILL.md
         sha256: caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637
         size: 157
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grill-me/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/grill-me/agents/openai.yaml
         sha256: c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b
         size: 137
   - id: grill-with-docs
@@ -261,20 +376,21 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - planning
+      - writing
     repo: mattpocock/skills
     path: skills/engineering/grill-with-docs
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: d6882d18cf3c2ebcd5f7175ac732b3a0685122ea934b463272949d25657332bc
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/grill-with-docs/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/grill-with-docs/SKILL.md
         sha256: 7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe
         size: 247
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/grill-with-docs/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/grill-with-docs/agents/openai.yaml
         sha256: 94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9
         size: 145
   - id: grilling
@@ -283,20 +399,20 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - productivity
+    categories:
+      - planning
     repo: mattpocock/skills
     path: skills/productivity/grilling
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: f051b560a2efc6885696401f41575e3814eaab4078190dca2dfa656b7fda9ffd
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: e96f8bf61c65c1cf194eea6dc83f5c51199d943207d3672e26fe8d07c753a9bd
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grilling/SKILL.md
-        sha256: a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2
-        size: 2077
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/grilling/SKILL.md
+        sha256: f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb
+        size: 1921
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grilling/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/grilling/agents/openai.yaml
         sha256: 1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
         size: 113
   - id: handoff
@@ -305,20 +421,20 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: true
-    tags:
-      - productivity
+    categories:
+      - writing
     repo: mattpocock/skills
     path: skills/productivity/handoff
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: ec3e8c462e35745d5349384c25b2ee761d6b681004121499f90d9df2e50da5ce
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: 2e3ae7e8abc805397a8c89b84f242ac93d339de447ef8ad6da45fa8c898d2dc0
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/handoff/SKILL.md
-        sha256: 4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3
-        size: 940
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/handoff/SKILL.md
+        sha256: b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05
+        size: 1136
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/handoff/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/handoff/agents/openai.yaml
         sha256: 5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28
         size: 141
   - id: implement-spec
@@ -327,20 +443,20 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - implementation
     repo: mattpocock/skills
     path: skills/engineering/implement-spec
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 15cb6a1ca802f22670ca248093c72cb2c3b121e20456cab8854fc857146c291e
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: d8caa0d3c2f2a05f2faf94a43070544cabbb33770f0c42a13c4bab1ee5799b4b
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/implement-spec/SKILL.md
-        sha256: 1993a473cec40ac85d081c112cdffdc63ec3267c2e412055ad09e013a2f623d1
-        size: 2835
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/implement-spec/SKILL.md
+        sha256: 345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0
+        size: 2985
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/implement-spec/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/implement-spec/agents/openai.yaml
         sha256: fd41efb42c60c96320d6531be7e4bf15cbf5518cd652d57dff27ccffa46988e9
         size: 168
   - id: implement
@@ -349,20 +465,20 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - implementation
     repo: mattpocock/skills
     path: skills/engineering/implement
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: e90dd3a5cadf32cc4f847857c29f7acb7d6eb288fdc01e49246917c61bc378c1
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: b1c828ba981e6f57564a959d85d564e19fe46a97a0fb8299ec9b6ee7b2ea2024
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/implement/SKILL.md
-        sha256: 483bdc4ccf4ac31d86ac7beeaa0d0db80313e71e120bb8c59b3196ae5decd53d
-        size: 622
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/implement/SKILL.md
+        sha256: 8985000d99a4634448f5c82000ef67e65aee9502355a9b90d0b4bc45207b3edb
+        size: 699
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/implement/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/implement/agents/openai.yaml
         sha256: 8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc
         size: 139
   - id: improve-codebase-architecture
@@ -371,24 +487,24 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - design
     repo: mattpocock/skills
     path: skills/engineering/improve-codebase-architecture
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 2bdbbc880293b3c87e2489b4ea116d1232578c7ce48edf6d82264e5359ebe34d
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: fcf6204de94397dc6eed039b96864348fa06cb0e76489fd17e5473f6a3ac325b
     files:
       - path: HTML-REPORT.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/improve-codebase-architecture/HTML-REPORT.md
-        sha256: 581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528
-        size: 6641
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/improve-codebase-architecture/HTML-REPORT.md
+        sha256: deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4
+        size: 6638
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/improve-codebase-architecture/SKILL.md
-        sha256: 35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6
-        size: 6028
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/improve-codebase-architecture/SKILL.md
+        sha256: 8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2
+        size: 5974
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/improve-codebase-architecture/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/improve-codebase-architecture/agents/openai.yaml
         sha256: c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1
         size: 166
   - id: migrate-to-shoehorn
@@ -397,20 +513,22 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - misc
+    categories:
+      - testing
+    languages:
+      - typescript
     repo: mattpocock/skills
     path: skills/misc/migrate-to-shoehorn
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: 8d7641ac349444a3e8958dee71c300cc9a822e8a271c6da32247cd229fd93971
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/misc/migrate-to-shoehorn/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/misc/migrate-to-shoehorn/SKILL.md
         sha256: de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72
         size: 2795
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/misc/migrate-to-shoehorn/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/misc/migrate-to-shoehorn/agents/openai.yaml
         sha256: 395c2db852e66a199f1cd07f7ed92d66cb6f0787460c5475926f1a5e778b699d
         size: 110
   - id: model-check-design
@@ -419,9 +537,9 @@ skills:
     provider: Daniel Moka
     license: MIT
     advised: true
-    tags:
-      - testing
+    categories:
       - verification
+      - design
     repo: dmoka/skills
     path: skills/model-check-design
     ref: main
@@ -486,24 +604,25 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: true
-    tags:
-      - engineering
+    categories:
+      - delivery
+      - writing
     repo: mattpocock/skills
     path: skills/engineering/pr
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: f5d91d590a0f2c50a99d767e1050c58f8aa7d897efb77dcc010b4404a86fe15b
     files:
       - path: CREDITS.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/CREDITS.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/pr/CREDITS.md
         sha256: a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497
         size: 604
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/pr/SKILL.md
         sha256: ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd
         size: 4169
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/pr/agents/openai.yaml
         sha256: 2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad
         size: 93
   - id: property-testing
@@ -512,7 +631,7 @@ skills:
     provider: Daniel Moka
     license: MIT
     advised: true
-    tags:
+    categories:
       - testing
       - verification
     repo: dmoka/skills
@@ -555,28 +674,29 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - design
+      - implementation
     repo: mattpocock/skills
     path: skills/engineering/prototype
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: e86eb0efd570ab11acc4bfe064888e3a1ab56d956404edc27f19645b69b29a7e
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: f796bfbe28081139843e02890b1bbd559a00ef332885d6ed30780c71fffc119f
     files:
       - path: LOGIC.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/prototype/LOGIC.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/prototype/LOGIC.md
         sha256: f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9
         size: 6036
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/prototype/SKILL.md
-        sha256: 714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3
-        size: 2931
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/prototype/SKILL.md
+        sha256: 04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a
+        size: 2603
       - path: UI.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/prototype/UI.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/prototype/UI.md
         sha256: 723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3
         size: 6913
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/prototype/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/prototype/agents/openai.yaml
         sha256: 5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc
         size: 100
   - id: research
@@ -585,20 +705,20 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: true
-    tags:
-      - engineering
+    categories:
+      - research
     repo: mattpocock/skills
     path: skills/engineering/research
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: d627265245975305bef67a2ad8db9ba47ca1fef32c193b9b3f3b5fbd4fe13569
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/research/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/research/SKILL.md
         sha256: 1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33
         size: 832
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/research/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/research/agents/openai.yaml
         sha256: 9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d
         size: 94
   - id: retro
@@ -607,42 +727,100 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - planning
     repo: mattpocock/skills
     path: skills/engineering/retro
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 38a906d27ea2af642d0e15ba3a3a68228da1509e1c8dbd9011088fa75b96627d
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: c4fe12d4a72c8562a0fc97799c855a6db765cce2c88e63f0d409bb4226a3f34d
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/retro/SKILL.md
-        sha256: 33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696
-        size: 4369
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/retro/SKILL.md
+        sha256: 627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1
+        size: 4379
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/retro/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/retro/agents/openai.yaml
         sha256: cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c
         size: 146
+  - id: rust-best-practices
+    name: rust-best-practices
+    description: |
+      Guide for writing idiomatic Rust code based on Apollo GraphQL's best practices handbook. Use this skill when: (1) writing new Rust code or functions, (2) reviewing or refactoring existing Rust code, (3) deciding between borrowing vs cloning or ownership patterns, (4) implementing error handling with Result types, (5) optimizing Rust code for performance, (6) writing tests or documentation for Rust projects.
+    provider: Apollo GraphQL
+    license: MIT
+    advised: false
+    categories:
+      - review
+      - implementation
+    languages:
+      - rust
+    repo: apollographql/skills
+    path: skills/rust-best-practices
+    ref: main
+    commit: 7bb6475737811c4e20d6cee177d582b091ad44e0
+    content_hash: 63b97cfb48aa4599b8c1ac03fa6edd14ebf25a7daa0a3eec7f9569acba8cf978
+    files:
+      - path: SKILL.md
+        url: https://raw.githubusercontent.com/apollographql/skills/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices/SKILL.md
+        sha256: b1651a95a2c36a8350c033449f52d07eebfdbf08e3bd1d5b22c4b7f55f7aa17c
+        size: 4405
+      - path: references/chapter_01.md
+        url: https://raw.githubusercontent.com/apollographql/skills/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices/references/chapter_01.md
+        sha256: def0d5dc6ad2c8e143aed03c888c3f55b7f2b8f245c563e970f8fa951f7d7b52
+        size: 25569
+      - path: references/chapter_02.md
+        url: https://raw.githubusercontent.com/apollographql/skills/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices/references/chapter_02.md
+        sha256: 3b5d4ad26ce444770a05d91f737cc48417cb5bac94b2ab1587fc8de536bdcbb9
+        size: 5455
+      - path: references/chapter_03.md
+        url: https://raw.githubusercontent.com/apollographql/skills/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices/references/chapter_03.md
+        sha256: fd673405cc1b5094d44d59eac4634e35525d7103d34b43178ee37277f392e15f
+        size: 8789
+      - path: references/chapter_04.md
+        url: https://raw.githubusercontent.com/apollographql/skills/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices/references/chapter_04.md
+        sha256: 5189a1118c41c25426357a14ad4e651e931443f1aefc241ea79689cb694175bf
+        size: 7104
+      - path: references/chapter_05.md
+        url: https://raw.githubusercontent.com/apollographql/skills/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices/references/chapter_05.md
+        sha256: fb753a7515e11c1bc84d853d8b6d3442dd810d607f2b153595248d57232b8d38
+        size: 14694
+      - path: references/chapter_06.md
+        url: https://raw.githubusercontent.com/apollographql/skills/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices/references/chapter_06.md
+        sha256: cff0a6826a23a9c4337700757cc67f4741aa4be81cd56925601b110752d38534
+        size: 7039
+      - path: references/chapter_07.md
+        url: https://raw.githubusercontent.com/apollographql/skills/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices/references/chapter_07.md
+        sha256: be71105ee9123fe2dff6673d85fc854eafd281fbfa6e8778216d3f3a8d0ffaad
+        size: 7946
+      - path: references/chapter_08.md
+        url: https://raw.githubusercontent.com/apollographql/skills/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices/references/chapter_08.md
+        sha256: 54c1548a28586ebb373fe508ce0d885d78bc83e579aabd89836d2a53f7129a8b
+        size: 10887
+      - path: references/chapter_09.md
+        url: https://raw.githubusercontent.com/apollographql/skills/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices/references/chapter_09.md
+        sha256: bdd59af111d402e4385c77e26fa6d53fc113e40ef678a9cf7aaff221e5c21917
+        size: 11400
   - id: scaffold-exercises
     name: scaffold-exercises
     description: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - misc
+    categories:
+      - teaching
     repo: mattpocock/skills
     path: skills/misc/scaffold-exercises
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: 19ddaf51170e20c0b6539030ef55d98b16effc7d458ebeed31153f6de134c2cf
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/misc/scaffold-exercises/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/misc/scaffold-exercises/SKILL.md
         sha256: 75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9
         size: 3589
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/misc/scaffold-exercises/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/misc/scaffold-exercises/agents/openai.yaml
         sha256: 525b33913340bea7947ad2de17f2a7c5fb94be543345fe80ae753b9a44ba601d
         size: 108
   - id: setup-matt-pocock-skills
@@ -651,70 +829,271 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - setup
     repo: mattpocock/skills
     path: skills/engineering/setup-matt-pocock-skills
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 774efd7ec312e8e082393332ff12421b208fbdf2519e8ea0b341c330a7ac4bc1
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: 6f77756dd2a9f425559fcfc1c8f09561948c8d585e653eb0e11739d88287d235
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/setup-matt-pocock-skills/SKILL.md
-        sha256: b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed
-        size: 7526
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/setup-matt-pocock-skills/SKILL.md
+        sha256: f127d9014f637ee69c6544477c81835fa675da82490e06aff6d3e6028092cacd
+        size: 7535
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/setup-matt-pocock-skills/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/setup-matt-pocock-skills/agents/openai.yaml
         sha256: 9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939
         size: 152
       - path: domain.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/setup-matt-pocock-skills/domain.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/setup-matt-pocock-skills/domain.md
         sha256: 593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9
         size: 2042
       - path: issue-tracker-github.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md
-        sha256: 6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692
-        size: 5082
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md
+        sha256: ba87daa828db9353ba130f75a5d116a4cac77cffd0b349bf9ab10db72a9e3eb3
+        size: 5299
       - path: issue-tracker-gitlab.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md
-        sha256: 947602d33a80f98f939fb990995b8f95a3459b114b919c4221d08bd75d7cffe0
-        size: 3979
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md
+        sha256: f18c649797b91d0d4e6848de74087c51c7cc332747ab1e4307ac4dcec26deedd
+        size: 3992
       - path: issue-tracker-local.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md
-        sha256: 7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e
-        size: 1810
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md
+        sha256: 53615e49ad8a9d0bcfc2435274bff8c8e9802b769f2565f729324390b3d67f8d
+        size: 1817
       - path: triage-labels.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/setup-matt-pocock-skills/triage-labels.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/setup-matt-pocock-skills/triage-labels.md
         sha256: ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa
         size: 1057
+  - id: supabase-postgres-best-practices
+    name: supabase-postgres-best-practices
+    description: "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide — schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query."
+    provider: Supabase
+    license: MIT
+    advised: false
+    categories:
+      - design
+      - backend
+      - implementation
+    languages:
+      - sql
+    repo: supabase/agent-skills
+    path: skills/supabase-postgres-best-practices
+    ref: main
+    commit: c9be0e931b7930f7d02126d04774d904c381e7d7
+    content_hash: 3b406baac943593ad8526bc9b841c76b79e26cdc7e10b07fd30755350b59f9ff
+    files:
+      - path: CHANGELOG.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/CHANGELOG.md
+        sha256: 751ad110037c85d400018c9894716a04fa46357ff55c22b1169b280752e19e88
+        size: 5684
+      - path: SKILL.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md
+        sha256: ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855
+        size: 3231
+      - path: references/_contributing.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/_contributing.md
+        sha256: 191e039e7d94764e6073410b513b559f9a594e0fdf0252a30c2a2986df2ab3bc
+        size: 4113
+      - path: references/_sections.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/_sections.md
+        sha256: c9e992612b422c7122de0b7542ebc2450db283edaab08cfe86c6d657fcccccd5
+        size: 1682
+      - path: references/_template.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/_template.md
+        sha256: 6299954250f212caabe339d752c3e5313a8e07d1a182a4e4b425baee91df1bd2
+        size: 1040
+      - path: references/advanced-full-text-search.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/advanced-full-text-search.md
+        sha256: 40c2606bbb4c4dce31308f201b24cc7f58c7df05b1d9c6856fe2b888d3b7cf28
+        size: 1468
+      - path: references/advanced-jsonb-indexing.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/advanced-jsonb-indexing.md
+        sha256: 24cacf6a8bc35901dd566d24502ce8e57f810a5c196b897e61d52726e521d106
+        size: 1444
+      - path: references/conn-idle-timeout.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/conn-idle-timeout.md
+        sha256: 630588902c00fcec59a5988cc5d042f76dcf2c923a535abfd8c47dca205eaed5
+        size: 1282
+      - path: references/conn-limits.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/conn-limits.md
+        sha256: 11b2a67a7c7679cbbc5d807bbb17e69c98484a581d0c8b929c03408f412b81b2
+        size: 1325
+      - path: references/conn-pooling.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/conn-pooling.md
+        sha256: 88cf086bf98ba865d2e9d0579974e1366b14157619d6a93e7da77be91084e4a5
+        size: 1382
+      - path: references/conn-prepared-statements.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/conn-prepared-statements.md
+        sha256: 174e9332fe3dda5c99b2b00159fb1915ae36c00bab3a7882c14e73e4344e946e
+        size: 1529
+      - path: references/data-batch-inserts.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/data-batch-inserts.md
+        sha256: 531933b82d6a622d0fae29e0ea80be6fe5d78655adf2804c271ea84a1930de37
+        size: 1287
+      - path: references/data-n-plus-one.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/data-n-plus-one.md
+        sha256: 21a44905e5b16a42741892ec34bb1bfef124d049b140a76934a9acd0f46f5fc2
+        size: 1361
+      - path: references/data-pagination.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/data-pagination.md
+        sha256: 73c9fa10a3d439bedea0e11b640bd25bf30dd50f0d9006cf85baf7c3151543fa
+        size: 1358
+      - path: references/data-upsert.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/data-upsert.md
+        sha256: 2612af83b20a2701dde30ef1f8d7efd26b7e9eef84717226b8f038a2d2150ff7
+        size: 1390
+      - path: references/lock-advisory.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/lock-advisory.md
+        sha256: c88d259dbf81c3771438f59a165f7eab8acd09999dd370bdf807521c73f35aab
+        size: 1531
+      - path: references/lock-deadlock-prevention.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/lock-deadlock-prevention.md
+        sha256: 09aee46f51d7178c8e55fe056cd5a94a64ba2c122fe418e6900cd99f297b2347
+        size: 1855
+      - path: references/lock-short-transactions.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/lock-short-transactions.md
+        sha256: 5aa7f61095916986d39644b446cdbcd2bacca7ef698a3bb50b3f82dd60207602
+        size: 1350
+      - path: references/lock-skip-locked.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/lock-skip-locked.md
+        sha256: 6c45077f430f29cd9cd8f448c94d578e827e7bd023fcdaf717a756acb116fa4b
+        size: 1353
+      - path: references/monitor-explain-analyze.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/monitor-explain-analyze.md
+        sha256: 4cb67ffbf8e57f2e5b380b0beb4242528b513723ce314a2c2ffcf083bd4203d7
+        size: 1441
+      - path: references/monitor-pg-stat-statements.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/monitor-pg-stat-statements.md
+        sha256: 89dca99d4e894fcbdcac136be7ad9fbc03d1342904f065c1b198dc9cf495f098
+        size: 1418
+      - path: references/monitor-vacuum-analyze.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/monitor-vacuum-analyze.md
+        sha256: 2892272011710eb49b3f185ec12f15ce9ce4c365792c672f6e2a9c90da426a1a
+        size: 1506
+      - path: references/query-composite-indexes.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/query-composite-indexes.md
+        sha256: 73e42424e671f0266e74fdb220db3196790f69fb43e2b19c7b9483eb4971b554
+        size: 1454
+      - path: references/query-covering-indexes.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/query-covering-indexes.md
+        sha256: daf2a7f0477fb7357b62b5fb5b185b1995a77a186347e45cb780e25e7a7589b6
+        size: 1287
+      - path: references/query-index-types.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/query-index-types.md
+        sha256: 472a74f22c2df203bd0154999b3a5a0187cca2ab3d9a3978e305bb7c32f1a282
+        size: 1521
+      - path: references/query-missing-indexes.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/query-missing-indexes.md
+        sha256: 91ad8b0ff4365704b4830a7f077c6f140f7140fd5d3ce5cd0b92b160cf9e25f1
+        size: 1218
+      - path: references/query-partial-indexes.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/query-partial-indexes.md
+        sha256: 6448982bc8558c6555284958edc331b29239c6a0130e6b4501dd6d4da607a6dd
+        size: 1347
+      - path: references/schema-constraints.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/schema-constraints.md
+        sha256: 90e8efda3e9e81095e642911ad4aae2809d160f29414338fa997253238f510f8
+        size: 1880
+      - path: references/schema-data-types.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/schema-data-types.md
+        sha256: e01b58c14c7f3f65d8ead580b9a4fcf70b83baaab0f9a5f83c569c9fd113e8c8
+        size: 1453
+      - path: references/schema-foreign-key-indexes.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/schema-foreign-key-indexes.md
+        sha256: 7587713d12a65a212365459b3d39e4717d8a79e4073b10bd62f1054d8192c0dd
+        size: 1679
+      - path: references/schema-lowercase-identifiers.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/schema-lowercase-identifiers.md
+        sha256: 4bc80f70865f2390872591f326c8a6be6456a0aeb5a7e5a2475d7cd9d43059ab
+        size: 1728
+      - path: references/schema-partitioning.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/schema-partitioning.md
+        sha256: 541e13fbeaf4bb1485c9059d4c9417dbdb766cf16f4237cd63a04ada7ec45b90
+        size: 1548
+      - path: references/schema-primary-keys.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/schema-primary-keys.md
+        sha256: 3c8beabef82066f9a0838b926da0885117fd2d9a263aaf84cb5ca9e5f0d400e9
+        size: 1821
+      - path: references/security-privileges.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/security-privileges.md
+        sha256: 095909274a4fb43df785d7144cf674eeb40284d2d45628f14af4108737b93663
+        size: 1566
+      - path: references/security-rls-basics.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/security-rls-basics.md
+        sha256: e04dd1a3a382aafdaaa73fe9f7976352acdde6e90c2a2470d281b94d4f44b096
+        size: 1372
+      - path: references/security-rls-performance.md
+        url: https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/security-rls-performance.md
+        sha256: 2e1faeca7d5746e246b1c78f9492fe2a9cfa41c4d7fa1e23c402d58fa18ea014
+        size: 2103
+  - id: systematic-debugging
+    name: systematic-debugging
+    description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+    provider: Jesse Vincent
+    license: MIT
+    advised: false
+    categories:
+      - debugging
+    repo: obra/superpowers
+    path: skills/systematic-debugging
+    ref: main
+    commit: 522986dabe61efd8bee711a6ffe30df679cf6195
+    content_hash: ecb0e730cb58898c5939c40a6c287c4687dc7e5d2b614cccc769ccce799aeff8
+    files:
+      - path: SKILL.md
+        url: https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md
+        sha256: 4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8
+        size: 9536
+      - path: condition-based-waiting-example.ts
+        url: https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/condition-based-waiting-example.ts
+        sha256: 40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e
+        size: 5054
+      - path: condition-based-waiting.md
+        url: https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/condition-based-waiting.md
+        sha256: e8318032f57e4c93727f426a4a54c7ece688b5e5303061f8bf987d0c926918bd
+        size: 3522
+      - path: defense-in-depth.md
+        url: https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/defense-in-depth.md
+        sha256: 09859b8ddde6fc68802c82565308403f9e19dbd8014c9760be6160dcf25f6f41
+        size: 3828
+      - path: find-polluter.sh
+        url: https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/find-polluter.sh
+        sha256: dd7b8f13c4cc2a24b33ff87b18da9248f3e1c80a085c3316224f69ff0fa5c43c
+        size: 1986
+      - path: root-cause-tracing.md
+        url: https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/root-cause-tracing.md
+        sha256: 75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8
+        size: 5321
   - id: tdd
     name: tdd
     description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
     provider: Matt Pocock
     license: MIT
     advised: true
-    tags:
-      - engineering
+    categories:
+      - testing
+      - implementation
     repo: mattpocock/skills
     path: skills/engineering/tdd
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 09207778457604cc26b57047a3bb31378f8318085a5fb4e8b6eb38657898e04d
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: 9c12c2ce0d09eda430a4c2f76a4b03f734cc9fd5006b84240dc15d3be4be5f51
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/tdd/SKILL.md
-        sha256: 5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0
-        size: 3629
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/tdd/SKILL.md
+        sha256: b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de
+        size: 3926
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/tdd/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/tdd/agents/openai.yaml
         sha256: ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b
         size: 87
       - path: mocking.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/tdd/mocking.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/tdd/mocking.md
         sha256: 3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef
         size: 1481
       - path: tests.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/tdd/tests.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/tdd/tests.md
         sha256: 859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a
         size: 2214
   - id: teach
@@ -723,36 +1102,32 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - productivity
+    categories:
+      - teaching
     repo: mattpocock/skills
     path: skills/productivity/teach
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 9c267db10c829b7da5abbca18b86a03c2bd05a4637d2bd05ba337fe4dcb18f64
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: 9c8b299bfeb61856325955a5c6cd705c3b913b9902a14d430fb9bd5cae38a27c
     files:
-      - path: GLOSSARY-FORMAT.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/teach/GLOSSARY-FORMAT.md
-        sha256: 9b99859ec28437668130d8f2ce5a342938970f8a1ed4fd38c3eab4f4b5fff210
-        size: 2122
       - path: LEARNING-RECORD-FORMAT.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/teach/LEARNING-RECORD-FORMAT.md
-        sha256: 701fa34b6748aa89e6c960ffb815257f481a7d77fb2900f9028f7edf3fdd6052
-        size: 2747
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/teach/LEARNING-RECORD-FORMAT.md
+        sha256: 30873a44cb8cb5475617b166b0c9dbdc0bdb146289c6f273d9b3338ed5bacddf
+        size: 2653
       - path: MISSION-FORMAT.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/teach/MISSION-FORMAT.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/teach/MISSION-FORMAT.md
         sha256: 8cacbb3c0644d3ae0ea4965564797099401a6930a23f7cf462918576587f2418
         size: 1540
       - path: RESOURCES-FORMAT.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/teach/RESOURCES-FORMAT.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/teach/RESOURCES-FORMAT.md
         sha256: e9cacf34026e11a8d1c8f9de88abe5bcbf654f4ebdb25cae8c0de0d5f48f44ec
         size: 1924
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/teach/SKILL.md
-        sha256: 550482c2d674b085c9043b87bfdc14a8f2ec453c736119e7fcbb1e9332bffeba
-        size: 9733
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/teach/SKILL.md
+        sha256: daddaa2b6bfad40135e2b422be1b9a6e8b240552d39177264c56ead9b3284add
+        size: 9779
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/teach/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/teach/agents/openai.yaml
         sha256: 5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f
         size: 139
   - id: to-questionnaire
@@ -761,20 +1136,21 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - productivity
+    categories:
+      - writing
+      - planning
     repo: mattpocock/skills
     path: skills/productivity/to-questionnaire
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: bea06bbc77c5a926ad61ae63eb6bca55d485ee9546cf41e8d0b7911843bd09b6
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/to-questionnaire/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/to-questionnaire/SKILL.md
         sha256: b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b
         size: 2904
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/to-questionnaire/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/to-questionnaire/agents/openai.yaml
         sha256: 9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2
         size: 166
   - id: to-spec
@@ -783,20 +1159,21 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: true
-    tags:
-      - engineering
+    categories:
+      - planning
+      - writing
     repo: mattpocock/skills
     path: skills/engineering/to-spec
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: 96cbcd0ab4c97bcb858703fc85cf15147f5cdb618b3924d26366f32fbc079ee2
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/to-spec/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/to-spec/SKILL.md
         sha256: 43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088
         size: 3043
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/to-spec/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/to-spec/agents/openai.yaml
         sha256: 1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb
         size: 135
   - id: to-tickets
@@ -805,20 +1182,20 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - planning
     repo: mattpocock/skills
     path: skills/engineering/to-tickets
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: b268b3a49c3dfb2518e3ef9d8932b5cac6d7892d75cb740b09c7b1762a9c64f5
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: 422227f804b12ddd08e34359844d427073f1ac8e2a9b15c61d855d69b16fe69d
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/to-tickets/SKILL.md
-        sha256: c252f6c817b7063d3810800bd3f4778c4f1ade761a59ebcae9efc93c0285ff17
-        size: 5764
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/to-tickets/SKILL.md
+        sha256: d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1
+        size: 5775
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/to-tickets/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/to-tickets/agents/openai.yaml
         sha256: 21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090
         size: 146
   - id: triage
@@ -827,50 +1204,159 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: true
-    tags:
-      - engineering
+    categories:
+      - planning
     repo: mattpocock/skills
     path: skills/engineering/triage
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: b26fcea03379789ace2e8292b66f366487973879c1f60775eb628c51d90fefb7
     files:
       - path: AGENT-BRIEF.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/triage/AGENT-BRIEF.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/triage/AGENT-BRIEF.md
         sha256: 7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f
         size: 7942
       - path: OUT-OF-SCOPE.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/triage/OUT-OF-SCOPE.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/triage/OUT-OF-SCOPE.md
         sha256: 1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d
         size: 4667
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/triage/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/triage/SKILL.md
         sha256: 917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf
         size: 6558
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/triage/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/triage/agents/openai.yaml
         sha256: 2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c
         size: 135
+  - id: vue-best-practices
+    name: vue-best-practices
+    description: MUST be used for Vue.js tasks. Strongly recommends Composition API with `<script setup>` and TypeScript as the standard approach. Covers Vue 3, SSR, Volar, vue-tsc. Load for any Vue, .vue files, Vue Router, Pinia, or Vite with Vue work. ALWAYS use Composition API unless the project explicitly requires Options API.
+    provider: Vue.js AI
+    license: MIT
+    advised: false
+    categories:
+      - implementation
+      - frontend
+    languages:
+      - vue
+    repo: vuejs-ai/skills
+    path: skills/vue-best-practices
+    ref: main
+    commit: 198f0cd8f7f9c0a3d9b566ccc16de6677519ee78
+    content_hash: 3d8560b2c8191294308567e9527c3b389b64ac109d4c95a0eaa78e6367ba6a34
+    files:
+      - path: SKILL.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/SKILL.md
+        sha256: 3a601da4b2cc46b1712fcedb1ce434f0c263e29c2a8193ccf84dcbd0b7c03378
+        size: 10475
+      - path: references/animation-class-based-technique.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/animation-class-based-technique.md
+        sha256: 3d59a496337d412870464c502a3b60c590c60b7047254abddb141b62ae7bd42e
+        size: 5026
+      - path: references/animation-state-driven-technique.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/animation-state-driven-technique.md
+        sha256: d780b876e5bb18b52b7646660b2e5fff1cd672a07a1c40b5809227d6893eb90e
+        size: 5829
+      - path: references/component-async.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/component-async.md
+        sha256: e20036c6622a1647d9e1c23f1fe871b2465cf4bab434422e17eb05710c8878f3
+        size: 2532
+      - path: references/component-data-flow.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/component-data-flow.md
+        sha256: ce31aafce44a5e455f0c0a4e32833ef2c3d74730c110aa108b179f27b597e537
+        size: 10520
+      - path: references/component-fallthrough-attrs.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/component-fallthrough-attrs.md
+        sha256: 62d291508df9997d3b6c5adfde251d6c722926ecf5f7168dea0272564f119919
+        size: 4047
+      - path: references/component-keep-alive.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/component-keep-alive.md
+        sha256: 8738608665ad42baa6d2d7548d46b3ecd318a85f4ec3a0afac5f728948ade3ca
+        size: 3487
+      - path: references/component-slots.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/component-slots.md
+        sha256: 726fdac036fcdb6071e669f1ed90af5b3bdc5fc150ad82ff41afa0af5e39f481
+        size: 4469
+      - path: references/component-suspense.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/component-suspense.md
+        sha256: 6a5a98dcc6a2093f038f877eb6fefeedb199aba058a5dea71b139017c557bdd1
+        size: 5367
+      - path: references/component-teleport.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/component-teleport.md
+        sha256: 4e48748842262df50c293ab23857c22c107e3e8360c87da482d23f0eb88b2c3f
+        size: 2921
+      - path: references/component-transition-group.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/component-transition-group.md
+        sha256: 4b05ae5474ea9e298016202d791c96e6b149d0395bb36427cd77ca9cdc52fd75
+        size: 3004
+      - path: references/component-transition.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/component-transition.md
+        sha256: bc59a19f2e8eed7a228bdb6383d423a57c6dd75704ae11c9596018c9fb1cac42
+        size: 2722
+      - path: references/composables.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/composables.md
+        sha256: 4ae8492ca6ad62ba48281923da115e660c91ab3b4e2e1905cfafdb45928f9b7a
+        size: 8630
+      - path: references/directives.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/directives.md
+        sha256: 70d4c68ea15a961eec6471c42b4c44d37adfeb094f694b6811fb718eab7b2cf7
+        size: 3803
+      - path: references/perf-avoid-component-abstraction-in-lists.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/perf-avoid-component-abstraction-in-lists.md
+        sha256: 8f14401852672527918a4d9e21fed49826e0fe78e0b5584907f689ca648cac71
+        size: 4683
+      - path: references/perf-v-once-v-memo-directives.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/perf-v-once-v-memo-directives.md
+        sha256: 88ac485f1cc3b59698266dccfd0f581a56ce5cd77a4bade3f135cb90c60d5d8c
+        size: 6191
+      - path: references/perf-virtualize-large-lists.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/perf-virtualize-large-lists.md
+        sha256: 51e6870226284398db9f6762179e730d2ac424d939869e3386a2d66732c5bda3
+        size: 5002
+      - path: references/plugins.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/plugins.md
+        sha256: b1583522aca059c4295708517ba987530dd6a13134f6046aed9fd7327fb9c936
+        size: 3882
+      - path: references/reactivity.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/reactivity.md
+        sha256: 9794443cd6018408fd16b03a7ba7a6918d8d054404a19b72478e3b84c6648573
+        size: 8452
+      - path: references/render-functions.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/render-functions.md
+        sha256: 01b35e671f7890939fa5acda52c5cf0a50b398e153d80cc9fc9f74c19e460357
+        size: 3866
+      - path: references/sfc.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/sfc.md
+        sha256: dfe09f28869a2bc44e618068c3b6269f55d925d096714df25e253d2bbb58c28f
+        size: 6216
+      - path: references/state-management.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/state-management.md
+        sha256: 9e98a1c6d9009c0c8ef7228b6b3bcf10d30be6b713ffcef448ab7db3b419a851
+        size: 3380
+      - path: references/updated-hook-performance.md
+        url: https://raw.githubusercontent.com/vuejs-ai/skills/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices/references/updated-hook-performance.md
+        sha256: ded08ce93f9b23082538846f84e8d159d84af757c27b2c6b43a9283df803a32b
+        size: 4618
   - id: wait-what
     name: wait-what
     description: "Stop. That last message did not land: re-pitch it."
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - productivity
+    categories:
+      - writing
     repo: mattpocock/skills
     path: skills/productivity/wait-what
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: b36c091368ac4a212fc22f1684f38278a44d0aa9eedc94e23f316170682ea5d6
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/wait-what/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/wait-what/SKILL.md
         sha256: d961bb37defd975c539427edb8f450cdbccdcdd552e213c1ece46676a7970905
         size: 396
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/wait-what/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/wait-what/agents/openai.yaml
         sha256: b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999
         size: 158
   - id: wayfinder
@@ -879,20 +1365,20 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - planning
     repo: mattpocock/skills
     path: skills/engineering/wayfinder
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 72573037606941f754392fc66d88164f01e2bc32c22863a48f9d7a2763bb287e
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: 33901f2b0e987990b9f9af8d5969307582dc62d255b7354d8f74bd0c61e1c193
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/wayfinder/SKILL.md
-        sha256: 0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f
-        size: 12408
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/wayfinder/SKILL.md
+        sha256: b607096a028c2c22e51d332beca34f31ae03c51a52d2e4c6aed3a2e7561ac514
+        size: 12452
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/wayfinder/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/wayfinder/agents/openai.yaml
         sha256: 88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073
         size: 144
   - id: wizard
@@ -901,50 +1387,50 @@ skills:
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - engineering
+    categories:
+      - setup
     repo: mattpocock/skills
     path: skills/engineering/wizard
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
-    content_hash: 618c71e734c2c04c9904fc6b9fb2668c8d9603902434e41203128f4a3802c219
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
+    content_hash: e1867eb5a47965a984f6b05f3511b256560e04bb45bbaf6bfcd5690f2eb4bfcb
     files:
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/wizard/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/wizard/SKILL.md
         sha256: bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1
         size: 4123
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/wizard/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/wizard/agents/openai.yaml
         sha256: 98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83
         size: 96
       - path: template.sh
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/wizard/template.sh
-        sha256: 6566f147299bc6f1d941e64591ed04385416d543e11f96f564c7228f5018d0ed
-        size: 9498
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/engineering/wizard/template.sh
+        sha256: 50acbae873cab02ded55e61be817275b83fad4e7f562b2aea49719fe2920dd64
+        size: 10144
   - id: writing-for-agents
     name: writing-for-agents
     description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
     provider: Matt Pocock
     license: MIT
     advised: false
-    tags:
-      - productivity
+    categories:
+      - writing
     repo: mattpocock/skills
     path: skills/productivity/writing-for-agents
     ref: main
-    commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+    commit: 5f1b898d6bba14deb58e3055ae5333753333b245
     content_hash: 78c41feba8e14079c320faa34e76395bcd0a74739580999e7cbad8988fefe533
     files:
       - path: SKILL-MECHANICS.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/writing-for-agents/SKILL-MECHANICS.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/writing-for-agents/SKILL-MECHANICS.md
         sha256: c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059
         size: 2629
       - path: SKILL.md
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/writing-for-agents/SKILL.md
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/writing-for-agents/SKILL.md
         sha256: 551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a
         size: 10886
       - path: agents/openai.yaml
-        url: https://raw.githubusercontent.com/mattpocock/skills/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/writing-for-agents/agents/openai.yaml
+        url: https://raw.githubusercontent.com/mattpocock/skills/5f1b898d6bba14deb58e3055ae5333753333b245/skills/productivity/writing-for-agents/agents/openai.yaml
         sha256: eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b
         size: 102
 mcp:

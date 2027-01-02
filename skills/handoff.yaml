@@ -4,5 +4,5 @@ path: skills/productivity/handoff
 ref: main
 provider: Matt Pocock
 advised: true
-tags:
-  - productivity
+categories:
+  - writing

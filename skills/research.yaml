@@ -4,5 +4,5 @@ path: skills/engineering/research
 ref: main
 provider: Matt Pocock
 advised: true
-tags:
-  - engineering
+categories:
+  - research

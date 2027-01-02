@@ -1,0 +1,11 @@
+id: rust-best-practices
+repo: apollographql/skills
+path: skills/rust-best-practices
+ref: main
+provider: Apollo GraphQL
+advised: false
+categories:
+  - review
+  - implementation
+languages:
+  - rust

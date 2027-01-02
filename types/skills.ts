@@ -10,6 +10,20 @@ export type Id = string
  * via the `definition` "sha256".
  */
 export type Sha256 = string
+/**
+ * @minItems 1
+ * 
+ * This interface was referenced by `JensenRegistrySkills`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export type Categories = ("review" | "planning" | "design" | "implementation" | "testing" | "verification" | "debugging" | "delivery" | "setup" | "writing" | "research" | "teaching" | "diagrams" | "backend" | "frontend")[]
+/**
+ * @minItems 1
+ * 
+ * This interface was referenced by `JensenRegistrySkills`'s JSON-Schema
+ * via the `definition` "languages".
+ */
+export type Languages = Id[]
 
 /**
  * Entry files under skills/ and the skill items of index.yaml.
@@ -29,7 +43,8 @@ ref: string
 provider?: string
 license?: string
 advised: boolean
-tags?: string[]
+categories: Categories
+languages?: Languages
 }
 /**
  * This interface was referenced by `JensenRegistrySkills`'s JSON-Schema
@@ -40,9 +55,8 @@ id: Id
 name: string
 description: string
 provider?: string
-license?: string
+license: string
 advised: boolean
-tags?: string[]
 repo: string
 path: string
 ref: string
@@ -57,4 +71,6 @@ url: string
 sha256: Sha256
 size: number
 }[]
+categories: Categories
+languages?: Languages
 }

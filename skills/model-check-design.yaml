@@ -4,6 +4,6 @@ path: skills/model-check-design
 ref: main
 provider: Daniel Moka
 advised: true
-tags:
-  - testing
+categories:
   - verification
+  - design
