@@ -39,6 +39,14 @@ guidance:
   file: JENSEN.md
   include: GEMINI.md
 hooks: gemini
+hook_events:
+  - { event: SessionStart, timeout: 5000 }
+  - { event: BeforeAgent, timeout: 5000 }
+  - { event: BeforeTool, timeout: 5000, matcher: ".*" }
+  - { event: AfterTool, timeout: 5000, matcher: ".*" }
+  - { event: Notification, timeout: 5000, matcher: "ToolPermission" }
+  - { event: AfterAgent, timeout: 5000 }
+  - { event: SessionEnd, timeout: 5000 }
 launch:
   writable_root_flag: --include-directories
   print_args:
