@@ -62,6 +62,8 @@ test("reads that print a credential are secret operations", () => {
   const refused = (name: string) => programs.find((program) => program.name === name)!.secret_operations!.map((operation) => operation.join(" "));
   for (const operation of ["get values", "status -o", "status --output", "env"]) assert.ok(refused("helm").includes(operation), operation);
   for (const tool of ["terraform", "tofu"]) assert.ok(refused(tool).includes("console"), tool);
+  for (const tool of ["kubectl", "oc"]) for (const operation of ["get -f -o", "get --filename --output", "get -k -o"]) assert.ok(refused(tool).includes(operation), `${tool} ${operation}`);
+  assert.ok(refused("tofu").includes("-show-sensitive"));
   assert.ok(refused("gh").includes("config get oauth_token"));
   assert.ok(refused("glab").includes("config get token"));
 });
