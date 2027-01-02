@@ -1,0 +1,44 @@
+name: open-pr
+description: Apply a change resolved by a read only job, refuse any file outside the allowed set, and open the pull request.
+
+inputs:
+  artifact:
+    required: true
+  allowed:
+    required: true
+  base:
+    required: true
+  branch:
+    required: true
+  title:
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: ${{ inputs.artifact }}
+        path: ${{ runner.temp }}/change
+    - shell: bash
+      env:
+        ALLOWED: ${{ inputs.allowed }}
+        CHANGE: ${{ runner.temp }}/change/change.patch
+      run: |
+        set -euo pipefail
+        git apply --index --allow-empty "$CHANGE"
+        refused="$(git diff --cached --no-renames --name-only | awk -v allowed="$ALLOWED" '$0 !~ allowed')"
+        links="$(git diff --cached --no-renames --raw | awk '$2 == "120000"')"
+        if [ -n "$refused$links" ]; then
+          printf '::error::the resolved change touches files this job may not write\n%s\n%s\n' "$refused" "$links"
+          exit 1
+        fi
+    - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+      with:
+        token: ${{ github.token }}
+        base: ${{ inputs.base }}
+        branch: ${{ inputs.branch }}
+        delete-branch: true
+        commit-message: ${{ inputs.title }}
+        title: ${{ inputs.title }}
+        body-path: ${{ runner.temp }}/change/body.md

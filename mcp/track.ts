@@ -25,7 +25,7 @@ async function pythonVersion(pkg: Package, version: string) {
 }
 
 function run(command: string, args: string[], options?: { cwd: string }) {
-  const { GITHUB_TOKEN, GH_TOKEN, REGISTRY_BUMP_TOKEN, ...environment } = process.env;
+  const { GITHUB_TOKEN, GH_TOKEN, ...environment } = process.env;
   const result = spawnSync(command, args, { encoding: "utf8", env: environment, ...options });
   if (result.status !== 0) {
     throw new Error(`${command} ${args.join(" ")} failed: ${result.stderr || result.error}`);
