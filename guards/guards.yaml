@@ -180,11 +180,3 @@ assistants:
         elif .event == "PreToolUse" and .ask != null then {action: "approve", message: .ask}
         elif .event == "UserPromptSubmit" and .context != null then {context: .context}
         else {} end
-suggestions:
-  - { label: "Explain", text: "Explain this." }
-  - { label: "Fix", text: "Find what is wrong here and fix it." }
-  - { label: "Refactor", text: "Refactor this without changing what it does." }
-  - { label: "Write tests", text: "Write tests covering this." }
-  - { label: "Add docs", text: "Document this." }
-  - { label: "Review", text: "Review this and report real problems only. Change nothing." }
-  - { label: "Summarize", text: "Summarize what this does and what depends on it. Change nothing." }
