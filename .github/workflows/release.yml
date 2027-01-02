@@ -54,9 +54,14 @@ jobs:
         with:
           name: dist
           path: dist
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+      - id: provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: dist/*
+      - name: Ship the signature with the release, so a client can verify it offline
+        env:
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: cp "$BUNDLE" dist/checksums.txt.sigstore.json
       - name: Publish the bundles and checksums.txt as a release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -70,7 +75,7 @@ jobs:
             channel=(--prerelease)
           fi
           gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" --title "$tag" --notes "Registry bundles built from $GITHUB_SHA. checksums.txt lists the sha256 of every bundle."
-          gh release view "$tag" --json assets --jq '.assets[] | select(.name != "checksums.txt") | "\(.digest | ltrimstr("sha256:"))  \(.name)"' | sort > published.txt
+          gh release view "$tag" --json assets --jq '.assets[] | select(.name != "checksums.txt" and .name != "checksums.txt.sigstore.json") | "\(.digest | ltrimstr("sha256:"))  \(.name)"' | sort > published.txt
           grep -v '  checksums.txt$' dist/checksums.txt | sort > expected.txt
           diff expected.txt published.txt
           gh release edit "$tag" --draft=false "${channel[@]}"
