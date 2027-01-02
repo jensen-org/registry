@@ -111,7 +111,7 @@ guidance?: {
 file: Path
 include?: Path
 }
-hooks?: ("claude" | "codex" | "gemini")
+hooks?: ("claude" | "codex" | "gemini" | "antigravity" | "hermes")
 launch?: Launch
 trusted_mcp?: Strings
 assets?: Assets
