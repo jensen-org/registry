@@ -1,0 +1,180 @@
+sandbox:
+  caches:
+    npm_config_cache: npm
+    npm_config_store_dir: pnpm
+    YARN_CACHE_FOLDER: yarn
+    BUN_INSTALL_CACHE_DIR: bun
+    CARGO_HOME: cargo
+    GOMODCACHE: go
+    GRADLE_USER_HOME: gradle
+    XDG_CACHE_HOME: xdg
+    GOCACHE: go-build
+    PIP_CACHE_DIR: pip
+    UV_CACHE_DIR: uv
+    DENO_DIR: deno
+  groups:
+    - node_runtime
+    - bun_runtime
+    - python_runtime
+    - rust_runtime
+    - go_runtime
+    - java_runtime
+    - mise_manager
+    - git_config
+  credential_names:
+    - "*TOKEN*"
+    - "*SECRET*"
+    - "*PASSWORD*"
+    - "*PASSWD*"
+    - "*CREDENTIAL*"
+    - "*APIKEY*"
+    - "*_KEY"
+    - "*_PAT"
+    - "*_AUTH"
+    - "*_DSN"
+    - "*DATABASE_URL"
+    - "AWS_*"
+    - "AZURE_*"
+    - "GOOGLE_*"
+    - "SSH_AUTH_SOCK"
+assistants:
+  claude:
+    events:
+      - { event: SessionStart, timeout: 5 }
+      - { event: UserPromptSubmit, timeout: 5 }
+      - { event: PreToolUse, timeout: 5, matcher: "*" }
+      - { event: PostToolUse, timeout: 5, matcher: "*" }
+      - { event: PostToolUseFailure, timeout: 5, matcher: "*" }
+      - { event: Notification, timeout: 5, matcher: "permission_prompt|agent_needs_input|elicitation_dialog" }
+      - { event: PermissionRequest, timeout: 5 }
+      - { event: Stop, timeout: 5 }
+      - { event: Interrupt, timeout: 5 }
+      - { event: SessionEnd, timeout: 5 }
+  codex:
+    user_file: .codex/hooks.json
+    events:
+      - { event: SessionStart, timeout: 5 }
+      - { event: UserPromptSubmit, timeout: 5 }
+      - { event: PreToolUse, timeout: 5, matcher: "*" }
+      - { event: PostToolUse, timeout: 5, matcher: "*" }
+      - { event: PermissionRequest, timeout: 5 }
+      - { event: Stop, timeout: 5 }
+      - { event: Interrupt, timeout: 5 }
+      - { event: SessionEnd, timeout: 3 }
+  gemini:
+    events:
+      - { event: SessionStart, timeout: 5000 }
+      - { event: BeforeAgent, timeout: 5000 }
+      - { event: BeforeTool, timeout: 5000, matcher: ".*" }
+      - { event: AfterTool, timeout: 5000, matcher: ".*" }
+      - { event: Notification, timeout: 5000, matcher: "ToolPermission" }
+      - { event: AfterAgent, timeout: 5000 }
+      - { event: SessionEnd, timeout: 5000 }
+  opencode:
+    events:
+      - { event: SessionStart, timeout: 5 }
+      - { event: UserPromptSubmit, timeout: 5 }
+      - { event: Stop, timeout: 5 }
+      - { event: SessionEnd, timeout: 5 }
+  antigravity:
+    user_file: .gemini/config/hooks.json
+    events:
+      - { event: SessionStart, timeout: 5 }
+      - { event: PreInvocation, timeout: 5 }
+      - { event: PreToolUse, timeout: 5, matcher: "*" }
+      - { event: PostToolUse, timeout: 5, matcher: "*" }
+      - { event: Stop, timeout: 5 }
+    translate:
+      event_field: hookEventName
+      context_events: [SessionStart, UserPromptSubmit]
+      deny_events: [PreToolUse, UserPromptSubmit, Stop]
+      decode: |
+        def text: if type == "string" and . != "" then . else null end;
+        def object: if type == "object" then . else {} end;
+        def renamed($names): object as $from | reduce ($names | to_entries[]) as $name ({}; if $from[$name.key] != null then .[$name.value] = $from[$name.key] else . end);
+        def put($key; $value): if $value != null then .[$key] = $value else . end;
+        def tool($name): if $name == "run_command" then {tool_name: "Bash", tool_input: renamed({CommandLine: "command"})}
+          elif $name == "write_file" then {tool_name: "Write", tool_input: renamed({Path: "file_path", Content: "content"})}
+          elif $name == "edit_file" then {tool_name: "Edit", tool_input: renamed({Path: "file_path", Target: "old_string", Replacement: "new_string"})}
+          else {tool_name: $name, tool_input: .} end;
+        . as $payload
+        | (.conversationId | text) as $conversation
+        | ((.rootConversationId | text) // $conversation) as $root
+        | ($root != $conversation) as $subagent
+        | (.hookEventName | text) as $native
+        | (if $native == "SessionStart" and ($subagent | not) then "SessionStart"
+           elif $native == "PreInvocation" and ($subagent | not) and .invocationNum == 0 then "UserPromptSubmit"
+           elif $native == "PreToolUse" or $native == "PostToolUse" then $native
+           elif $native == "Stop" and ($subagent | not) then "Stop"
+           else empty end) as $event
+        | ((.cwd | text) // (.workspacePaths[0]? | text)) as $cwd
+        | if $cwd == null then {skipped: "the hook names no working folder"}
+          else {hook_event_name: $event, cwd: $cwd}
+          | put("session_id"; $root)
+          | if $event == "UserPromptSubmit" then put("prompt"; $payload.lastUserInput) else . end
+          | if $event == "Stop" then .stop_hook_active = (($payload.terminationReason == "USER_CANCELED") or ($payload.continuationActive == true)) else . end
+          | if ($payload | has("toolCall")) then
+              ($payload.toolCall.name? | text) as $name
+              | if $name == null then empty
+                else . + ($payload.toolCall.args | tool($name)) | put("tool_response"; $payload.result) end
+            else . end
+          end
+      encode: |
+        def injected: {injectSteps: [{systemMessage: {systemMessage: .}}]};
+        if .event == "PreToolUse" and .deny != null then {decision: "deny", reason: .deny}
+        elif .event == "PreToolUse" and .ask != null then {decision: "ask", reason: .ask}
+        elif .event == "UserPromptSubmit" and .deny != null then {injectSteps: [{errorMessage: {userMessage: .deny}}], terminationBehavior: "terminate"}
+        elif .event == "Stop" and .deny != null then {decision: "continue", reason: .deny}
+        elif .event == "Stop" then {decision: "stop"}
+        elif .context != null and (.event == "SessionStart" or .event == "UserPromptSubmit") then .context | injected
+        else {} end
+  hermes:
+    user_file: .hermes/config.yaml
+    events:
+      - { event: on_session_start, timeout: 5 }
+      - { event: pre_llm_call, timeout: 5 }
+      - { event: pre_tool_call, timeout: 5 }
+      - { event: post_tool_call, timeout: 5 }
+      - { event: on_session_end, timeout: 5 }
+      - { event: on_session_finalize, timeout: 5 }
+    translate:
+      event_field: hook_event_name
+      context_events: [UserPromptSubmit]
+      deny_events: [PreToolUse, UserPromptSubmit]
+      decode: |
+        def text: if type == "string" and . != "" then . else null end;
+        def object: if type == "object" then . else {} end;
+        def renamed($names): object as $from | reduce ($names | to_entries[]) as $name ({}; if $from[$name.key] != null then .[$name.value] = $from[$name.key] else . end);
+        def put($key; $value): if $value != null then .[$key] = $value else . end;
+        def tool($name): if $name == "terminal" then {tool_name: "Bash", tool_input: .}
+          elif $name == "write_file" then {tool_name: "Write", tool_input: renamed({path: "file_path", content: "content"})}
+          elif $name == "patch" and ((object | .patch | type) == "string") then {tool_name: "apply_patch", tool_input: renamed({patch: "command"})}
+          elif $name == "patch" then {tool_name: "Edit", tool_input: renamed({path: "file_path", old_string: "old_string", new_string: "new_string"})}
+          else {tool_name: $name, tool_input: .} end;
+        . as $payload
+        | {on_session_start: "SessionStart", pre_llm_call: "UserPromptSubmit", pre_tool_call: "PreToolUse",
+         post_tool_call: "PostToolUse", on_session_end: "Stop", on_session_finalize: "SessionEnd"}[.hook_event_name | text // ""] as $event
+        | if $event == null then empty
+          else (.extra.terminal_cwd? | text) as $cwd
+          | if $cwd == null then {skipped: "the hook names no working folder"}
+            else {hook_event_name: $event, cwd: $cwd}
+            | put("session_id"; $payload.session_id)
+            | if $event == "UserPromptSubmit" then put("prompt"; $payload.extra.user_message?) else . end
+            | ($payload.tool_name | text) as $name
+            | if $name == null then .
+              else . + ($payload.tool_input | tool($name)) | put("tool_response"; $payload.extra.result?) end
+            end
+          end
+      encode: |
+        if (.event == "PreToolUse" or .event == "UserPromptSubmit") and .deny != null then {decision: "block", reason: .deny}
+        elif .event == "PreToolUse" and .ask != null then {action: "approve", message: .ask}
+        elif .event == "UserPromptSubmit" and .context != null then {context: .context}
+        else {} end
+suggestions:
+  - { label: "Explain", text: "Explain this." }
+  - { label: "Fix", text: "Find what is wrong here and fix it." }
+  - { label: "Refactor", text: "Refactor this without changing what it does." }
+  - { label: "Write tests", text: "Write tests covering this." }
+  - { label: "Add docs", text: "Document this." }
+  - { label: "Review", text: "Review this and report real problems only. Change nothing." }
+  - { label: "Summarize", text: "Summarize what this does and what depends on it. Change nothing." }

@@ -13,6 +13,7 @@ const SCHEMAS = [
   ...["agents", "architecture", "clients", "grammars", "integrations", "mcp", "plugins", "rules", "runtimes", "skills"].map((folder) => `${folder}/schema.json`),
   ...jsonIn("tools/schema"),
   ...jsonIn("sandbox/schema"),
+  ...jsonIn("guards/schema"),
 ];
 
 const outputOf = (schema: string) => `${basename(schema) === "schema.json" ? schema.split("/")[0] : basename(schema, ".json")}.ts`;

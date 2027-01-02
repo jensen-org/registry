@@ -21,6 +21,7 @@ import { trackTools } from "./tools/track.ts";
 import { validateTools } from "./tools/validate.ts";
 import { validateRules } from "./rules/validate.ts";
 import { validateSandbox } from "./sandbox/validate.ts";
+import { validateGuards } from "./guards/validate.ts";
 import { validateArchitecture } from "./architecture/validate.ts";
 import { moveFolder } from "./keep.ts";
 import { trackPlugins } from "./plugins/track.ts";
@@ -34,6 +35,7 @@ const KINDS: { name: string; validate: (context: Context) => unknown }[] = [
   { name: "tools", validate: validateTools },
   { name: "rules", validate: validateRules },
   { name: "sandbox", validate: validateSandbox },
+  { name: "guards", validate: validateGuards },
   { name: "architecture", validate: validateArchitecture },
   { name: "grammars", validate: validateGrammars },
   { name: "skills", validate: validateSkills },
