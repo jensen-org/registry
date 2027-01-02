@@ -2387,6 +2387,7 @@ runtimes:
     program: agy
     docs:
       - https://antigravity.google/docs/cli/acp.md
+    hooks: antigravity
     config_dir: .gemini/antigravity-cli
     acp_registry: antigravity-acp
     acp:
@@ -2930,6 +2931,7 @@ runtimes:
     program: hermes
     docs:
       - https://hermes-agent.nousresearch.com/docs/user-guide/features/acp
+    hooks: hermes
     config_dir: .hermes
     acp:
       program: hermes
