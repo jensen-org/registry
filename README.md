@@ -27,7 +27,7 @@ There are twelve folders. Each holds its entries, the assets generated from them
 | `integrations/` | `<id>.yaml`: a service Jensen connects to | `icons/<name>.svg` | `schema.json`, `track.ts`, `checks.ts`, `validate.ts`, `icons.ts` |
 | `plugins/` | `sources.yaml`: the repositories whose releases are plugins | `index.json` (generated) | `schema.json`, `track.ts`, `validate.ts` |
 | `sandbox/` | `policies.yaml`: what each agent harness and each toolchain may write and reach inside Jensen's sandbox | | `schema/`, `validate.ts` |
-| `guards/` | `guards.yaml`: what Jensen redirects and hides in its sandbox, the hook events of each assistant and the `jq` programs that translate their hooks. Released inside the `tools` bundle under `guards` | | `schema/`, `validate.ts` |
+| `guards/` | `guards.yaml`: the hook events of each assistant and the `jq` programs that translate their hooks. Released inside the `tools` bundle under `guards` | | `schema/`, `validate.ts` |
 | `architecture/` | `<provider>.yaml`: per Terraform resource type, its service name, purpose, role, key attributes and what it nests in | | `schema.json`, `validate.ts` |
 
 At the root: `index.yaml` (generated, never hand edited), `checksums.txt`, `registry.ts` (runs the folders), `bundle.ts` (builds the release bundles), `latest.ts` (the one place that picks the newest release), `verify.ts`, `report.ts`, `lib.ts` (shared helpers) and `package.json`.

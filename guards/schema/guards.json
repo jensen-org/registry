@@ -4,50 +4,9 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "sandbox",
     "assistants"
   ],
   "properties": {
-    "sandbox": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "caches",
-        "groups",
-        "credential_names"
-      ],
-      "properties": {
-        "caches": {
-          "type": "object",
-          "minProperties": 1,
-          "propertyNames": {
-            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
-          },
-          "additionalProperties": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]*$"
-          }
-        },
-        "groups": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
-          }
-        },
-        "credential_names": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      }
-    },
     "assistants": {
       "type": "object",
       "minProperties": 1,
