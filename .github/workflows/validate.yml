@@ -27,6 +27,10 @@ jobs:
           skip_push: true
       - run: git diff --exit-code .github
       - run: bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/393031adb9afb225ee52ae2ccd7a5af5525e03e8/scripts/download-actionlint.bash) 1.7.11 && ./actionlint -color
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - run: uvx zizmor==1.33.1 --min-severity=medium .github
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: node registry.ts validate
       - if: github.event_name == 'push' || startsWith(github.head_ref, 'bot/')
         run: node registry.ts validate --online
