@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, SCHEMA_VERSION, checksumsText, conforming, dump, listOf, loadEntries, readYaml, record, validator, writeText } from "./lib.ts";
 import { buildBundle, verifyBundle } from "./grammars/render.ts";
@@ -22,6 +22,7 @@ import { validateTools } from "./tools/validate.ts";
 import { validateRules } from "./rules/validate.ts";
 import { validateSandbox } from "./sandbox/validate.ts";
 import { validateArchitecture } from "./architecture/validate.ts";
+import { moveFolder } from "./keep.ts";
 import { trackPlugins } from "./plugins/track.ts";
 import { pluginOnlineProblems, pluginProblems } from "./plugins/validate.ts";
 import { DIST_DIR, bundleProblems, writeBundles } from "./bundle.ts";
@@ -42,12 +43,14 @@ const KINDS: { name: string; validate: (context: Context) => unknown }[] = [
   { name: "integrations", validate: validateIntegrations },
 ];
 
-async function track() {
+async function track(reportPath: string | undefined) {
+  const kept: string[] = [];
   const check = validator();
   const previous = existsSync(join(ROOT, "index.yaml")) ? record(readYaml("index.yaml"), "index.yaml") : {};
   const problems: string[] = [];
   const skills = listOf(previous.skills ?? [], "index.yaml skills").map(({ value }) => value);
-  const { mcp, entries: mcpEntries } = await trackMcpServers({ check, problems });
+  const held = listOf(previous.mcp ?? [], "index.yaml mcp").map(({ value }) => value);
+  const { mcp, entries: mcpEntries } = await trackMcpServers({ check, problems, previous: held, kept });
   const integrations = trackIntegrations({ check, problems, mcpEntries });
   const agents = trackAgents({ check, problems });
   const runtimes = trackRuntimes({ check, problems });
@@ -55,14 +58,24 @@ async function track() {
     console.error(problems.join("\n"));
     process.exit(1);
   }
-  await trackTools();
-  const grammars = await trackGrammars();
-  console.log(`grammar gaps (${grammars.gaps.length}):\n${grammars.gaps.map((line) => `  ${line}`).join("\n")}`);
-  await trackPlugins();
+  const toolsMoved = await moveFolder({ folder: join(ROOT, "tools"), move: () => trackTools({ kept }), rebuild: () => trackTools({ move: false }), kept });
+  const grammarsMoved = await moveFolder({
+    folder: join(ROOT, "grammars"),
+    move: async () => {
+      const { gaps } = await trackGrammars();
+      console.log(`grammar gaps (${gaps.length}):\n${gaps.map((line) => `  ${line}`).join("\n")}`);
+    },
+    rebuild: () => trackGrammars({ move: false }),
+    kept,
+  });
+  if (!toolsMoved && !grammarsMoved) throw new Error(`neither tools nor grammars could move:\n${kept.join("\n")}`);
+  await trackPlugins({ kept });
   await trackTools({ move: false });
   writeText("index.yaml", dump({ schema_version: SCHEMA_VERSION, skills, mcp, integrations, agents, runtimes }));
   writeText("checksums.txt", checksumsText());
-  console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers, ${integrations.length} integrations and ${grammars.entries.length} installable and ${grammars.pins.length} pins grammars`);
+  for (const line of kept) console.log(`::warning title=pin kept::${line.replaceAll("**", "").replace(/^- /, "")}`);
+  if (reportPath) appendFileSync(reportPath, `\n## Other upstreams\n\n${kept.length ? `Kept at their old version:\n\n${kept.join("\n")}` : "Every upstream answered."}\n`);
+  console.log(`tracked ${skills.length} skills, ${mcp.length} mcp servers and ${integrations.length} integrations`);
 }
 
 const comparing = (problems: string[]) => (label: string, left: unknown, right: unknown) => {
@@ -113,7 +126,7 @@ const requiredEnv = (name: string) => {
 
 const [command, flag] = process.argv.slice(2);
 const commands: Partial<Record<string, () => Promise<void>>> = {
-  track,
+  track: () => track(flag),
   skills: () => skills(flag),
   queries: async () => {
     console.log((await buildBundle()).tag);

@@ -31,6 +31,7 @@ test("a job that may write runs no project or third party code", () => {
         const { uses, run } = record(value, `${name} ${id} step`);
         return `${uses ?? ""} ${run ?? ""}`;
       });
+      assert.doesNotMatch(JSON.stringify(steps), /"ref":"[^"]*needs\./, `${name} ${id} lets another job choose the code it runs`);
       assert.doesNotMatch(executed.join("\n"), /actions\/(setup|materialize)|\b(npm|npx|node|uvx?|pip|cargo) /, `${name} ${id}`);
     }
   }

@@ -3,10 +3,11 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import semver from "semver";
-import { RAW_BASE, ROOT, conforming, loadEntries, purl, sha256 } from "../lib.ts";
+import { RAW_BASE, ROOT, conforming, loadEntries, purl, record, sha256 } from "../lib.ts";
 import type { McpEntry } from "../types/mcp.ts";
 import { MIN_RELEASE_AGE_DAYS, cutoff, npmLatest, pypiLatest, pypiPythonRequirement, requireNpmCooldown } from "../latest.ts";
 import { mcpProblems } from "./checks.ts";
+import { moveEach, type Pin } from "../keep.ts";
 import type { Tracking } from "../interfaces/validation.ts";
 
 type Package = NonNullable<McpEntry["package"]>;
@@ -102,9 +103,9 @@ async function trackMcp(entry: McpEntry) {
   };
 }
 
-export async function trackMcpServers({ check, problems }: Tracking) {
+export async function trackMcpServers({ check, problems, previous, kept }: Tracking & { previous: unknown[]; kept: string[] }) {
   const entries: { path: string; entry: McpEntry }[] = [];
-  const mcp: Awaited<ReturnType<typeof trackMcp>>[] = [];
+  const pins: Pin<unknown>[] = [];
   for (const { path, entry: declared } of loadEntries("mcp")) {
     problems.push(...check("mcp", "mcpEntry")(declared, path));
     if (problems.length) continue;
@@ -112,7 +113,7 @@ export async function trackMcpServers({ check, problems }: Tracking) {
     entries.push({ path, entry });
     problems.push(...mcpProblems(entry, path));
     if (problems.length) continue;
-    mcp.push(await trackMcp(entry));
+    pins.push({ name: entry.id, previous: previous.find((held) => record(held, "index.yaml mcp").id === entry.id), next: () => trackMcp(entry) });
   }
-  return { mcp, entries };
+  return { mcp: problems.length ? [] : await moveEach(pins, kept), entries };
 }

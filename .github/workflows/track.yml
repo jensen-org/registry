@@ -9,71 +9,9 @@ permissions:
   contents: read
 
 jobs:
-  skills:
-    strategy:
-      fail-fast: false
-      matrix:
-        branch: [develop]
+  resolve:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    outputs:
-      sha: ${{ steps.change.outputs.sha }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ matrix.branch }}
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
-      - run: |
-          mkdir "$RUNNER_TEMP/change"
-          node registry.ts skills "$RUNNER_TEMP/change/body.md"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: |
-          printf '\nNothing here merges on its own.\n' >> "$RUNNER_TEMP/change/body.md"
-          cat "$RUNNER_TEMP/change/body.md" >> "$GITHUB_STEP_SUMMARY"
-      - id: change
-        run: |
-          set -euo pipefail
-          git add -A
-          git diff --cached --binary > "$RUNNER_TEMP/change/change.patch"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: skills-${{ matrix.branch }}
-          path: ${{ runner.temp }}/change
-          if-no-files-found: error
-
-  skills-pr:
-    needs: skills
-    strategy:
-      fail-fast: false
-      matrix:
-        branch: [develop]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ needs.skills.outputs.sha }}
-          persist-credentials: false
-      - uses: ./.github/actions/open-pr
-        with:
-          artifact: skills-${{ matrix.branch }}
-          allowed: '^(index\.yaml|checksums\.txt)$'
-          base: ${{ matrix.branch }}
-          branch: bot/skills-${{ matrix.branch }}
-          title: "chore: bump tracked skills (${{ matrix.branch }})"
-
-  track:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    outputs:
-      sha: ${{ steps.change.outputs.sha }}
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -81,30 +19,27 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
-      - run: node registry.ts track
+      - run: |
+          mkdir "$RUNNER_TEMP/change"
+          node registry.ts skills "$RUNNER_TEMP/change/body.md"
+          node registry.ts track "$RUNNER_TEMP/change/body.md"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: node registry.ts validate
       - run: |
-          mkdir "$RUNNER_TEMP/change"
-          cat > "$RUNNER_TEMP/change/body.md" <<'BODY'
-          Resolved by `registry.ts track`, taking only releases older than 7 days. Only the lock moves: upstream shas, grammar lines and digests. Derived tables are built by the pipeline and never committed.
-          Nothing here merges on its own.
-          BODY
-      - id: change
-        run: |
           set -euo pipefail
+          printf '\nOnly releases older than 7 days are taken. Nothing here merges on its own.\n' >> "$RUNNER_TEMP/change/body.md"
+          cat "$RUNNER_TEMP/change/body.md" >> "$GITHUB_STEP_SUMMARY"
           git add -A
           git diff --cached --binary > "$RUNNER_TEMP/change/change.patch"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: track
           path: ${{ runner.temp }}/change
           if-no-files-found: error
 
-  track-pr:
-    needs: track
+  open:
+    needs: resolve
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -113,12 +48,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.track.outputs.sha }}
+          ref: develop
           persist-credentials: false
       - uses: ./.github/actions/open-pr
         with:
           artifact: track
-          allowed: '^(index\.yaml|checksums\.txt|(tools|grammars|plugins|mcp/locks)/.+\.(yaml|json|txt))$'
+          allowed: '^(index\.yaml|checksums\.txt|(tools|grammars|plugins|mcp/locks)/.+\.(yaml|json|txt)|integrations/icons/[a-z0-9.-]+\.svg)$'
           base: develop
           branch: bot/track
           title: "chore: bump tracked upstreams"
