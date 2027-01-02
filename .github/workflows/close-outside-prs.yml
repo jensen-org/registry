@@ -10,12 +10,13 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   close:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      pull-requests: write
     steps:
       - name: Close each open pull request whose author cannot write to the repository
         env:

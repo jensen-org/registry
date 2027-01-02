@@ -2,6 +2,7 @@ import { conformingAll, contentHash, entryRows, getBytes, listOf, record, sha256
 import { loadLedger } from "../grammars/built.ts";
 import { readSources } from "../grammars/lock.ts";
 import type { Validation } from "../interfaces/validation.ts";
+import { rawUrl, usablePath } from "./paths.ts";
 
 export function duplicateNames(skills: { id: string; name: string }[]) {
   const owners = Map.groupBy(skills, (skill) => skill.name);
@@ -31,15 +32,15 @@ export async function validateSkills({ index, problems, same, online }: Validati
     if (contentHash(files) !== skill.content_hash) fail(`index.yaml: skill ${skill.id} content_hash does not match its files`);
     if (!files.some((file) => file.path === "SKILL.md")) fail(`index.yaml: skill ${skill.id} has no SKILL.md`);
     for (const file of files) {
-      if (file.path.startsWith("/") || file.path.split("/").some((part) => part === "" || part === "." || part === "..")) {
+      if (!usablePath(file.path)) {
         fail(`index.yaml: skill ${skill.id} lists an unusable file path ${file.path}`);
       }
-      const expected = `https://raw.githubusercontent.com/${skill.repo}/${skill.commit}/${skill.path}/${file.path}`;
+      const expected = rawUrl(skill.repo, skill.commit, `${skill.path}/${file.path}`);
       if (file.url !== expected) fail(`index.yaml: skill ${skill.id} file ${file.path} must be fetched from ${expected}`);
     }
   }
   for (const entry of entries) {
-    if (!skills.some((skill) => skill.id === entry.id)) fail(`index.yaml: missing skill ${entry.id}, run npm run track`);
+    if (!skills.some((skill) => skill.id === entry.id)) fail(`index.yaml: missing skill ${entry.id}, run node registry.ts skills`);
   }
   for (const problem of duplicateNames(skills)) fail(problem);
   if (!online) return;

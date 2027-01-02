@@ -12,9 +12,6 @@ jobs:
   deps:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    permissions:
-      contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,19 +20,35 @@ jobs:
       - uses: ./.github/actions/setup
       - run: npx ncu --upgrade --cooldown 7 --peer
       - run: npm install --ignore-scripts --no-audit --no-fund
-      - uses: suzuki-shunsuke/pinact-action@b1a1f46bb10f2908950d95f626ca8cc109e2cf7d # v3.1.0
+      - run: |
+          mkdir "$RUNNER_TEMP/change"
+          echo "Moved by \`ncu\`, taking only releases older than 7 days. Nothing here merges on its own." > "$RUNNER_TEMP/change/body.md"
+      - run: |
+          set -euo pipefail
+          git add -A
+          git diff --cached --binary > "$RUNNER_TEMP/change/change.patch"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          update: true
-          skip_push: true
-          min_age: 7
-          verify: true
-      - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+          name: deps
+          path: ${{ runner.temp }}/change
+          if-no-files-found: error
+
+  deps-pr:
+    needs: deps
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ secrets.REGISTRY_BUMP_TOKEN }}
+          ref: develop
+          persist-credentials: false
+      - uses: ./.github/actions/open-pr
+        with:
+          artifact: deps
+          allowed: '^package(-lock)?\.json$'
           base: develop
           branch: bot/deps
-          delete-branch: true
-          commit-message: "chore: bump dependencies and actions"
-          title: "chore: bump dependencies and actions"
-          body: |
-            Moved by `ncu` and `pinact`, each taking only releases older than 7 days. No project code ran with a token. Review what moved before merging.
+          title: "chore: bump npm dependencies"

@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: develop
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/setup
       - id: plan
@@ -51,7 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: develop
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Install the pinned tree-sitter CLI and wasi-sdk
@@ -81,10 +81,41 @@ jobs:
   publish:
     needs: [plan, build]
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 30
     permissions:
       contents: write
-      pull-requests: write
+      id-token: write
+      attestations: write
+    outputs:
+      tag: ${{ steps.publish.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: grammars-*
+          merge-multiple: true
+          path: dist/grammars
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/grammars/*.wasm
+      - id: publish
+        name: Publish the wasm as a pre-release of the develop channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="grammars-$(date -u +%Y-%m-%d)-${GITHUB_SHA::7}"
+          gh release create "$tag" dist/grammars/*.wasm --draft --prerelease --target "$GITHUB_SHA" --title "$tag" --notes "Grammar wasm built on develop from pinned upstream commits with tree-sitter ${TREE_SITTER_VERSION} and wasi-sdk ${WASI_SDK_VERSION}."
+          gh release view "$tag" --json assets --jq '.assets[] | "\(.digest | ltrimstr("sha256:"))  \(.name)"' | sort > published.txt
+          jq -r '.results[] | "\(.sha256)  \(.file)"' dist/grammars/built-*.json | sort > expected.txt
+          diff expected.txt published.txt
+          gh release edit "$tag" --draft=false --prerelease
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  record:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -96,47 +127,61 @@ jobs:
           pattern: grammars-*
           merge-multiple: true
           path: dist/grammars
-      - name: Publish the wasm as a pre-release of the develop channel and record it
+      - run: node registry.ts record "$TAG"
         env:
-          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.publish.outputs.tag }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          tag="grammars-$(date -u +%Y-%m-%d)-$(git rev-parse --short HEAD)"
-          gh release create "$tag" dist/grammars/*.wasm --draft --prerelease --target "$GITHUB_SHA" --title "$tag" --notes "Grammar wasm built on develop from pinned upstream commits with tree-sitter ${TREE_SITTER_VERSION} and wasi-sdk ${WASI_SDK_VERSION}."
-          gh release view "$tag" --json assets --jq '.assets[] | "\(.digest | ltrimstr("sha256:"))  \(.name)"' | sort > published.txt
-          jq -r '.results[] | "\(.sha256)  \(.file)"' dist/grammars/built-*.json | sort > expected.txt
-          diff expected.txt published.txt
-          gh release edit "$tag" --draft=false --prerelease
-          node registry.ts record "$tag"
       - uses: ./.github/actions/materialize
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ github.token }}
       - run: node registry.ts validate --online
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/change"
+          cat > "$RUNNER_TEMP/change/body.md" <<'BODY'
+          Built on develop from pinned upstream commits by `registry.ts build`, each digest read back from the GitHub release asset by `registry.ts record`.
+          Nothing here merges on its own.
+          BODY
+          git add -A
+          git diff --cached --binary > "$RUNNER_TEMP/change/change.patch"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          token: ${{ secrets.REGISTRY_BUMP_TOKEN }}
+          name: recorded
+          path: ${{ runner.temp }}/change
+          if-no-files-found: error
+
+  record-pr:
+    needs: record
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+          persist-credentials: false
+      - uses: ./.github/actions/open-pr
+        with:
+          artifact: recorded
+          allowed: '^(index\.yaml|checksums\.txt|(tools|grammars|plugins|mcp/locks)/.+\.(yaml|json|txt))$'
           base: develop
           branch: bot/grammars
-          delete-branch: true
-          commit-message: "chore: record built grammars"
           title: "chore: record built grammars"
-          body: |
-            Built on develop from pinned upstream commits by `registry.ts build`, each digest read back from the GitHub release asset by `registry.ts record`.
-            Nothing here merges on its own.
 
   queries:
     if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    permissions:
-      contents: write
+    outputs:
+      tag: ${{ steps.bundle.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: develop
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/materialize
@@ -149,12 +194,36 @@ jobs:
           echo "tag=$(node registry.ts queries)" >> "$GITHUB_OUTPUT"
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: queries
+          path: dist/queries.zip
+          if-no-files-found: error
+
+  queries-publish:
+    needs: queries
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: queries
+          path: dist
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/queries.zip
       - name: Publish the bundle as a pre-release of the develop channel
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.bundle.outputs.tag }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.queries.outputs.tag }}
         run: |
           set -euo pipefail
+          [[ "$TAG" =~ ^queries-[0-9a-f]{12}$ ]]
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" dist/queries.zip --draft --prerelease --target "$GITHUB_SHA" --title "$TAG" --notes "Queries fetched from their pinned upstream revisions, each checked against the digest its pointer records."
           fi

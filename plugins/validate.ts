@@ -9,12 +9,12 @@ export const PLUGIN_INDEX = "plugins/index.json";
 
 const text = { type: "string" } as const;
 const open = { additionalProperties: true } as const;
-const indexShape = shape({
+export const indexShape = shape({
   optionalProperties: { plugins: { elements: { properties: { id: text }, optionalProperties: { name: text, author: text, description: text, version: text, min_app_version: text, repo: text, tag: text, sha256: text }, ...open } } },
   ...open,
 });
 
-const readIndex = () => parseJson(readFileSync(join(ROOT, PLUGIN_INDEX), "utf8"));
+export const readIndex = () => parseJson(readFileSync(join(ROOT, PLUGIN_INDEX), "utf8"));
 
 export function pluginProblems() {
   const check = schemaCheck("plugins/schema.json");

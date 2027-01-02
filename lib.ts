@@ -269,6 +269,7 @@ export function describeError(error: unknown): string {
 }
 
 export const FETCH_ATTEMPTS = 6;
+const FETCH_TIMEOUT_MS = 10 * 60 * 1000;
 export const LONGEST_WAIT_SECONDS = 15 * 60;
 
 const rateLimited = (response: Response) => response.status === 403 && retryAfterSeconds(response.headers) !== null;
@@ -298,7 +299,7 @@ type Read<T> = (response: Response) => Promise<T>;
 const attemptOnce = async <T>(url: string, options: RequestInit | undefined, read: Read<T>): Promise<T> => {
   let response;
   try {
-    response = await fetch(url, options);
+    response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), ...options });
   } catch (error) {
     throw new NetworkFailure(url, error);
   }

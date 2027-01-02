@@ -58,13 +58,17 @@ Entries name what to follow, a repository, a package or a crate, and the tooling
 |---|---|---|
 | Tools, servers, formatters, linters, debuggers | `track`, nightly | The newest Mason release and the head of each upstream project |
 | Grammars | `track`, nightly | The newest settled release that attaches a loadable wasm, and the Helix and nvim-treesitter parser lists |
-| Skills, MCP servers and their lockfiles | `track`, nightly | The head of each `ref`, and npm or PyPI for each package, with the locks rebuilt every run |
+| Skills | `skills`, nightly | The newest commit of each `ref` that is at least 7 days old and changed that skill |
+| MCP servers and their lockfiles | `track`, nightly | npm or PyPI for each package, with the locks rebuilt every run |
 | Plugins | `track`, nightly | The newest release of each repository in `plugins/sources.yaml`, read from its `manifest.json` |
-| npm dependencies and GitHub Actions | the `deps` workflow, nightly | `ncu` and `pinact`, in a job that runs no project code |
+| npm dependencies | the `deps` workflow, nightly | `ncu`, in a job that can only read |
+| GitHub Actions versions | Dependabot, daily | releases older than 7 days, pinned by commit |
 
 Every resolver takes only a release at least 7 days old, set in `latest.ts` (`REGISTRY_COOLDOWN_DAYS` overrides it for one run, and `.npmrc` sets `min-release-age` for installs). A release that is younger, yanked or a prerelease is skipped and the previous pin stays. Commit pins use the commit date, which an upstream controls, so they are data that is read and never code that is run, and every move is a pull request. The npm lock step refuses an npm older than 11.10, which ignores `min-release-age`, and PyPI locks are compiled with `--no-build` and `--exclude-newer`.
 
-`track` and `deps` each open a bump pull request against `develop` with the `REGISTRY_BUMP_TOKEN` secret, a fine grained token limited to this repository. Nothing merges on its own.
+`track` and `deps` each open one bump pull request against `develop`. A pin whose upstream fails stays at its old version and is named in that request. No stored key exists: a job that can only read resolves the change and runs the third party code, and a second job that runs none of it applies the patch, refuses any file outside the expected data files, and opens the request with the run's own token. GitHub holds the checks of such a request until a maintainer selects "Approve workflows to run". Nothing merges on its own.
+
+The `skills` job of the same workflow refreshes each skill on its own. A skill that cannot be read, no longer fits the schema, takes another skill's name, or gains a critical or high finding from Cisco `skill-scanner` keeps its pinned version and is named in the pull request and the run summary. The run fails only when GitHub is unreachable, every skill fails, or a skill with no pinned version fails.
 
 ## Security
 
@@ -73,7 +77,7 @@ Every resolver takes only a release at least 7 days old, set in `latest.ts` (`RE
 - **Verification by the client:** the client checks each bundle and `index.yaml` against `checksums.txt`, and every download against the sha256 its entry pins. There is no signing layer on top: trust rests on HTTPS to GitHub, the hashes, and review of every change.
 - **Workflows:** only listed GitHub Actions run, each pinned to a commit and kept current by `pinact`. Token permissions default to read only and a job that writes asks for it. The job that moves dependencies and actions runs no project code, and the job that runs project code does not move them.
 - **Outside contributions:** pull requests from outside the organisation are closed automatically. Suggestions go through the issue form.
-- **Scanning:** CodeQL and secret scanning are on. Dependabot is not used: `track` and `deps` replace it.
+- **Scanning:** CodeQL and secret scanning are on. Dependabot only moves the GitHub Actions versions, which the run token may not write.
 
 ## Tools
 
@@ -392,9 +396,9 @@ and runs `npm ci --ignore-scripts` against the lockfile. For pypi it runs
 
 1. Add `skills/<id>.yaml`, `mcp/<id>.yaml`, `integrations/<id>.yaml`, `agents/<id>.yaml` or `runtimes/<id>.yaml`. For a plugin, add its repository to `plugins/sources.yaml`. A tool or grammar needs no file: `track` finds it upstream.
    A skill entry also names its `categories` from the list in `skills/schema.json`, and its `languages` when it only fits some.
-2. Run `npm ci && npm run track` (needs `uv` for pypi servers and an npm of 11.10 or newer). It rewrites `index.yaml`, the lockfiles, the icons and `checksums.txt`.
+2. Run `npm ci && npm run track` (needs `uv` for pypi servers and an npm of 11.10 or newer). For a skill run `GITHUB_TOKEN=$(gh auth token) node registry.ts skills` instead. It rewrites `index.yaml`, the lockfiles, the icons and `checksums.txt`.
 3. Open a pull request. `npm test` runs the unit tests and `node registry.ts validate --online` regenerates the tool catalogs from their pins and checks every entry against its folder's `schema.json`, that `index.yaml` matches them, that every hash matches its file, and that every skill file still downloads to its pinned sha256.
 
 ## Suggesting an entry
 
-This registry takes no pull requests from outside the organisation: a workflow closes them with a pointer to the suggestion form. To suggest a tool, grammar, skill, agent, MCP server or integration, open an issue with the "Suggest an entry" form. Maintainers and the scheduled `track` and `deps` jobs are the only ones who change the files.
+This registry takes no pull requests from outside the organisation: a workflow closes them with a pointer to the suggestion form. To suggest a tool, grammar, skill, agent, MCP server or integration, open an issue with the "Suggest an entry" form. Maintainers and the scheduled `track` and `deps` jobs and Dependabot are the only ones who change the files.
