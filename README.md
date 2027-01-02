@@ -46,7 +46,7 @@ The types in `types/` are generated from the schema files by `npm run types`, an
 `node registry.ts bundle` compiles each resource into `dist/<resource>.json.zip`, one member `<resource>.json` shaped
 `{ schema_version, resource, data }`, and writes `dist/checksums.txt` with the sha256 of every bundle. The output is
 deterministic (sorted, fixed zip timestamps), so building twice gives the same bytes and `validate` rebuilds it to
-check ids. The `release` workflow does this on every push to `main`, the promotion of a `develop` that already built and validated everything, and publishes the ten files as a dated, immutable release,
+check ids. The `release` workflow does this on every push to `main`, the promotion of a `develop` that already built and validated everything, and publishes the ten files and the signature as a dated, immutable release,
 `releases/latest/download/<file>` being the stable address and a tag the way to pin one. Nothing is paged: a client
 downloads `checksums.txt`, and only the bundles whose hash changed.
 
