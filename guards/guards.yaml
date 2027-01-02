@@ -37,6 +37,14 @@ sandbox:
     - "AZURE_*"
     - "GOOGLE_*"
     - "SSH_AUTH_SOCK"
+    - "*API_KEY*"
+    - "*_PASS"
+    - "*_PWD"
+    - "*_CREDS"
+    - "*REDIS_URL"
+    - "*AMQP_URL"
+    - "*MONGO*_URI"
+    - "*POSTGRES*_URL"
 assistants:
   claude:
     events:
@@ -91,7 +99,7 @@ assistants:
       decode: |
         def text: if type == "string" and . != "" then . else null end;
         def object: if type == "object" then . else {} end;
-        def renamed($names): object as $from | reduce ($names | to_entries[]) as $name ({}; if $from[$name.key] != null then .[$name.value] = $from[$name.key] else . end);
+        def renamed($names): object as $from | reduce ($names | to_entries[]) as $name ($from; if $from[$name.key] != null then .[$name.value] = $from[$name.key] else . end);
         def put($key; $value): if $value != null then .[$key] = $value else . end;
         def tool($name): if $name == "run_command" then {tool_name: "Bash", tool_input: renamed({CommandLine: "command"})}
           elif $name == "write_file" then {tool_name: "Write", tool_input: renamed({Path: "file_path", Content: "content"})}
@@ -144,18 +152,20 @@ assistants:
       decode: |
         def text: if type == "string" and . != "" then . else null end;
         def object: if type == "object" then . else {} end;
-        def renamed($names): object as $from | reduce ($names | to_entries[]) as $name ({}; if $from[$name.key] != null then .[$name.value] = $from[$name.key] else . end);
+        def renamed($names): object as $from | reduce ($names | to_entries[]) as $name ($from; if $from[$name.key] != null then .[$name.value] = $from[$name.key] else . end);
         def put($key; $value): if $value != null then .[$key] = $value else . end;
+        def v4a: (.patch | type) == "string" and (.patch | test("[^\\s]"));
+        def replaces: (.path | text) != null or (.old_string | text) != null;
         def tool($name): if $name == "terminal" then {tool_name: "Bash", tool_input: .}
           elif $name == "write_file" then {tool_name: "Write", tool_input: renamed({path: "file_path", content: "content"})}
-          elif $name == "patch" and ((object | .patch | type) == "string") then {tool_name: "apply_patch", tool_input: renamed({patch: "command"})}
+          elif $name == "patch" and (object | v4a and ((replaces | not) or .mode == "patch")) then {tool_name: "apply_patch", tool_input: renamed({patch: "command"})}
           elif $name == "patch" then {tool_name: "Edit", tool_input: renamed({path: "file_path", old_string: "old_string", new_string: "new_string"})}
           else {tool_name: $name, tool_input: .} end;
         . as $payload
         | {on_session_start: "SessionStart", pre_llm_call: "UserPromptSubmit", pre_tool_call: "PreToolUse",
          post_tool_call: "PostToolUse", on_session_end: "Stop", on_session_finalize: "SessionEnd"}[.hook_event_name | text // ""] as $event
         | if $event == null then empty
-          else (.extra.terminal_cwd? | text) as $cwd
+          else ((.extra.terminal_cwd? | text) // (.cwd | text)) as $cwd
           | if $cwd == null then {skipped: "the hook names no working folder"}
             else {hook_event_name: $event, cwd: $cwd}
             | put("session_id"; $payload.session_id)
